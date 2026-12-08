@@ -56,12 +56,12 @@
     {
      "concepto": "Adulto 1 día (tarifa oficial en taquilla)",
      "precio": 42,
-     "nota": "Sin distinción entre temporada alta y baja ni entre laborables y fin de semana"
+     "nota": "Mismo precio todos los días de la temporada, laborables y fines de semana."
     },
     {
      "concepto": "Adulto 1 día (tarifa web)",
      "precio": 40,
-     "nota": "Compra online"
+     "nota": ""
     },
     {
      "concepto": "Infantil 7–12 años 1 día (tarifa oficial)",
@@ -71,7 +71,7 @@
     {
      "concepto": "Infantil 7–12 años 1 día (tarifa web)",
      "precio": 25,
-     "nota": "Compra online"
+     "nota": ""
     },
     {
      "concepto": "Menor de 7 años 1 día",
@@ -86,12 +86,12 @@
     {
      "concepto": "Debutante adulto 1 día",
      "precio": 27,
-     "nota": "Solo remontes que no dan acceso a pistas rojas"
+     "nota": "Solo remontes que no llevan a pistas rojas."
     },
     {
      "concepto": "Debutante infantil 1 día",
      "precio": 20,
-     "nota": "Solo remontes que no dan acceso a pistas rojas"
+     "nota": "Solo remontes que no llevan a pistas rojas."
     },
     {
      "concepto": "Día del esquiador adulto (miércoles)",
@@ -106,32 +106,32 @@
     {
      "concepto": "Snowboard adulto 1 día",
      "precio": 25,
-     "nota": "Solo remontes de acceso al snowpark"
+     "nota": "Solo remontes de acceso al snowpark."
     },
     {
      "concepto": "Snowboard infantil 1 día",
      "precio": 20,
-     "nota": "Solo remontes de acceso al snowpark"
+     "nota": "Solo remontes de acceso al snowpark."
     },
     {
      "concepto": "Estadium adulto 1 día",
      "precio": 26,
-     "nota": "Solo pista de entrenamiento/competición; solo en taquilla"
+     "nota": "Solo la pista de entrenamiento y competición. Solo en taquilla."
     },
     {
      "concepto": "Estadium infantil 1 día",
      "precio": 19,
-     "nota": "Solo pista de entrenamiento/competición; solo en taquilla"
+     "nota": "Solo la pista de entrenamiento y competición. Solo en taquilla."
     },
     {
      "concepto": "Escolar 1 día",
      "precio": 13,
-     "nota": "Grupos escolares, universitarios y educativos con reserva previa; solo en taquilla"
+     "nota": "Grupos escolares, universitarios y educativos con reserva previa. Solo en taquilla."
     },
     {
      "concepto": "Seguro de día",
      "precio": 5,
-     "nota": "Opcional"
+     "nota": "Opcional."
     },
     {
      "concepto": "Tarjeta soporte (keycard)",
@@ -141,17 +141,17 @@
     {
      "concepto": "Abono de temporada adulto (tarifa oficial)",
      "precio": 396,
-     "nota": "Oferta nuevo abono hasta el 30/11/2026: 165 €; renovación: 134 €"
+     "nota": "Oferta hasta el 30/11/2026: 165 € nuevo abono, 134 € renovación."
     },
     {
      "concepto": "Abono de temporada junior 13–17 años (tarifa oficial)",
      "precio": 313,
-     "nota": "Oferta nuevo abono: 144 €; renovación: 121 €"
+     "nota": "Oferta: 144 € nuevo abono, 121 € renovación."
     },
     {
      "concepto": "Abono de temporada infantil 7–12 años (tarifa oficial)",
      "precio": 215,
-     "nota": "Oferta nuevo abono: 126 €; renovación: 103 €"
+     "nota": "Oferta: 126 € nuevo abono, 103 € renovación."
     },
     {
      "concepto": "Abono de temporada menor de 7 años (tarifa oficial)",
@@ -166,83 +166,83 @@
     {
      "concepto": "Ski Pass Plus adulto (tarifa oficial)",
      "precio": 425,
-     "nota": "Incluye el teleférico de Fuente Dé del 1/12/2026 al 28/3/2027; oferta hasta el 30/11/2026: 220 €"
+     "nota": "Incluye el teleférico de Fuente Dé del 1/12/2026 al 28/3/2027. Oferta hasta el 30/11/2026: 220 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 24,
-     "nota": "Alquiler de la estación (Cantur). La página indica «Tarifas 202/2025», probablemente 2024-25. 2 días: 41 €; temporada: 202 €"
+     "nota": "Alquiler de la estación (Cantur). 2 días: 41 €; temporada: 202 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
      "precio": 15,
-     "nota": "Incluye casco. 2 días: 27 €. Tarifas probablemente 2024-25"
+     "nota": "Incluye casco. 2 días: 27 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día",
      "precio": 26,
-     "nota": "Tabla + botas. 2 días: 46 €. Tarifas probablemente 2024-25"
+     "nota": "Tabla y botas. 2 días: 46 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo snowboard infantil 1 día",
      "precio": 23,
-     "nota": "2 días: 39 €. Tarifas probablemente 2024-25"
+     "nota": "2 días: 39 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo esquí de fondo adulto 1 día",
      "precio": 24,
-     "nota": "Tarifas probablemente 2024-25"
+     "nota": "Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 5,
-     "nota": "Tarifas probablemente 2024-25"
+     "nota": "Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Raquetas + bastones 1 día",
      "precio": 17,
-     "nota": "Tarifas probablemente 2024-25"
+     "nota": "Precio sin confirmar para esta temporada."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 45,
-     "nota": "Escuela Española de Esquí Alto Campoo (una de las 9 escuelas autorizadas). Página rotulada «Clases particulares 26/27», imagen subida en enero de 2026. Forfait no incluido"
+     "nota": "Escuela Española de Esquí Alto Campoo. Forfait no incluido."
     },
     {
      "concepto": "Clase particular 1 h (2 personas)",
      "precio": 50,
-     "nota": "Escuela Española de Esquí Alto Campoo; precio por hora para el grupo"
+     "nota": "Escuela Española de Esquí Alto Campoo. Precio por hora para el grupo."
     },
     {
      "concepto": "Clase particular 1 h (3 personas)",
      "precio": 55,
-     "nota": "Escuela Española de Esquí Alto Campoo"
+     "nota": "Escuela Española de Esquí Alto Campoo."
     },
     {
      "concepto": "Clase particular 1 h (4 personas)",
      "precio": 60,
-     "nota": "Escuela Española de Esquí Alto Campoo"
+     "nota": "Escuela Española de Esquí Alto Campoo."
     },
     {
      "concepto": "2 horas de clase (oferta)",
      "precio": 86,
-     "nota": "Escuela Española de Esquí Alto Campoo; «86 €/pax» según su cartel"
+     "nota": "Escuela Española de Esquí Alto Campoo. Precio por persona."
     }
    ],
    "otros": [
     {
      "concepto": "Paseo en telesilla (peatón)",
      "precio": 15,
-     "nota": "Tarifa única"
+     "nota": "Tarifa única."
     },
     {
      "concepto": "Aparcamiento prioritario 1 día laborable",
      "precio": 4,
-     "nota": "De 8:00 a 18:30"
+     "nota": "De 8:00 a 18:30."
     },
     {
      "concepto": "Aparcamiento prioritario fin de semana, festivos y semana blanca",
@@ -252,7 +252,7 @@
     {
      "concepto": "Aparcamiento prioritario temporada",
      "precio": 150,
-     "nota": "Solo online y junto con abono de temporada"
+     "nota": "Solo online y junto con el abono de temporada."
     },
     {
      "concepto": "Alquiler de taquilla de temporada",
@@ -361,17 +361,17 @@
     {
      "concepto": "Esquí adulto 1 día",
      "precio": 17.5,
-     "nota": "Tarifa común Tot Nòrdic 2026-27"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día",
      "precio": 9,
-     "nota": "Tot Nòrdic; hasta 5 años gratis"
+     "nota": "Hasta 5 años, gratis."
     },
     {
      "concepto": "Esquí adulto fin de semana",
      "precio": 30,
-     "nota": "Infantil/+65: 15 €"
+     "nota": "Infantil y mayores de 65: 15 €."
     },
     {
      "concepto": "Raquetas, esquí de montaña o caminantes 1 día",
@@ -381,12 +381,12 @@
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto",
      "precio": 175,
-     "nota": "131 € comprado entre el 16/10 y el 15/11/2026"
+     "nota": "131 € comprándolo entre el 16/10 y el 15/11/2026."
     },
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65",
      "precio": 90,
-     "nota": "67,50 € en promoción"
+     "nota": "67,50 € en promoción."
     },
     {
      "concepto": "Temporada raquetas",
@@ -398,12 +398,12 @@
     {
      "concepto": "Equipo completo esquí nórdico clásico 1 día",
      "precio": 19,
-     "nota": "Tarifa común publicada por Tot Nòrdic; confirmar en la estación"
+     "nota": "Tarifa común de Tot Nòrdic, a confirmar en la estación."
     },
     {
      "concepto": "Esquís clásicos 1 día",
      "precio": 12,
-     "nota": "Botas 8 €; bastones 6 €"
+     "nota": "Botas 8 €; bastones 6 €."
     },
     {
      "concepto": "Equipo completo gama alta 1 día",
@@ -421,12 +421,12 @@
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)",
      "precio": 85,
-     "nota": "Tot Nòrdic; 2 adultos + 2 niños: 105 €; niño adicional 23 €"
+     "nota": "2 adultos y 2 niños: 105 €; niño adicional, 23 €."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     }
    ]
   },
@@ -522,7 +522,7 @@
     {
      "concepto": "Adulto 1 día (online)",
      "precio": 54.5,
-     "nota": "Forfait conjunto Astún-Candanchú (no se vende por separado). Adulto: 12–64 años."
+     "nota": "Forfait conjunto con Candanchú, no se vende por separado. Adulto: 12–64 años."
     },
     {
      "concepto": "Adulto 1 día (taquilla)",
@@ -532,7 +532,7 @@
     {
      "concepto": "Infantil / Senior 1 día (online)",
      "precio": 46.5,
-     "nota": "Infantil: 6–11 años; Senior: 65 años o más."
+     "nota": "Infantil: 6–11 años; senior: 65 años o más."
     },
     {
      "concepto": "Infantil / Senior 1 día (taquilla)",
@@ -542,47 +542,47 @@
     {
      "concepto": "Baby 1 día (hasta 5 años)",
      "precio": 25.5,
-     "nota": "Incluye seguro de asistencia y combo comida + refresco; obligatorio ir con un adulto con forfait y llevar casco."
+     "nota": "Incluye seguro de asistencia, comida y refresco. Debe ir con un adulto con forfait y llevar casco."
     },
     {
      "concepto": "Medio día adulto o infantil/senior (desde 13:00, taquilla)",
      "precio": 44.5,
-     "nota": "Venta solo en taquillas a partir de las 12:45."
+     "nota": "Solo en taquilla, desde las 12:45."
     },
     {
      "concepto": "Día azul adulto (viernes no festivos, taquilla)",
      "precio": 54,
-     "nota": "Infantil/senior: 44,50 €."
+     "nota": "Infantil y senior: 44,50 €."
     },
     {
      "concepto": "Debutante adulto (taquilla)",
      "precio": 49.5,
-     "nota": "Infantil/senior: 40 €. Válido en los remontes de iniciación de Astún y Candanchú."
+     "nota": "Infantil y senior: 40 €. Remontes de iniciación de Astún y Candanchú."
     },
     {
      "concepto": "Adulto 2 días (online)",
      "precio": 107.5,
-     "nota": "Taquilla: 115,50 €."
+     "nota": "En taquilla: 115,50 €."
     },
     {
      "concepto": "Adulto 3 días (online)",
      "precio": 159.5,
-     "nota": "Taquilla: 171 €."
+     "nota": "En taquilla: 171 €."
     },
     {
      "concepto": "Adulto 5 días (online)",
      "precio": 237,
-     "nota": "Taquilla: 259,50 €. Infantil/senior 5 días: 189,50 € online / 208 € taquilla."
+     "nota": "En taquilla: 259,50 €. Infantil y senior: 189,50 € online, 208 € en taquilla."
     },
     {
      "concepto": "Familia numerosa adulto 1 día (taquilla)",
      "precio": 53.5,
-     "nota": "Infantil/senior: 45,50 €. Discapacitados: 53,50 €."
+     "nota": "Infantil y senior: 45,50 €. Personas con discapacidad: 53,50 €."
     },
     {
      "concepto": "Combo todo incluido adulto (forfait debutante + alquiler + escuela, sábado o domingo)",
      "precio": 70,
-     "nota": "Infantil: 61 €. Venta online."
+     "nota": "Infantil: 61 €. Se compra online."
     },
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
@@ -594,7 +594,7 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 28.5,
-     "nota": "Alquiler 'Las Marmotas' (propio de la estación, a pie de pistas). La página no indica temporada. 5 días: 89 €."
+     "nota": "Alquiler Las Marmotas, de la estación, a pie de pistas. 5 días: 89 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
@@ -621,17 +621,17 @@
     {
      "concepto": "Clase particular 1 h (1–2 alumnos, 10:00–15:00)",
      "precio": 57,
-     "nota": "Escuela Oficial de Esquí de Astún (EOEA), tarifas 26-27. A las 09:00 y 15:00: 52 €. 3–4 alumnos: 63–68,50 €; 5 alumnos: 68,50–74,50 €."
+     "nota": "Escuela Oficial de Esquí de Astún. A las 9:00 y 15:00: 52 €. 3–4 alumnos: 63–68,50 €; 5 alumnos: 68,50–74,50 €."
     },
     {
      "concepto": "Clase particular 2 h (1–2 alumnos)",
      "precio": 111.5,
-     "nota": "09:00–11:00 o 14:00–16:00: 100,50 €."
+     "nota": "De 9:00 a 11:00 o de 14:00 a 16:00: 100,50 €."
     },
     {
      "concepto": "Clases colectivas fin de semana (5 h)",
      "precio": 70,
-     "nota": "Sábado 12:00–15:00 y domingo 10:00–12:00; desde 6 años; mínimo 6 alumnos."
+     "nota": "Sábado 12:00–15:00 y domingo 10:00–12:00. Desde 6 años, mínimo 6 alumnos."
     },
     {
      "concepto": "Cursillo Navidad / Reyes / Semana Santa (8 h)",
@@ -648,7 +648,7 @@
     {
      "concepto": "Jardín de nieve 1 día (1–6 años)",
      "precio": 70,
-     "nota": "Medio día 42,50 €; 1 hora 23,50 €; abre fines de semana y festivos."
+     "nota": "Medio día 42,50 €; 1 hora 23,50 €. Abre fines de semana y festivos."
     },
     {
      "concepto": "Tarjeta recargable de forfait",
@@ -658,7 +658,7 @@
     {
      "concepto": "Parking VIP (día, desde)",
      "precio": 5,
-     "nota": "La web oficial no muestra el precio; el dato es de otras fuentes."
+     "nota": "Precio sin confirmar por la estación."
     },
     {
      "concepto": "Bus lanzadera Astún–Candanchú",
@@ -774,12 +774,12 @@
     {
      "concepto": "Adulto 1 día (Baqueira TICKET, tarifa general)",
      "precio": 74,
-     "nota": "Tarifa general: recarga online de la tarjeta BaqueiraTICKET o compra en taquilla. Adulto: nacidos entre 1957 y 2008."
+     "nota": "Recarga online de la tarjeta BaqueiraTICKET o compra en taquilla. Nacidos entre 1957 y 2008."
     },
     {
      "concepto": "Adulto 1 día (Baqueira PASS, recarga online)",
      "precio": 70,
-     "nota": "Tarifa reducida para titulares de la tarjeta nominativa BaqueiraPASS (gestión 100 % online)."
+     "nota": "Para titulares de la tarjeta nominativa BaqueiraPASS, que se gestiona solo online."
     },
     {
      "concepto": "Adulto 2 días (Baqueira TICKET)",
@@ -799,7 +799,7 @@
     {
      "concepto": "Adulto 3 días (Baqueira PASS)",
      "precio": 192.5,
-     "nota": "Precio de la página de tarifas; la página de BaqueiraPASS muestra 182,50 € (probable errata)."
+     "nota": ""
     },
     {
      "concepto": "Adulto 4 días (Baqueira TICKET)",
@@ -844,12 +844,12 @@
     {
      "concepto": "Adulto tarde (desde las 13:30)",
      "precio": 55.5,
-     "nota": "Mismo precio en TICKET y PASS; venta solo presencial en los puntos de información."
+     "nota": "Mismo precio con TICKET y PASS. Solo en los puntos de información."
     },
     {
      "concepto": "Infantil 1 día (Baqueira TICKET)",
      "precio": 49,
-     "nota": "Infantil: nacidos entre 2015 y 2020."
+     "nota": "Nacidos entre 2015 y 2020."
     },
     {
      "concepto": "Infantil 1 día (Baqueira PASS)",
@@ -899,7 +899,7 @@
     {
      "concepto": "Senior 1 día (70 años o más)",
      "precio": 8,
-     "nota": "Nacidos en 1956 o antes. Con BaqueiraTICKET solo en puntos de información; con BaqueiraPASS online presentando documento de edad."
+     "nota": "Nacidos en 1956 o antes. Con TICKET, en los puntos de información; con PASS, online acreditando la edad."
     },
     {
      "concepto": "Baby 1 día (menores de 6 años)",
@@ -909,32 +909,32 @@
     {
      "concepto": "Debutante adulto 1 día (zonas de debutantes de Beret o Bonaigua)",
      "precio": 26,
-     "nota": "Venta exclusiva en taquillas de Beret y Bonaigua."
+     "nota": "Solo en las taquillas de Beret y Bonaigua."
     },
     {
      "concepto": "Debutante infantil 1 día",
      "precio": 15.5,
-     "nota": "Venta exclusiva en taquillas."
+     "nota": "Solo en taquilla."
     },
     {
      "concepto": "Temporada adulto (tarifa general)",
      "precio": 1400,
-     "nota": "Precio anticipado hasta el 1 de noviembre de 2026: 1.300 €."
+     "nota": "Comprado hasta el 1 de noviembre de 2026: 1300 €."
     },
     {
      "concepto": "Temporada juvenil (tarifa general)",
      "precio": 1250,
-     "nota": "Juvenil: nacidos entre 2009 y 2014. Anticipada: 1.150 €."
+     "nota": "Nacidos entre 2009 y 2014. Compra anticipada: 1150 €."
     },
     {
      "concepto": "Temporada infantil (tarifa general)",
      "precio": 825,
-     "nota": "Anticipada: 775 €. La nota de prensa de la temporada indicaba 850 € como tarifa general; se toma el valor de la página de tarifas."
+     "nota": "Compra anticipada: 775 €."
     },
     {
      "concepto": "Temporada entre semana",
      "precio": 700,
-     "nota": "Solo días laborables (no fines de semana ni festivos)."
+     "nota": "Solo días laborables, sin fines de semana ni festivos."
     },
     {
      "concepto": "Temporada senior (70 años o más)",
@@ -951,86 +951,86 @@
     {
      "concepto": "Equipo esquí o snowboard gama media adulto (botas + esquís/tabla + bastones) 1 día",
      "precio": 36.5,
-     "nota": "Proveedor: Baqueira Store (alquiler oficial de la estación). Guardaesquís no incluido."
+     "nota": "En Baqueira Store, el alquiler oficial de la estación. Guardaesquís no incluido."
     },
     {
      "concepto": "Equipo esquí o snowboard gama media adulto, semana (5–7 días)",
      "precio": 153,
-     "nota": "Proveedor: Baqueira Store. De 1 a 4 días se aplica precio por día."
+     "nota": "En Baqueira Store. De 1 a 4 días se paga por día."
     },
     {
      "concepto": "Equipo esquí o snowboard gama alta 1 día",
      "precio": 58.5,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     },
     {
      "concepto": "Equipo esquí gama exclusive 1 día",
      "precio": 77.5,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     },
     {
      "concepto": "Equipo esquí o snowboard infantil 1 día",
      "precio": 24.5,
-     "nota": "Proveedor: Baqueira Store. Esquí infantil ≤ 140 cm; snowboard infantil ≤ 130 cm."
+     "nota": "En Baqueira Store. Esquís de hasta 140 cm; tablas de hasta 130 cm."
     },
     {
      "concepto": "Equipo esquí o snowboard infantil, semana (5–7 días)",
      "precio": 105,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     },
     {
      "concepto": "Solo esquís o tabla gama media 1 día",
      "precio": 30,
-     "nota": "Proveedor: Baqueira Store (incluye bastones)."
+     "nota": "En Baqueira Store. Incluye bastones."
     },
     {
      "concepto": "Solo botas 1 día",
      "precio": 19,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 7,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     },
     {
      "concepto": "Equipo esquí de fondo adulto 1 día",
      "precio": 28.5,
-     "nota": "Proveedor: Baqueira Store."
+     "nota": "En Baqueira Store."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular de esquí (1–2 personas), desde",
      "precio": 68,
-     "nota": "Proveedor: Era Escòla (una de las 22 escuelas que operan en la estación; no hay escuela oficial única). Precio «desde» sin unidad explícita, presumiblemente por hora; la web no indica temporada."
+     "nota": "Con Era Escòla, una de las 22 escuelas de la estación. Duración y temporada no indicadas."
     },
     {
      "concepto": "Clase particular de esquí (3–4 personas), desde",
      "precio": 75,
-     "nota": "Proveedor: Era Escòla."
+     "nota": "Con Era Escòla."
     },
     {
      "concepto": "Clase particular de esquí (5–6 personas), desde",
      "precio": 83,
-     "nota": "Proveedor: Era Escòla."
+     "nota": "Con Era Escòla."
     },
     {
      "concepto": "Curso colectivo de fin de semana, 2 días (6 h)",
      "precio": 150,
-     "nota": "Proveedor: Era Escòla. Mínimo 4 alumnos; en Baqueira 1800 o Beret 1850."
+     "nota": "Con Era Escòla. Mínimo 4 alumnos, en Baqueira 1800 o Beret 1850."
     },
     {
      "concepto": "Curso colectivo semanal, 4–5 días (12–15 h), desde",
      "precio": 245,
-     "nota": "Proveedor: Era Escòla. Precio variable según la semana."
+     "nota": "Con Era Escòla. El precio cambia con la semana."
     }
    ],
    "otros": [
     {
      "concepto": "Parking cubierto Telecabina (Ruda), ticket día 8:00–20:00",
      "precio": 15,
-     "nota": "Ticket noche (20:00–8:00) también 15 €; fracción 0,10 €/min."
+     "nota": "Noche (20:00–8:00), también 15 €. Por minutos: 0,10 € el minuto."
     },
     {
      "concepto": "Parking cubierto Telecabina (Ruda), 1 hora",
@@ -1045,7 +1045,7 @@
     {
      "concepto": "Forfait paseo (peatones)",
      "precio": 23.5,
-     "nota": "Una subida y una bajada en TC Baqueira, TSD Bosque y TSD Esquiròs (Tanau). Solo en taquillas."
+     "nota": "Una subida y una bajada en TC Baqueira, TSD Bosque y TSD Esquiròs (Tanau). Solo en taquilla."
     },
     {
      "concepto": "Locker armario L (2 equipos), día en temporada baja",
@@ -1065,12 +1065,12 @@
     {
      "concepto": "Consigna L, día",
      "precio": 5.5,
-     "nota": "Consigna XL: 8 €/día."
+     "nota": "Consigna XL: 8 € al día."
     },
     {
      "concepto": "Seguro de esquí 1 día",
      "precio": 4,
-     "nota": "Opcional; 7 días: 20 €."
+     "nota": "Opcional. 7 días: 20 €."
     }
    ]
   },
@@ -1183,27 +1183,27 @@
     {
      "concepto": "Adulto (25–64 años) 1 día",
      "precio": 49,
-     "nota": "Precio online; en taquilla o quiosco +3 €"
+     "nota": "Precio online; en taquilla o quiosco, 3 € más."
     },
     {
      "concepto": "Joven (12–24 años) 1 día",
      "precio": 41.5,
-     "nota": "Precio online; en taquilla +3 €"
+     "nota": "Precio online; en taquilla, 3 € más."
     },
     {
      "concepto": "Infantil (7–11 años) 1 día",
      "precio": 36,
-     "nota": "Precio online"
+     "nota": "Precio online."
     },
     {
      "concepto": "Veterano I (65–69 años) 1 día",
      "precio": 36,
-     "nota": "Precio online; en taquilla +3 €"
+     "nota": "Precio online; en taquilla, 3 € más."
     },
     {
      "concepto": "Menor (hasta 6 años) o Veterano II (70+) 1 día",
      "precio": 7,
-     "nota": "Veterano II solo en el punto de atención al cliente"
+     "nota": "Veterano II: solo en el punto de atención al cliente."
     },
     {
      "concepto": "Adulto tarde (desde las 13:00)",
@@ -1248,37 +1248,37 @@
     {
      "concepto": "Adulto 1 día familia numerosa o monoparental",
      "precio": 44,
-     "nota": "Joven 37 €, infantil 32 €"
+     "nota": "Joven 37 €; infantil 32 €."
     },
     {
      "concepto": "Adulto 1 día debutante",
      "precio": 26,
-     "nota": "Solo zona de debutantes; venta exclusiva en el punto de información"
+     "nota": "Solo zona de debutantes. Se compra solo en el punto de información."
     },
     {
      "concepto": "Adulto 1 día snowpark",
      "precio": 28.75,
-     "nota": "Venta exclusiva en el punto de información"
+     "nota": "Solo en el punto de información."
     },
     {
      "concepto": "Temporada Boí Taüll adulto",
      "precio": 660,
-     "nota": "530 € en promoción hasta el 8/12/2026"
+     "nota": "530 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Boí Taüll joven",
      "precio": 560,
-     "nota": "450 € en promoción hasta el 8/12/2026"
+     "nota": "450 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Boí Taüll infantil o Veterano I",
      "precio": 445,
-     "nota": "355 € en promoción hasta el 8/12/2026"
+     "nota": "355 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pirineu365 adulto",
      "precio": 730,
-     "nota": "Válido en La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll"
+     "nota": "Válido en La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll."
     },
     {
      "concepto": "Temporada Pirineu365 joven",
@@ -1300,17 +1300,17 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 29,
-     "nota": "Proveedor: alquiler propio de la estación (Pirineu365)"
+     "nota": "Alquiler propio de la estación (Pirineu365)."
     },
     {
      "concepto": "Equipo completo esquí adulto 2 días",
      "precio": 52.5,
-     "nota": "Proveedor: alquiler de la estación"
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo esquí adulto 4 días",
      "precio": 88,
-     "nota": "Desde 5 días: 22 €/día"
+     "nota": "Desde 5 días: 22 € al día."
     },
     {
      "concepto": "Equipo completo esquí adulto gama alta 1 día",
@@ -1320,7 +1320,7 @@
     {
      "concepto": "Equipo completo esquí infantil 1 día",
      "precio": 21.5,
-     "nota": "Incluye casco"
+     "nota": "Incluye casco."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día",
@@ -1347,39 +1347,39 @@
     {
      "concepto": "Clase particular esquí adulto 1 h (días laborables)",
      "precio": 56,
-     "nota": "Proveedor: EscolaEsqui.com (Taüll), reserva online; existe una segunda tarifa de 62 € sin especificar (posiblemente para más alumnos)"
+     "nota": "Escuela EscolaEsqui (Taüll), reserva online. Hay otra tarifa de 62 € sin detallar."
     },
     {
      "concepto": "Clase particular esquí adulto 1 h (fines de semana y festivos)",
      "precio": 60,
-     "nota": "EscolaEsqui.com; segunda tarifa 66 €"
+     "nota": "Escuela EscolaEsqui (Taüll). Hay otra tarifa de 66 € sin detallar."
     },
     {
      "concepto": "Clase particular esquí adulto 1 h 30 min (días laborables)",
      "precio": 83,
-     "nota": "EscolaEsqui.com; fines de semana y festivos 89 €"
+     "nota": "Escuela EscolaEsqui (Taüll). Fines de semana y festivos: 89 €."
     },
     {
      "concepto": "Clase colectiva infantil (6–16 años) 1 sesión",
      "precio": 65,
-     "nota": "EscolaEsqui.com; no se indica la duración de la sesión"
+     "nota": "Escuela EscolaEsqui (Taüll). Duración no indicada."
     },
     {
      "concepto": "Clase colectiva infantil (6–16 años) 5 sesiones",
      "precio": 174,
-     "nota": "EscolaEsqui.com"
+     "nota": "Escuela EscolaEsqui (Taüll)."
     }
    ],
    "otros": [
     {
      "concepto": "Parking",
      "precio": 0,
-     "nota": "Gratuito (P1 Base de Estación y P2 Zona Alta)"
+     "nota": "Gratuito: P1 Base de Estación y P2 Zona Alta."
     },
     {
      "concepto": "Seguro de accidentes 1 día",
      "precio": 4,
-     "nota": "Seguro ACEM opcional; temporada individual 68 €"
+     "nota": "Seguro ACEM, opcional. Temporada individual: 68 €."
     },
     {
      "concepto": "Soporte físico RECARNET",
@@ -1389,7 +1389,7 @@
     {
      "concepto": "Bus de la Nieve (desde Vilaller y pueblos de la Vall de Boí)",
      "precio": 1,
-     "nota": "Fines de semana y festivos; calendario provisional"
+     "nota": "Fines de semana y festivos. Calendario provisional."
     }
    ]
   },
@@ -1495,22 +1495,22 @@
     {
      "concepto": "Adulto 1 día (online)",
      "precio": 54.5,
-     "nota": "Forfait conjunto Astún-Candanchú; no se vende forfait solo de Candanchú. Adulto: 12–64 años."
+     "nota": "Forfait conjunto con Astún; no hay forfait solo de Candanchú. Adulto: 12–64 años."
     },
     {
      "concepto": "Adulto 1 día (taquilla)",
      "precio": 59.5,
-     "nota": "Tarifa de taquilla del forfait conjunto publicada en astun.com."
+     "nota": "Forfait conjunto con Astún, precio de taquilla."
     },
     {
      "concepto": "Infantil / Senior 1 día (online)",
      "precio": 46.5,
-     "nota": "Infantil 6–11 años; senior 65 o más. Taquilla: 50,50 €."
+     "nota": "Infantil 6–11 años; senior 65 o más. En taquilla: 50,50 €."
     },
     {
      "concepto": "Baby 1 día (hasta 5 años, taquilla)",
      "precio": 25.5,
-     "nota": "La tienda online no tiene tarifa para menores de 6 años."
+     "nota": "Menores de 6 años: solo en taquilla."
     },
     {
      "concepto": "Medio día (desde 13:00, taquilla)",
@@ -1530,7 +1530,7 @@
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
      "precio": 1279,
-     "nota": "Infantil/veterano 1.023 €; modalidad Familiar y Familia numerosa."
+     "nota": "Infantil y veterano: 1023 €. Hay modalidades Familiar y Familia numerosa."
     }
    ],
    "alquiler": [],
@@ -1538,17 +1538,17 @@
     {
      "concepto": "Clase particular 1 h (1–2 alumnos, a las 9 o a las 15 h)",
      "precio": 52,
-     "nota": "Escuela Oficial de Esquí de Candanchú, temporada 26/27. Entre las 10 y las 14 h: 57 €."
+     "nota": "Escuela Oficial de Esquí de Candanchú. Entre las 10:00 y las 14:00: 57 €."
     },
     {
      "concepto": "Clase particular 2 h (1–2 alumnos, desde)",
      "precio": 99,
-     "nota": "Entre las 10 y las 14 h: 113 €."
+     "nota": "Entre las 10:00 y las 14:00: 113 €."
     },
     {
      "concepto": "Clase particular 3 h (1–2 alumnos, desde)",
      "precio": 146,
-     "nota": "Empezando a las 9 h; de 10 a 14 h: 149 €."
+     "nota": "Empezando a las 9:00. De 10:00 a 14:00: 149 €."
     },
     {
      "concepto": "Cursillo colectivo fin de semana (5 h, debutantes)",
@@ -1558,14 +1558,14 @@
     {
      "concepto": "Cursillo especial 4 días (8 h)",
      "precio": 119,
-     "nota": "Constitución, Navidad, Reyes, San Valero, Carnaval y Semana Santa."
+     "nota": "En Constitución, Navidad, Reyes, San Valero, Carnaval y Semana Santa."
     }
    ],
    "otros": [
     {
      "concepto": "Jardín de nieve Candanchulandia día completo (3–7 años)",
      "precio": 62,
-     "nota": "Media jornada 43 €; 1 hora 22 €. Fines de semana y festivos, 09:00–16:30. Sin comida."
+     "nota": "Media jornada 43 €; 1 hora 22 €. Fines de semana y festivos, 9:00–16:30. Sin comida."
     },
     {
      "concepto": "Parking",
@@ -1585,7 +1585,7 @@
     {
      "concepto": "Guarda-esquís (fianza de la llave)",
      "precio": 20,
-     "nota": "Fianza, no tarifa; el precio del servicio no está publicado."
+     "nota": "Es una fianza que se devuelve. Precio del servicio no indicado."
     }
    ]
   },
@@ -1695,17 +1695,17 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 50.1,
-     "nota": "Precio dinámico: de 51,30 a 60,10 € según la fecha."
+     "nota": "Cambia con la fecha: de 51,30 a 60,10 €."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
      "precio": 59,
-     "nota": "De 59 a 62 € según la fecha."
+     "nota": "De 59 a 62 €, cambia con la fecha."
     },
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 39.9,
-     "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 40,90 a 48 €."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: en 1955–1961. Infantil online: de 40,90 a 48 €."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -1720,39 +1720,39 @@
     {
      "concepto": "Debutante adulto (desde)",
      "precio": 33.5,
-     "nota": "Infantil/veterano: 27 €. Tarifas especiales solo en taquilla."
+     "nota": "Infantil y veterano: 27 €. Solo en taquilla."
     },
     {
      "concepto": "Medio día adulto (desde 13:00, desde)",
      "precio": 48.5,
-     "nota": "Infantil/veterano: 38,50 €. Solo en taquilla."
+     "nota": "Infantil y veterano: 38,50 €. Solo en taquilla."
     },
     {
      "concepto": "Forfait 2.000 adulto (desde)",
      "precio": 49.5,
-     "nota": "Infantil/veterano: 39,50 €. Solo en taquilla."
+     "nota": "Infantil y veterano: 39,50 €. Solo en taquilla."
     },
     {
      "concepto": "Paseo en telesilla (desde)",
      "precio": 19,
-     "nota": "Mismo precio adulto e infantil/veterano. Telesilla El Molino (Cota 2.000) o Batisielles (Ampriu)."
+     "nota": "Mismo precio adulto, infantil y veterano. Telesilla El Molino (Cota 2000) o Batisielles (Ampriu)."
     },
     {
      "concepto": "Forfait Días Libres Aramón adulto 5 días",
      "precio": 334,
-     "nota": "Válido 26-27 y 27-28. 10 días 598,50 €; 20 días 1.093 €. Infantil/veterano: 267 / 479 / 874,50 €."
+     "nota": "Válido en 2026-27 y 2027-28. 10 días 598,50 €; 20 días 1093 €. Infantil y veterano: 267, 479 y 874,50 €."
     },
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
      "precio": 1279,
-     "nota": "6 estaciones (Aramón + Astún y Candanchú). Laborables: 866 €. Familia: 1.215 €. Infantil/veterano 1.023 €."
+     "nota": "6 estaciones: Aramón, Astún y Candanchú. Laborables: 866 €. Familia: 1215 €. Infantil y veterano: 1023 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día (online)",
      "precio": 22.5,
-     "nota": "Alquiler propio de Aramón en Cerler 1.500, Ampriu 1.900 y Aramón Cerler House (Benasque). Incluye seguro ingood by Reale. Casco +5 €."
+     "nota": "Alquiler de Aramón en Cerler 1500, Ampriu 1900 y Aramón Cerler House (Benasque). Incluye seguro. Casco: 5 € más."
     },
     {
      "concepto": "Equipo esquí gama alta adulto 1 día (online)",
@@ -1784,7 +1784,7 @@
     {
      "concepto": "Clase particular 1 h (1 alumno, temporada alta)",
      "precio": 52,
-     "nota": "Escuela Española de Esquí de Cerler, 2026-27. Temporada baja: 50 €. 2 alumnos: 62 € (alta) / 60 € (baja); 3–4 alumnos: 72 / 70 €. En Cerler operan 13 escuelas."
+     "nota": "Escuela Española de Esquí de Cerler. Baja: 50 €. 2 alumnos: 62 € alta, 60 € baja; 3–4 alumnos: 72 € y 70 €."
     },
     {
      "concepto": "Clase particular 2 h (1 alumno, temporada alta)",
@@ -1794,24 +1794,24 @@
     {
      "concepto": "Cursillo colectivo Puente de la Constitución (4 días, 12 h)",
      "precio": 127,
-     "nota": "5–8 dic 2026, esquí; snowboard 130 €. Grupos de 6 a 10 alumnos."
+     "nota": "Del 5 al 8 de diciembre de 2026, esquí. Snowboard: 130 €. Grupos de 6 a 10 alumnos."
     },
     {
      "concepto": "Cursillo colectivo Navidad (5 días, 15 h)",
      "precio": 160,
-     "nota": "27–31 dic 2026, esquí; snowboard 165 €."
+     "nota": "Del 27 al 31 de diciembre de 2026, esquí. Snowboard: 165 €."
     },
     {
      "concepto": "Cursillo colectivo Reyes (4 días, 12 h)",
      "precio": 130,
-     "nota": "2–5 ene 2027, esquí; snowboard 135 €."
+     "nota": "Del 2 al 5 de enero de 2027, esquí. Snowboard: 135 €."
     }
    ],
    "otros": [
     {
      "concepto": "Parking de temporada sector Ampriu",
      "precio": 380,
-     "nota": "Con guardaesquís para 4 equipos: 855 €. No se publica tarifa diaria para los parkings de Cerler 1.500 y Ampriu 1.900."
+     "nota": "Con guardaesquís para 4 equipos: 855 €. Cerler 1500 y Ampriu 1900 no tienen tarifa diaria indicada."
     },
     {
      "concepto": "Seguro de asistencia en pistas 1 día",
@@ -2011,14 +2011,14 @@
     {
      "concepto": "Forfait mushing 1 día",
      "precio": 10,
-     "nota": "07:00–10:00 y 16:00–19:00."
+     "nota": "De 7:00 a 10:00 y de 16:00 a 19:00."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo esquí de fondo (esquís + botas + bastones) 1 día",
      "precio": 10,
-     "nota": "Gestión: Alpinismo y Algo Más."
+     "nota": "Lo gestiona Alpinismo y Algo Más."
     },
     {
      "concepto": "Raquetas de nieve 1 día",
@@ -2114,29 +2114,29 @@
     {
      "concepto": "Pase de pistas adulto 1 día (tarifa general)",
      "precio": 8.5,
-     "nota": "La estación solo lo vende en taquilla y no publica el precio. Este es de Turismo de Castilla y León y no lleva fecha."
+     "nota": "Solo en taquilla. Precio sin confirmar por la estación."
     },
     {
      "concepto": "Pase de pistas 1 día (tarifa reducida)",
      "precio": 7,
-     "nota": "De Turismo de Castilla y León, sin fecha. No dice a quién se aplica."
+     "nota": "Precio sin confirmar. No se indica a quién se aplica."
     },
     {
      "concepto": "Forfait de temporada",
      "precio": 140,
-     "nota": "Tienda online de Doble Huella."
+     "nota": "En la tienda online de Doble Huella."
     },
     {
      "concepto": "Forfait de temporada (promoción)",
      "precio": 120,
-     "nota": "A la venta en noviembre de 2026; la imagen del producto aún pone '25-26'."
+     "nota": "A la venta desde noviembre de 2026."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo de esquí de fondo clásico (esquís, botas y bastones)",
      "precio": 16,
-     "nota": "Alquiler en el refugio a pie de pistas. El operador no indica la duración, pero se entiende que es por día; precios reducidos para menores de 14 y mayores de 65, a consultar."
+     "nota": "En el refugio a pie de pistas. Duración no indicada. Precio reducido para menores de 14 y mayores de 65."
     },
     {
      "concepto": "Esquís de iniciación",
@@ -2179,7 +2179,7 @@
     {
      "concepto": "Aparcamiento del Puerto de Navafría",
      "precio": 0,
-     "nota": "Gratuito, unas 31 plazas, gestionado por el Parque Nacional (según OpenStreetMap)."
+     "nota": "Unas 31 plazas, gestionado por el Parque Nacional."
     }
    ]
   },
@@ -2277,173 +2277,173 @@
     {
      "concepto": "Adulto (25–64 años) 1 día",
      "precio": 39,
-     "nota": "Precio online; en taquilla o quiosco +3 €"
+     "nota": "Precio online; en taquilla o quiosco, 3 € más."
     },
     {
      "concepto": "Joven (12–24 años) 1 día",
      "precio": 32.5,
-     "nota": "Precio online; en taquilla +3 €"
+     "nota": "Precio online; en taquilla, 3 € más."
     },
     {
      "concepto": "Infantil (7–11 años) o Veterano I (65–69) 1 día",
      "precio": 28.5,
-     "nota": "Precio online"
+     "nota": "Precio online."
     },
     {
      "concepto": "Menor (hasta 6 años) 1 día",
      "precio": 7,
-     "nota": "Veterano II (70+): solo en el punto de atención al cliente, precio no publicado"
+     "nota": "Veterano II (70+): solo en el punto de atención al cliente, sin precio indicado."
     },
     {
      "concepto": "Adulto tarde (desde las 13:00)",
      "precio": 30.5,
-     "nota": "Joven 25,50 €; infantil y Veterano I 22 €"
+     "nota": "Joven 25,50 €; infantil y Veterano I 22 €."
     },
     {
      "concepto": "Adulto 2 días consecutivos",
      "precio": 77,
-     "nota": "Joven 64 €; infantil/Veterano I 57 €"
+     "nota": "Joven 64 €; infantil y Veterano I 57 €."
     },
     {
      "concepto": "Adulto 3 días consecutivos",
      "precio": 114,
-     "nota": "Joven 96 €; infantil/Veterano I 85,50 €"
+     "nota": "Joven 96 €; infantil y Veterano I 85,50 €."
     },
     {
      "concepto": "Adulto 4 días consecutivos",
      "precio": 153,
-     "nota": "Joven 129 €; infantil/Veterano I 115 €"
+     "nota": "Joven 129 €; infantil y Veterano I 115 €."
     },
     {
      "concepto": "Adulto 1 día debutante",
      "precio": 26.5,
-     "nota": "Joven 22 €; infantil/Veterano I 19 €"
+     "nota": "Joven 22 €; infantil y Veterano I 19 €."
     },
     {
      "concepto": "Adulto 1 día familia numerosa o monoparental",
      "precio": 35,
-     "nota": "Joven 29 €; infantil 25,50 €"
+     "nota": "Joven 29 €; infantil 25,50 €."
     },
     {
      "concepto": "Temporada Pallars (Espot + Port Ainé) adulto",
      "precio": 545,
-     "nota": "436 € en promoción hasta el 8/12/2026"
+     "nota": "436 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars joven",
      "precio": 463,
-     "nota": "370 € en promoción hasta el 8/12/2026"
+     "nota": "370 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars infantil o Veterano I",
      "precio": 409,
-     "nota": "327 € en promoción hasta el 8/12/2026"
+     "nota": "327 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars laborables adulto",
      "precio": 327,
-     "nota": "262 € en promoción; excluye puentes, Navidad y Semana Santa; fines de semana válidos desde el 1/3/2027"
+     "nota": "262 € en promoción. Sin puentes, Navidad ni Semana Santa; fines de semana desde el 1/3/2027."
     },
     {
      "concepto": "Temporada Pirineu365 adulto",
      "precio": 730,
-     "nota": "Válido en las 6 estaciones de FGC"
+     "nota": "Válido en las 6 estaciones de FGC."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 24,
-     "nota": "Proveedor: Skiset Roya (pie de pistas); temporada no indicada en su web"
+     "nota": "En Skiset Roya, a pie de pistas. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo esquí adulto 6 días",
      "precio": 119,
-     "nota": "Proveedor: Skiset Roya"
+     "nota": "En Skiset Roya."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
      "precio": 15,
-     "nota": "Proveedor: Skiset Roya"
+     "nota": "En Skiset Roya."
     },
     {
      "concepto": "Pack snow 1 día",
      "precio": 24,
-     "nota": "Proveedor: Skiset Roya; no detalla el contenido"
+     "nota": "En Skiset Roya. Contenido no detallado."
     },
     {
      "concepto": "Equipo completo esquí adulto con casco 1 día",
      "precio": 31,
-     "nota": "Proveedor: Escola d'Esquí Base; temporada no indicada"
+     "nota": "En Escola d'Esquí Base. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo snowboard con casco 1 día",
      "precio": 34,
-     "nota": "Proveedor: Escola d'Esquí Base"
+     "nota": "En Escola d'Esquí Base."
     },
     {
      "concepto": "Equipo completo esquí o snowboard infantil 1 día",
      "precio": 21,
-     "nota": "Proveedor: Escola d'Esquí Base"
+     "nota": "En Escola d'Esquí Base."
     },
     {
      "concepto": "Raquetas 1 día",
      "precio": 12,
-     "nota": "Proveedor: Escola d'Esquí Base"
+     "nota": "En Escola d'Esquí Base."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 5,
-     "nota": "Proveedor: Escola d'Esquí Base"
+     "nota": "En Escola d'Esquí Base."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 h (1 alumno)",
      "precio": 58,
-     "nota": "Escola d'Esquí Base (Espot); esquí o snowboard; temporada no indicada"
+     "nota": "Escola d'Esquí Base (Espot). Esquí o snowboard. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h (2 alumnos)",
      "precio": 63,
-     "nota": "Escola d'Esquí Base; 3 alumnos 68 €, 4 alumnos 71 €"
+     "nota": "Escola d'Esquí Base. 3 alumnos: 68 €; 4 alumnos: 71 €."
     },
     {
      "concepto": "Clase particular 2 h (1 alumno)",
      "precio": 105,
-     "nota": "Escola d'Esquí Base"
+     "nota": "Escola d'Esquí Base."
     },
     {
      "concepto": "Clase colectiva 2 h (por alumno)",
      "precio": 35,
-     "nota": "Escola d'Esquí Base; grupos de 5 a 12 alumnos (175 € el grupo de 5)"
+     "nota": "Escola d'Esquí Base. Grupos de 5 a 12 alumnos (175 € el grupo de 5)."
     }
    ],
    "otros": [
     {
      "concepto": "Parking",
      "precio": 0,
-     "nota": "Gratuito (P1 La Roca, P2 Estanyets, P3 Berradè)"
+     "nota": "Gratuito: P1 La Roca, P2 Estanyets y P3 Berradè."
     },
     {
      "concepto": "Ski Bus ALSA desde Lleida (bus ida y vuelta + forfait 1 día)",
      "precio": 43.55,
-     "nota": "Sábados, domingos y festivos; desde La Pobla de Segur 32,30 €"
+     "nota": "Sábados, domingos y festivos. Desde La Pobla de Segur: 32,30 €."
     },
     {
      "concepto": "Taxi de la Nieve Sort–Espot (trayecto)",
      "precio": 2,
-     "nota": "Reserva el día anterior antes de las 19:00"
+     "nota": "Hay que reservar el día anterior antes de las 19:00."
     },
     {
      "concepto": "Temporada Pallars caminantes (peatón)",
      "precio": 100,
-     "nota": "Tarifa única"
+     "nota": "Tarifa única."
     },
     {
      "concepto": "Seguro de accidentes 1 día",
      "precio": 4,
-     "nota": "Seguro ACEM opcional"
+     "nota": "Seguro ACEM, opcional."
     }
    ]
   },
@@ -2549,17 +2549,17 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 53.5,
-     "nota": "Precio dinámico según la fecha y la antelación: de 54,80 a 65 € (61,10 € en el puente de diciembre y 65 € en Navidad). Adulto: nacidos entre 1962 y 2014."
+     "nota": "Cambia con la fecha y la antelación: de 54,80 a 65 € (61,10 € en el puente de diciembre, 65 € en Navidad). Nacidos entre 1962 y 2014."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
      "precio": 63,
-     "nota": "De 63 a 67 € según la fecha."
+     "nota": "De 63 a 67 €, cambia con la fecha."
     },
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 42.9,
-     "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 43,90 a 51,90 €."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: en 1955–1961. Infantil online: de 43,90 a 51,90 €."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -2569,12 +2569,12 @@
     {
      "concepto": "Chiquitín / Súper Veterano 1 día",
      "precio": 10,
-     "nota": "Chiquitín: nacidos en 2021 o después; Súper Veterano: nacidos en 1954 o antes. Mismo precio online y en taquilla."
+     "nota": "Chiquitín: nacidos en 2021 o después; Súper Veterano: en 1954 o antes. Mismo precio online y en taquilla."
     },
     {
      "concepto": "Adulto 1 día solo sector Panticosa (online, desde)",
      "precio": 45,
-     "nota": "La web oficial da 63 € también para este sector, pero otras fuentes dan 53–56 € en taquilla; puede ser una errata."
+     "nota": "Precio en taquilla sin confirmar."
     },
     {
      "concepto": "Infantil / Veterano 1 día solo sector Panticosa (online, desde)",
@@ -2584,7 +2584,7 @@
     {
      "concepto": "Medio día adulto sector Formigal (desde 13:00, desde)",
      "precio": 51.5,
-     "nota": "Solo en taquilla; no acumulable a descuentos."
+     "nota": "Solo en taquilla. No acumulable a descuentos."
     },
     {
      "concepto": "Medio día infantil / veterano sector Formigal (desde)",
@@ -2619,7 +2619,7 @@
     {
      "concepto": "Forfait Días Libres Aramón adulto 5 días",
      "precio": 334,
-     "nota": "Días no consecutivos, válidos en las temporadas 26-27 y 27-28."
+     "nota": "Días no consecutivos, válidos en 2026-27 y 2027-28."
     },
     {
      "concepto": "Forfait Días Libres Aramón adulto 10 días",
@@ -2639,19 +2639,19 @@
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
      "precio": 1279,
-     "nota": "Válido en Formigal-Panticosa, Cerler, Javalambre, Valdelinares, Astún y Candanchú. Precio anticipado hasta el 19-nov-2026: 1.059 €. Familia / familia numerosa: 1.215 €; infantil/veterano 1.023 €; chiquitín/súper veterano 112 €."
+     "nota": "Válido en Aramón, Astún y Candanchú. Familia: 1215 €; infantil y veterano: 1023 €; chiquitín y súper veterano: 112 €."
     },
     {
      "concepto": "Abono de temporada Ski Pirineos días laborables (adulto)",
      "precio": 866,
-     "nota": "De lunes a viernes, con fechas excluidas (7–8 dic, 28 dic–1 ene, 4–6 ene, 8–9 feb, 25–26 mar)."
+     "nota": "De lunes a viernes, excepto 7–8 dic, del 28 dic al 1 ene, 4–6 ene, 8–9 feb y 25–26 mar."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día (online)",
      "precio": 21,
-     "nota": "Alquiler propio de Aramón (Sextas, Anayet, Sarrios, Portalet, Panticosa). Precio 'desde' de la reserva online; incluye seguro ingood by Reale. Casco +5 €."
+     "nota": "Alquiler de Aramón en Sextas, Anayet, Sarrios, Portalet y Panticosa. Incluye seguro. Casco: 5 € más."
     },
     {
      "concepto": "Equipo esquí gama alta adulto 1 día (online)",
@@ -2688,7 +2688,7 @@
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 65,
-     "nota": "Escuela de Esquí de Formigal (formigalescuelaesqui.es), temporada 2026-27. 2 personas: 75 €/h; 3–4 personas: 100 €/h. En el sector Panticosa enseña la Escuela de Esquí de Panticosa (precios no consultados)."
+     "nota": "Escuela de Esquí de Formigal. 2 personas: 75 € la hora; 3–4 personas: 100 € la hora."
     },
     {
      "concepto": "Clase particular 2 h (1 persona)",
@@ -2698,7 +2698,7 @@
     {
      "concepto": "Oferta clase particular 2 h por la tarde (1 persona)",
      "precio": 90,
-     "nota": "Desde las 13:00, de domingo a viernes, temporada baja/promoción. 2 personas 115 €; 3–4 personas 140 €."
+     "nota": "Desde las 13:00, de domingo a viernes, en temporada baja. 2 personas: 115 €; 3–4 personas: 140 €."
     },
     {
      "concepto": "Particular día completo (1–4 personas, 09:30–16:30)",
@@ -2708,7 +2708,7 @@
     {
      "concepto": "Cursillo colectivo de semana L–V (15 h)",
      "precio": 170,
-     "nota": "Precio en promoción; temporada baja 195 €, media 205 €, alta 220 €. Esquí o snowboard."
+     "nota": "Precio en promoción. Temporada baja 195 €, media 205 €, alta 220 €. Esquí o snowboard."
     },
     {
      "concepto": "Cursillo colectivo fin de semana (2 días)",
@@ -2720,7 +2720,7 @@
     {
      "concepto": "Parking Anayet día (temporada alta)",
      "precio": 12,
-     "nota": "Reserva online de plaza diaria en Anayet P1. Temporada baja: 7 €/día. Resto de parkings de acceso sin precio publicado."
+     "nota": "Plaza en Anayet P1 con reserva online. Temporada baja: 7 € al día. Otros parkings sin precio indicado."
     },
     {
      "concepto": "Parking de temporada Sextas",
@@ -2735,12 +2735,12 @@
     {
      "concepto": "Ski-bus Formigal y bus Formigal–Panticosa",
      "precio": 0,
-     "nota": "Gratuito, de 08:30 a 17:30."
+     "nota": "Gratuito, de 8:30 a 17:30."
     },
     {
      "concepto": "Paseo en remontes sector Panticosa (adulto)",
      "precio": 23.5,
-     "nota": "Infantil/veterano: 19 €. En el sector Formigal la web no publica precio de paseo."
+     "nota": "Infantil y veterano: 19 €. En Formigal no hay precio indicado para paseo."
     }
    ]
   },
@@ -2848,7 +2848,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 27,
-     "nota": "Incluye asistencia sanitaria"
+     "nota": "Incluye asistencia sanitaria."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -2868,22 +2868,22 @@
     {
      "concepto": "Carné Joven o tarjeta deportiva Uniovi 1 día (temporada alta)",
      "precio": 22,
-     "nota": "Temporada baja: 17 €"
+     "nota": "Temporada baja: 17 €."
     },
     {
      "concepto": "Cuatro horas consecutivas (temporada alta)",
      "precio": 22,
-     "nota": "Temporada baja: 16 €"
+     "nota": "Temporada baja: 16 €."
     },
     {
      "concepto": "Debutantes (temporada alta)",
      "precio": 19,
-     "nota": "Temporada baja: 17 €"
+     "nota": "Temporada baja: 17 €."
     },
     {
      "concepto": "Forfait cinta (temporada alta)",
      "precio": 14,
-     "nota": "Temporada baja: 12 €"
+     "nota": "Temporada baja: 12 €."
     },
     {
      "concepto": "Día del esquiador (miércoles de temporada baja)",
@@ -2893,94 +2893,94 @@
     {
      "concepto": "Bono esquí 2 días adulto",
      "precio": 50,
-     "nota": "Válido en Fuentes de Invierno y Valgrande-Pajares durante 2026/27 y 2027/28; infantil: 40 €"
+     "nota": "Válido en Fuentes de Invierno y Valgrande-Pajares en 2026-27 y 2027-28. Infantil: 40 €."
     },
     {
      "concepto": "Bono esquí 3 días adulto",
      "precio": 72,
-     "nota": "Infantil: 55 €"
+     "nota": "Infantil: 55 €."
     },
     {
      "concepto": "Bono esquí 4 días adulto",
      "precio": 91,
-     "nota": "Infantil: 69 €"
+     "nota": "Infantil: 69 €."
     },
     {
      "concepto": "Bono esquí 5 días adulto",
      "precio": 106,
-     "nota": "Infantil: 81 €"
+     "nota": "Infantil: 81 €."
     },
     {
      "concepto": "Bono esquí 10 días adulto",
      "precio": 184,
-     "nota": "Infantil: 134 €"
+     "nota": "Infantil: 134 €."
     },
     {
      "concepto": "Bono esquí 4 días con escuela y/o alquiler adulto",
      "precio": 65,
-     "nota": "Solo Fuentes de Invierno, temporada 2026/27; infantil: 50 €"
+     "nota": "Solo en Fuentes de Invierno, temporada 2026-27. Infantil: 50 €."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones adulto",
      "precio": 70,
-     "nota": "Fuentes, Pajares, San Isidro y Leitariegos; infantil: 55 €"
+     "nota": "Fuentes, Pajares, San Isidro y Leitariegos. Infantil: 55 €."
     },
     {
      "concepto": "Abono de temporada normal (conjunto con Valgrande-Pajares)",
      "precio": 298,
-     "nota": "268 € comprado hasta el 9/12/2026 (pretemporada)"
+     "nota": "268 € comprándolo hasta el 9/12/2026."
     },
     {
      "concepto": "Abono de temporada infantil (hasta 14 años)",
      "precio": 168,
-     "nota": "Pretemporada: 153 €"
+     "nota": "Pretemporada: 153 €."
     },
     {
      "concepto": "Abono de temporada veterano (desde 65 años)",
      "precio": 168,
-     "nota": "Pretemporada: 153 €"
+     "nota": "Pretemporada: 153 €."
     },
     {
      "concepto": "Abono de temporada Carné Joven o tarjeta Uniovi",
      "precio": 218,
-     "nota": "Pretemporada: 203 €"
+     "nota": "Pretemporada: 203 €."
     },
     {
      "concepto": "Abono de temporada familiar",
      "precio": 203,
-     "nota": "Pretemporada: 188 €"
+     "nota": "Pretemporada: 188 €."
     },
     {
      "concepto": "Abono de temporada familia numerosa",
      "precio": 178,
-     "nota": "Pretemporada: 163 €"
+     "nota": "Pretemporada: 163 €."
     },
     {
      "concepto": "Abono de temporada preinfantil (hasta 5 años)",
      "precio": 35,
-     "nota": "Pretemporada: 30 €"
+     "nota": "Pretemporada: 30 €."
     },
     {
      "concepto": "Abono de temporada federado FDIPA",
      "precio": 228,
-     "nota": "Pretemporada: 218 €"
+     "nota": "Pretemporada: 218 €."
     },
     {
      "concepto": "Fianza tarjeta chip recargable",
      "precio": 5,
-     "nota": "Reembolsable"
+     "nota": "Reembolsable."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí 1 día",
      "precio": 23,
-     "nota": "Proveedor: Escuela Española de Esquí y Snowboard Fuentes de Invierno. Esquís, botas, bastones y casco; reserva online gama media: 27 €"
+     "nota": "En la Escuela Española de Esquí y Snowboard Fuentes de Invierno. Esquís, botas, bastones y casco. Online, gama media: 27 €."
     },
     {
      "concepto": "Equipo completo snowboard 1 día",
      "precio": 28,
-     "nota": "Tabla, botas y casco; reserva online: 33 €"
+     "nota": "Tabla, botas y casco. Reserva online: 33 €."
     },
     {
      "concepto": "Esquís 1 día",
@@ -3012,32 +3012,32 @@
     {
      "concepto": "Clase particular 1 h (1 alumno), temporada alta",
      "precio": 42.5,
-     "nota": "Escuela Española de Esquí y Snowboard Fuentes de Invierno. Temporada baja: 40 €"
+     "nota": "Escuela Española de Esquí y Snowboard Fuentes de Invierno. Temporada baja: 40 €."
     },
     {
      "concepto": "Clase particular 1 h (2 alumnos), temporada alta",
      "precio": 44,
-     "nota": "Temporada baja: 42,50 €"
+     "nota": "Temporada baja: 42,50 €."
     },
     {
      "concepto": "Clase particular 1 h (3 alumnos), temporada alta",
      "precio": 57,
-     "nota": "Temporada baja: 55,50 €"
+     "nota": "Temporada baja: 55,50 €."
     },
     {
      "concepto": "Clase particular 1 h (4 alumnos), temporada alta",
      "precio": 59.5,
-     "nota": "Temporada baja: 57 €"
+     "nota": "Temporada baja: 57 €."
     },
     {
      "concepto": "Clase particular 1 h (5 alumnos), temporada alta",
      "precio": 62,
-     "nota": "Temporada baja: 58,50 €; alumno adicional desde 6: 11,50 € (baja 10 €)"
+     "nota": "Temporada baja: 58,50 €. Cada alumno más desde el sexto: 11,50 € (baja, 10 €)."
     },
     {
      "concepto": "Cursillo Puente de la Constitución (5–8 dic, 12 h)",
      "precio": 140,
-     "nota": "3 h diarias, 11:30–14:30; también Reyes, Carnaval y Semana Santa al mismo precio"
+     "nota": "3 h diarias, 11:30–14:30. Mismo precio en Reyes, Carnaval y Semana Santa."
     },
     {
      "concepto": "Cursillo de Navidad (26–30 dic, 15 h)",
@@ -3047,29 +3047,29 @@
     {
      "concepto": "Cursillo 4 sábados o 4 domingos (12 h)",
      "precio": 150,
-     "nota": "Turno de 3 sábados/domingos (9 h): 112 €"
+     "nota": "Turno de 3 sábados o domingos (9 h): 112 €."
     }
    ],
    "otros": [
     {
      "concepto": "Ticket de silla (peatón, solo Llana'l Fitu)",
      "precio": 7,
-     "nota": "Adulto e infantil"
+     "nota": "Mismo precio adulto e infantil."
     },
     {
      "concepto": "Parque de nieve infantil, bono 2 h (temporada alta)",
      "precio": 27.3,
-     "nota": "Escuela de Fuentes; temporada baja: 13 €; hora adicional 11,70 € (baja 5,20 €)"
+     "nota": "Con la Escuela de Fuentes. Temporada baja: 13 €. Hora adicional: 11,70 € (baja, 5,20 €)."
     },
     {
      "concepto": "Guarda esquís / snowboard por día",
      "precio": 10,
-     "nota": "Escuela de Fuentes"
+     "nota": "En la Escuela de Fuentes."
     },
     {
      "concepto": "Aparcamiento",
      "precio": 0,
-     "nota": "Gratuito; 800 plazas de coche y 4 de autobús"
+     "nota": "Gratuito. 800 plazas de coche y 4 de autobús."
     }
    ]
   },
@@ -3171,7 +3171,7 @@
     {
      "concepto": "Esquí adulto 1 día",
      "precio": 17.5,
-     "nota": "Tarifa común Tot Nòrdic 2026-27; la web de Guils aún muestra 17 € (probablemente tarifa 2025-26)"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día",
@@ -3181,17 +3181,17 @@
     {
      "concepto": "Esquí adulto 2 días consecutivos",
      "precio": 30,
-     "nota": "Infantil/+65: 15 €"
+     "nota": "Infantil y mayores de 65: 15 €."
     },
     {
      "concepto": "Raquetas, esquí de montaña o caminantes 1 día",
      "precio": 7.5,
-     "nota": "Tot Nòrdic; la web de Guils indica 7 € y 16 € con alquiler de raquetas"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Temporada esquí + raquetas adulto",
      "precio": 175,
-     "nota": "Con 25 % de descuento comprado antes del 15/11/2026"
+     "nota": "25 % de descuento comprándolo antes del 15/11/2026."
     },
     {
      "concepto": "Temporada esquí + raquetas infantil (6–12) o +65",
@@ -3201,19 +3201,19 @@
     {
      "concepto": "Temporada raquetas adulto",
      "precio": 75,
-     "nota": "Infantil y +65: 70 €"
+     "nota": "Infantil y mayores de 65: 70 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí nórdico 1 día",
      "precio": 19,
-     "nota": "Proveedor: alquiler de la estación; esquís, botas y bastones"
+     "nota": "Alquiler de la estación. Esquís, botas y bastones."
     },
     {
      "concepto": "Esquís 1 día",
      "precio": 12,
-     "nota": "Botas 8 €; bastones 6 €"
+     "nota": "Botas 8 €; bastones 6 €."
     },
     {
      "concepto": "Equipo completo gama alta 1 día",
@@ -3223,12 +3223,12 @@
     {
      "concepto": "Raquetas con bastones 1 día",
      "precio": 13,
-     "nota": "Solo raquetas: 9 €"
+     "nota": "Solo raquetas: 9 €."
     },
     {
      "concepto": "Trineo de plástico infantil 1 día",
      "precio": 10,
-     "nota": "Trineo + acceso familiar: 17 €"
+     "nota": "Trineo y acceso familiar: 17 €."
     }
    ],
    "escuela": [],
@@ -3236,17 +3236,17 @@
     {
      "concepto": "Seguro 1 día (esquí nórdico o raquetas)",
      "precio": 2.5,
-     "nota": "No incluido en el forfait"
+     "nota": "No incluido en el forfait."
     },
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + equipo)",
      "precio": 85,
-     "nota": "Tot Nòrdic 2026-27 (la web de Guils muestra 82 €); 2 adultos + 2 niños: 105 €"
+     "nota": "Tarifa común de la red Tot Nòrdic. 2 adultos y 2 niños: 105 €."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     }
    ]
   },
@@ -3417,7 +3417,7 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 36.1,
-     "nota": "Precio dinámico según fecha y antelación."
+     "nota": "El precio cambia con la fecha y la antelación."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
@@ -3427,7 +3427,7 @@
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 28.9,
-     "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: en 1955–1961."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -3442,17 +3442,17 @@
     {
      "concepto": "Medio día adulto (desde 13:00, desde)",
      "precio": 35,
-     "nota": "Infantil/veterano: 28 €. Solo en taquilla."
+     "nota": "Infantil y veterano: 28 €. Solo en taquilla."
     },
     {
      "concepto": "Forfait Días Libres Javalambre adulto 5 días",
      "precio": 199,
-     "nota": "10 días: 344,50 €. Infantil/veterano: 159 € (5 días) y 275,50 € (10 días). Válido 26-27 y 27-28."
+     "nota": "10 días: 344,50 €. Infantil y veterano: 159 € (5 días) y 275,50 € (10 días). Válido en 2026-27 y 2027-28."
     },
     {
      "concepto": "Abono de temporada Javalambre-Valdelinares adulto",
      "precio": 479,
-     "nota": "Infantil/veterano 383 €; chiquitín/súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa."
+     "nota": "Infantil y veterano 383 €; chiquitín y súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa."
     },
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
@@ -3464,7 +3464,7 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 34,
-     "nota": "Alquiler propio de Aramón a pie de pistas. Adulto: nacidos hasta 2014."
+     "nota": "Alquiler de Aramón a pie de pistas. Adulto: nacidos hasta 2014."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
@@ -3491,12 +3491,12 @@
     {
      "concepto": "Clase colectiva 2 h",
      "precio": 25,
-     "nota": "Escuela de Esquí & Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €."
+     "nota": "Escuela de Esquí y Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €."
     },
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 55,
-     "nota": "2 personas 60 €; hasta 6 personas 80 €."
+     "nota": "2 personas: 60 €; hasta 6 personas: 80 €."
     },
     {
      "concepto": "Clase particular 2 h (1 persona)",
@@ -3614,12 +3614,12 @@
     {
      "concepto": "Adulto 1 día (online)",
      "precio": 49,
-     "nota": "Adulto: 25–64 años. Compra en taquilla o quiosco: suplemento de 3 €."
+     "nota": "Adulto: 25–64 años. En taquilla o quiosco, 3 € más."
     },
     {
      "concepto": "Adulto 1 día (taquilla)",
      "precio": 52,
-     "nota": "Calculado: precio online + suplemento oficial de 3 € por compra en taquilla."
+     "nota": "Incluye el suplemento de 3 € por comprar en taquilla."
     },
     {
      "concepto": "Joven 1 día (12–24 años)",
@@ -3639,12 +3639,12 @@
     {
      "concepto": "Veterano I 1 día (65–74 años)",
      "precio": 36,
-     "nota": "Los días laborables no festivos hay forfait de veterano I a 19 € (solo en taquilla). Veterano II (75+): en el punto de atención al cliente."
+     "nota": "Laborables no festivos: 19 €, solo en taquilla. Veterano II (75+): en el punto de atención al cliente."
     },
     {
      "concepto": "Veterano I 1 día laborable (taquilla)",
      "precio": 19,
-     "nota": "Lunes a viernes, excepto Purísima y Navidad-Reyes."
+     "nota": "De lunes a viernes, excepto Purísima y Navidad-Reyes."
     },
     {
      "concepto": "Adulto tarde (desde las 13:00)",
@@ -3669,7 +3669,7 @@
     {
      "concepto": "Debutante 1 día",
      "precio": 31,
-     "nota": "Tarifa única; acceso a TS Pista Llarga, TS Trampolí y cintas de debutantes."
+     "nota": "Tarifa única. Acceso a TS Pista Llarga, TS Trampolí y cintas de debutantes."
     },
     {
      "concepto": "Adulto 1 día familia numerosa o monoparental",
@@ -3684,17 +3684,17 @@
     {
      "concepto": "Promoción laborables 6 días, adulto",
      "precio": 219,
-     "nota": "Válido 2 temporadas; solo online."
+     "nota": "Válido 2 temporadas. Solo online."
     },
     {
      "concepto": "Promoción laborables 10 días, adulto",
      "precio": 285,
-     "nota": "Válido 2 temporadas; solo online."
+     "nota": "Válido 2 temporadas. Solo online."
     },
     {
      "concepto": "Temporada La Molina adulto",
      "precio": 690,
-     "nota": "Promoción hasta el 08/12/2026: 600 €."
+     "nota": "Promoción hasta el 8/12/2026: 600 €."
     },
     {
      "concepto": "Temporada La Molina joven",
@@ -3714,17 +3714,17 @@
     {
      "concepto": "Temporada La Molina días laborables",
      "precio": 345,
-     "nota": "Promoción: 300 €. Excluye Purísima y Navidad-Reyes; desde el 1/03/2027 válido también fines de semana."
+     "nota": "Promoción: 300 €. Sin Purísima ni Navidad-Reyes; fines de semana también desde el 1/3/2027."
     },
     {
      "concepto": "Temporada Pirineu365 adulto (6 estaciones FGC)",
      "precio": 730,
-     "nota": "Válido en La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll. Joven 650 €; infantil/veterano I 580 €; menor/veterano II 70 €."
+     "nota": "La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll. Joven 650 €; infantil y veterano I 580 €; menor y veterano II 70 €."
     },
     {
      "concepto": "Alp 2500 (La Molina + Masella) 1 día adulto (online)",
      "precio": 57,
-     "nota": "Taquilla 60 €. Joven 51 €; infantil 47 €."
+     "nota": "En taquilla: 60 €. Joven 51 €; infantil 47 €."
     },
     {
      "concepto": "Alp 2500 6 días adulto (online)",
@@ -3739,44 +3739,44 @@
     {
      "concepto": "Tarjeta FlexiPass (alta)",
      "precio": 25,
-     "nota": "Pago por uso en las 6 estaciones Pirineu365; renovación 15 €. Novedad 2026-27: los miércoles («Día del esquiador») todos los forfaits a mitad de precio con FlexiPass; a partir del día 17 de esquí, el resto de la temporada es gratis."
+     "nota": "Pago por uso en las 6 estaciones Pirineu365. Renovación: 15 €. Miércoles a mitad de precio; desde el día 17 de esquí, gratis."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 25,
-     "nota": "Proveedor: servicio de alquiler de la propia estación (La Molina / Pirineu365). Abierto 8:30–17:30."
+     "nota": "Alquiler de la estación. Abierto de 8:30 a 17:30."
     },
     {
      "concepto": "Equipo completo esquí adulto 5 días",
      "precio": 90.5,
-     "nota": "Proveedor: alquiler de la estación."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo esquí adulto tarde (desde las 13:00)",
      "precio": 19,
-     "nota": "Proveedor: alquiler de la estación."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo esquí infantil (7–11 años) 1 día",
      "precio": 20,
-     "nota": "Proveedor: alquiler de la estación. El pack infantil incluye casco."
+     "nota": "Alquiler de la estación. Incluye casco."
     },
     {
      "concepto": "Equipo esquí menor (0–6 años) 1 día",
      "precio": 14.5,
-     "nota": "Proveedor: alquiler de la estación."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día",
      "precio": 35,
-     "nota": "Proveedor: alquiler de la estación."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo snowboard infantil 1 día",
      "precio": 22,
-     "nota": "Proveedor: alquiler de la estación."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Casco adulto 1 día",
@@ -3793,12 +3793,12 @@
     {
      "concepto": "Clase particular 1 h, 1 alumno, temporada alta (10–14 h)",
      "precio": 62,
-     "nota": "Proveedor: Escola Poliesportiva de La Molina (una de las 14 escuelas de la estación). Horario reducido (9–10 h y 14–17 h): 58 €/h."
+     "nota": "Escola Poliesportiva de La Molina. De 9:00 a 10:00 y de 14:00 a 17:00: 58 € la hora."
     },
     {
      "concepto": "Clase particular 1 h, 1 alumno, temporada baja (10–14 h)",
      "precio": 59,
-     "nota": "Horario reducido: 54 €/h."
+     "nota": "En horario reducido: 54 € la hora."
     },
     {
      "concepto": "Clase particular 1 h, 2 alumnos, temporada alta (10–14 h)",
@@ -3808,7 +3808,7 @@
     {
      "concepto": "Profesor medio día (mañana, máx. 5 personas)",
      "precio": 231,
-     "nota": "Tarde (desde las 13 h): 215 €."
+     "nota": "Tarde, desde las 13:00: 215 €."
     },
     {
      "concepto": "Profesor día completo (8 h, máx. 5 personas)",
@@ -3830,7 +3830,7 @@
     {
      "concepto": "Guardería / Parc infantil (zona de acogida), 1 hora",
      "precio": 19,
-     "nota": "Gestionado por la Escola Poliesportiva de La Molina; hora adicional 16 €."
+     "nota": "Con la Escola Poliesportiva de La Molina. Hora adicional: 16 €."
     },
     {
      "concepto": "Guardería / Parc infantil (zona de acogida), 1 día",
@@ -3865,7 +3865,7 @@
     {
      "concepto": "Ski Tren La Molina (tren R3 ida y vuelta + bus interno + forfait + seguro), adulto/joven",
      "precio": 53,
-     "nota": "Infantil: 41,50 €. Venta en Renfe/Rodalies."
+     "nota": "Infantil: 41,50 €. Se compra en Renfe o Rodalies."
     },
     {
      "concepto": "Picnic interior (edificio del telecabina)",
@@ -3979,7 +3979,7 @@
     {
      "concepto": "Forfait 1 día, desde",
      "precio": 24,
-     "nota": "Precio «a partir de» en la tienda online oficial (productos de diciembre de 2025); varía según la fecha y la categoría."
+     "nota": "Precio mínimo online; cambia con la fecha y la categoría. Sin confirmar para esta temporada."
     },
     {
      "concepto": "Forfait medio día (desde las 13:00), desde",
@@ -4001,7 +4001,7 @@
     {
      "concepto": "Esquís 1 día",
      "precio": 15,
-     "nota": "Alquiler propio de la estación. Botas: 9 €; bastones: 5 € (equipo completo de esquí = 29 € sumando las piezas)."
+     "nota": "Alquiler de la estación. Botas: 9 €; bastones: 5 €. Equipo completo: 29 €."
     },
     {
      "concepto": "Tabla de snowboard 1 día",
@@ -4039,7 +4039,7 @@
     {
      "concepto": "Snowtrike «First Contact» (alquiler y monitor)",
      "precio": 35,
-     "nota": "Lo ofrece un proveedor externo (Snowtrike)."
+     "nota": "Con Snowtrike, empresa externa."
     }
    ]
   },
@@ -4146,19 +4146,19 @@
     {
      "concepto": "Media jornada adulto",
      "precio": 7,
-     "nota": "Novedad 2026-27; solo en El Ferial. Infantil y senior: 5 €."
+     "nota": "Solo en El Ferial. Infantil y senior: 5 €."
     },
     {
      "concepto": "Abono de temporada adulto",
      "precio": 110,
-     "nota": "Niños (menores de 13 años): 75 €; senior: 70 €. Incluye traslado en moto en caso de accidente. Solo venta presencial en El Ferial."
+     "nota": "Menores de 13 años: 75 €; senior: 70 €. Incluye traslado en moto si hay accidente. Solo en El Ferial."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí de fondo 1 día (esquís + botas + bastones)",
      "precio": 15,
-     "nota": "Suma de las tarifas sueltas publicadas: esquís 5 €, botas 5 €, bastones 5 €. Alquiler propio (gestión NICDO)."
+     "nota": "Esquís, botas y bastones a 5 € cada uno. Alquiler de la estación (NICDO)."
     },
     {
      "concepto": "Raquetas con bastones 1 día",
@@ -4181,7 +4181,7 @@
     {
      "concepto": "Parking El Ferial",
      "precio": null,
-     "nota": "250 plazas; precio no publicado."
+     "nota": "250 plazas. Precio no indicado."
     }
    ]
   },
@@ -4377,7 +4377,7 @@
     {
      "concepto": "Equipo esquí de fondo clásico adulto 1 día",
      "precio": 13.5,
-     "nota": "Alquiler propio de Llanos del Hospital. Alojados y grupos: 10,50 €."
+     "nota": "Alquiler de la estación. Alojados y grupos: 10,50 €."
     },
     {
      "concepto": "Equipo esquí de fondo skating 1 día",
@@ -4405,7 +4405,7 @@
     {
      "concepto": "Parking Vado del Hospital",
      "precio": 0,
-     "nota": "Público y gratuito, a 400 m del hotel. El parking del hotel es gratuito para alojados y reservas de restaurante."
+     "nota": "Público y gratuito, a 400 m del hotel. El del hotel es gratis para alojados y clientes del restaurante."
     }
    ]
   },
@@ -4527,7 +4527,7 @@
     {
      "concepto": "Temporada esquí adulto (Tot Nòrdic)",
      "precio": 175,
-     "nota": "Según la web de Lles incluye «6 FF alpí» (días de esquí alpino en estaciones FGC); 131 € en promoción hasta el 15/11/2026"
+     "nota": "Incluye 6 días de esquí alpino en estaciones FGC. 131 € en promoción hasta el 15/11/2026."
     },
     {
      "concepto": "Temporada esquí reducido (infantil y +65)",
@@ -4542,19 +4542,19 @@
     {
      "concepto": "Pack total esquí adulto",
      "precio": 38.5,
-     "nota": "6-12 años y +65: 30 €; hasta 5 años: 21 €; equipo de gama alta +6 €. La web no detalla qué incluye"
+     "nota": "6–12 años y mayores de 65: 30 €; hasta 5 años: 21 €. Gama alta: 6 € más. Contenido no detallado."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo clásico 1 día",
      "precio": 19,
-     "nota": "Proveedor: alquiler de la estación; 2 días 36 €; sin distinción adulto/infantil"
+     "nota": "Alquiler de la estación. 2 días: 36 €. Mismo precio adulto e infantil."
     },
     {
      "concepto": "Equipo skating o clásico con pieles (skin) 1 día",
      "precio": 25,
-     "nota": "2 días 46 €"
+     "nota": "2 días: 46 €."
     },
     {
      "concepto": "Raquetas con bastones 1 día",
@@ -4564,7 +4564,7 @@
     {
      "concepto": "Pulka nórdica 1 día",
      "precio": 35,
-     "nota": "1 h 16 €; mañana 25 €; tarde 22 €"
+     "nota": "1 hora 16 €; mañana 25 €; tarde 22 €."
     },
     {
      "concepto": "Trineo 1 h + forfait lúdico",
@@ -4576,22 +4576,22 @@
     {
      "concepto": "Clase 1 h (1-2 personas)",
      "precio": 57,
-     "nota": "Precio total, no por persona"
+     "nota": "Precio total, no por persona."
     },
     {
      "concepto": "Clase 1 h (3-4 personas)",
      "precio": 69,
-     "nota": "Precio total"
+     "nota": "Precio total, no por persona."
     },
     {
      "concepto": "Clase 2 h (1-2 personas)",
      "precio": 93,
-     "nota": "3-4 personas 110 €; 5-10 personas 150 €"
+     "nota": "3–4 personas: 110 €; 5–10 personas: 150 €."
     },
     {
      "concepto": "Clase 3 h (1-2 personas)",
      "precio": 135,
-     "nota": "3-4 personas 150 €; 5-10 personas 190 €"
+     "nota": "3–4 personas: 150 €; 5–10 personas: 190 €."
     }
    ],
    "otros": [
@@ -4603,12 +4603,12 @@
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + equipo clásico)",
      "precio": 85,
-     "nota": "2 adultos + 2 niños: 105 €"
+     "nota": "2 adultos y 2 niños: 105 €."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     }
    ]
   },
@@ -4779,7 +4779,7 @@
     {
      "concepto": "Adulto (+14 años) 1 hora, lunes a viernes",
      "precio": 28.99,
-     "nota": "Todos los forfaits incluyen equipo duro (botas, esquís o tabla, bastones y casco), pero no ropa."
+     "nota": "Incluye botas, esquís o tabla, bastones y casco; no la ropa."
     },
     {
      "concepto": "Adulto (+14 años) 1 hora, fin de semana y festivos",
@@ -4799,7 +4799,7 @@
     {
      "concepto": "Adulto (+14 años) 3 horas, lunes a viernes",
      "precio": 40.99,
-     "nota": "No hay forfait de medio día; el de 3 h es lo más parecido."
+     "nota": "No hay forfait de medio día; este es lo más parecido."
     },
     {
      "concepto": "Adulto (+14 años) 3 horas, fin de semana y festivos",
@@ -4849,7 +4849,7 @@
     {
      "concepto": "Junior día completo, lunes a viernes",
      "precio": 46.99,
-     "nota": "El forfait de día completo junior de esquí indica 3–13 años."
+     "nota": "Junior de esquí: 3–13 años."
     },
     {
      "concepto": "Junior día completo, fin de semana y festivos",
@@ -4876,7 +4876,7 @@
     {
      "concepto": "Ropa de nieve (chaqueta y pantalón)",
      "precio": 15.99,
-     "nota": "Precio de la página principal; las preguntas frecuentes indican 14,99 €."
+     "nota": ""
     },
     {
      "concepto": "Cambio de equipación en el mismo día",
@@ -4888,17 +4888,17 @@
     {
      "concepto": "Clase grupal esquí o snowboard nivel 1 (45 min), adulto, L–V",
      "precio": 34.99,
-     "nota": "Fin de semana: 45,99 €. Junior (7–13): 29,99 € L–V y 39,99 € fin de semana. Infantil (5–6, solo esquí): 26,99 € y 36,99 €."
+     "nota": "Fin de semana: 45,99 €. Junior (7–13): 29,99 € y 39,99 €; infantil (5–6, solo esquí): 26,99 € y 36,99 €."
     },
     {
      "concepto": "Clase grupal esquí o snowboard niveles 1-2 a 5-6 (1 h 40 min en pista), adulto, L–V",
      "precio": 64.99,
-     "nota": "Fin de semana: 84,99 €. Junior: 54,99 € y 74,99 €. Infantil (esquí): 49,99 € y 69,99 €."
+     "nota": "Fin de semana: 84,99 €. Junior: 54,99 € y 74,99 €; infantil (esquí): 49,99 € y 69,99 €."
     },
     {
      "concepto": "Clase de perfeccionamiento esquí (1 h 40 min), adulto, L–V",
      "precio": 64.99,
-     "nota": "Fin de semana: 84,99 €. Junior: 49,99 € y 69,99 €. En snowboard, adulto 59,99 € y 79,99 €."
+     "nota": "Fin de semana: 84,99 €. Junior: 49,99 € y 69,99 €. Snowboard adulto: 59,99 € y 79,99 €."
     },
     {
      "concepto": "Clase privada esquí o snowboard 45 min en pista, L–V",
@@ -4938,7 +4938,7 @@
     {
      "concepto": "Snoacademy: curso trimestral infantil (9 clases grupales, 5–13 años)",
      "precio": 369.99,
-     "nota": "Clases de 18:00 a 19:40, un día a la semana; incluye equipo completo y ropa."
+     "nota": "Un día a la semana, de 18:00 a 19:40. Incluye equipo completo y ropa."
     }
    ],
    "otros": [
@@ -4955,12 +4955,12 @@
     {
      "concepto": "Tobogganing familiar (hasta 5 personas) 30 min, L–V",
      "precio": 66.99,
-     "nota": "Fin de semana: 76,99 €. 60 min: 99,99 € L–V y 119,99 € fin de semana."
+     "nota": "Fin de semana: 76,99 €. 60 min: 99,99 € entre semana y 119,99 € en fin de semana."
     },
     {
      "concepto": "Guantes de nieve (compra)",
      "precio": 10,
-     "nota": "Obligatorios en pista; también gorros y calcetines a 10 €. No se alquilan."
+     "nota": "Obligatorios en pista. No se alquilan. Gorros y calcetines, también a 10 €."
     },
     {
      "concepto": "Seguro de accidentes",
@@ -5065,7 +5065,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 28,
-     "nota": "Incluye seguro. Temporada alta: sábados, domingos y festivos, 5–8 dic, 25 dic–6 ene, 6–10 feb y 20–28 mar"
+     "nota": "Incluye seguro. Temporada alta: fines de semana, festivos, 5–8 dic, del 25 dic al 6 ene, 6–10 feb y 20–28 mar."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -5075,7 +5075,7 @@
     {
      "concepto": "Reducida 1 día (temporada alta)",
      "precio": 23,
-     "nota": "Niños de 5 a 12 años y mayores de 70 años"
+     "nota": "Niños de 5 a 12 años y mayores de 70."
     },
     {
      "concepto": "Reducida 1 día (temporada baja)",
@@ -5085,52 +5085,52 @@
     {
      "concepto": "Carné Xove 1 día (temporada alta)",
      "precio": 23,
-     "nota": "Temporada baja: 18 €"
+     "nota": "Temporada baja: 18 €."
     },
     {
      "concepto": "Medio día adulto (temporada alta)",
      "precio": 21,
-     "nota": "Desde las 13:30; temporada baja: 18 €"
+     "nota": "Desde las 13:30. Temporada baja: 18 €."
     },
     {
      "concepto": "Medio día reducida (temporada alta)",
      "precio": 15,
-     "nota": "Temporada baja: 12 €"
+     "nota": "Temporada baja: 12 €."
     },
     {
      "concepto": "Preinfantil 1 día (menores de 5 años)",
      "precio": 7,
-     "nota": "Acompañados de un adulto"
+     "nota": "Deben ir con un adulto."
     },
     {
      "concepto": "Debutante 1 día (temporada alta)",
      "precio": 18,
-     "nota": "Ida y vuelta en telesilla y acceso al remonte O Xeixo; temporada baja: 14 €"
+     "nota": "Ida y vuelta en telesilla y remonte O Xeixo. Temporada baja: 14 €."
     },
     {
      "concepto": "Martes, día del esquiador (temporada baja)",
      "precio": 16,
-     "nota": "Martes no festivos"
+     "nota": "Martes no festivos."
     },
     {
      "concepto": "Bono 2 días adulto (temporada alta)",
      "precio": 50,
-     "nota": "Temporada baja: 38 €; reducida: 42 € / 32 €"
+     "nota": "Temporada baja: 38 €. Reducida: 42 € (alta) y 32 € (baja)."
     },
     {
      "concepto": "Bono 3 días adulto (temporada alta)",
      "precio": 72,
-     "nota": "Temporada baja: 54 €; reducida: 60 € / 45 €"
+     "nota": "Temporada baja: 54 €. Reducida: 60 € (alta) y 45 € (baja)."
     },
     {
      "concepto": "Bono 4 días adulto (temporada alta)",
      "precio": 94,
-     "nota": "Temporada baja: 68 €; reducida: 78 € / 56 €"
+     "nota": "Temporada baja: 68 €. Reducida: 78 € (alta) y 56 € (baja)."
     },
     {
      "concepto": "Bono 5 días adulto (temporada alta)",
      "precio": 115,
-     "nota": "Temporada baja: 75 €; reducida: 95 € / 63 €"
+     "nota": "Temporada baja: 75 €. Reducida: 95 € (alta) y 63 € (baja)."
     },
     {
      "concepto": "Pase de temporada general",
@@ -5140,17 +5140,17 @@
     {
      "concepto": "Pase de temporada reducido",
      "precio": 225,
-     "nota": "Niños de 5 a 12 años, Carné Xove, discapacidad del 33 % y familia numerosa"
+     "nota": "Niños de 5 a 12 años, Carné Xove, discapacidad del 33 % y familia numerosa."
     },
     {
      "concepto": "Pase de temporada especial",
      "precio": 180,
-     "nota": "Mayores de 70 años y familia numerosa especial"
+     "nota": "Mayores de 70 años y familia numerosa especial."
     },
     {
      "concepto": "Pase de temporada preinfantil",
      "precio": 30,
-     "nota": "Menores de 5 años"
+     "nota": "Menores de 5 años."
     },
     {
      "concepto": "Emisión de pase nuevo",
@@ -5162,22 +5162,22 @@
     {
      "concepto": "Esquís con botas adulto 1 día (temporada alta)",
      "precio": 28,
-     "nota": "Proveedor: la propia estación. Temporada baja: 22 €; sin botas: 21 € / 15 €"
+     "nota": "Alquiler de la estación. Temporada baja: 22 €. Sin botas: 21 € (alta) y 15 € (baja)."
     },
     {
      "concepto": "Esquís con botas niño (hasta 12 años) 1 día (temporada alta)",
      "precio": 20,
-     "nota": "Temporada baja: 18 €; sin botas: 13 € / 11 €"
+     "nota": "Temporada baja: 18 €. Sin botas: 13 € (alta) y 11 € (baja)."
     },
     {
      "concepto": "Snowboard con botas adulto 1 día (temporada alta)",
      "precio": 33,
-     "nota": "Temporada baja: 26 €; sin botas: 25 € / 18 €"
+     "nota": "Temporada baja: 26 €. Sin botas: 25 € (alta) y 18 € (baja)."
     },
     {
      "concepto": "Snowboard con botas niño 1 día (temporada alta)",
      "precio": 24,
-     "nota": "Temporada baja: 22 €"
+     "nota": "Temporada baja: 22 €."
     },
     {
      "concepto": "Casco 1 día",
@@ -5187,12 +5187,12 @@
     {
      "concepto": "Raquetas adulto todo el día",
      "precio": 8,
-     "nota": "Niño: 7 €; por horas desde 4 €"
+     "nota": "Niño: 7 €. Por horas, desde 4 €."
     },
     {
      "concepto": "Trineo o bañera 1 día",
      "precio": 15,
-     "nota": "Medio día (desde las 14:00): 10 €"
+     "nota": "Medio día, desde las 14:00: 10 €."
     }
    ],
    "escuela": [],
@@ -5200,7 +5200,7 @@
     {
      "concepto": "Telesilla turístico ida y vuelta (peatón)",
      "precio": 10,
-     "nota": "Tarifa reducida (3–12 años y mayores de 65): 8 €; prohibido a menores de 3 años"
+     "nota": "De 3 a 12 años y mayores de 65: 8 €. No admite menores de 3 años."
     }
    ]
   },
@@ -5300,7 +5300,7 @@
     {
      "concepto": "Adulto 1 día (online)",
      "precio": 53,
-     "nota": "Adulto: nacidos entre 1962 y 2001. No incluye el soporte (2 €) ni el seguro (4 €/día)."
+     "nota": "Nacidos entre 1962 y 2001. Sin soporte (2 €) ni seguro (4 € al día)."
     },
     {
      "concepto": "Adulto 1 día (taquilla)",
@@ -5310,12 +5310,12 @@
     {
      "concepto": "Joven 1 día (online)",
      "precio": 47,
-     "nota": "Joven: nacidos entre 2002 y 2014. Taquilla: 50 €."
+     "nota": "Nacidos entre 2002 y 2014. En taquilla: 50 €."
     },
     {
      "concepto": "Infantil 1 día (online)",
      "precio": 43,
-     "nota": "Infantil: nacidos entre 2015 y 2019. Taquilla: 46 €."
+     "nota": "Nacidos entre 2015 y 2019. En taquilla: 46 €."
     },
     {
      "concepto": "Menor 1 día (taquilla)",
@@ -5335,7 +5335,7 @@
     {
      "concepto": "Veterano I 1 día, sábados, domingos y festivos",
      "precio": 46,
-     "nota": "Veterano I: nacidos entre 1952 y 1961."
+     "nota": "Nacidos entre 1952 y 1961."
     },
     {
      "concepto": "Veterano I 1 día, lunes a viernes",
@@ -5350,32 +5350,32 @@
     {
      "concepto": "Forfait de noche adulto",
      "precio": 27,
-     "nota": "Infantil, joven y veterano I: 22 €; debutante 11 €."
+     "nota": "Infantil, joven y veterano I: 22 €; debutante: 11 €."
     },
     {
      "concepto": "Forfait noche + día siguiente adulto",
      "precio": 69,
-     "nota": "Infantil/joven/veterano I: 58 €."
+     "nota": "Infantil, joven y veterano I: 58 €."
     },
     {
      "concepto": "Pack fidelización 2 días adulto (online)",
      "precio": 100.5,
-     "nota": "Taquilla: 103,50 €."
+     "nota": "En taquilla: 103,50 €."
     },
     {
      "concepto": "Pack fidelización 6 días adulto (online)",
      "precio": 289.5,
-     "nota": "Taquilla: 292,50 €."
+     "nota": "En taquilla: 292,50 €."
     },
     {
      "concepto": "Pack fidelización 10 días adulto (online)",
      "precio": 466.5,
-     "nota": "Taquilla: 469,50 €."
+     "nota": "En taquilla: 469,50 €."
     },
     {
      "concepto": "Pack familiar 1 día (2 adultos + 2 niños o jóvenes, online)",
      "precio": 175,
-     "nota": "Taquilla: 187 €."
+     "nota": "En taquilla: 187 €."
     },
     {
      "concepto": "Abono de temporada adulto",
@@ -5405,24 +5405,24 @@
     {
      "concepto": "Alp 2500 (La Molina + Masella) 1 día adulto (online)",
      "precio": 57,
-     "nota": "Taquilla: 60 €."
+     "nota": "En taquilla: 60 €."
     },
     {
      "concepto": "Temporada Alp 2500 adulto",
      "precio": 1090,
-     "nota": "Precio publicado en la web de La Molina (promoción hasta el 22/11/2026: 950 €)."
+     "nota": "Promoción hasta el 22/11/2026: 950 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 28,
-     "nota": "Proveedor: servicio de alquiler de la estación de Masella."
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo esquí adulto 3 días",
      "precio": 75,
-     "nota": "Más de 3 días: 23 €/día."
+     "nota": "Más de 3 días: 23 € al día."
     },
     {
      "concepto": "Equipo esquí alta gama (esquís carving + botas + bastones) 1 día",
@@ -5454,7 +5454,7 @@
     {
      "concepto": "Clase particular 1 h, 1 alumno, tarifa normal (10–14 h)",
      "precio": 57,
-     "nota": "Proveedor: Escola d'Esquí i Snowboard de Masella (escuela de la estación)."
+     "nota": "Escola d'Esquí i Snowboard de Masella, la escuela de la estación."
     },
     {
      "concepto": "Clase particular 1 h, 1 alumno, tarifa reducida (9–10 h y 14–16:30 h)",
@@ -5464,7 +5464,7 @@
     {
      "concepto": "Clase particular 1 h, 2 alumnos, tarifa normal",
      "precio": 62,
-     "nota": "3 alumnos: 64 €/h; el 4.º alumno es gratis."
+     "nota": "3 alumnos: 64 € la hora; el cuarto alumno no paga."
     },
     {
      "concepto": "Clase colectiva esquí alpino, por hora y persona",
@@ -5474,12 +5474,12 @@
     {
      "concepto": "Cursillo de Navidad infantil (27–30/12), mañana",
      "precio": 174,
-     "nota": "Grupos de 4 a 12 años, máximo 10 alumnos; 10–13 h. No incluye forfait."
+     "nota": "De 4 a 12 años, máximo 10 alumnos, de 10:00 a 13:00. Forfait no incluido."
     },
     {
      "concepto": "Cursillo 8 sábados infantil, mañana",
      "precio": 262,
-     "nota": "Del 16/01 al 6/03/2027."
+     "nota": "Del 16/1 al 6/3/2027."
     }
    ],
    "otros": [
@@ -5496,7 +5496,7 @@
     {
      "concepto": "Soporte del forfait (tarjeta recargable)",
      "precio": 2,
-     "nota": "No reembolsable; solo en la primera compra."
+     "nota": "No reembolsable. Solo se paga en la primera compra."
     },
     {
      "concepto": "Seguro de esquí 1 día",
@@ -5614,104 +5614,104 @@
     {
      "concepto": "Adulto (25–64 años) 1 día",
      "precio": 44,
-     "nota": "Precio online; en taquilla o quiosco +3 €"
+     "nota": "Precio online; en taquilla o quiosco, 3 € más."
     },
     {
      "concepto": "Joven (12–24 años) 1 día",
      "precio": 37,
-     "nota": "Precio online; en taquilla +3 €"
+     "nota": "Precio online; en taquilla, 3 € más."
     },
     {
      "concepto": "Infantil (7–11 años) o Veterano I (65–69) 1 día",
      "precio": 32.5,
-     "nota": "Precio online"
+     "nota": "Precio online."
     },
     {
      "concepto": "Menor (hasta 6 años) o Veterano II (70+) 1 día",
      "precio": 7,
-     "nota": "Veterano II solo en taquilla, con DNI"
+     "nota": "Veterano II: solo en taquilla, con DNI."
     },
     {
      "concepto": "Adulto tarde (desde las 13:00)",
      "precio": 34.5,
-     "nota": "Joven 29 €; infantil y Veterano I 25,50 €"
+     "nota": "Joven 29 €; infantil y Veterano I 25,50 €."
     },
     {
      "concepto": "Adulto 2 días consecutivos",
      "precio": 86,
-     "nota": "Joven 73 €; infantil/Veterano I 64 €"
+     "nota": "Joven 73 €; infantil y Veterano I 64 €."
     },
     {
      "concepto": "Adulto 3 días consecutivos",
      "precio": 127.5,
-     "nota": "Joven 108 €; infantil/Veterano I 96 €"
+     "nota": "Joven 108 €; infantil y Veterano I 96 €."
     },
     {
      "concepto": "Adulto 4 días consecutivos",
      "precio": 171,
-     "nota": "Joven 145 €; infantil/Veterano I 129 €"
+     "nota": "Joven 145 €; infantil y Veterano I 129 €."
     },
     {
      "concepto": "Adulto 1 día debutante",
      "precio": 30,
-     "nota": "Joven 25 €; infantil/Veterano I 22 €"
+     "nota": "Joven 25 €; infantil y Veterano I 22 €."
     },
     {
      "concepto": "Adulto 1 día familia numerosa, monoparental o pack familiar",
      "precio": 39.5,
-     "nota": "Joven 33 €; infantil 29 €"
+     "nota": "Joven 33 €; infantil 29 €."
     },
     {
      "concepto": "Temporada Pallars (Espot + Port Ainé) adulto",
      "precio": 545,
-     "nota": "436 € en promoción hasta el 8/12/2026"
+     "nota": "436 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars joven",
      "precio": 463,
-     "nota": "370 € en promoción hasta el 8/12/2026"
+     "nota": "370 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars infantil o Veterano I",
      "precio": 409,
-     "nota": "327 € en promoción hasta el 8/12/2026"
+     "nota": "327 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pallars laborables adulto",
      "precio": 327,
-     "nota": "262 € en promoción hasta el 8/12/2026"
+     "nota": "262 € en promoción hasta el 8/12/2026."
     },
     {
      "concepto": "Temporada Pirineu365 adulto",
      "precio": 730,
-     "nota": "Válido en las 6 estaciones de FGC"
+     "nota": "Válido en las 6 estaciones de FGC."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto (12+) 1 día",
      "precio": 26.5,
-     "nota": "Proveedor: alquiler de la estación (tel. 973 627 624); esquís, botas y bastones"
+     "nota": "Alquiler de la estación (tel. 973 627 624). Esquís, botas y bastones."
     },
     {
      "concepto": "Equipo completo esquí adulto 2 días",
      "precio": 50,
-     "nota": "Alquiler de la estación"
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo esquí infantil (hasta 11) 1 día",
      "precio": 17,
-     "nota": "2 días: 32 €"
+     "nota": "2 días: 32 €."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día",
      "precio": 29.5,
-     "nota": "Tabla y botas; 2 días: 56 €"
+     "nota": "Tabla y botas. 2 días: 56 €."
     },
     {
      "concepto": "Equipo completo snowboard infantil 1 día",
      "precio": 23.5,
-     "nota": "2 días: 45 €"
+     "nota": "2 días: 45 €."
     },
     {
      "concepto": "Casco 1 día",
@@ -5723,49 +5723,49 @@
     {
      "concepto": "Clase particular 1 h (1 alumno)",
      "precio": 55,
-     "nota": "Escola Cims del Pallars; el PDF «Preus 26-27» indica en su interior «Temporada 2025-2026»"
+     "nota": "Escola Cims del Pallars. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h (2 alumnos)",
      "precio": 60,
-     "nota": "Escola Cims del Pallars; 3 alumnos 65 €, 4 alumnos 70 €"
+     "nota": "Escola Cims del Pallars. 3 alumnos: 65 €; 4 alumnos: 70 €."
     },
     {
      "concepto": "Clase particular 2 h (1 alumno)",
      "precio": 100,
-     "nota": "Escola Cims del Pallars; 3 h 140 €, 4 h 160 €"
+     "nota": "Escola Cims del Pallars. 3 h: 140 €; 4 h: 160 €."
     },
     {
      "concepto": "Clase colectiva 3 h/día (por alumno)",
      "precio": 30,
-     "nota": "Escola Cims del Pallars; oferta para fines de semana y festivos"
+     "nota": "Escola Cims del Pallars. Oferta de fines de semana y festivos."
     }
    ],
    "otros": [
     {
      "concepto": "Parking",
      "precio": 0,
-     "nota": "Gratuito (cota 1650, Riu Sec, Rabasta, Roní, Jet Cim, La Font); lanzadera gratuita fines de semana y festivos"
+     "nota": "Gratuito: cota 1650, Riu Sec, Rabasta, Roní, Jet Cim y La Font. Lanzadera gratis fines de semana y festivos."
     },
     {
      "concepto": "Forfait peatón",
      "precio": 9.5,
-     "nota": "Menor 7 €; sin descuento online"
+     "nota": "Menor: 7 €. Sin descuento online."
     },
     {
      "concepto": "Ski Bus ALSA desde Lleida o Balaguer (bus ida y vuelta + forfait 1 día)",
      "precio": 48.5,
-     "nota": "Desde Tremp, La Pobla, Sort y Rialp: 43,50 €"
+     "nota": "Desde Tremp, La Pobla, Sort y Rialp: 43,50 €."
     },
     {
      "concepto": "Taxi de la Nieve Sort–Port Ainé (trayecto)",
      "precio": 2,
-     "nota": "Reserva el día anterior antes de las 19:00"
+     "nota": "Hay que reservar el día anterior antes de las 19:00."
     },
     {
      "concepto": "Seguro de accidentes 1 día",
      "precio": 4,
-     "nota": "Seguro ACEM opcional"
+     "nota": "Seguro ACEM, opcional."
     }
    ]
   },
@@ -5872,7 +5872,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 45.5,
-     "nota": "Temporada alta: fines de semana, 7-8/12, del 21/12 al 28/2 y del 22 al 29/3/2027"
+     "nota": "Temporada alta: fines de semana, 7–8/12, del 21/12 al 28/2 y del 22 al 29/3/2027."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -5882,47 +5882,47 @@
     {
      "concepto": "Adulto medio día (temporada alta)",
      "precio": 37.5,
-     "nota": "Temporada baja: 27 €"
+     "nota": "Temporada baja: 27 €."
     },
     {
      "concepto": "Adulto 2 días (temporada alta)",
      "precio": 87,
-     "nota": "Temporada baja: 75 €"
+     "nota": "Temporada baja: 75 €."
     },
     {
      "concepto": "Infantil (7–11 años) 1 día (temporada alta)",
      "precio": 38.5,
-     "nota": "Temporada baja: 31 €"
+     "nota": "Temporada baja: 31 €."
     },
     {
      "concepto": "Infantil medio día (temporada alta)",
      "precio": 29.5,
-     "nota": "Temporada baja: 26 €"
+     "nota": "Temporada baja: 26 €."
     },
     {
      "concepto": "Infantil 2 días (temporada alta)",
      "precio": 74,
-     "nota": "Temporada baja: 59,50 €"
+     "nota": "Temporada baja: 59,50 €."
     },
     {
      "concepto": "Veterano (65–74 años) 1 día (temporada alta)",
      "precio": 31.5,
-     "nota": "Temporada baja: 19 €; 2 días 60,50/36,50 €"
+     "nota": "Temporada baja: 19 €. 2 días: 60,50 € (alta) y 36,50 € (baja)."
     },
     {
      "concepto": "Debutante 1 día (temporada alta)",
      "precio": 35.5,
-     "nota": "Temporada baja: 27 €; solo telesquís y cintas de la zona Hostal"
+     "nota": "Temporada baja: 27 €. Solo telesquís y cintas de la zona Hostal."
     },
     {
      "concepto": "Petit (0–6 años) 1 día",
      "precio": 18,
-     "nota": "Seguro incluido; 2 días 35 €"
+     "nota": "Seguro incluido. 2 días: 35 €."
     },
     {
      "concepto": "Temporada adulto",
      "precio": 695,
-     "nota": "catalunyainfo.com cita un precio de oferta de 595 € en venta desde el 1/11"
+     "nota": "Oferta de 595 € desde el 1/11, sin confirmar por la estación."
     },
     {
      "concepto": "Temporada infantil",
@@ -5944,66 +5944,66 @@
     {
      "concepto": "Equipo completo esquí/snowblade adulto 1 día (temporada alta)",
      "precio": 26,
-     "nota": "Proveedor: Botiga de Lloguer de Port del Comte (pie de pistas); temporada baja 23 €"
+     "nota": "En la Botiga de Lloguer de Port del Comte, a pie de pistas. Temporada baja: 23 €."
     },
     {
      "concepto": "Equipo completo esquí/snowblade adulto 2 días (temporada alta)",
      "precio": 50,
-     "nota": "Temporada baja: 44 €"
+     "nota": "Temporada baja: 44 €."
     },
     {
      "concepto": "Equipo completo esquí junior con casco 1 día (temporada alta)",
      "precio": 23,
-     "nota": "Temporada baja: 18 €"
+     "nota": "Temporada baja: 18 €."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día (temporada alta)",
      "precio": 36.5,
-     "nota": "Temporada baja: 30 €"
+     "nota": "Temporada baja: 30 €."
     },
     {
      "concepto": "Equipo completo snowboard junior con casco 1 día (temporada alta)",
      "precio": 31,
-     "nota": "Temporada baja: 26 €"
+     "nota": "Temporada baja: 26 €."
     },
     {
      "concepto": "Raquetas TSL (sin bastones) 1 día",
      "precio": 13,
-     "nota": "Mismo precio en temporada alta y baja"
+     "nota": "Mismo precio en temporada alta y baja."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular esquí o snowboard (1-4 personas)",
      "precio": 55,
-     "nota": "Escola d'Esquí Prepirineu (Esportec), precio «desde», temporada 2026-27; no detalla la duración"
+     "nota": "Escola d'Esquí Prepirineu (Esportec). Precio mínimo. Duración no indicada."
     },
     {
      "concepto": "Cursillo 3 h (6–14 años)",
      "precio": 55,
-     "nota": "Escola d'Esquí Prepirineu (Esportec), precio «desde»; packs de 5, 10 o 15 cursillos con descuento"
+     "nota": "Escola d'Esquí Prepirineu (Esportec). Precio mínimo. Packs de 5, 10 o 15 cursillos con descuento."
     }
    ],
    "otros": [
     {
      "concepto": "Parking",
      "precio": 0,
-     "nota": "Gratuito a pie de pistas"
+     "nota": "Gratuito, a pie de pistas."
     },
     {
      "concepto": "Área de autocaravanas (pernocta)",
      "precio": 0,
-     "nota": "Gratuita, 20 plazas en Prat Donadó, sin servicios"
+     "nota": "Gratuita. 20 plazas en Prat Donadó, sin servicios."
     },
     {
      "concepto": "Seguro 1 día",
      "precio": 4,
-     "nota": "Opcional; 2 días 8 €"
+     "nota": "Opcional. 2 días: 8 €."
     },
     {
      "concepto": "Forfait de paseo (TC Querol, subida y bajada)",
      "precio": null,
-     "nota": "Existe, pero la web no publica el precio"
+     "nota": "Precio no indicado."
     }
    ]
   },
@@ -6107,12 +6107,12 @@
     {
      "concepto": "Pase a pista de esquí de fondo, 1 día",
      "precio": 3,
-     "nota": "Por persona y día; según la prensa incluye seguro. Sin tarifa infantil distinta. Grupos organizados de más de 10 personas: 10 % de descuento."
+     "nota": "Seguro incluido (sin confirmar por la estación). Sin tarifa infantil. Grupos de más de 10 personas: 10 % de descuento."
     },
     {
      "concepto": "Especial 1 día de lunes a viernes (pase de trineo + pase de pista + equipo de esquí + seguro)",
      "precio": 11,
-     "nota": "Por persona y día, con aviso previo."
+     "nota": "Por persona, con aviso previo."
     }
    ],
    "alquiler": [
@@ -6235,7 +6235,7 @@
     {
      "concepto": "Adulto 1 día, temporada alta",
      "precio": 32,
-     "nota": "Sábados, domingos, festivos y periodos de vacaciones. Incluye seguro obligatorio de viajeros, IVA y seguro de rescate en pistas."
+     "nota": "Sábados, domingos, festivos y vacaciones. Incluye IVA, seguro obligatorio de viajeros y de rescate en pistas."
     },
     {
      "concepto": "Adulto 1 día, temporada baja (martes a viernes laborables)",
@@ -6270,21 +6270,21 @@
     {
      "concepto": "Forfait de temporada adulto",
      "precio": 275,
-     "nota": "Infantil: 200 €. Con la promoción de fidelización (quien compró el de la temporada anterior): 250 € adulto y 175 € infantil."
+     "nota": "Infantil: 200 €. Quien lo tuvo la temporada pasada: 250 € adulto y 175 € infantil."
     }
    ],
    "alquiler": [
     {
      "concepto": "Pack completo esquí 1 día (esquís, botas, bastones y casco si se pide)",
      "precio": 17,
-     "nota": "Alquiler de la estación, en la base de la pista del Telégrafo; mismo precio en temporada alta y baja. Por separado: esquís 10 €, botas 8 €, bastones 8 €, casco 6 €. Las escuelas también derivan a la tienda de alquiler Verdesoto."
+     "nota": "Alquiler de la estación, en la base del Telégrafo. Igual en alta y baja. Esquís 10 €, botas 8 €, bastones 8 €, casco 6 €."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 hora, 1 alumno",
      "precio": 40,
-     "nota": "Escuela Española de Esquí de Navacerrada, tarifas de 2025-26. 2 alumnos: 45 €/h; de 3 a 5 alumnos: 50 €/h; de 6 a 10: 9 € por alumno y hora."
+     "nota": "Escuela Española de Esquí de Navacerrada. 2 alumnos: 45 €; 3–5: 50 €; 6–10: 9 € por alumno. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase familiar 1 hora (mínimo 2 horas)",
@@ -6294,7 +6294,7 @@
     {
      "concepto": "Cursillo colectivo 1 día (incluye profesor, material y forfait)",
      "precio": 75,
-     "nota": "Escuela Española de Esquí de Navacerrada: infantil de 10:00 a 14:00 (desde 6 años) y adultos de 11:00 a 14:00 (desde 16 años); grupos de 6 alumnos. Otras escuelas en la estación: Daktak (snowboard) y Ski Center Madrid."
+     "nota": "Escuela Española de Esquí de Navacerrada. Niños (6+) de 10:00 a 14:00; adultos (16+) de 11:00 a 14:00. Grupos de 6."
     }
    ],
    "otros": []
@@ -6397,12 +6397,12 @@
     {
      "concepto": "Adulto 1 día",
      "precio": 30,
-     "nota": "Dato no oficial y sin temporada."
+     "nota": "Precio sin confirmar por la estación."
     },
     {
      "concepto": "Medio día",
      "precio": 25,
-     "nota": "Dato no oficial y sin temporada."
+     "nota": "Precio sin confirmar por la estación."
     }
    ],
    "alquiler": [],
@@ -6571,7 +6571,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 30,
-     "nota": "Adulto desde 14 años"
+     "nota": "Desde 14 años."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -6581,7 +6581,7 @@
     {
      "concepto": "Infantil 1 día (temporada alta)",
      "precio": 26,
-     "nota": "Hasta 13 años inclusive"
+     "nota": "Hasta 13 años incluidos."
     },
     {
      "concepto": "Infantil 1 día (temporada baja)",
@@ -6591,7 +6591,7 @@
     {
      "concepto": "Forfait 4 horas (temporada alta)",
      "precio": 25,
-     "nota": "4 horas consecutivas desde el primer paso por torno"
+     "nota": "4 horas seguidas desde el primer paso por el torno."
     },
     {
      "concepto": "Forfait 4 horas (temporada baja)",
@@ -6601,7 +6601,7 @@
     {
      "concepto": "Debutantes (temporada alta)",
      "precio": 18,
-     "nota": "Solo áreas de debutantes"
+     "nota": "Solo zonas de debutantes."
     },
     {
      "concepto": "Debutantes (temporada baja)",
@@ -6616,52 +6616,52 @@
     {
      "concepto": "Adulto 1 día internet",
      "precio": 30,
-     "nota": "Válido cualquier día de la temporada"
+     "nota": "Válido cualquier día de la temporada."
     },
     {
      "concepto": "Infantil 1 día internet",
      "precio": 26,
-     "nota": "Válido cualquier día de la temporada"
+     "nota": "Válido cualquier día de la temporada."
     },
     {
      "concepto": "Adulto 2 días consecutivos (alta / baja)",
      "precio": 47,
-     "nota": "Temporada baja: 39 €"
+     "nota": "Temporada baja: 39 €."
     },
     {
      "concepto": "Adulto 3 días consecutivos (alta / baja)",
      "precio": 67,
-     "nota": "Temporada baja: 57 €"
+     "nota": "Temporada baja: 57 €."
     },
     {
      "concepto": "Adulto 4 días consecutivos (alta / baja)",
      "precio": 85,
-     "nota": "Temporada baja: 66 €"
+     "nota": "Temporada baja: 66 €."
     },
     {
      "concepto": "Adulto 5 días consecutivos (alta / baja)",
      "precio": 100,
-     "nota": "Temporada baja: 73 €"
+     "nota": "Temporada baja: 73 €."
     },
     {
      "concepto": "Infantil 2 días consecutivos (alta / baja)",
      "precio": 40,
-     "nota": "Temporada baja: 32 €"
+     "nota": "Temporada baja: 32 €."
     },
     {
      "concepto": "Infantil 3 días consecutivos (alta / baja)",
      "precio": 53,
-     "nota": "Temporada baja: 43 €"
+     "nota": "Temporada baja: 43 €."
     },
     {
      "concepto": "Infantil 4 días consecutivos (alta / baja)",
      "precio": 64,
-     "nota": "Temporada baja: 49 €"
+     "nota": "Temporada baja: 49 €."
     },
     {
      "concepto": "Infantil 5 días consecutivos (alta / baja)",
      "precio": 76,
-     "nota": "Temporada baja: 54 €"
+     "nota": "Temporada baja: 54 €."
     },
     {
      "concepto": "2+2 días consecutivos entre temporada alta y baja",
@@ -6671,17 +6671,17 @@
     {
      "concepto": "Adulto 2 días alternos",
      "precio": 55,
-     "nota": "3 días: 75 €; 4 días: 93 €; 5 días: 108 €"
+     "nota": "3 días: 75 €; 4 días: 93 €; 5 días: 108 €."
     },
     {
      "concepto": "Infantil 2 días alternos",
      "precio": 47,
-     "nota": "3 días: 60 €; 4 días: 71 €; 5 días: 83 €"
+     "nota": "3 días: 60 €; 4 días: 71 €; 5 días: 83 €."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones adulto",
      "precio": 70,
-     "nota": "Válido en San Isidro, Leitariegos, Fuentes de Invierno y Valgrande-Pajares (4 días + 1)"
+     "nota": "Válido en San Isidro, Leitariegos, Fuentes de Invierno y Valgrande-Pajares (4 días + 1)."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones infantil",
@@ -6691,123 +6691,123 @@
     {
      "concepto": "Abono anual adulto",
      "precio": 330,
-     "nota": "Prepago (5–16 nov 2026): 305 €"
+     "nota": "Prepago del 5 al 16 de noviembre de 2026: 305 €."
     },
     {
      "concepto": "Abono anual infantil (6–13 años)",
      "precio": 245,
-     "nota": "Prepago: 220 €"
+     "nota": "Prepago: 220 €."
     },
     {
      "concepto": "Abono anual joven (14–26 años)",
      "precio": 270,
-     "nota": "Prepago: 245 €"
+     "nota": "Prepago: 245 €."
     },
     {
      "concepto": "Abono anual veterano (mayores de 65 años)",
      "precio": 165,
-     "nota": "Prepago: 150 €"
+     "nota": "Prepago: 150 €."
     },
     {
      "concepto": "Abono anual familia numerosa",
      "precio": 175,
-     "nota": "Prepago: 160 €"
+     "nota": "Prepago: 160 €."
     },
     {
      "concepto": "Abono anual familiar (por persona, mínimo 3)",
      "precio": 230,
-     "nota": "Prepago: 210 €"
+     "nota": "Prepago: 210 €."
     },
     {
      "concepto": "Abono anual preinfantil (5 años o menos)",
      "precio": 23,
-     "nota": "Prepago: 20 €"
+     "nota": "Prepago: 20 €."
     },
     {
      "concepto": "Tarjeta recargable para forfait diario",
      "precio": 2,
-     "nota": "Soporte de abono anual: 6 €"
+     "nota": "Soporte del abono anual: 6 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí 1 día",
      "precio": 14,
-     "nota": "Proveedor: Diputación de León (precio público, Ordenanza nº 8). Esquís, botas y bastones; sin tarifa infantil diferenciada"
+     "nota": "Alquiler de la Diputación de León. Esquís, botas y bastones. Mismo precio para niños."
     },
     {
      "concepto": "Esquís 1 día",
      "precio": 7,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     },
     {
      "concepto": "Botas de esquí 1 día",
      "precio": 7,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     },
     {
      "concepto": "Equipo completo snowboard 1 día",
      "precio": 25,
-     "nota": "Diputación de León. Tabla + botas"
+     "nota": "Alquiler de la Diputación de León. Tabla y botas."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 4,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 h (1 alumno), temporada alta",
      "precio": 42,
-     "nota": "Escuela Española de Esquí y Snowboard San Isidro. Temporada baja: 36 €"
+     "nota": "Escuela Española de Esquí y Snowboard San Isidro. Temporada baja: 36 €."
     },
     {
      "concepto": "Clase particular 1 h (2 alumnos), temporada alta",
      "precio": 46,
-     "nota": "Temporada baja: 40 €"
+     "nota": "Temporada baja: 40 €."
     },
     {
      "concepto": "Clase particular 1 h (3 alumnos), temporada alta",
      "precio": 52,
-     "nota": "Temporada baja: 45 €"
+     "nota": "Temporada baja: 45 €."
     },
     {
      "concepto": "Clase particular 1 h (4 alumnos), temporada alta",
      "precio": 56,
-     "nota": "Temporada baja: 50 €"
+     "nota": "Temporada baja: 50 €."
     },
     {
      "concepto": "Clase particular 1 h (5 alumnos), temporada alta",
      "precio": 60,
-     "nota": "Temporada baja: 55 €"
+     "nota": "Temporada baja: 55 €."
     },
     {
      "concepto": "Cursillo Puente de la Constitución (5–8 dic, 12 h)",
      "precio": 135,
-     "nota": "Escuela Española de Esquí y Snowboard San Isidro; 3 h diarias"
+     "nota": "Escuela Española de Esquí y Snowboard San Isidro. 3 h diarias."
     },
     {
      "concepto": "Cursillo de Navidad (26–30 dic, 15 h)",
      "precio": 165,
-     "nota": "Escuela Española de Esquí y Snowboard San Isidro"
+     "nota": "Escuela Española de Esquí y Snowboard San Isidro."
     },
     {
      "concepto": "Cursillo de sábados o domingos (5 jornadas, 15 h)",
      "precio": 165,
-     "nota": "Escuela Española de Esquí y Snowboard San Isidro"
+     "nota": "Escuela Española de Esquí y Snowboard San Isidro."
     }
    ],
    "otros": [
     {
      "concepto": "Ticket medios mecánicos (subida)",
      "precio": 8,
-     "nota": "Billete para peatones/una subida"
+     "nota": "Para peatones, una subida."
     },
     {
      "concepto": "Seguro de accidentes 1 día",
      "precio": 2,
-     "nota": "Opcional (Ordenanza nº 11); 2 días: 4 €; 5 días: 10 €; abono anual: 30 €"
+     "nota": "Opcional. 2 días: 4 €; 5 días: 10 €; abono anual: 30 €."
     },
     {
      "concepto": "Guardaesquís diario",
@@ -6817,7 +6817,7 @@
     {
      "concepto": "Autobús entre sectores",
      "precio": 0,
-     "nota": "Servicio gratuito de bus entre Salencias y Cebolledo en temporada alta"
+     "nota": "Gratuito, entre Salencias y Cebolledo en temporada alta."
     }
    ]
   },
@@ -6925,17 +6925,17 @@
     {
      "concepto": "Esquí adulto 1 día",
      "precio": 17.5,
-     "nota": "Tarifa común Tot Nòrdic 2026-27"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día",
      "precio": 9,
-     "nota": "Tot Nòrdic; hasta 5 años gratis"
+     "nota": "Hasta 5 años, gratis."
     },
     {
      "concepto": "Esquí adulto fin de semana",
      "precio": 30,
-     "nota": "Infantil/+65: 15 €"
+     "nota": "Infantil y mayores de 65: 15 €."
     },
     {
      "concepto": "Raquetas, esquí de montaña o caminantes 1 día",
@@ -6945,12 +6945,12 @@
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto",
      "precio": 175,
-     "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas"
+     "nota": "131 € comprándolo entre el 16/10 y el 15/11/2026. Válido en las 7 estaciones nórdicas catalanas."
     },
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65",
      "precio": 90,
-     "nota": "67,50 € en promoción"
+     "nota": "67,50 € en promoción."
     },
     {
      "concepto": "Temporada raquetas",
@@ -6962,12 +6962,12 @@
     {
      "concepto": "Equipo completo esquí nórdico clásico 1 día",
      "precio": 19,
-     "nota": "Tarifa común publicada por Tot Nòrdic; confirmar en la estación"
+     "nota": "Tarifa común de Tot Nòrdic, a confirmar en la estación."
     },
     {
      "concepto": "Esquís clásicos 1 día",
      "precio": 12,
-     "nota": "Botas 8 €; bastones 6 €"
+     "nota": "Botas 8 €; bastones 6 €."
     },
     {
      "concepto": "Equipo completo gama alta 1 día",
@@ -6985,12 +6985,12 @@
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)",
      "precio": 85,
-     "nota": "Tot Nòrdic; 2 adultos + 2 niños: 105 €; niño adicional 23 €"
+     "nota": "2 adultos y 2 niños: 105 €; niño adicional, 23 €."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     }
    ]
   },
@@ -7090,12 +7090,12 @@
     {
      "concepto": "Infantil o persona con discapacidad 1 día, temporada alta",
      "precio": 20,
-     "nota": "Temporada baja: 18 €. Con apertura parcial o promoción: 18/15 €."
+     "nota": "Temporada baja: 18 €. Con apertura parcial o promoción: 18 € y 15 €."
     },
     {
      "concepto": "Solo zona de debutantes 1 día",
      "precio": 15,
-     "nota": "Igual para adultos y niños."
+     "nota": "Mismo precio para adultos y niños."
     },
     {
      "concepto": "Adulto 2 días consecutivos (temporada alta)",
@@ -7105,19 +7105,19 @@
     {
      "concepto": "Forfait de temporada adulto, venta anticipada (hasta el 10 de diciembre)",
      "precio": 315,
-     "nota": "Infantil o discapacidad: 225 €."
+     "nota": "Infantil o con discapacidad: 225 €."
     },
     {
      "concepto": "Forfait de temporada adulto, en temporada (columna «Temp. Alta»)",
      "precio": 345,
-     "nota": "Columna «Temp. Baja»: 200 €. Infantil: 245 €, o 160 € en la columna «Temp. Baja». La web no aclara del todo el significado de esas columnas."
+     "nota": "Tarifa baja: 200 €. Infantil: 245 € (alta) o 160 € (baja). La estación no aclara cuándo se aplica cada una."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 19,
-     "nota": "Alquiler de la estación. 2 días: 36 €; 5 días: 82 €. Esta página de tarifas no se actualiza desde diciembre de 2022."
+     "nota": "Alquiler de la estación. 2 días: 36 €; 5 días: 82 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
@@ -7139,12 +7139,12 @@
     {
      "concepto": "Clase particular 1 hora, 1 alumno",
      "precio": 34,
-     "nota": "Escuela Bejarana de Esquí (tarifas publicadas en 2025). 2 alumnos: 40 €/h; 3: 45 €/h; 4: 49 €/h. Edad mínima: 4 años."
+     "nota": "Escuela Bejarana de Esquí. 2 alumnos: 40 €; 3: 45 €; 4: 49 €. Desde 4 años. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase colectiva adultos 2 h (09:30–11:30 o 14:00–16:00)",
      "precio": 20,
-     "nota": "Solo en temporada alta, con 4 a 10 alumnos."
+     "nota": "Solo en temporada alta. De 4 a 10 alumnos."
     }
    ],
    "otros": [
@@ -7156,7 +7156,7 @@
     {
      "concepto": "Guardaesquís 1 día",
      "precio": 6,
-     "nota": "Consigna: 4 €/día."
+     "nota": "Consigna: 4 € al día."
     }
    ]
   },
@@ -7263,7 +7263,7 @@
     {
      "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más baja",
      "precio": 55.1,
-     "nota": "Según el calendario de tarifas, en taquilla va de 55,10 a 68,40 €. Online el precio es dinámico y puede salir más barato comprando con antelación."
+     "nota": "En taquilla va de 55,10 a 68,40 €. Online el precio varía y puede ser más barato con antelación."
     },
     {
      "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más alta (Navidad y Nochevieja)",
@@ -7278,7 +7278,7 @@
     {
      "concepto": "Infantil (menor de 16) 1 día, taquilla, desde",
      "precio": 41,
-     "nota": "Rango de 41 € a 51 € según la fecha."
+     "nota": "De 41 a 51 €, cambia con la fecha."
     },
     {
      "concepto": "Infantil (menor de 16) 1 día, taquilla, máximo",
@@ -7288,7 +7288,7 @@
     {
      "concepto": "Sénior (65+) 1 día, taquilla, desde",
      "precio": 44,
-     "nota": "Rango de 44 € a 54 €. La tarifa sénior solo se compra en taquilla, presentando el DNI."
+     "nota": "De 44 a 54 €. Solo en taquilla, con DNI."
     },
     {
      "concepto": "Sénior (65+) 1 día, taquilla, máximo",
@@ -7298,12 +7298,12 @@
     {
      "concepto": "Adulto medio día (desde las 13:00), desde",
      "precio": 41,
-     "nota": "De 41 a 54 € según la fecha."
+     "nota": "De 41 a 54 €, cambia con la fecha."
     },
     {
      "concepto": "Infantil medio día, desde",
      "precio": 31,
-     "nota": "Rango de 31 € a 41 €."
+     "nota": "De 31 a 41 €."
     },
     {
      "concepto": "Sénior medio día, desde",
@@ -7313,7 +7313,7 @@
     {
      "concepto": "Benjamín (0-5 años) y Sénior+ (70+) por día",
      "precio": 10,
-     "nota": "Solo se paga el seguro obligatorio; requiere cuenta Sierra Nevada Club. Tiene la misma tarifa el niño de 6 a 12 años con discapacidad."
+     "nota": "Solo se paga el seguro obligatorio. Requiere cuenta Sierra Nevada Club. También niños de 6 a 12 años con discapacidad."
     },
     {
      "concepto": "Fórmula Familiar (mínimo 3 personas), desde",
@@ -7328,7 +7328,7 @@
     {
      "concepto": "Abono 15 días adulto",
      "precio": 870,
-     "nota": "Infantil: 652 €; sénior: 696 €. Costaba 847 € la temporada anterior."
+     "nota": "Infantil: 652 €; sénior: 696 €."
     },
     {
      "concepto": "Abono 20 días adulto",
@@ -7338,7 +7338,7 @@
     {
      "concepto": "Forfait de temporada adulto",
      "precio": 1400,
-     "nota": "Infantil: 1.050 €; sénior: 1.120 €. La preventa con un 20 % de descuento duró del 15/09 al 15/10/2026 y ya terminó. Los mayores de 70 pagan 100 €."
+     "nota": "Infantil: 1050 €; sénior: 1120 €; mayores de 70: 100 €."
     },
     {
      "concepto": "Forfait de temporada familiar, adulto",
@@ -7355,56 +7355,56 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día, desde",
      "precio": 17,
-     "nota": "Tiendas privadas de Pradollano, temporada 2026-27: Adventure Ski 17 €, Blanca Nieve 19 €, Río Sport 23 €, Masim 23 €, Mulhacén Ski 26 €. Cetursa también alquila en Borreguiles y Pradollano, pero solo da el precio al reservar online."
+     "nota": "Tiendas de Pradollano: Adventure Ski 17 €, Blanca Nieve 19 €, Río Sport y Masim 23 €, Mulhacén Ski 26 €."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día, desde",
      "precio": 11,
-     "nota": "Adventure Ski. Otras tiendas: Blanca Nieve 15 €, Masim 16 €, Río Sport 18 €, Mulhacén Ski 19 €."
+     "nota": "En Adventure Ski. Blanca Nieve 15 €, Masim 16 €, Río Sport 18 €, Mulhacén Ski 19 €."
     },
     {
      "concepto": "Equipo completo snowboard adulto 1 día, desde",
      "precio": 17,
-     "nota": "Adventure Ski. Otras tiendas: Blanca Nieve 22 €, Masim 25 €, Río Sport 30 €, Mulhacén Ski 30 €."
+     "nota": "En Adventure Ski. Blanca Nieve 22 €, Masim 25 €, Río Sport y Mulhacén Ski 30 €."
     },
     {
      "concepto": "Equipo completo snowboard infantil 1 día, desde",
      "precio": 15,
-     "nota": "Blanca Nieve. Otras tiendas: 16–20 €."
+     "nota": "En Blanca Nieve. En otras tiendas, de 16 a 20 €."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 hora (1 persona), desde",
      "precio": 45,
-     "nota": "Escuelas privadas, temporada 2026-27: Güéjar Aventura 45 €, Sulayr 49 €, BigFootSki 50 €, Adventure & Ski 52 €, Ski and Do 56 €, Snowmotion 60 €. Por la tarde hay ofertas desde 30 €/h."
+     "nota": "Güéjar Aventura 45 €, Sulayr 49 €, BigFootSki 50 €, Adventure & Ski 52 €, Ski and Do 56 €, Snowmotion 60 €. Por la tarde, desde 30 €."
     },
     {
      "concepto": "Clase particular 1 hora (4 personas), desde",
      "precio": 60,
-     "nota": "Precio total por hora. Va de 60 € a 81 € según la escuela."
+     "nota": "Precio total. De 60 a 81 €, depende de la escuela."
     },
     {
      "concepto": "Clase colectiva 2 h/día, desde",
      "precio": 40,
-     "nota": "Adventure & Ski (grupos reducidos)."
+     "nota": "Con Adventure & Ski, en grupos reducidos."
     },
     {
      "concepto": "Cursillo colectivo fin de semana 4 h por persona",
      "precio": 65,
-     "nota": "BigFootSki, mínimo 4 participantes; la opción de 6 h cuesta 98 €."
+     "nota": "Con BigFootSki, mínimo 4 personas. Opción de 6 h: 98 €."
     }
    ],
    "otros": [
     {
      "concepto": "Tique peatón telecabina subida y bajada adulto, desde",
      "precio": 23,
-     "nota": "Tarifa oficial 2026-27 según el día: de 23 € a 32,50 €. Solo peatones, hasta Borreguiles."
+     "nota": "De 23 a 32,50 €, cambia con el día. Solo peatones, hasta Borreguiles."
     },
     {
      "concepto": "Tique peatón telecabina subida y bajada infantil, desde",
      "precio": 17.5,
-     "nota": "De 17,50 € a 24,50 € según el día."
+     "nota": "De 17,50 a 24,50 €, cambia con el día."
     },
     {
      "concepto": "Tique peatón telecabina temporada adulto",
@@ -7419,17 +7419,17 @@
     {
      "concepto": "Esquí nocturno adulto",
      "precio": 26,
-     "nota": "Tarifa de 2025-26 (infantil 19,50 €, sénior 20,50 €). En 2026-27 aún no se ha publicado ni ha empezado."
+     "nota": "Infantil 19,50 €; sénior 20,50 €. Precio de 2025-26; esta temporada aún no ha empezado."
     },
     {
      "concepto": "Guardería El Cole de la Nieve, jornada completa (09:00–16:45)",
      "precio": 75,
-     "nota": "Para niños de 4 meses a 6 años; la gestiona una entidad externa. 1 hora: 15 €; media jornada de mañana: 55 €; de tarde: 50 €."
+     "nota": "De 4 meses a 6 años. 1 hora: 15 €; media jornada de mañana: 55 €; de tarde: 50 €."
     },
     {
      "concepto": "Abono temporada parking subterráneo",
      "precio": 840,
-     "nota": "Las Sabinas: 450 € por temporada o 135 € al mes. El parking por día se paga en cajero y su precio depende del calendario (no se publica en estático). A principios de diciembre de 2026 el parking subterráneo era gratuito hasta que abriera el telesilla Parador."
+     "nota": "Las Sabinas: 450 € la temporada o 135 € al mes. Por día, precio variable en cajero. Gratis hasta que abra el telesilla Parador."
     },
     {
      "concepto": "Autobús urbano de Pradollano, billete sencillo",
@@ -7553,54 +7553,54 @@
     {
      "concepto": "Esquí nórdico adulto 1 día",
      "precio": 17.5,
-     "nota": "Tarifa común Tot Nòrdic 2026-27; no hay precios de alpino publicados"
+     "nota": "Tarifa común de la red Tot Nòrdic. Sin precios de esquí alpino."
     },
     {
      "concepto": "Esquí nórdico infantil (6–12) o mayores de 65 1 día",
      "precio": 9,
-     "nota": "Tot Nòrdic"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Esquí nórdico adulto fin de semana",
      "precio": 30,
-     "nota": "Tot Nòrdic; infantil/+65: 15 €"
+     "nota": "Infantil y mayores de 65: 15 €."
     },
     {
      "concepto": "Raquetas, esquí de montaña o caminantes 1 día",
      "precio": 7.5,
-     "nota": "Tot Nòrdic"
+     "nota": "Tarifa común de la red Tot Nòrdic."
     },
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto",
      "precio": 175,
-     "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas"
+     "nota": "131 € comprándolo entre el 16/10 y el 15/11/2026. Válido en las 7 estaciones nórdicas catalanas."
     },
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65",
      "precio": 90,
-     "nota": "67,50 € en promoción"
+     "nota": "67,50 € en promoción."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí alpino 1 día",
      "precio": 17,
-     "nota": "Proveedor: alquiler de la estación (tavascan365.com); temporada no indicada; sin distinción adulto/infantil"
+     "nota": "Alquiler de la estación. Mismo precio adulto e infantil. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Equipo completo esquí nórdico 1 día",
      "precio": 14,
-     "nota": "Alquiler de la estación"
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Equipo completo snowboard 1 día",
      "precio": 22,
-     "nota": "Alquiler de la estación"
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Raquetas 1 día",
      "precio": 14,
-     "nota": "Alquiler de la estación"
+     "nota": "Alquiler de la estación."
     },
     {
      "concepto": "Casco 1 día",
@@ -7610,7 +7610,7 @@
     {
      "concepto": "Equipo completo esquí de montaña 1 día",
      "precio": 50,
-     "nota": "Esquís, botas y pieles; reserva previa"
+     "nota": "Esquís, botas y pieles. Con reserva previa."
     },
     {
      "concepto": "ARVA, pala y sonda 1 día",
@@ -7622,12 +7622,12 @@
     {
      "concepto": "Clase 1 h (1-2 alumnos)",
      "precio": 50,
-     "nota": "Escola d'esquí de l'Estació de Tavascan; alpino, snowboard, nórdico o telemark; temporada no indicada"
+     "nota": "Escola d'Esquí de l'Estació de Tavascan. Alpino, snowboard, nórdico o telemark. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase 1 h (3 alumnos)",
      "precio": 55,
-     "nota": "4 alumnos: 60 €"
+     "nota": "4 alumnos: 60 €."
     },
     {
      "concepto": "Clase 1 h 30 min (1-2 alumnos)",
@@ -7637,7 +7637,7 @@
     {
      "concepto": "Clase 2 h (1-2 alumnos)",
      "precio": 90,
-     "nota": "3 alumnos 95 €, 4 alumnos 100 €"
+     "nota": "3 alumnos: 95 €; 4 alumnos: 100 €."
     }
    ],
    "otros": []
@@ -7752,7 +7752,7 @@
     {
      "concepto": "Infantil (6–12 años) 1 día",
      "precio": 9,
-     "nota": "Socios del Club Super3: gratis con carné"
+     "nota": "Socios del Club Super3, gratis con el carné."
     },
     {
      "concepto": "Infantil (6–12 años) 2 días",
@@ -7772,24 +7772,24 @@
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto",
      "precio": 175,
-     "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas"
+     "nota": "131 € comprándolo entre el 16/10 y el 15/11/2026. Válido en las 7 estaciones nórdicas catalanas."
     },
     {
      "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil",
      "precio": 90,
-     "nota": "67,50 € en promoción"
+     "nota": "67,50 € en promoción."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí nórdico clásico 1 día",
      "precio": 19,
-     "nota": "Proveedor: alquiler de la estación; esquís, botas y bastones; sin distinción adulto/infantil"
+     "nota": "Alquiler de la estación. Esquís, botas y bastones. Mismo precio adulto e infantil."
     },
     {
      "concepto": "Esquís clásicos 1 día",
      "precio": 12,
-     "nota": "Botas 8 €; bastones 6 €"
+     "nota": "Botas 8 €; bastones 6 €."
     },
     {
      "concepto": "Equipo completo skating 1 día",
@@ -7811,39 +7811,39 @@
     {
      "concepto": "Clase particular 1 h (1-2 personas)",
      "precio": 50,
-     "nota": "Escola d'esquí Tuixent-La Vansa; precio total, no por persona; temporada no indicada"
+     "nota": "Escola d'Esquí Tuixent-La Vansa. Precio total, no por persona; sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h (3-4 personas)",
      "precio": 54,
-     "nota": "Precio total"
+     "nota": "Precio total, no por persona."
     },
     {
      "concepto": "Clase particular 2 h (1-2 personas)",
      "precio": 88,
-     "nota": "3 h: 130 €"
+     "nota": "3 h: 130 €."
     },
     {
      "concepto": "Clase colectiva 1 h (5-10 personas)",
      "precio": 62,
-     "nota": "Precio total del grupo; 2 h: 114 €"
+     "nota": "Precio total del grupo. 2 h: 114 €."
     },
     {
      "concepto": "Salida guiada con raquetas 4 h (1-2 personas)",
      "precio": 163,
-     "nota": "Precio total"
+     "nota": "Precio total, no por persona."
     }
    ],
    "otros": [
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)",
      "precio": 85,
-     "nota": "2 adultos + 2 niños: 105 €; niño adicional 23 €"
+     "nota": "2 adultos y 2 niños: 105 €; niño adicional, 23 €."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     },
     {
      "concepto": "Acceso caminantes",
@@ -7858,7 +7858,7 @@
     {
      "concepto": "Seguro de rescate (por forfait)",
      "precio": 2,
-     "nota": "Opcional"
+     "nota": "Opcional."
     }
    ]
   },
@@ -8031,7 +8031,7 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 34.9,
-     "nota": "Precio dinámico según fecha y antelación."
+     "nota": "El precio cambia con la fecha y la antelación."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
@@ -8041,7 +8041,7 @@
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 28.1,
-     "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: en 1955–1961."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -8056,17 +8056,17 @@
     {
      "concepto": "Medio día adulto (desde 13:00, desde)",
      "precio": 33.5,
-     "nota": "Infantil/veterano: 27 €. Solo en taquilla."
+     "nota": "Infantil y veterano: 27 €. Solo en taquilla."
     },
     {
      "concepto": "Forfait Días Libres Valdelinares adulto 5 días",
      "precio": 199,
-     "nota": "Válido 26-27 y 27-28. La web muestra el resto de importes de este bono desordenados (154,50 €, 334 €, 267 €), por lo que no se recogen."
+     "nota": "Válido en 2026-27 y 2027-28."
     },
     {
      "concepto": "Abono de temporada Javalambre-Valdelinares adulto",
      "precio": 479,
-     "nota": "Infantil/veterano 383 €; chiquitín/súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa."
+     "nota": "Infantil y veterano 383 €; chiquitín y súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa."
     },
     {
      "concepto": "Abono de temporada Ski Pirineos adulto",
@@ -8078,7 +8078,7 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día",
      "precio": 34,
-     "nota": "Alquiler propio de Aramón a pie de pistas. Adulto: nacidos hasta 2014."
+     "nota": "Alquiler de Aramón a pie de pistas. Adulto: nacidos hasta 2014."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
@@ -8105,12 +8105,12 @@
     {
      "concepto": "Clase colectiva 2 h",
      "precio": 25,
-     "nota": "Escuela de Esquí & Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €."
+     "nota": "Escuela de Esquí y Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €."
     },
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 55,
-     "nota": "2 personas 60 €; hasta 6 personas 80 €."
+     "nota": "2 personas: 60 €; hasta 6 personas: 80 €."
     },
     {
      "concepto": "Clase particular 2 h (1 persona)",
@@ -8127,7 +8127,7 @@
     {
      "concepto": "Parking día (vehículo hasta 9 plazas)",
      "precio": 25,
-     "nota": "Gratuito si se ha esquiado ese día con forfait, con abono de temporada, si se ha alquilado material o para la zona de trineos. Vehículos de más de 9 plazas sin reserva: 300 €."
+     "nota": "Gratis con forfait o abono del día, alquiler de material o zona de trineos. Vehículos de más de 9 plazas sin reserva: 300 €."
     },
     {
      "concepto": "Seguro de asistencia en pistas 1 día",
@@ -8233,22 +8233,22 @@
     {
      "concepto": "Adulto (13-64) 1 día, temporada alta",
      "precio": 47,
-     "nota": "Taquilla. Temporada baja: 47 €. Día del Esquiador (miércoles): 41 €. Con menos de 11 km esquiables: 36 € (32 € el Día del Esquiador)."
+     "nota": "En taquilla. Temporada baja: 47 €. Miércoles (Día del Esquiador): 41 €. Con menos de 11 km esquiables: 36 € (32 € el miércoles)."
     },
     {
      "concepto": "Niño (3-12) 1 día, temporada alta",
      "precio": 41,
-     "nota": "Temporada baja y Día del Esquiador: 35 €. Con menos de 11 km: 31 €."
+     "nota": "Temporada baja y Día del Esquiador: 35 €. Con menos de 11 km esquiables: 31 €."
     },
     {
      "concepto": "Veterano (65+) 1 día",
      "precio": 41,
-     "nota": "Precio único. Con menos de 11 km: 32 €. Las personas con discapacidad (33 % o más) pagan lo mismo."
+     "nota": "Precio único. Con menos de 11 km esquiables: 32 €. Mismo precio para personas con discapacidad del 33 % o más."
     },
     {
      "concepto": "Forfait de tarde (desde las 12:30), tarifa única",
      "precio": 28,
-     "nota": "Con menos de 11 km: 23 €."
+     "nota": "Con menos de 11 km esquiables: 23 €."
     },
     {
      "concepto": "Forfait solo Pradera (zona de debutantes)",
@@ -8263,24 +8263,24 @@
     {
      "concepto": "Forfait de temporada adulto",
      "precio": 580,
-     "nota": "Niños, veteranos, familias numerosas y personas con discapacidad: 450 €. Con seguro incluido hay un suplemento de 65 €."
+     "nota": "Niños, veteranos, familias numerosas y personas con discapacidad: 450 €. Con seguro, 65 € más."
     },
     {
      "concepto": "Forfait + equipo completo de esquí, adulto (temporada baja)",
      "precio": 72,
-     "nota": "No disponible en temporada alta; Día del Esquiador: 66 €. Snowboard adulto: 76 € (Día del Esquiador: 70 €). Infantil (7-12): 62/56 €; peques (3-6): 49/43 €."
+     "nota": "No disponible en temporada alta. Día del Esquiador: 66 €. Snowboard: 76 € (70 €). Infantil (7–12): 62/56 €; peques (3–6): 49/43 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto, nivel principiante, 1 día",
      "precio": 25,
-     "nota": "Alquiler propio de la estación (edificio Cerradillas). Avanzado: 31,50 €; experto: 43 €; freestyle: 33,50 €."
+     "nota": "Alquiler de la estación, edificio Cerradillas. Avanzado: 31,50 €; experto: 43 €; freestyle: 33,50 €."
     },
     {
      "concepto": "Equipo completo esquí infantil (7-12) 1 día",
      "precio": 21,
-     "nota": "Incluye casco. Peques (3-6): 21 €."
+     "nota": "Incluye casco. Peques (3–6): 21 €."
     },
     {
      "concepto": "Equipo completo snowboard adulto, nivel principiante, 1 día",
@@ -8297,12 +8297,12 @@
     {
      "concepto": "Clase particular 1 hora, 1 alumno",
      "precio": 52,
-     "nota": "Escuela de la estación. Precio por persona y hora: 2 alumnos, 32 €; 3, 25,33 €; 4, 22 €; 5, 20 €."
+     "nota": "Escuela de la estación. Por persona y hora: 2 alumnos, 32 €; 3, 25,33 €; 4, 22 €; 5, 20 €."
     },
     {
      "concepto": "Clase 2x1, 1 hora, 2 alumnos",
      "precio": 52,
-     "nota": "Precio total, de 09:00 a 10:00 o de 15:00 a 16:00."
+     "nota": "Precio total. De 9:00 a 10:00 o de 15:00 a 16:00."
     },
     {
      "concepto": "Clase familiar 1 hora, 4 personas",
@@ -8319,12 +8319,12 @@
     {
      "concepto": "Reserva de plaza de parking",
      "precio": 0,
-     "nota": "Gratuita al comprar un forfait de día completo online. No se publica tarifa para el parking."
+     "nota": "Gratis al comprar online un forfait de día completo. Precio del parking no indicado."
     },
     {
      "concepto": "Bus lanzadera Madrid–Valdesquí",
      "precio": 0,
-     "nota": "Gratuito con un forfait de día completo comprado online, cuando está disponible."
+     "nota": "Gratis con un forfait de día completo comprado online, cuando hay servicio."
     },
     {
      "concepto": "Consigna central, por objeto",
@@ -8445,7 +8445,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 29,
-     "nota": "Incluye seguro de primera asistencia"
+     "nota": "Incluye seguro de primera asistencia."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -8455,7 +8455,7 @@
     {
      "concepto": "Infantil 1 día (temporada alta)",
      "precio": 20,
-     "nota": "Hasta 10 años inclusive"
+     "nota": "Hasta 10 años incluidos."
     },
     {
      "concepto": "Infantil 1 día (temporada baja)",
@@ -8465,57 +8465,57 @@
     {
      "concepto": "Mayores de 65 años 1 día (temporada alta)",
      "precio": 5.5,
-     "nota": "Temporada baja: 5 €"
+     "nota": "Temporada baja: 5 €."
     },
     {
      "concepto": "Niños menores de 4 años 1 día (temporada alta)",
      "precio": 4,
-     "nota": "Temporada baja: 3,50 €"
+     "nota": "Temporada baja: 3,50 €."
     },
     {
      "concepto": "Principiantes 1 día",
      "precio": 21,
-     "nota": "Telesillas La Cascada, Valdezcaray, Salegares y telesquí Sagarroya"
+     "nota": "Telesillas La Cascada, Valdezcaray y Salegares, y telesquí Sagarroya."
     },
     {
      "concepto": "Carné Joven 1 día (temporada alta)",
      "precio": 27,
-     "nota": "14–26 años y 26–30 años"
+     "nota": "De 14 a 30 años."
     },
     {
      "concepto": "Adulto club o federado 1 día (temporada alta)",
      "precio": 26,
-     "nota": "Infantil club o federado: 19 €"
+     "nota": "Infantil club o federado: 19 €."
     },
     {
      "concepto": "Medio día hasta las 13:00 (temporada alta)",
      "precio": 21,
-     "nota": "Temporada baja: 14,50 €"
+     "nota": "Temporada baja: 14,50 €."
     },
     {
      "concepto": "Medio día desde las 13:00 (temporada alta)",
      "precio": 22.5,
-     "nota": "Temporada baja: 13 €; en temporada alta la tarde aparece más cara que la mañana en la tabla oficial"
+     "nota": "Temporada baja: 13 €."
     },
     {
      "concepto": "Miércoles, día del esquiador (temporada baja)",
      "precio": 15,
-     "nota": "No aplica en temporada alta ni semana blanca"
+     "nota": "No vale en temporada alta ni en semana blanca."
     },
     {
      "concepto": "Tarjeta RFID recargable",
      "precio": 3,
-     "nota": "Imprescindible"
+     "nota": "Obligatoria."
     },
     {
      "concepto": "Abono de temporada adulto",
      "precio": 410,
-     "nota": "Club adulto riojano: 360 €; seguro opcional: 30 €"
+     "nota": "Adulto de club riojano: 360 €. Seguro opcional: 30 €."
     },
     {
      "concepto": "Abono de temporada infantil (hasta 10 años)",
      "precio": 290,
-     "nota": "Club infantil riojano: 265 €"
+     "nota": "Infantil de club riojano: 265 €."
     },
     {
      "concepto": "Abono de temporada mayores de 65 años",
@@ -8527,22 +8527,22 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día (temporada alta)",
      "precio": 20,
-     "nota": "Proveedor: la propia estación (cotas 1.530 y 1.620 m). Temporada baja: 14 € (adulto e infantil)"
+     "nota": "Alquiler de la estación, en las cotas 1530 y 1620 m. Temporada baja: 14 €, adulto e infantil."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día (temporada alta)",
      "precio": 16,
-     "nota": "Temporada baja: 14 €"
+     "nota": "Temporada baja: 14 €."
     },
     {
      "concepto": "Esquís y botas adulto 1 día (temporada alta)",
      "precio": 15,
-     "nota": "Infantil: 12 €; temporada baja: 11,50 €"
+     "nota": "Infantil: 12 €. Temporada baja: 11,50 €."
     },
     {
      "concepto": "Equipo completo snowboard 1 día (temporada alta)",
      "precio": 25,
-     "nota": "Temporada baja: 20 €"
+     "nota": "Temporada baja: 20 €."
     },
     {
      "concepto": "Casco 1 día",
@@ -8554,49 +8554,49 @@
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 49,
-     "nota": "EDIV (Escuela de Deportes de Invierno de Valdezcaray); miércoles de temporada baja: 47 €. Temporada no indicada"
+     "nota": "Escuela de Deportes de Invierno de Valdezcaray (EDIV). Miércoles de temporada baja: 47 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h (2 personas)",
      "precio": 59,
-     "nota": "EDIV; miércoles: 54 €"
+     "nota": "Escuela EDIV. Miércoles: 54 €."
     },
     {
      "concepto": "Clase particular 1 h (3 personas)",
      "precio": 63,
-     "nota": "EDIV; miércoles: 60 €"
+     "nota": "Escuela EDIV. Miércoles: 60 €."
     },
     {
      "concepto": "Clase particular 1 h (4 personas)",
      "precio": 64,
-     "nota": "EDIV; miércoles: 61 €"
+     "nota": "Escuela EDIV. Miércoles: 61 €."
     },
     {
      "concepto": "Clase particular 1 h (5 personas)",
      "precio": 65,
-     "nota": "EDIV; miércoles: 62 €"
+     "nota": "Escuela EDIV. Miércoles: 62 €."
     },
     {
      "concepto": "Bono 6 horas (1 alumno)",
      "precio": 273,
-     "nota": "EDIV; bono 10 horas: 441 €"
+     "nota": "Escuela EDIV. Bono de 10 horas: 441 €."
     }
    ],
    "otros": [
     {
      "concepto": "Telesilla, acceso a la cota 1.620 m (peatón)",
      "precio": 4,
-     "nota": "Abono de temporada de telesilla: 85 €"
+     "nota": "Abono de temporada del telesilla: 85 €."
     },
     {
      "concepto": "Ludoteca Ludoval (por hora)",
      "precio": 7,
-     "nota": "Niños de 4 a 11 años; 9:00–16:00 en fines de semana, festivos y vacaciones escolares"
+     "nota": "Niños de 4 a 11 años. De 9:00 a 16:00 en fines de semana, festivos y vacaciones escolares."
     },
     {
      "concepto": "Guardaesquís hasta 2 equipos por día",
      "precio": 15,
-     "nota": "Hasta 5 equipos: 25 €/día; temporada: 200 € / 350 €"
+     "nota": "Hasta 5 equipos: 25 € al día. Temporada: 200 € y 350 €."
     }
    ]
   },
@@ -8696,7 +8696,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 29,
-     "nota": "Incluye asistencia sanitaria"
+     "nota": "Incluye asistencia sanitaria."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -8716,17 +8716,17 @@
     {
      "concepto": "Cuatro horas consecutivas (temporada alta)",
      "precio": 23,
-     "nota": "Temporada baja: 19 €"
+     "nota": "Temporada baja: 19 €."
     },
     {
      "concepto": "Debutantes o snowpark (temporada alta)",
      "precio": 23,
-     "nota": "Temporada baja: 21 €"
+     "nota": "Temporada baja: 21 €."
     },
     {
      "concepto": "Día media estación (temporada alta)",
      "precio": 16,
-     "nota": "Temporada baja: 14 €"
+     "nota": "Temporada baja: 14 €."
     },
     {
      "concepto": "Cinta debutantes zona baja",
@@ -8741,7 +8741,7 @@
     {
      "concepto": "Carné Joven o tarjeta deportiva Uniovi 1 día (temporada alta)",
      "precio": 22,
-     "nota": "Temporada baja: 17 €"
+     "nota": "Temporada baja: 17 €."
     },
     {
      "concepto": "Travesía día",
@@ -8756,72 +8756,72 @@
     {
      "concepto": "Bono esquí 2 días adulto",
      "precio": 50,
-     "nota": "Válido en Valgrande-Pajares y Fuentes de Invierno durante 2026/27 y 2027/28; infantil: 40 €"
+     "nota": "Válido en Valgrande-Pajares y Fuentes de Invierno en 2026-27 y 2027-28. Infantil: 40 €."
     },
     {
      "concepto": "Bono esquí 3 días adulto",
      "precio": 72,
-     "nota": "Infantil: 55 €"
+     "nota": "Infantil: 55 €."
     },
     {
      "concepto": "Bono esquí 4 días adulto",
      "precio": 91,
-     "nota": "Infantil: 69 €"
+     "nota": "Infantil: 69 €."
     },
     {
      "concepto": "Bono esquí 5 días adulto",
      "precio": 106,
-     "nota": "Infantil: 81 €"
+     "nota": "Infantil: 81 €."
     },
     {
      "concepto": "Bono esquí 10 días adulto",
      "precio": 184,
-     "nota": "Infantil: 134 €"
+     "nota": "Infantil: 134 €."
     },
     {
      "concepto": "Bono esquí 4 días con escuela y/o alquiler adulto",
      "precio": 65,
-     "nota": "Solo Valgrande-Pajares; infantil: 50 €"
+     "nota": "Solo en Valgrande-Pajares. Infantil: 50 €."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones adulto",
      "precio": 70,
-     "nota": "Infantil: 55 €"
+     "nota": "Infantil: 55 €."
     },
     {
      "concepto": "Abono de temporada normal (conjunto con Fuentes de Invierno)",
      "precio": 298,
-     "nota": "268 € comprado hasta el 9/12/2026"
+     "nota": "268 € comprándolo hasta el 9/12/2026."
     },
     {
      "concepto": "Abono de temporada infantil (hasta 14 años)",
      "precio": 168,
-     "nota": "Hasta el 9/12/2026: 153 €"
+     "nota": "Hasta el 9/12/2026: 153 €."
     },
     {
      "concepto": "Abono de temporada veterano (desde 65 años)",
      "precio": 168,
-     "nota": "Hasta el 9/12/2026: 153 €"
+     "nota": "Hasta el 9/12/2026: 153 €."
     },
     {
      "concepto": "Abono de temporada Carné Joven",
      "precio": 218,
-     "nota": "Hasta el 9/12/2026: 203 €"
+     "nota": "Hasta el 9/12/2026: 203 €."
     },
     {
      "concepto": "Abono de temporada familiar",
      "precio": 203,
-     "nota": "Hasta el 9/12/2026: 188 €"
+     "nota": "Hasta el 9/12/2026: 188 €."
     },
     {
      "concepto": "Abono de temporada familia numerosa",
      "precio": 178,
-     "nota": "Hasta el 9/12/2026: 163 €"
+     "nota": "Hasta el 9/12/2026: 163 €."
     },
     {
      "concepto": "Abono de temporada preinfantil (hasta 5 años)",
      "precio": 35,
-     "nota": "Hasta el 9/12/2026: 30 €"
+     "nota": "Hasta el 9/12/2026: 30 €."
     },
     {
      "concepto": "Abono de temporada travesía",
@@ -8838,71 +8838,71 @@
     {
      "concepto": "Pack adulto esquís + botas 1 día",
      "precio": 20,
-     "nota": "Proveedor: Alquiler oficial Valgrande-Pajares (alquileresquispajares.com). Temporada no indicada"
+     "nota": "Alquiler oficial de Valgrande-Pajares. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Pack junior (hasta 12 años) esquís + botas 1 día",
      "precio": 16,
-     "nota": "Temporada no indicada"
+     "nota": "Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Pack adulto snowboard + botas 1 día",
      "precio": 20,
-     "nota": "Temporada no indicada"
+     "nota": "Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Pack junior snowboard + botas 1 día",
      "precio": 16,
-     "nota": "Temporada no indicada"
+     "nota": "Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 5,
-     "nota": "Temporada no indicada"
+     "nota": "Precio sin confirmar para esta temporada."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 h (1 alumno), temporada alta",
      "precio": 44,
-     "nota": "Escuela Española de Esquí Valgrande-Pajares, tarifas 2025-26. Temporada baja: 35 €"
+     "nota": "Escuela Española de Esquí Valgrande-Pajares. Temporada baja: 35 €. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h (2 alumnos), temporada alta",
      "precio": 48,
-     "nota": "Temporada baja: 38 €"
+     "nota": "Temporada baja: 38 €."
     },
     {
      "concepto": "Clase particular 1 h (3 alumnos), temporada alta",
      "precio": 57,
-     "nota": "Temporada baja: 39 €"
+     "nota": "Temporada baja: 39 €."
     },
     {
      "concepto": "Clase particular 1 h (4 alumnos), temporada alta",
      "precio": 59,
-     "nota": "Temporada baja: 40 €"
+     "nota": "Temporada baja: 40 €."
     },
     {
      "concepto": "Clase particular 1 h (5 alumnos), temporada alta",
      "precio": 60,
-     "nota": "Temporada baja: 40 €; de 6 a 10 alumnos: 11 € por persona (baja 8 €)"
+     "nota": "Temporada baja: 40 €. De 6 a 10 alumnos: 11 € por persona (baja, 8 €)."
     }
    ],
    "otros": [
     {
      "concepto": "Ticket de silla (peatón)",
      "precio": 8,
-     "nota": "Adulto e infantil"
+     "nota": "Mismo precio adulto e infantil."
     },
     {
      "concepto": "Guardería / parque infantil 1 hora",
      "precio": 10,
-     "nota": "Gestionada por la escuela, niños de 3 a 6 años, fines de semana; tarifas 2025-26"
+     "nota": "La gestiona la escuela. Niños de 3 a 6 años, fines de semana. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Guardería / parque infantil jornada completa",
      "precio": 45,
-     "nota": "Mañana (9:30–13:30): 35 €; tarde (14:30–16:30): 20 €; tarifas 2025-26"
+     "nota": "Mañana (9:30–13:30): 35 €; tarde (14:30–16:30): 20 €. Precio sin confirmar para esta temporada."
     }
    ]
   },
@@ -9010,7 +9010,7 @@
     {
      "concepto": "Adulto 1 día (14–64 años)",
      "precio": 23.5,
-     "nota": "Solo forfait; no incluye el Cremallera de acceso."
+     "nota": "No incluye el Cremallera de acceso."
     },
     {
      "concepto": "Infantil (4–13 años) y veterano I (65–69) 1 día",
@@ -9025,12 +9025,12 @@
     {
      "concepto": "Debutantes adulto 1 día",
      "precio": 21,
-     "nota": "Infantil/veterano I: 16 €."
+     "nota": "Infantil y veterano I: 16 €."
     },
     {
      "concepto": "Adulto tarde (desde las 13:00)",
      "precio": 21,
-     "nota": "Infantil/veterano I: 16 €."
+     "nota": "Infantil y veterano I: 16 €."
     },
     {
      "concepto": "Adulto 1 día familia numerosa o monoparental",
@@ -9040,7 +9040,7 @@
     {
      "concepto": "Cremallera + forfait 1 día adulto (desde Queralbs o Ribes)",
      "precio": 41,
-     "nota": "Ida y vuelta en cremallera + forfait. Infantil y veterano I: 31 €; menor y veterano II: 7 €."
+     "nota": "Cremallera de ida y vuelta. Infantil y veterano I: 31 €; menor y veterano II: 7 €."
     },
     {
      "concepto": "Cremallera + forfait debutante o tarde, adulto",
@@ -9050,7 +9050,7 @@
     {
      "concepto": "Temporada Ripollès adulto (Vall de Núria + Vallter)",
      "precio": 455,
-     "nota": "Promoción hasta el 08/12/2026: 387 €. Incluye Cremallera de Núria en invierno, Cremallera de Montserrat y estaciones Tot Nòrdic. Adulto 25–64 años."
+     "nota": "Promoción hasta el 8/12/2026: 387 €. Incluye Cremallera de Núria en invierno, el de Montserrat y Tot Nòrdic. 25–64 años."
     },
     {
      "concepto": "Temporada Ripollès joven (12–24 años)",
@@ -9065,24 +9065,24 @@
     {
      "concepto": "Temporada Ripollès días laborables",
      "precio": 273,
-     "nota": "Tarifa única; promoción: 232 €."
+     "nota": "Tarifa única. Promoción: 232 €."
     },
     {
      "concepto": "Temporada Pirineu365 adulto (6 estaciones FGC)",
      "precio": 730,
-     "nota": "Joven 650 €; infantil/veterano I 580 €; menor/veterano II 70 €."
+     "nota": "Joven 650 €; infantil y veterano I 580 €; menor y veterano II 70 €."
     },
     {
      "concepto": "Tarjeta FlexiPass (alta)",
      "precio": 25,
-     "nota": "Pago por uso en las 6 estaciones Pirineu365; miércoles forfaits a mitad de precio."
+     "nota": "Pago por uso en las 6 estaciones Pirineu365. Los miércoles, forfaits a mitad de precio."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí adulto 1 día (esquís, botas, bastones)",
      "precio": 27.4,
-     "nota": "Proveedor: servicio de alquiler a pie de estación (Vall de Núria / Pirineu365), 8:30–17:00."
+     "nota": "Alquiler de la estación (Pirineu365), de 8:30 a 17:00."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día",
@@ -9114,17 +9114,17 @@
     {
      "concepto": "Clase particular 1 h, 1 alumno",
      "precio": 48,
-     "nota": "Proveedor: Escola d'Esquí Núria (una de las 2 escuelas; la otra es Oxineu). Forfait y material no incluidos."
+     "nota": "Escola d'Esquí Núria; la otra escuela es Oxineu. Forfait y material no incluidos."
     },
     {
      "concepto": "Clase particular 1 h, 2 alumnos",
      "precio": 54,
-     "nota": "3 alumnos 59 €; 4 alumnos 66 €; 5 alumnos 73 €."
+     "nota": "3 alumnos: 59 €; 4: 66 €; 5: 73 €."
     },
     {
      "concepto": "Clase colectiva 2 h (12–14 h)",
      "precio": 32,
-     "nota": "Por alumno; mínimo 4 alumnos."
+     "nota": "Por alumno. Mínimo 4 alumnos."
     },
     {
      "concepto": "Cursillo de Navidad 27–31/12/2026 (15 h)",
@@ -9141,7 +9141,7 @@
     {
      "concepto": "Cremallera Queralbs–Núria ida y vuelta, adulto",
      "precio": 32.5,
-     "nota": "Infantil (4–13): 21 €; veterano (65+): 26,50 €; menores de 4 años gratis. En invierno 2026-27 incluye el Teleférico Coma del Clot."
+     "nota": "Infantil (4–13): 21 €; veterano (65+): 26,50 €; menores de 4, gratis. Incluye el Teleférico Coma del Clot en invierno."
     },
     {
      "concepto": "Cremallera Ribes–Núria ida y vuelta, adulto",
@@ -9166,7 +9166,7 @@
     {
      "concepto": "Ski Tren (Rodalies R3 + Cremallera + teleférico + forfait), adulto",
      "precio": 47.7,
-     "nota": "Infantil (4–13): 40,20 €. Venta en Renfe/Rodalies."
+     "nota": "Infantil (4–13): 40,20 €. Se compra en Renfe o Rodalies."
     }
    ]
   },
@@ -9346,7 +9346,7 @@
     {
      "concepto": "Adulto 1 día (temporada alta)",
      "precio": 22,
-     "nota": "Adulto desde 14 años"
+     "nota": "Desde 14 años."
     },
     {
      "concepto": "Adulto 1 día (temporada baja)",
@@ -9356,7 +9356,7 @@
     {
      "concepto": "Infantil 1 día (temporada alta)",
      "precio": 16,
-     "nota": "Hasta 13 años inclusive"
+     "nota": "Hasta 13 años incluidos."
     },
     {
      "concepto": "Infantil 1 día (temporada baja)",
@@ -9391,52 +9391,52 @@
     {
      "concepto": "Adulto 1 día internet",
      "precio": 22,
-     "nota": "Válido cualquier día de la temporada"
+     "nota": "Válido cualquier día de la temporada."
     },
     {
      "concepto": "Infantil 1 día internet",
      "precio": 16,
-     "nota": "Válido cualquier día de la temporada"
+     "nota": "Válido cualquier día de la temporada."
     },
     {
      "concepto": "Adulto 2 días consecutivos (alta / baja)",
      "precio": 33,
-     "nota": "Temporada baja: 24 €"
+     "nota": "Temporada baja: 24 €."
     },
     {
      "concepto": "Adulto 3 días consecutivos (alta / baja)",
      "precio": 43,
-     "nota": "Temporada baja: 32 €"
+     "nota": "Temporada baja: 32 €."
     },
     {
      "concepto": "Adulto 4 días consecutivos (alta / baja)",
      "precio": 54,
-     "nota": "Temporada baja: 39 €"
+     "nota": "Temporada baja: 39 €."
     },
     {
      "concepto": "Adulto 5 días consecutivos (alta / baja)",
      "precio": 60,
-     "nota": "Temporada baja: 55 € (cifra oficial, aunque supera a la proporción habitual)"
+     "nota": "Temporada baja: 55 €."
     },
     {
      "concepto": "Infantil 2 días consecutivos (alta / baja)",
      "precio": 26,
-     "nota": "Temporada baja: 20 €"
+     "nota": "Temporada baja: 20 €."
     },
     {
      "concepto": "Infantil 3 días consecutivos (alta / baja)",
      "precio": 35,
-     "nota": "Temporada baja: 27 €"
+     "nota": "Temporada baja: 27 €."
     },
     {
      "concepto": "Infantil 4 días consecutivos (alta / baja)",
      "precio": 43,
-     "nota": "Temporada baja: 33 €"
+     "nota": "Temporada baja: 33 €."
     },
     {
      "concepto": "Infantil 5 días consecutivos (alta / baja)",
      "precio": 50,
-     "nota": "Temporada baja: 38 €"
+     "nota": "Temporada baja: 38 €."
     },
     {
      "concepto": "2+2 días consecutivos",
@@ -9446,17 +9446,17 @@
     {
      "concepto": "Adulto 2 días alternos",
      "precio": 36,
-     "nota": "3 días: 49 €; 4 días: 61 €; 5 días: 71 €"
+     "nota": "3 días: 49 €; 4 días: 61 €; 5 días: 71 €."
     },
     {
      "concepto": "Infantil 2 días alternos",
      "precio": 28,
-     "nota": "3 días: 38 €; 4 días: 47 €; 5 días: 55 €"
+     "nota": "3 días: 38 €; 4 días: 47 €; 5 días: 55 €."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones adulto",
      "precio": 70,
-     "nota": "Válido en San Isidro, Leitariegos, Fuentes de Invierno y Valgrande-Pajares"
+     "nota": "Válido en San Isidro, Leitariegos, Fuentes de Invierno y Valgrande-Pajares."
     },
     {
      "concepto": "Cuatro días / cuatro estaciones infantil",
@@ -9466,118 +9466,118 @@
     {
      "concepto": "Abono anual adulto",
      "precio": 185,
-     "nota": "Prepago (5–16 nov 2026): 170 €"
+     "nota": "Prepago del 5 al 16 de noviembre de 2026: 170 €."
     },
     {
      "concepto": "Abono anual infantil (6–13 años)",
      "precio": 125,
-     "nota": "Prepago: 115 €"
+     "nota": "Prepago: 115 €."
     },
     {
      "concepto": "Abono anual joven (14–26 años)",
      "precio": 145,
-     "nota": "Prepago: 133 €"
+     "nota": "Prepago: 133 €."
     },
     {
      "concepto": "Abono anual veterano (mayores de 65 años)",
      "precio": 95,
-     "nota": "Prepago: 88 €"
+     "nota": "Prepago: 88 €."
     },
     {
      "concepto": "Abono anual familia numerosa",
      "precio": 100,
-     "nota": "Prepago: 92 €"
+     "nota": "Prepago: 92 €."
     },
     {
      "concepto": "Abono anual familiar (por persona, mínimo 3)",
      "precio": 117,
-     "nota": "Prepago: 107 €"
+     "nota": "Prepago: 107 €."
     },
     {
      "concepto": "Abono anual preinfantil (5 años o menos)",
      "precio": 20,
-     "nota": "Prepago: 18 €"
+     "nota": "Prepago: 18 €."
     },
     {
      "concepto": "Tarjeta recargable para forfait diario",
      "precio": 2,
-     "nota": "Soporte de abono anual: 6 €"
+     "nota": "Soporte del abono anual: 6 €."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo completo esquí 1 día",
      "precio": 14,
-     "nota": "Proveedor: Diputación de León (precio público, Ordenanza nº 8). Esquís, botas y bastones; sin tarifa infantil diferenciada"
+     "nota": "Alquiler de la Diputación de León. Esquís, botas y bastones. Mismo precio para niños."
     },
     {
      "concepto": "Esquís 1 día",
      "precio": 7,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     },
     {
      "concepto": "Botas de esquí 1 día",
      "precio": 7,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     },
     {
      "concepto": "Equipo completo snowboard 1 día",
      "precio": 25,
-     "nota": "Diputación de León. Tabla + botas"
+     "nota": "Alquiler de la Diputación de León. Tabla y botas."
     },
     {
      "concepto": "Casco 1 día",
      "precio": 4,
-     "nota": "Diputación de León"
+     "nota": "Alquiler de la Diputación de León."
     }
    ],
    "escuela": [
     {
      "concepto": "Clase particular 1 h (1 persona)",
      "precio": 36,
-     "nota": "Escuela Oficial Leitariegos, temporada 2026/27"
+     "nota": "Escuela Oficial Leitariegos."
     },
     {
      "concepto": "Clase particular 1 h (2 personas)",
      "precio": 40,
-     "nota": "Precio por grupo y hora"
+     "nota": "Precio por grupo y hora."
     },
     {
      "concepto": "Clase particular 1 h (3 personas)",
      "precio": 45,
-     "nota": "Precio por grupo y hora"
+     "nota": "Precio por grupo y hora."
     },
     {
      "concepto": "Clase particular 1 h (4 personas)",
      "precio": 50,
-     "nota": "Precio por grupo y hora"
+     "nota": "Precio por grupo y hora."
     },
     {
      "concepto": "Clase particular 1 h (5 personas)",
      "precio": 55,
-     "nota": "Precio por grupo y hora; de 6 a 10 personas: 10 € por persona y hora"
+     "nota": "Precio por grupo y hora. De 6 a 10 personas: 10 € por persona y hora."
     },
     {
      "concepto": "Cursillo de fin de semana (2 días, 6 h)",
      "precio": 60,
-     "nota": "Escuela Oficial Leitariegos; grupos de 5 a 9; 11:30–14:30"
+     "nota": "Escuela Oficial Leitariegos. Grupos de 5 a 9, de 11:30 a 14:30."
     },
     {
      "concepto": "Cursillo vacacional 3 días (9 h)",
      "precio": 90,
-     "nota": "Constitución, Navidades, Carnaval y Semana Santa; 4 días (12 h): 120 €; 5 días (15 h): 150 €"
+     "nota": "En Constitución, Navidad, Carnaval y Semana Santa. 4 días (12 h): 120 €; 5 días (15 h): 150 €."
     }
    ],
    "otros": [
     {
      "concepto": "Ticket medios mecánicos (subida)",
      "precio": 5,
-     "nota": "Billete para peatones/una subida"
+     "nota": "Para peatones, una subida."
     },
     {
      "concepto": "Seguro de accidentes 1 día",
      "precio": 2,
-     "nota": "Opcional (Ordenanza nº 11); abono anual: 30 €"
+     "nota": "Opcional. Abono anual: 30 €."
     },
     {
      "concepto": "Guardaesquís diario",
@@ -9684,12 +9684,12 @@
     {
      "concepto": "Adulto 1 día (online)",
      "precio": 35,
-     "nota": "Adulto: 25–64 años. Es el único precio publicado aunque la web remite a un calendario de temporada alta/baja (ver notas). En taquilla, suplemento de 3 €."
+     "nota": "Adulto: 25–64 años. En taquilla, 3 € más. Puede cambiar entre temporada alta y baja."
     },
     {
      "concepto": "Adulto 1 día (taquilla)",
      "precio": 38,
-     "nota": "Calculado: precio online + suplemento oficial de 3 € en taquilla o quiosco."
+     "nota": "Incluye el suplemento de 3 € por comprar en taquilla o quiosco."
     },
     {
      "concepto": "Joven 1 día (12–24 años)",
@@ -9719,7 +9719,7 @@
     {
      "concepto": "Adulto tarde (13:00–17:00)",
      "precio": 28,
-     "nota": "Joven 24 €; infantil/veterano I 21 €."
+     "nota": "Joven 24 €; infantil y veterano I 21 €."
     },
     {
      "concepto": "Adulto 1 día familia numerosa o monoparental",
@@ -9729,7 +9729,7 @@
     {
      "concepto": "Temporada Ripollès adulto (Vallter + Vall de Núria)",
      "precio": 455,
-     "nota": "Promoción hasta el 08/12/2026: 387 €. Incluye estaciones Tot Nòrdic y Cremalleras de Núria y Montserrat en invierno."
+     "nota": "Promoción hasta el 8/12/2026: 387 €. Incluye Tot Nòrdic y los cremalleras de Núria y Montserrat en invierno."
     },
     {
      "concepto": "Temporada Ripollès joven (12–24 años)",
@@ -9744,19 +9744,19 @@
     {
      "concepto": "Temporada Pirineu365 adulto (6 estaciones FGC)",
      "precio": 730,
-     "nota": "Joven 650 €; infantil/veterano I 580 €; menor/veterano II 70 €."
+     "nota": "Joven 650 €; infantil y veterano I 580 €; menor y veterano II 70 €."
     },
     {
      "concepto": "Tarjeta FlexiPass (alta)",
      "precio": 25,
-     "nota": "Pago por uso en las 6 estaciones Pirineu365; miércoles forfaits a mitad de precio."
+     "nota": "Pago por uso en las 6 estaciones Pirineu365. Los miércoles, forfaits a mitad de precio."
     }
    ],
    "alquiler": [
     {
      "concepto": "Equipo esquí adulto 1 día",
      "precio": 27,
-     "nota": "Proveedor: servicio de alquiler y tienda de la estación (972 136 111), 8:30–17:00. No admite reservas previas."
+     "nota": "Alquiler y tienda de la estación (tel. 972 136 111), de 8:30 a 17:00. Sin reserva previa."
     },
     {
      "concepto": "Equipo esquí infantil (< 140 cm) 1 día",
@@ -9788,12 +9788,12 @@
     {
      "concepto": "Clase particular 1 h, 1 alumno (9–17 h)",
      "precio": 50,
-     "nota": "Proveedor: Escola d'Esquí Alta Vall del Ter (una de las 3 escuelas de la estación). La web no indica temporada."
+     "nota": "Escola d'Esquí Alta Vall del Ter, una de las 3 escuelas. Precio sin confirmar para esta temporada."
     },
     {
      "concepto": "Clase particular 1 h, 2 alumnos (9–17 h)",
      "precio": 53,
-     "nota": "3 alumnos 58 €; 4 alumnos 63 €."
+     "nota": "3 alumnos: 58 €; 4 alumnos: 63 €."
     },
     {
      "concepto": "Clase particular 1 h, 1 alumno (15–17 h)",
@@ -9803,24 +9803,24 @@
     {
      "concepto": "Iniciación infantil «Primeres passes» (grupos de máx. 4, desde 5 años), por alumno y hora",
      "precio": 25,
-     "nota": "Proveedor: Skions. La misma web muestra también «30 € / persona y hora» en el resumen."
+     "nota": "Con Skions. Precio sin confirmar."
     },
     {
      "concepto": "Cursillo de esquí alpino (varios días), desde",
      "precio": 240,
-     "nota": "Proveedor: Skions; por persona."
+     "nota": "Con Skions. Por persona."
     }
    ],
    "otros": [
     {
      "concepto": "Parking P1, P3 y P3B con forfait o tique de trineos",
      "precio": 0,
-     "nota": "Gratuito. P4, P5 y P6 gratuitos para todos; bus lanzadera gratuito P5–P1 en temporada alta."
+     "nota": "Gratuito. P4, P5 y P6, gratis para todos. Lanzadera gratuita de P5 a P1 en temporada alta."
     },
     {
      "concepto": "Parking P1/P3/P3B sin forfait (temporada alta), día",
      "precio": 10,
-     "nota": "Se cobra a la salida si quedan plazas libres."
+     "nota": "Si quedan plazas libres; se paga a la salida."
     },
     {
      "concepto": "Abono de parking reservado P2, temporada de invierno",
@@ -9840,7 +9840,7 @@
     {
      "concepto": "Guardaesquís 2 equipos, temporada de invierno",
      "precio": 185,
-     "nota": "Promoción hasta el 8/12: 160 €; depósito de llave 15 €."
+     "nota": "Promoción hasta el 8/12: 160 €. Fianza de la llave: 15 €."
     },
     {
      "concepto": "Soporte del forfait (recarnet)",
@@ -9968,7 +9968,7 @@
     {
      "concepto": "Esquí infantil o mayores de 65 1 día",
      "precio": 9,
-     "nota": "La web no indica edades; en Tot Nòrdic, infantil 6–12 años"
+     "nota": "Edades no indicadas; en la red Tot Nòrdic, infantil es de 6 a 12 años."
     },
     {
      "concepto": "Esquí infantil o mayores de 65 fin de semana",
@@ -9983,12 +9983,12 @@
     {
      "concepto": "Temporada esquí + raquetas adulto (Tot Nòrdic)",
      "precio": 175,
-     "nota": "131 € en promoción del 16/10 al 15/11/2026"
+     "nota": "131 € en promoción del 16/10 al 15/11/2026."
     },
     {
      "concepto": "Temporada esquí + raquetas infantil o +65",
      "precio": 90,
-     "nota": "67,50 € en promoción"
+     "nota": "67,50 € en promoción."
     },
     {
      "concepto": "Temporada raquetas adulto",
@@ -10000,17 +10000,17 @@
     {
      "concepto": "Equipo completo clásico 1 día",
      "precio": 19,
-     "nota": "Proveedor: alquiler de la estación; sin distinción adulto/infantil"
+     "nota": "Alquiler de la estación. Mismo precio adulto e infantil."
     },
     {
      "concepto": "Esquís clásicos 1 día",
      "precio": 12,
-     "nota": "Botas 8 €; bastones 6 €"
+     "nota": "Botas 8 €; bastones 6 €."
     },
     {
      "concepto": "Equipo completo gama alta 1 día",
      "precio": 25,
-     "nota": "Esquís 14 €; botas 12 €"
+     "nota": "Esquís 14 €; botas 12 €."
     },
     {
      "concepto": "Raquetas con bastones 1 día",
@@ -10023,12 +10023,12 @@
     {
      "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)",
      "precio": 85,
-     "nota": "2 adultos + 2 niños: 105 €; niño adicional 23 € (máx. 5)"
+     "nota": "2 adultos y 2 niños: 105 €; niño adicional, 23 € (máximo 5)."
     },
     {
      "concepto": "Pack familiar 2 días (2 adultos + 1 niño)",
      "precio": 155,
-     "nota": "2 adultos + 2 niños: 175 €"
+     "nota": "2 adultos y 2 niños: 175 €."
     },
     {
      "concepto": "Duplicado de forfait de temporada por pérdida o robo",

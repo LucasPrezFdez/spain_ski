@@ -62,6 +62,24 @@ const textos = fs.existsSync(path.join(dirRes, 'textos.json'))
   ? JSON.parse(fs.readFileSync(path.join(dirRes, 'textos.json'), 'utf8'))
   : {};
 
+// Notas de precio reescritas para la web, alineadas por posición y comprobadas por concepto
+const notasPrecios = fs.existsSync(path.join(dirRes, 'notas-precios.json'))
+  ? JSON.parse(fs.readFileSync(path.join(dirRes, 'notas-precios.json'), 'utf8'))
+  : {};
+function aplicarNotasPrecios(e) {
+  const n = notasPrecios[e.id];
+  if (!n) return;
+  for (const k of ['forfait', 'alquiler', 'escuela', 'otros']) {
+    const filas = e.precios?.[k] ?? [];
+    const nuevas = n[k] ?? [];
+    if (nuevas.length !== filas.length || nuevas.some((x, i) => x.concepto !== filas[i].concepto)) {
+      console.warn('Notas de precio desalineadas:', e.id, k);
+      continue;
+    }
+    filas.forEach((fila, i) => (fila.nota = nuevas[i].nota ?? ''));
+  }
+}
+
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(+v) ? null : +v);
 // Fecha de los partes que reflejan los campos estado_hoy
 const fechaParte = overrides._parte?.fecha ?? null;
@@ -79,6 +97,7 @@ for (const e of todas) {
   Object.assign(e, aj.campos || {});
   e.forfait_ref = 'forfait_ref' in aj ? aj.forfait_ref : forfaitRef(e.precios?.forfait ?? []);
   if (e.estado_hoy && fechaParte) e.estado_fecha = fechaParte;
+  aplicarNotasPrecios(e);
   if (textos[id]) e.textos = textos[id];
   else console.warn('Sin textos para la web:', id);
   if (e.mapa_pistas)
