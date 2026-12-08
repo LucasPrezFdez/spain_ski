@@ -1,0 +1,188 @@
+---
+// Plano oficial de pistas: miniatura que abre un diálogo modal con la imagen.
+// El plano pertenece a la estación: se enlaza desde su web, nunca se copia.
+interface Props {
+  id: string;
+  estacion: string;
+  imagen: string;
+  /** Página oficial del plano (para «Ver en la web de la estación») */
+  pagina?: string | null;
+  pdf?: string | null;
+  /** Peso de la imagen en KB, para avisar antes de descargarla */
+  kb?: number;
+}
+const { id, estacion, imagen, pagina, pdf, kb } = Astro.props;
+const peso = kb ? (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB` : `${kb} KB`) : null;
+---
+
+<visor-plano>
+  <a class="miniatura" href={imagen} data-abrir aria-haspopup="dialog">
+    <span class="icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"></path>
+        <path d="M9 4v13.5M15 6.5V20"></path>
+      </svg>
+    </span>
+    <span class="textos">
+      <span class="titulo">Plano oficial de pistas</span>
+      <span class="detalle">
+        Imagen de la web de {estacion}
+        {peso && ` · ${peso}`}
+      </span>
+    </span>
+    <span class="ampliar">Ver plano</span>
+  </a>
+  <dialog aria-labelledby={`${id}-titulo`} class="dialogo">
+    <div class="barra">
+      <h2 id={`${id}-titulo`}>Plano de pistas de {estacion}</h2>
+      <div class="acciones">
+        <button type="button" class="boton peq fantasma" data-zoom aria-pressed="false">
+          Tamaño real
+        </button>
+        {(pdf || pagina) && (
+          <a class="boton peq fantasma" href={pdf ?? pagina} target="_blank" rel="noopener">
+            {pdf ? 'PDF oficial' : 'Web oficial'}
+            <span class="vh"> (se abre en otra pestaña)</span>
+          </a>
+        )}
+        <button type="button" class="boton peq cerrar" data-cerrar>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          Cerrar
+        </button>
+      </div>
+    </div>
+    <div class="lienzo">
+      <img data-src={imagen} alt={`Plano oficial de pistas de ${estacion}`} decoding="async" />
+    </div>
+    <p class="credito">© {estacion}. Plano mostrado desde su web oficial.</p>
+  </dialog>
+</visor-plano>
+
+<script>
+  import '../../scripts/visor-plano.ts';
+</script>
+
+<style>
+  visor-plano {
+    display: block;
+  }
+  .miniatura {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--e-3) var(--e-4);
+    padding: var(--e-3) var(--e-4);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-l);
+    background: var(--superficie-3);
+    color: var(--tinta);
+    text-decoration: none;
+    transition: border-color var(--dur-rapida) var(--curva-suave);
+  }
+  .miniatura:hover {
+    border-color: var(--enlace);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-m);
+    background: var(--marca-suave);
+    color: var(--enlace);
+  }
+  .icono svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .textos {
+    display: grid;
+  }
+  .titulo {
+    font-weight: 700;
+  }
+  .detalle {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .ampliar {
+    font-weight: 600;
+    color: var(--enlace);
+  }
+
+  .dialogo {
+    width: min(100vw - 2rem, 72rem);
+    max-width: none;
+    height: min(100dvh - 2rem, 56rem);
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-l);
+    background: var(--superficie);
+    color: var(--tinta);
+    box-shadow: var(--sombra-3);
+  }
+  .dialogo[open] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .dialogo::backdrop {
+    background: rgb(6 14 28 / 0.72);
+    backdrop-filter: blur(3px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dialogo[open] {
+      animation: aparece var(--dur-media) var(--curva-salida);
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-4);
+    padding: var(--e-3) var(--e-4);
+    border-bottom: 1px solid var(--linea);
+  }
+  .barra h2 {
+    font-size: var(--t-xl);
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .lienzo {
+    overflow: auto;
+    background: var(--superficie-2);
+  }
+  .lienzo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+  .lienzo.real img {
+    width: auto;
+    height: auto;
+    max-width: none;
+    object-fit: unset;
+    cursor: zoom-out;
+  }
+  .credito {
+    padding: var(--e-2) var(--e-4);
+    font-size: var(--t-xs);
+    color: var(--tinta-2);
+    border-top: 1px solid var(--linea);
+  }
+</style>

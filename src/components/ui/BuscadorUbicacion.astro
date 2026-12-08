@@ -1,0 +1,223 @@
+---
+// «¿Desde dónde sales?»: ciudad o coordenadas escritas a mano, o la ubicación del navegador.
+// Sin JavaScript envía el formulario a la portada con ?desde=… (la portada lo interpreta en la fase 2).
+interface Props {
+  /** Prefijo de los identificadores (si hay más de un buscador en la página) */
+  id?: string;
+  etiqueta?: string;
+  /** Sobre la banda azul de la portada */
+  sobreBanda?: boolean;
+}
+const { id = 'ubic', etiqueta = '¿Desde dónde sales?', sobreBanda = false } = Astro.props;
+---
+
+<buscador-ubicacion class:list={{ 'sobre-banda': sobreBanda }}>
+  <form role="search" action="/" method="get" aria-labelledby={`${id}-etiqueta`}>
+    <label id={`${id}-etiqueta`} for={`${id}-entrada`} class="etiqueta">
+      {etiqueta}
+    </label>
+    <div class="fila">
+      <div class="campo">
+        <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+          <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <input
+          id={`${id}-entrada`}
+          name="desde"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls={`${id}-lista`}
+          aria-describedby={`${id}-ayuda`}
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          placeholder="Tu ciudad o unas coordenadas"
+        />
+        <button type="button" class="limpiar" data-limpiar hidden>
+          <span class="vh">Borrar</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <ul id={`${id}-lista`} role="listbox" aria-label="Sugerencias" class="lista" hidden></ul>
+      </div>
+      <button type="button" class="boton primario geo" data-geo>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <circle cx="12" cy="12" r="7.5"></circle>
+          <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"></path>
+        </svg>
+        <span data-texto>Usar mi ubicación</span>
+      </button>
+    </div>
+    <p id={`${id}-ayuda`} class="ayuda">
+      Escribe una ciudad («Zaragoza») o unas coordenadas («42.57, -0.55»).
+    </p>
+    <p class="estado" role="status"></p>
+  </form>
+</buscador-ubicacion>
+
+<script>
+  import '../../scripts/buscador-ubicacion.ts';
+</script>
+
+<style>
+  buscador-ubicacion {
+    display: block;
+  }
+  form {
+    display: grid;
+    gap: var(--e-2);
+  }
+  .etiqueta {
+    font: 800 var(--t-xl) / 1.1 var(--fuente-rotulo-pila);
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-3);
+  }
+  .campo {
+    position: relative;
+    flex: 1 1 18rem;
+  }
+  .lupa {
+    position: absolute;
+    left: var(--e-4);
+    top: 50%;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: -0.575rem;
+    color: var(--tinta-3);
+    pointer-events: none;
+  }
+  input {
+    width: 100%;
+    height: 3rem;
+    padding: 0 2.75rem 0 2.9rem;
+    border: 1px solid var(--linea-control);
+    border-radius: var(--r-pildora);
+    background: var(--superficie);
+    color: var(--tinta);
+    font-size: var(--t-m);
+  }
+  input::placeholder {
+    color: var(--tinta-3);
+    opacity: 1;
+  }
+  input:focus-visible {
+    outline-offset: 1px;
+  }
+  .limpiar {
+    position: absolute;
+    right: var(--e-2);
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -1.125rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--tinta-2);
+  }
+  .limpiar:hover {
+    background: var(--superficie-2);
+  }
+  .limpiar svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .geo {
+    height: 3rem;
+    flex: 0 0 auto;
+  }
+  .lista {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + var(--e-1));
+    left: 0;
+    right: 0;
+    max-height: 18rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--e-1);
+    list-style: none;
+    border: 1px solid var(--linea);
+    border-radius: var(--r-m);
+    background: var(--superficie-3);
+    color: var(--tinta);
+    box-shadow: var(--sombra-3);
+  }
+  .lista :global([role='option']) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding: var(--e-2) var(--e-3);
+    border-radius: var(--r-s);
+    cursor: pointer;
+  }
+  .lista :global([role='option']:hover) {
+    background: var(--superficie-2);
+  }
+  .lista :global([role='option'][aria-selected='true']) {
+    background: var(--marca);
+    color: var(--marca-tinta);
+  }
+  .lista :global(.op-texto) {
+    font-weight: 600;
+  }
+  .lista :global(.op-detalle) {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .lista :global([aria-selected='true'] .op-detalle) {
+    color: inherit;
+  }
+  .ayuda {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .estado {
+    min-height: 1.4em;
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  .estado:empty {
+    min-height: 0;
+  }
+
+  /* Sobre la banda azul de la portada */
+  .sobre-banda {
+    color: var(--banda-tinta);
+    --foco: #ffffff;
+  }
+  .sobre-banda .ayuda,
+  .sobre-banda .estado {
+    color: var(--banda-tinta-2);
+  }
+  .sobre-banda input {
+    border-color: transparent;
+    box-shadow: var(--sombra-2);
+  }
+  .sobre-banda .geo {
+    --b-fondo: #ffffff;
+    --b-tinta: #1557c0;
+    --b-borde: #ffffff;
+  }
+  .sobre-banda .geo:hover {
+    --b-fondo: #e6eefb;
+  }
+</style>

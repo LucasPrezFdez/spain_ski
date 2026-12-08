@@ -42,13 +42,13 @@
   --abierta-marca: #1f9d55;
   --pronto-tinta: light-dark(#8a4b00, #ffc27a);
   --pronto-fondo: light-dark(#fdecd3, #3a2508);
-  --pronto-marca: #f39200;
+  --pronto-marca: #d97706;
   --info-tinta: light-dark(#1d4f99, #9cc2ff);
   --info-fondo: light-dark(#e3ecfa, #13284a);
   --info-marca: #4f86d9;
   --cerrada-tinta: light-dark(#4a5566, #b4c0d0);
   --cerrada-fondo: light-dark(#e8ecf1, #1e2838);
-  --cerrada-marca: #9aa6b6;
+  --cerrada-marca: #8492a6;
 
   /* Tipografía: tamaños fluidos en rem (respetan el zoom del usuario) */
   --fuente-texto-pila: var(--fuente-texto), system-ui, 'Segoe UI', sans-serif;

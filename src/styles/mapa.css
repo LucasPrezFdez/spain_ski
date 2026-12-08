@@ -1,0 +1,146 @@
+/* Marcadores de los mapas (HTML generado por src/lib/marcador.ts, insertado por Leaflet fuera de Astro) */
+
+.marcador {
+  --m-color: var(--info-marca);
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 38px;
+  cursor: pointer;
+}
+.marcador[data-clave='abierta'] {
+  --m-color: var(--abierta-marca);
+}
+.marcador[data-clave='pronto'] {
+  --m-color: var(--pronto-marca);
+}
+.marcador[data-clave='cerrada'] {
+  --m-color: var(--cerrada-marca);
+}
+/* Chincheta: gota girada con borde blanco */
+.marcador-pin {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  background: var(--m-color);
+  box-shadow: 0 2px 6px rgb(10 20 40 / 0.35);
+  transform: rotate(-45deg);
+  transition: transform var(--dur-media) cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.marcador-picto {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.marcador-sombra {
+  position: absolute;
+  left: 9px;
+  bottom: 0;
+  width: 12px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.25);
+}
+.marcador-nombre {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  padding: 2px 8px;
+  border-radius: var(--r-s);
+  background: var(--superficie-3);
+  color: var(--tinta);
+  font: 600 var(--t-xs) / 1.4 var(--fuente-texto-pila);
+  white-space: nowrap;
+  box-shadow: var(--sombra-2);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity var(--dur-rapida) var(--curva-suave),
+    transform var(--dur-rapida) var(--curva-suave);
+  pointer-events: none;
+}
+.marcador:hover .marcador-pin,
+.marcador[data-activo] .marcador-pin,
+:focus-visible > .marcador .marcador-pin {
+  transform: rotate(-45deg) scale(1.18);
+}
+.marcador:hover .marcador-nombre,
+.marcador[data-activo] .marcador-nombre,
+:focus-visible > .marcador .marcador-nombre {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Seleccionado: anillo que late bajo la chincheta */
+.marcador[data-activo] .marcador-sombra::after {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+  border: 2px solid var(--m-color);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marcador[data-activo] .marcador-sombra::after {
+    animation: onda 1.6s var(--curva-salida) infinite;
+  }
+}
+@keyframes onda {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* «Tú»: la ubicación del usuario */
+.marcador-tu {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.marcador-tu-punto {
+  position: absolute;
+  inset: 3px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--marca);
+  box-shadow: 0 1px 4px rgb(10 20 40 / 0.4);
+}
+.marcador-tu-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--marca) 22%, transparent);
+}
+.marcador-tu-texto {
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  padding: 0 6px;
+  border-radius: var(--r-pildora);
+  background: var(--marca);
+  color: var(--marca-tinta);
+  font: 700 var(--t-xs) / 1.5 var(--fuente-texto-pila);
+  transform: translateY(-50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marcador-tu-halo {
+    animation: respira 2.4s var(--curva-suave) infinite;
+  }
+}
+@keyframes respira {
+  50% {
+    transform: scale(1.25);
+    opacity: 0.55;
+  }
+}

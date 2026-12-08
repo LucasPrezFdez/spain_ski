@@ -46,6 +46,11 @@ const PARES: [string, string, number][] = [
   ['pronto-tinta', 'pronto-fondo', 4.5],
   ['info-tinta', 'info-fondo', 4.5],
   ['cerrada-tinta', 'cerrada-fondo', 4.5],
+  // Puntos de estado y marcadores del mapa (elementos gráficos: 3:1)
+  ['abierta-marca', 'superficie', 3],
+  ['pronto-marca', 'superficie', 3],
+  ['info-marca', 'superficie', 3],
+  ['cerrada-marca', 'superficie', 3],
 ];
 
 describe('tokens de color', () => {

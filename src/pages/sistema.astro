@@ -4,6 +4,10 @@ import Seccion from '../components/sistema/Seccion.astro';
 import { getCollection } from 'astro:content';
 import Aviso from '../components/ui/Aviso.astro';
 import BarrasPrecio from '../components/ui/BarrasPrecio.astro';
+import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
+import TablaOrdenable from '../components/ui/TablaOrdenable.astro';
+import VisorPlano from '../components/ui/VisorPlano.astro';
+import '../styles/mapa.css';
 import Forfait from '../components/ui/Forfait.astro';
 import RangoCota from '../components/ui/RangoCota.astro';
 import TarjetaEstacion from '../components/ui/TarjetaEstacion.astro';
@@ -17,6 +21,8 @@ import Base from '../layouts/Base.astro';
 import { DIFICULTADES, ORDEN_DIFICULTADES } from '../lib/dificultad.ts';
 import { distKm } from '../lib/distancia.ts';
 import { estadoDe, type Estado } from '../lib/estado.ts';
+import { fmtE, fmtN } from '../lib/formato.ts';
+import { htmlMarcador, htmlMarcadorUsuario } from '../lib/marcador.ts';
 import { comparable } from '../lib/precios.ts';
 
 const grupos: { titulo: string; tokens: string[] }[] = [
@@ -61,6 +67,10 @@ const indice = [
   ['tarjeta', 'Tarjeta de estación'],
   ['forfait', 'Forfait'],
   ['graficos', 'Precios y cotas'],
+  ['tabla', 'Tabla ordenable'],
+  ['buscador', 'Buscador de ubicación'],
+  ['marcadores', 'Marcadores del mapa'],
+  ['plano', 'Plano oficial'],
 ];
 const estados: Estado[] = [
   { clave: 'abierta', texto: 'Abierta hoy', inicio: null, fin: null, parte: null },
@@ -97,6 +107,31 @@ const rangos = todas
     href: `/estacion/${e.id}/`,
     destacada: e.id === 'candanchu',
   }));
+const alpinas = todas.filter((e) => e.tipo === 'alpina' && e.estado === 'operativa');
+const columnasTabla = [
+  { clave: 'nombre', titulo: 'Estación' },
+  { clave: 'provincia', titulo: 'Provincia' },
+  { clave: 'km', titulo: 'Km', numerica: true },
+  { clave: 'cota', titulo: 'Cota máx.', numerica: true },
+  { clave: 'remontes', titulo: 'Remontes', numerica: true },
+  { clave: 'precio', titulo: 'Forfait 1 día', numerica: true },
+];
+const filasTabla = alpinas.slice(0, 12).map((e) => ({
+  nombre: { texto: e.nombre, href: `/estacion/${e.id}/` },
+  provincia: { texto: e.provincia },
+  km: { texto: fmtN(e.km_esquiables), valor: e.km_esquiables },
+  cota: { texto: e.altitud.max != null ? `${fmtN(e.altitud.max)} m` : '–', valor: e.altitud.max },
+  remontes: { texto: fmtN(e.remontes), valor: e.remontes },
+  precio: comparable(e)
+    ? { texto: fmtE(e.forfait_ref!.precio), valor: e.forfait_ref!.precio }
+    : { texto: 'Consultar', valor: null },
+}));
+const puntosDemo = todas
+  .filter((e) => e.tipo !== 'indoor')
+  .map((e) => ({ id: e.id, n: e.nombre, lat: e.coordenadas.lat, lng: e.coordenadas.lng }));
+const marcadores = (['abierta', 'pronto', 'info', 'cerrada'] as const).flatMap((clave) =>
+  (['alpina', 'nordica'] as const).map((tipo) => htmlMarcador({ clave, tipo })),
+);
 const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-24'];
 ---
 
@@ -336,10 +371,127 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
       <h3 class="h-grupo">De la base a la cima</h3>
       <RangoCota titulo="Cota mínima y máxima por estación" items={rangos} />
     </Seccion>
+    <Seccion
+      id="tabla"
+      titulo="Tabla ordenable"
+      descripcion="Sin JavaScript es una tabla normal; con él, los encabezados son botones que ordenan, el orden se refleja en aria-sort y se anuncia. Las filas sin dato van siempre al final."
+    >
+      <TablaOrdenable
+        id="tabla-muestra"
+        titulo="Estaciones alpinas"
+        columnas={columnasTabla}
+        filas={filasTabla}
+        orden={{ clave: 'nombre', dir: 'ascending' }}
+      />
+    </Seccion>
+
+    <Seccion
+      id="buscador"
+      titulo="Buscador de ubicación"
+      descripcion="Combobox accesible: flechas para recorrer las sugerencias, Intro para elegir, Esc para cerrar o borrar. Acepta ciudades sin tildes y coordenadas en varios formatos. La ubicación no sale del navegador."
+    >
+      <div class="demo-buscador">
+        <BuscadorUbicacion id="ubic-muestra" />
+        <div class="pila resultado-demo">
+          <h3 class="h-grupo">Más cercanas</h3>
+          <ol id="cercanas-muestra" class="cercanas">
+            <li class="secundario">Elige un punto de partida.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="puntos-muestra" set:html={JSON.stringify(puntosDemo)} />
+    </Seccion>
+
+    <Seccion
+      id="marcadores"
+      titulo="Marcadores del mapa"
+      descripcion="Chincheta del color del estado con el pictograma del tipo (alpina o nórdica). Al pasar el ratón o enfocarla se agranda y muestra el nombre; la seleccionada late. El punto azul es la ubicación del usuario."
+      dosTemas
+    >
+      <div class="lamina-mapa">
+        {marcadores.map((m) => (
+          <Fragment set:html={m} />
+        ))}
+        <Fragment set:html={htmlMarcador({ clave: 'abierta', tipo: 'alpina', activo: true, nombre: 'Candanchú' })} />
+        <Fragment set:html={htmlMarcadorUsuario()} />
+      </div>
+    </Seccion>
+
+    <Seccion
+      id="plano"
+      titulo="Plano oficial"
+      descripcion="Diálogo modal nativo: atrapa el foco, se cierra con Esc o pulsando fuera y devuelve el foco al botón. La imagen solo se descarga al abrirlo. (Plano de muestra ficticio.)"
+    >
+      <div class="plano-demo">
+        <VisorPlano
+          id="plano-muestra"
+          estacion="Estación de muestra"
+          imagen="/sistema/plano-muestra.svg"
+          pagina="https://example.com/plano"
+          kb={2}
+        />
+      </div>
+    </Seccion>
   </div>
 </Base>
 
+<script>
+  // Demostración del buscador: lista las tres estaciones más cercanas al punto elegido
+  import { distKm } from '../lib/distancia.ts';
+  import { fmtKm } from '../lib/formato.ts';
+  import type { Ubicacion } from '../scripts/buscador-ubicacion.ts';
+
+  const datos = document.getElementById('puntos-muestra')?.textContent;
+  const puntos: { id: string; n: string; lat: number; lng: number }[] = datos ? JSON.parse(datos) : [];
+  const lista = document.getElementById('cercanas-muestra');
+  document.addEventListener('ubicacion', (ev) => {
+    const u = (ev as CustomEvent<Ubicacion>).detail;
+    if (!lista) return;
+    const cercanas = puntos
+      .map((p) => ({ ...p, d: distKm(u, p) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+    lista.replaceChildren(
+      ...cercanas.map((c) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/estacion/${c.id}/`;
+        a.textContent = c.n;
+        li.append(a, ` · a ${fmtKm(c.d)}`);
+        return li;
+      }),
+    );
+  });
+</script>
+
 <style>
+  .demo-buscador {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--e-8);
+    align-items: start;
+  }
+  .resultado-demo {
+    --pila-hueco: var(--e-2);
+  }
+  .cercanas {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    display: grid;
+    gap: var(--e-1);
+  }
+  .lamina-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--e-6) var(--e-8);
+    padding: var(--e-10) var(--e-6) var(--e-6);
+    border-radius: var(--r-m);
+    background: light-dark(#e9eef3, #1a2333);
+  }
+  .plano-demo {
+    max-width: 34rem;
+  }
   .rejilla-tarjetas {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));

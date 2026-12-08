@@ -1,0 +1,169 @@
+---
+// Tabla de datos que se puede ordenar por columnas (botones en los encabezados, aria-sort).
+// La primera columna es el encabezado de cada fila. Con muchas columnas se desplaza en horizontal.
+export interface Columna {
+  clave: string;
+  titulo: string;
+  /** Números: se alinean a la derecha y se ordenan como números */
+  numerica?: boolean;
+  ordenable?: boolean;
+}
+export interface Celda {
+  texto: string;
+  /** Valor para ordenar (si no, el texto); null = sin dato */
+  valor?: string | number | null;
+  href?: string;
+}
+interface Props {
+  id: string;
+  titulo: string;
+  columnas: Columna[];
+  filas: Record<string, Celda>[];
+  /** Columna por la que viene ordenada de origen */
+  orden?: { clave: string; dir: 'ascending' | 'descending' };
+}
+const { id, titulo, columnas, filas, orden } = Astro.props;
+const valorDe = (c: Celda | undefined) => (c?.valor === null ? '' : String(c?.valor ?? c?.texto ?? ''));
+---
+
+<tabla-ordenable>
+  <div class="marco" role="region" aria-labelledby={`${id}-titulo`} tabindex="0">
+    <table id={id}>
+      <caption id={`${id}-titulo`}>
+        {titulo}
+        <span class="vh" data-aviso-orden aria-live="polite"></span>
+      </caption>
+      <thead>
+        <tr>
+          {columnas.map((c) => (
+            <th
+              scope="col"
+              class:list={{ num: c.numerica }}
+              data-ordenable={c.ordenable === false ? undefined : ''}
+              data-tipo={c.numerica ? 'numero' : 'texto'}
+              aria-sort={orden?.clave === c.clave ? orden.dir : undefined}
+            >
+              {c.titulo}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr>
+            {columnas.map((c, i) => {
+              const celda = f[c.clave];
+              const contenido = celda?.href ? <a href={celda.href}>{celda.texto}</a> : (celda?.texto ?? '–');
+              return i === 0 ? (
+                <th scope="row" data-valor={valorDe(celda)}>
+                  {contenido}
+                </th>
+              ) : (
+                <td class:list={{ num: c.numerica }} data-valor={valorDe(celda)}>
+                  {contenido}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</tabla-ordenable>
+
+<script>
+  import '../../scripts/tabla-ordenable.ts';
+</script>
+
+<style>
+  tabla-ordenable {
+    display: block;
+  }
+  .marco {
+    overflow-x: auto;
+    border: 1px solid var(--linea);
+    border-radius: var(--r-l);
+    background: var(--superficie-3);
+  }
+  table {
+    width: 100%;
+    font-size: var(--t-s);
+  }
+  caption {
+    padding: var(--e-3) var(--e-4);
+    text-align: left;
+    font: 700 var(--t-l) / 1.2 var(--fuente-rotulo-pila);
+    border-bottom: 1px solid var(--linea);
+  }
+  th,
+  td {
+    padding: var(--e-2) var(--e-4);
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--linea);
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--superficie-2);
+    font-weight: 600;
+    color: var(--tinta-2);
+    white-space: nowrap;
+  }
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--marca-suave) 55%, transparent);
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody a {
+    color: var(--tinta);
+  }
+  tbody a:hover {
+    color: var(--enlace);
+  }
+  /* Encabezados convertidos en botones por el script */
+  thead :global(button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    margin: calc(-1 * var(--e-2)) calc(-1 * var(--e-2));
+    padding: var(--e-2);
+    border: 0;
+    border-radius: var(--r-s);
+    background: none;
+    font: inherit;
+    color: inherit;
+    white-space: nowrap;
+  }
+  thead th.num :global(button) {
+    flex-direction: row-reverse;
+  }
+  thead :global(button:hover) {
+    color: var(--tinta);
+    background: var(--marca-suave);
+  }
+  thead :global(.flechas) {
+    width: 0.55rem;
+    height: 0.75rem;
+    fill: currentColor;
+  }
+  thead :global(.flechas path) {
+    opacity: 0.35;
+  }
+  thead th[aria-sort] {
+    color: var(--tinta);
+  }
+  thead th[aria-sort='ascending'] :global(.arriba),
+  thead th[aria-sort='descending'] :global(.abajo) {
+    opacity: 1;
+  }
+</style>
