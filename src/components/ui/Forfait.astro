@@ -1,5 +1,6 @@
 ---
-// Los precios de una estación en forma de forfait de cartón, con sus troqueles.
+// Los precios de una estación en forma de forfait de cartón: papel claro (también en el tema oscuro, porque es
+// un objeto), franja azul con la estación, ranura del colgador y muescas a los lados.
 // Semántica: un encabezado y una lista de definiciones concepto → precio.
 import type { LineaPrecio } from '../../lib/esquema.ts';
 import { fmtE } from '../../lib/formato.ts';
@@ -23,6 +24,8 @@ const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
 ---
 
 <article class="forfait" aria-labelledby={id}>
+  <span class="muesca izq" aria-hidden="true"></span>
+  <span class="muesca der" aria-hidden="true"></span>
   <header class="cab">
     <span class="estacion">{estacion}</span>
     {temporada && <span class="temporada">temporada {temporada}</span>}
@@ -45,60 +48,76 @@ const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
 
 <style>
   .forfait {
+    --papel: #f5f0e6;
+    --papel-tinta: #1b2433;
+    --papel-tinta-2: #4d5868;
+    --papel-linea: rgb(27 36 51 / 0.2);
     --troquel: var(--superficie);
     container-type: inline-size;
     position: relative;
     max-width: 30rem;
-    padding: var(--e-4) var(--e-5) var(--e-4) var(--e-6);
+    border: 1px solid #d8cfbd;
     border-radius: var(--r-m);
-    background: #1557c0;
-    color: #ffffff;
+    background: var(--papel);
+    color: var(--papel-tinta);
   }
-  /* Troqueles: muescas a los lados y ranura para el colgador */
-  .forfait::before,
-  .forfait::after {
-    content: '';
+  /* Muescas a los lados, a media altura: medio círculo del color de la página con el borde del cartón */
+  .muesca {
     position: absolute;
-    background: var(--troquel);
-  }
-  .forfait::before {
-    left: -10px;
     top: 50%;
     width: 20px;
     height: 20px;
     margin-top: -10px;
+    border: 1px solid #d8cfbd;
     border-radius: 50%;
-    box-shadow: calc(100cqw + var(--e-5) + var(--e-6)) 0 0 var(--troquel);
+    background: var(--troquel);
   }
+  .muesca.izq {
+    left: -11px;
+    clip-path: inset(0 0 0 50%);
+  }
+  .muesca.der {
+    right: -11px;
+    clip-path: inset(0 50% 0 0);
+  }
+  /* Ranura del colgador, en la franja */
   .forfait::after {
-    top: var(--e-4);
+    content: '';
+    position: absolute;
+    top: var(--e-3);
     right: var(--e-5);
     width: 2.25rem;
-    height: 0.65rem;
-    border-radius: var(--r-pildora);
+    height: 0.6rem;
+    border-radius: 3px;
+    background: var(--troquel);
   }
   .cab {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: var(--e-1) var(--e-3);
-    padding-right: 3rem;
-    font-size: var(--t-s);
-    font-weight: 600;
-    color: rgb(255 255 255 / 0.85);
+    padding: var(--e-2) 4rem var(--e-2) var(--e-6);
+    border-radius: var(--r-m) var(--r-m) 0 0;
+    background: #1557c0;
+    color: #ffffff;
+    font: 700 var(--t-s) / 1.3 var(--fuente-rotulo-pila);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   .temporada {
     font-weight: 500;
+    color: rgb(255 255 255 / 0.85);
   }
   .titulo {
-    margin: var(--e-1) 0 var(--e-3);
+    margin: 0;
+    padding: var(--e-3) var(--e-5) var(--e-2) var(--e-6);
     font-size: var(--t-2xl);
     font-weight: 800;
-    color: #ffffff;
+    color: var(--papel-tinta);
   }
   .filas {
-    margin: 0 0 var(--e-1);
-    border-top: 1px dashed rgb(255 255 255 / 0.4);
+    margin: 0;
+    padding: 0 var(--e-5) var(--e-3) var(--e-6);
   }
   .filas div {
     display: grid;
@@ -106,7 +125,7 @@ const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
     gap: var(--e-3);
     align-items: baseline;
     padding: var(--e-2) 0;
-    border-bottom: 1px dashed rgb(255 255 255 / 0.28);
+    border-top: 1px dashed var(--papel-linea);
   }
   dt {
     font-weight: 500;
@@ -115,7 +134,7 @@ const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
     display: block;
     font-weight: 400;
     font-size: var(--t-xs);
-    color: rgb(255 255 255 / 0.8);
+    color: var(--papel-tinta-2);
   }
   dd {
     margin: 0;
@@ -123,9 +142,11 @@ const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
     white-space: nowrap;
     text-align: right;
   }
+  /* El precio que importa, en rojo pista */
   .destacada dd {
     font-size: var(--t-2xl);
     font-weight: 800;
+    color: #c62a22;
   }
   .destacada dt {
     font-weight: 700;

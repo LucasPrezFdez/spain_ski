@@ -16,6 +16,7 @@ const info = DIFICULTADES[dificultad];
 
 <svg
   class="icono-dif"
+  data-dif={dificultad}
   viewBox="0 0 24 24"
   style={`--c: var(--dif-${dificultad}); width:${tamano}em; height:${tamano}em`}
   role={etiqueta ? 'img' : undefined}
@@ -38,5 +39,10 @@ const info = DIFICULTADES[dificultad];
     stroke-width: 1.4px;
     paint-order: stroke;
     overflow: visible;
+  }
+  /* La negra, en el tema oscuro, en blanco: el mismo símbolo que se lee sobre fondo oscuro */
+  .icono-dif[data-dif='negra'] {
+    color: light-dark(var(--c), #e9f0fa);
+    stroke: light-dark(transparent, #111111);
   }
 </style>

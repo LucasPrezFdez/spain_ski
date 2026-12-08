@@ -1,0 +1,164 @@
+---
+// Previsión de cinco días en la cima (y en la base) de la estación, de Open-Meteo. Ver src/scripts/prevision-tiempo.ts.
+import { fmtN } from '../../lib/formato.ts';
+
+interface Props {
+  lat: number;
+  lng: number;
+  cima: number;
+  base: number | null;
+}
+const { lat, lng, cima, base } = Astro.props;
+---
+
+<prevision-tiempo data-lat={lat} data-lng={lng} data-cima={cima} data-base={base ?? undefined}>
+  <p class="cotas">
+    En la cima, a {fmtN(cima)} m{base != null && <>; abajo, la base a {fmtN(base)} m</>}.
+  </p>
+  <ol class="dias" data-dias>
+    <li class="aviso-js">
+      <span class="sin-js">La previsión necesita JavaScript.</span>
+      <span class="cargando">Cargando la previsión…</span>
+      <span class="error">No se ha podido cargar la previsión.</span>
+    </li>
+  </ol>
+  <p class="credito">
+    Previsión de <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), corregida a cada cota.
+  </p>
+
+  <!-- Iconos de cielo: trazo fino, del color del texto -->
+  <template data-icono="sol">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="6" />
+      <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" />
+    </svg>
+  </template>
+  <template data-icono="nubes">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="11" cy="11" r="4.5" />
+      <path d="M11 3v2M3 11h2M5.3 5.3l1.4 1.4M16.7 5.3l-1.4 1.4" />
+      <path d="M10 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13.4 1.7A4.2 4.2 0 0 0 10 26z" />
+    </svg>
+  </template>
+  <template data-icono="cubierto">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 25h16a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2A5 5 0 0 0 8 25z" />
+    </svg>
+  </template>
+  <template data-icono="niebla">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M5 11h22M3 16h26M5 21h22M8 26h16" />
+    </svg>
+  </template>
+  <template data-icono="lluvia">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 19h16a5.5 5.5 0 0 0 0-11 7.5 7.5 0 0 0-14.4 1.8A4.6 4.6 0 0 0 8 19z" />
+      <path d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4" />
+    </svg>
+  </template>
+  <template data-icono="nieve">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 18h16a5.5 5.5 0 0 0 0-11 7.5 7.5 0 0 0-14.4 1.8A4.6 4.6 0 0 0 8 18z" />
+      <path d="M10 23v4M8 25h4M16 22v4M14 24h4M22 23v4M20 25h4" />
+    </svg>
+  </template>
+  <template data-icono="tormenta">
+    <svg class="icono" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 18h16a5.5 5.5 0 0 0 0-11 7.5 7.5 0 0 0-14.4 1.8A4.6 4.6 0 0 0 8 18z" />
+      <path d="M17 19l-4 6h5l-3 5" />
+    </svg>
+  </template>
+</prevision-tiempo>
+
+<script>
+  import '../../scripts/prevision-tiempo.ts';
+</script>
+
+<style>
+  prevision-tiempo {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .cotas,
+  .credito {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .dias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--tinta);
+    border-bottom: 1px solid var(--linea);
+  }
+  .dias :global(.dia) {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: var(--e-3) var(--e-3) var(--e-4);
+    border-left: 1px solid var(--linea);
+    font-size: var(--t-s);
+  }
+  .dias :global(.dia:first-child) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .dias :global(.fecha) {
+    font: 700 var(--t-m) / 1.2 var(--fuente-rotulo-pila);
+    text-transform: capitalize;
+  }
+  .dias :global(.icono) {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: var(--e-1) 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--tinta-2);
+  }
+  .dias :global([data-cielo='nieve'] .icono) {
+    color: var(--marca);
+  }
+  .dias :global([data-cielo='sol'] .icono) {
+    color: var(--pronto-marca);
+  }
+  .dias :global(.cielo) {
+    color: var(--tinta-2);
+    min-height: 2.6em;
+  }
+  .dias :global(.temps b) {
+    font: 800 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+  }
+  .dias :global(.temps span) {
+    color: var(--tinta-2);
+  }
+  .dias :global(.nieve) {
+    font-weight: 700;
+    color: var(--marca);
+  }
+  .dias :global(.nieve.sin) {
+    font-weight: 400;
+    color: var(--tinta-3);
+  }
+  .dias :global(.viento),
+  .dias :global(.base) {
+    color: var(--tinta-2);
+  }
+  .aviso-js {
+    padding: var(--e-4) 0;
+    color: var(--tinta-2);
+  }
+  .aviso-js span {
+    display: none;
+  }
+  prevision-tiempo:not([data-estado]) .sin-js,
+  prevision-tiempo[data-estado='espera'] .cargando,
+  prevision-tiempo[data-estado='cargando'] .cargando,
+  prevision-tiempo[data-estado='error'] .error {
+    display: inline;
+  }
+</style>

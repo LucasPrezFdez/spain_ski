@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Estacion } from '../src/lib/esquema.ts';
-import { cercanas, descripcionFicha, dominio, jsonldFicha } from '../src/lib/ficha.ts';
+import ciudades from '../src/data/ciudades.json';
+import {
+  cercanas,
+  cercanasEnRadio,
+  ciudadesCercanas,
+  descripcionFicha,
+  dominio,
+  jsonldFicha,
+} from '../src/lib/ficha.ts';
 import { agruparPistas, listaRemontes, type DatosPistas } from '../src/lib/pistas.ts';
 import { zonaDe, zonas } from '../src/lib/zonas.ts';
 
@@ -89,5 +97,24 @@ describe('ficha', () => {
   });
   it('dominio quita el www', () => {
     expect(dominio('https://www.baqueira.es/es/forfaits')).toBe('baqueira.es');
+  });
+});
+
+describe('cómo llegar y cercanas', () => {
+  it('ciudades: las más cercanas y Madrid y Barcelona, de cerca a lejos', () => {
+    const c = ciudadesCercanas(porId('candanchu').coordenadas, ciudades, 3);
+    expect(c[0]!.nombre).toBe('Jaca');
+    expect(c.map((x) => x.nombre)).toContain('Madrid');
+    expect(c.map((x) => x.nombre)).toContain('Barcelona');
+    expect(c.map((x) => x.km)).toEqual([...c.map((x) => x.km)].sort((a, b) => a - b));
+  });
+  it('cercanas: solo las de menos de 150 km y sin la pista cubierta', () => {
+    const r = cercanasEnRadio(porId('candanchu'), estaciones);
+    expect(r.enRadio).toBe(true);
+    expect(r.lista.every((x) => x.km <= 150)).toBe(true);
+    const sn = cercanasEnRadio(porId('sierra-nevada'), estaciones);
+    expect(sn.enRadio).toBe(false);
+    expect(sn.lista).toHaveLength(2);
+    expect(sn.lista.map((x) => x.e.tipo)).not.toContain('indoor');
   });
 });

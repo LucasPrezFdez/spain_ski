@@ -12,8 +12,10 @@ interface Props {
   lng: number;
   dificultades: Dificultad[];
   hayRemontes: boolean;
+  /** Leyenda bajo el mapa (no hace falta si la lista de pistas va al lado) */
+  leyenda?: boolean;
 }
-const { id, nombre, lat, lng, dificultades, hayRemontes } = Astro.props;
+const { id, nombre, lat, lng, dificultades, hayRemontes, leyenda = true } = Astro.props;
 ---
 
 <mapa-pistas data-id={id} data-lat={lat} data-lng={lng}>
@@ -26,20 +28,22 @@ const { id, nombre, lat, lng, dificultades, hayRemontes } = Astro.props;
       </p>
     </div>
     <figcaption>
-      <ul class="leyenda">
-        {dificultades.map((d) => (
-          <li>
-            <IconoDificultad dificultad={d} />
-            {DIFICULTADES[d].plural}
-          </li>
-        ))}
-        {hayRemontes && (
-          <li>
-            <span class="remonte" aria-hidden="true" />
-            Remontes
-          </li>
-        )}
-      </ul>
+      {leyenda && (
+        <ul class="leyenda">
+          {dificultades.map((d) => (
+            <li>
+              <IconoDificultad dificultad={d} />
+              {DIFICULTADES[d].plural}
+            </li>
+          ))}
+          {hayRemontes && (
+            <li>
+              <span class="remonte" aria-hidden="true" />
+              Remontes
+            </li>
+          )}
+        </ul>
+      )}
       <p>
         Trazado de OpenStreetMap: puede no coincidir del todo con el plano oficial. Pulsa en el mapa para acercarte con
         la rueda.

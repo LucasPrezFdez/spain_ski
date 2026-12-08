@@ -22,15 +22,20 @@ const peso = kb
       : `${kb} KB`
   : null;
 const oficial = pdf ?? pagina;
+// Vista previa recortada solo si la imagen es ligera (se pide a la web de la estación al acercarse a la pantalla)
+const conVista = kb != null && kb <= 1500;
+const pesada = mb >= 5;
 ---
 
 <visor-plano>
-  <a class="miniatura" href={imagen} data-abrir aria-haspopup="dialog">
+  <a class:list={['miniatura', { 'con-vista': conVista }]} href={imagen} data-abrir aria-haspopup="dialog">
+    {conVista && <img class="vista" src={imagen} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
     <span class="textos">
       <span class="titulo">Plano oficial de pistas</span>
       <span class="detalle">
         Imagen de la web de {estacion}
         {peso && ` · ${peso}`}
+        {pesada && ', mejor con wifi'}
       </span>
     </span>
     <span class="ampliar">Ver plano</span>
@@ -124,9 +129,9 @@ const oficial = pdf ?? pagina;
     align-items: center;
     gap: var(--e-3) var(--e-4);
     padding: var(--e-3) var(--e-4);
-    border: 1px solid var(--linea);
-    border-radius: var(--r-l);
-    background: var(--superficie-3);
+    border: 1px solid var(--linea-control);
+    border-radius: var(--r-s);
+    background: var(--superficie);
     color: var(--tinta);
     text-decoration: none;
     transition: border-color var(--dur-rapida) var(--curva-suave);
@@ -135,6 +140,25 @@ const oficial = pdf ?? pagina;
     border-color: var(--enlace);
     color: var(--tinta);
     text-decoration: none;
+  }
+  .miniatura.con-vista {
+    max-width: 48rem;
+    padding: 0 0 var(--e-3);
+    overflow: hidden;
+  }
+  .con-vista .textos {
+    padding-left: var(--e-4);
+  }
+  .con-vista .ampliar {
+    padding-right: var(--e-4);
+  }
+  .vista {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background: var(--superficie-2);
+    border-bottom: 1px solid var(--linea);
   }
   .textos {
     display: grid;
@@ -149,6 +173,9 @@ const oficial = pdf ?? pagina;
   .ampliar {
     font-weight: 600;
     color: var(--enlace);
+  }
+  .miniatura:hover .ampliar {
+    text-decoration: underline;
   }
 
   /* ---------- Diálogo a pantalla completa ---------- */

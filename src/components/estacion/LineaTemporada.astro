@@ -1,0 +1,134 @@
+---
+// Temporada dibujada sobre el invierno (de noviembre a mayo) con la marca de hoy. Es un apoyo visual:
+// el texto con las fechas va siempre al lado. La marca de hoy la recoloca el navegador con su fecha.
+import { fmtD, parseD } from '../../lib/formato.ts';
+import { lineaTemporada, posicion } from '../../lib/temporada.ts';
+
+interface Props {
+  inicio: string | null;
+  fin: string | null;
+}
+const { inicio, fin } = Astro.props;
+const hoy = new Date();
+const l = lineaTemporada(inicio, fin, hoy);
+const dInicio = parseD(inicio);
+const dFin = parseD(fin);
+const pHoy = posicion(hoy, l.ano);
+---
+
+<div class="linea-temporada" aria-hidden="true" data-ano={l.ano}>
+  <div class="pista">
+    {l.meses.map((m) => (
+      <span class="mes" style={`left:${m.desde}%;width:${m.ancho}%`}>
+        {m.nombre}
+      </span>
+    ))}
+    {(l.inicio != null || l.fin != null) && (
+      <span
+        class:list={['tramo', { 'sin-fin': l.fin == null, 'sin-inicio': l.inicio == null }]}
+        style={`left:${l.inicio ?? 0}%;right:${100 - (l.fin ?? 100)}%`}
+      />
+    )}
+    <span class="hoy" style={`left:${pHoy}%`} data-hoy>
+      <span>Hoy</span>
+    </span>
+  </div>
+  <div class="fechas">
+    {dInicio && <span style={`left:${l.inicio}%`}>{fmtD(dInicio, false)}</span>}
+    {dFin && (
+      <span class="fin" style={`left:${l.fin}%`}>
+        {fmtD(dFin, false)}
+      </span>
+    )}
+  </div>
+</div>
+
+<script>
+  import { posicion } from '../../lib/temporada.ts';
+  for (const el of document.querySelectorAll<HTMLElement>('.linea-temporada')) {
+    const hoy = el.querySelector<HTMLElement>('[data-hoy]');
+    const p = posicion(new Date(), Number(el.dataset.ano));
+    if (hoy) {
+      hoy.style.left = `${p}%`;
+      hoy.hidden = p <= 0 || p >= 100;
+    }
+  }
+</script>
+
+<style>
+  .linea-temporada {
+    display: grid;
+    gap: var(--e-1);
+    padding-top: var(--e-6);
+  }
+  .pista {
+    position: relative;
+    height: 2.25rem;
+    border-block: 1px solid var(--linea);
+    background: var(--superficie-2);
+  }
+  .mes {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    border-left: 1px solid var(--linea);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mes:first-child {
+    border-left: 0;
+  }
+  /* La temporada: banda azul de marca bajo los meses, con los extremos rectos */
+  .tramo {
+    position: absolute;
+    bottom: 0;
+    height: 0.5rem;
+    background: var(--marca);
+  }
+  /* Sin fecha de cierre (o de apertura): a trazos, como en los mapas lo que no está fijado */
+  .tramo.sin-fin,
+  .tramo.sin-inicio {
+    height: 0;
+    background: none;
+    border-bottom: 0.5rem dashed var(--marca);
+  }
+  .hoy {
+    position: absolute;
+    top: -1.5rem;
+    bottom: -1px;
+    width: 0;
+    border-left: 2px solid var(--acento);
+  }
+  .hoy[hidden] {
+    display: none;
+  }
+  .hoy span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-50%);
+    padding: 0 var(--e-1);
+    background: var(--acento);
+    color: light-dark(#ffffff, #1b0a08);
+    font: 700 var(--t-xs) / 1.4 var(--fuente-texto-pila);
+    border-radius: var(--r-s);
+  }
+  .fechas {
+    position: relative;
+    height: 1.25rem;
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+  .fechas span {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .fechas .fin {
+    transform: translateX(-100%);
+  }
+</style>

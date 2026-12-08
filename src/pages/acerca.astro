@@ -78,6 +78,10 @@ const migas = [
           <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA</a>), con datos de OpenStreetMap y
           SRTM.
         </li>
+        <li>
+          Previsión del tiempo: <a href="https://open-meteo.com/">Open-Meteo</a>, con licencia{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+        </li>
         <li>Planos oficiales de pistas: de cada estación, que conserva sus derechos.</li>
         <li>
           Hecha con <a href="https://astro.build">Astro</a> (MIT) y <a href="https://leafletjs.com">Leaflet</a> (BSD).
@@ -86,13 +90,15 @@ const migas = [
       </ul>
     </section>
 
-    <section aria-labelledby="t-privacidad">
+    <section id="privacidad" aria-labelledby="t-privacidad">
       <h2 id="t-privacidad">Privacidad</h2>
       <p>Sin cookies, sin analítica y sin publicidad.</p>
       <p>
         Si escribes una ciudad o compartes tu ubicación, las distancias se calculan en tu navegador: la ubicación no se
         envía a ningún servidor de esta web. Los mapas piden sus imágenes a los servidores del IGN y de OpenTopoMap, que
-        ven qué zona estás mirando, como con cualquier mapa en internet.
+        ven qué zona estás mirando, como con cualquier mapa en internet. La previsión del tiempo de cada ficha se pide a
+        Open-Meteo con las coordenadas de la estación, no con las tuyas, y la vista previa del plano oficial, a la web
+        de la estación.
       </p>
       <p>Lo que se guarda en tu navegador, y solo en él:</p>
       <ul>
@@ -109,11 +115,14 @@ const migas = [
 </Base>
 
 <style>
+  /* Alineada a la izquierda, como el resto de páginas; el texto, a un ancho de lectura */
   .acerca {
     display: grid;
     gap: var(--e-10);
-    max-width: calc(46rem + 2 * var(--margen));
     padding-block: var(--e-8) 0;
+  }
+  .acerca > * {
+    max-width: 46rem;
   }
   h1 {
     font-size: var(--t-3xl);

@@ -1,0 +1,81 @@
+---
+// Reparto de las pistas por dificultad: una barra proporcional (verde, azul, roja, negra) y debajo las cifras
+// con el icono de cada una. La barra es un apoyo visual: las cifras van siempre escritas.
+import { fmtN } from '../../lib/formato.ts';
+import type { Dificultad } from '../../lib/dificultad.ts';
+import IconoDificultad from '../ui/IconoDificultad.astro';
+
+interface Props {
+  cuentas: [Dificultad, number][];
+}
+const { cuentas } = Astro.props;
+const NOMBRES: Partial<Record<Dificultad, [string, string]>> = {
+  verde: ['verde', 'verdes'],
+  azul: ['azul', 'azules'],
+  roja: ['roja', 'rojas'],
+  negra: ['negra', 'negras'],
+};
+const total = cuentas.reduce((s, [, n]) => s + n, 0);
+---
+
+<div class="reparto">
+  <div class="barra" aria-hidden="true">
+    {cuentas.map(([d, n]) => (
+      <span style={`flex-grow:${n};--c: var(--dif-${d})`} data-dif={d} />
+    ))}
+  </div>
+  <ul class="cifras-dif">
+    {cuentas.map(([d, n]) => (
+      <li>
+        <IconoDificultad dificultad={d} tamano={1.1} />
+        <b class="num">{fmtN(n)}</b>
+        <span>{NOMBRES[d]?.[n === 1 ? 0 : 1] ?? d}</span>
+        <span class="pc num">{Math.round((n / total) * 100)} %</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .reparto {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .barra {
+    display: flex;
+    gap: 2px;
+    height: 0.75rem;
+  }
+  .barra span {
+    flex-basis: 0;
+    min-width: 4px;
+    background: var(--c);
+  }
+  /* La negra, en el tema oscuro, en blanco (como su icono) */
+  .barra [data-dif='negra'] {
+    background: light-dark(var(--c), #e9f0fa);
+  }
+  .cifras-dif {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cifras-dif li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--e-2);
+  }
+  .cifras-dif :global(.icono-dif) {
+    align-self: center;
+  }
+  .cifras-dif b {
+    font: 700 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+  }
+  .pc {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+</style>

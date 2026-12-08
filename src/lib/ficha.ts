@@ -1,7 +1,7 @@
 // Utilidades de la ficha de una estación: cercanas, textos para buscadores y datos estructurados.
-import { distKm } from './distancia.ts';
+import { distKm, type Punto } from './distancia.ts';
 import type { Estacion } from './esquema.ts';
-import { fmtE, fmtN } from './formato.ts';
+import { fmtE, fmtKmPistas, fmtN } from './formato.ts';
 import { comparable } from './precios.ts';
 
 /** Las n estaciones más cercanas que siguen en activo, con su distancia en línea recta */
@@ -26,7 +26,7 @@ export function descripcionFicha(e: Estacion): string {
     return `${e.nombre} (${lugar}): estación cerrada. Su historia y las estaciones activas más cercanas.`;
   const partes: string[] = [];
   if (e.km_esquiables != null)
-    partes.push(`${fmtN(e.km_esquiables)} km ${e.tipo === 'nordica' ? 'de circuitos' : 'de pistas'}`);
+    partes.push(`${fmtKmPistas(e.km_esquiables)} km ${e.tipo === 'nordica' ? 'de circuitos' : 'de pistas'}`);
   if (e.altitud.max != null) partes.push(`cota máxima de ${fmtN(e.altitud.max)} m`);
   if (comparable(e)) partes.push(`forfait de día a ${fmtE(e.forfait_ref!.precio)}`);
   const corta = 'Si abre hoy, precios y cómo llegar.';
@@ -79,4 +79,35 @@ export function dominio(url: string): string {
   } catch {
     return url;
   }
+}
+
+/** Ciudades para «Cómo llegar»: las más cercanas y, si no salen entre ellas, Madrid y Barcelona; de cerca a lejos */
+export function ciudadesCercanas(
+  destino: Punto,
+  ciudades: readonly { n: string; lat: number; lng: number }[],
+  n = 4,
+  fijas: readonly string[] = ['Madrid', 'Barcelona'],
+): { nombre: string; km: number }[] {
+  const todas = ciudades.map((c) => ({ nombre: c.n, km: distKm(destino, c) })).sort((a, b) => a.km - b.km);
+  const elegidas = todas.slice(0, n);
+  for (const f of fijas) {
+    const c = todas.find((x) => x.nombre === f);
+    if (c && !elegidas.includes(c)) elegidas.push(c);
+  }
+  return elegidas.sort((a, b) => a.km - b.km);
+}
+
+/** Estaciones cercanas para el pie de la ficha: las de menos de `radio` km o, si no hay dos, las dos más próximas */
+export function cercanasEnRadio(
+  e: Estacion,
+  todas: readonly Estacion[],
+  radio = 150,
+): { lista: { e: Estacion; km: number }[]; enRadio: boolean } {
+  const candidatas = cercanas(
+    e,
+    todas.filter((x) => x.tipo !== 'indoor' || e.tipo === 'indoor'),
+    6,
+  );
+  const dentro = candidatas.filter((x) => x.km <= radio).slice(0, 4);
+  return dentro.length >= 2 ? { lista: dentro, enRadio: true } : { lista: candidatas.slice(0, 2), enRadio: false };
 }
