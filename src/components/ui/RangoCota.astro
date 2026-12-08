@@ -1,0 +1,151 @@
+---
+// Rangos de cota (de la base a la cima) sobre una escala común, como lista ordenada con barras en CSS
+import { fmtN } from '../../lib/formato.ts';
+
+export interface Rango {
+  etiqueta: string;
+  min: number;
+  max: number;
+  href?: string;
+  destacada?: boolean;
+}
+interface Props {
+  items: Rango[];
+  titulo: string;
+  /** Paso de las marcas de la escala, en metros */
+  paso?: number;
+}
+const { items, titulo, paso = 500 } = Astro.props;
+const bajo = Math.floor(Math.min(...items.map((i) => i.min)) / paso) * paso;
+const alto = Math.ceil(Math.max(...items.map((i) => i.max)) / paso) * paso;
+const pos = (m: number) => (((m - bajo) / (alto - bajo)) * 100).toFixed(2) + '%';
+const marcas: number[] = [];
+for (let m = bajo; m <= alto; m += paso) marcas.push(m);
+---
+
+<div class="rangos">
+  <ol aria-label={titulo}>
+    {items.map((i) => (
+      <li class:list={{ destacada: i.destacada }}>
+        <span class="etq">{i.href ? <a href={i.href}>{i.etiqueta}</a> : i.etiqueta}</span>
+        <span class="pista" aria-hidden="true">
+          <span class="tramo" style={`left: ${pos(i.min)}; right: calc(100% - ${pos(i.max)})`} />
+        </span>
+        <span class="valor num">
+          {fmtN(i.min)}–{fmtN(i.max)}&nbsp;m
+          <span class="vh">, {fmtN(i.max - i.min)} m de desnivel</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <div class="escala" aria-hidden="true">
+    <span></span>
+    <span class="marcas">
+      {marcas.map((m) => (
+        <span style={`left: ${pos(m)}`}>{fmtN(m)}</span>
+      ))}
+    </span>
+    <span></span>
+  </div>
+</div>
+
+<style>
+  .rangos {
+    display: grid;
+    grid-template-columns: minmax(8rem, 13rem) 1fr 7.5rem;
+    column-gap: var(--e-3);
+  }
+  ol {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    row-gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li,
+  .escala {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+  .etq {
+    font-size: var(--t-s);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .etq a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .etq a:hover {
+    color: var(--enlace);
+    text-decoration: underline;
+  }
+  .pista {
+    position: relative;
+    height: 0.75rem;
+    border-radius: var(--r-pildora);
+    background: var(--superficie-2);
+  }
+  .tramo {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--r-pildora);
+    /* De la base (prado) a la cima (nieve) */
+    background: linear-gradient(90deg, color-mix(in srgb, var(--marca) 45%, var(--superficie-2)), var(--marca));
+  }
+  .destacada .tramo {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--acento) 45%, var(--superficie-2)), var(--acento));
+  }
+  .destacada .etq,
+  .destacada .etq a {
+    font-weight: 700;
+  }
+  .valor {
+    font-size: var(--t-s);
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .escala {
+    margin-top: var(--e-2);
+    font-size: var(--t-xs);
+    color: var(--tinta-2);
+  }
+  .marcas {
+    position: relative;
+    height: 1.2em;
+  }
+  .marcas span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+  .marcas span:first-child {
+    transform: none;
+  }
+  .marcas span:last-child {
+    transform: translateX(-100%);
+  }
+  @media (max-width: 40rem) {
+    .rangos {
+      grid-template-columns: 1fr auto;
+    }
+    .etq {
+      grid-column: 1 / -1;
+      white-space: normal;
+    }
+    .escala > span:first-child,
+    .escala > span:last-child {
+      display: none;
+    }
+    .marcas {
+      grid-column: 1;
+    }
+  }
+</style>

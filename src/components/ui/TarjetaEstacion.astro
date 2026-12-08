@@ -1,0 +1,200 @@
+---
+// Tarjeta de una estación para listas y resultados del buscador.
+// Toda la tarjeta es pulsable (el enlace del nombre se extiende), pero solo hay un enlace para el teclado.
+// Con consultas de contenedor: apilada en columnas estrechas, en fila cuando hay sitio.
+import type { Estacion } from '../../lib/esquema.ts';
+import type { Estado } from '../../lib/estado.ts';
+import { fmtE, fmtKm, fmtN } from '../../lib/formato.ts';
+import { comparable } from '../../lib/precios.ts';
+import InsigniaEstado from './InsigniaEstado.astro';
+
+interface Props {
+  e: Estacion;
+  estado: Estado;
+  /** Distancia desde la ubicación del usuario, si se conoce */
+  distanciaKm?: number | null;
+  /** Nivel del encabezado del nombre según dónde se use la tarjeta */
+  nivel?: 2 | 3 | 4;
+}
+const { e, estado, distanciaKm = null, nivel = 3 } = Astro.props;
+const H = `h${nivel}` as const;
+const TIPO = { alpina: 'Alpina', nordica: 'Nórdica', indoor: 'Pista cubierta' } as const;
+
+const cifras =
+  e.tipo === 'indoor'
+    ? []
+    : [
+        e.km_esquiables != null && {
+          etiqueta: e.tipo === 'nordica' ? 'km de circuitos' : 'km',
+          valor: fmtN(e.km_esquiables),
+        },
+        e.altitud.max != null && { etiqueta: 'm de cota máx.', valor: fmtN(e.altitud.max) },
+        e.tipo === 'alpina' && e.remontes != null && { etiqueta: 'remontes', valor: fmtN(e.remontes) },
+      ].filter((c): c is { etiqueta: string; valor: string } => !!c);
+const precio = comparable(e) ? e.forfait_ref!.precio : null;
+---
+
+<article class="tarjeta" data-id={e.id} data-tipo={e.tipo} data-lat={e.coordenadas.lat} data-lng={e.coordenadas.lng}>
+  <div class="interior">
+    <div class="cuerpo">
+      <div class="cabeza">
+        <H class="nombre">
+          <a href={`/estacion/${e.id}/`}>{e.nombre}</a>
+        </H>
+        <p class="lugar">
+          {e.tipo !== 'alpina' && <span class="tipo">{TIPO[e.tipo]} · </span>}
+          {e.localidad === e.provincia ? e.provincia : `${e.localidad}, ${e.provincia}`}
+        </p>
+      </div>
+      <div class="estado">
+        <InsigniaEstado estado={estado} />
+        {distanciaKm != null && <span class="distancia num">a {fmtKm(distanciaKm)}</span>}
+      </div>
+      {cifras.length > 0 && (
+        <ul class="datos">
+          {cifras.map((c) => (
+            <li>
+              <b class="num">{c.valor}</b> {c.etiqueta}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    {precio != null && (
+      <p class="precio">
+        <span class="concepto">Forfait adulto 1 día</span>
+        <span class="importe num">{fmtE(precio)}</span>
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .tarjeta {
+    container-type: inline-size;
+    position: relative;
+    padding: var(--e-4) var(--e-5);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-l);
+    background: var(--superficie-3);
+    box-shadow: var(--sombra-1);
+    transition:
+      box-shadow var(--dur-media) var(--curva-salida),
+      border-color var(--dur-media) var(--curva-salida),
+      transform var(--dur-media) var(--curva-salida);
+  }
+  .tarjeta:hover {
+    border-color: color-mix(in srgb, var(--marca) 45%, var(--linea));
+    box-shadow: var(--sombra-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tarjeta:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .tarjeta:has(a:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+  .interior {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .cuerpo {
+    display: grid;
+    gap: var(--e-2);
+  }
+  .nombre {
+    font-size: var(--t-xl);
+    line-height: 1.05;
+  }
+  .nombre a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  /* Enlace extendido: toda la tarjeta lleva a la estación */
+  .nombre a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .nombre a:focus-visible {
+    outline: none;
+  }
+  .tarjeta:hover .nombre a {
+    color: var(--enlace);
+  }
+  .lugar {
+    margin-top: 2px;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .tipo {
+    font-weight: 600;
+  }
+  .estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-3);
+  }
+  .distancia {
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+  .datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .datos b {
+    font: 700 var(--t-l) / 1 var(--fuente-rotulo-pila);
+    color: var(--tinta);
+  }
+  .precio {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding-top: var(--e-3);
+    border-top: 1px dashed var(--linea);
+  }
+  .concepto {
+    font-size: var(--t-xs);
+    color: var(--tinta-2);
+  }
+  .importe {
+    font: 800 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+    color: var(--acento);
+    white-space: nowrap;
+  }
+
+  /* Con sitio: datos a la izquierda y el precio como talón a la derecha */
+  @container (min-width: 34rem) {
+    .interior {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: var(--e-6);
+    }
+    .precio {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--e-1);
+      padding: 0 0 0 var(--e-5);
+      border-top: 0;
+      border-left: 1px dashed var(--linea);
+      align-self: stretch;
+      justify-content: center;
+    }
+    .importe {
+      font-size: var(--t-2xl);
+    }
+  }
+</style>

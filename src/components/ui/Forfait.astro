@@ -1,0 +1,175 @@
+---
+// El forfait de cartón con troquel: la pieza de marca para los precios de una estación.
+// Semántica: un encabezado y una lista de definiciones concepto → precio.
+import type { LineaPrecio } from '../../lib/esquema.ts';
+import { fmtE } from '../../lib/formato.ts';
+import { slug } from '../../lib/texto.ts';
+
+interface Props {
+  /** Nombre de la estación */
+  estacion: string;
+  titulo?: string;
+  temporada?: string | null;
+  filas: LineaPrecio[];
+  /** Concepto que se destaca (el forfait de referencia) */
+  destacado?: string | null;
+  nivel?: 2 | 3 | 4;
+  /** Identificador del encabezado, si en la página hay más de un forfait de la misma estación */
+  id?: string;
+}
+const { estacion, titulo = 'Forfait', temporada, filas, destacado = null, nivel = 3 } = Astro.props;
+const H = `h${nivel}` as const;
+const id = Astro.props.id ?? `forfait-${slug(estacion)}`;
+---
+
+<article class="forfait" aria-labelledby={id}>
+  <header class="cab">
+    <span class="estacion">{estacion}</span>
+    {temporada && <span class="temporada">Temporada {temporada}</span>}
+  </header>
+  <H class="titulo" id={id}>
+    {titulo}
+  </H>
+  <dl class="filas">
+    {filas.map((f) => (
+      <div class:list={{ destacada: f.concepto === destacado }}>
+        <dt>
+          {f.concepto}
+          {f.nota && <small>{f.nota}</small>}
+        </dt>
+        <dd class="num">{fmtE(f.precio)}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="codigo" aria-hidden="true"></div>
+</article>
+
+<style>
+  .forfait {
+    --troquel: var(--superficie);
+    container-type: inline-size;
+    position: relative;
+    max-width: 30rem;
+    padding: var(--e-4) var(--e-5) var(--e-4) var(--e-6);
+    border-radius: var(--r-l);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.14), transparent 55%),
+      linear-gradient(135deg, #1557c0, #0f4296 70%, #0b3478);
+    color: #ffffff;
+    box-shadow: var(--sombra-2);
+  }
+  /* Troqueles: muescas a los lados y ranura para el colgador */
+  .forfait::before,
+  .forfait::after {
+    content: '';
+    position: absolute;
+    background: var(--troquel);
+  }
+  .forfait::before {
+    left: -10px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    border-radius: 50%;
+    box-shadow: calc(100cqw + var(--e-5) + var(--e-6)) 0 0 var(--troquel);
+  }
+  .forfait::after {
+    top: var(--e-4);
+    right: var(--e-5);
+    width: 2.25rem;
+    height: 0.65rem;
+    border-radius: var(--r-pildora);
+  }
+  .cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+    padding-right: 3rem;
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .temporada {
+    padding: 0 var(--e-2);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    border-radius: var(--r-pildora);
+    font-size: var(--t-xs);
+    line-height: 1.6;
+  }
+  .titulo {
+    margin: var(--e-1) 0 var(--e-3);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .filas {
+    margin: 0;
+    border-top: 1px dashed rgb(255 255 255 / 0.4);
+  }
+  .filas div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--e-3);
+    align-items: baseline;
+    padding: var(--e-2) 0;
+    border-bottom: 1px dashed rgb(255 255 255 / 0.28);
+  }
+  dt {
+    font-weight: 500;
+  }
+  dt small {
+    display: block;
+    font-size: var(--t-xs);
+    color: rgb(255 255 255 / 0.8);
+  }
+  dd {
+    margin: 0;
+    font: 700 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .destacada dd {
+    font-size: var(--t-2xl);
+    font-weight: 800;
+  }
+  .destacada dt {
+    font-weight: 700;
+  }
+  .codigo {
+    height: 1.6rem;
+    margin-top: var(--e-3);
+    border-radius: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      #fff 0 2px,
+      transparent 2px 4px,
+      #fff 4px 5px,
+      transparent 5px 8px,
+      #fff 8px 11px,
+      transparent 11px 13px
+    );
+    opacity: 0.5;
+  }
+  /* Entra como un forfait que se entrega, al aparecer en pantalla (donde el navegador lo permite) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .forfait {
+        animation: entrega linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+  @keyframes entrega {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem) rotate(-2.5deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

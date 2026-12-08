@@ -1,0 +1,111 @@
+---
+// Barras horizontales de precio: una lista ordenada (se lee bien sin ver la gráfica) con barras en CSS
+import { fmtE } from '../../lib/formato.ts';
+
+export interface BarraPrecio {
+  etiqueta: string;
+  valor: number;
+  href?: string;
+  /** Resaltar (la estación que se está viendo, la más cercana…) */
+  destacada?: boolean;
+  nota?: string;
+}
+interface Props {
+  items: BarraPrecio[];
+  /** Título accesible de la lista */
+  titulo: string;
+}
+const { items, titulo } = Astro.props;
+const max = Math.max(...items.map((i) => i.valor));
+---
+
+<ol class="barras" aria-label={titulo}>
+  {items.map((i) => (
+    <li class:list={{ destacada: i.destacada }} style={`--p: ${((i.valor / max) * 100).toFixed(1)}%`}>
+      <span class="etq">
+        {i.href ? <a href={i.href}>{i.etiqueta}</a> : i.etiqueta}
+        {i.nota && <small>{i.nota}</small>}
+      </span>
+      <span class="pista" aria-hidden="true">
+        <span class="relleno" />
+      </span>
+      <span class="valor num">{fmtE(i.valor)}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .barras {
+    display: grid;
+    grid-template-columns: minmax(8rem, 13rem) 1fr auto;
+    gap: var(--e-2) var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+  .etq {
+    font-size: var(--t-s);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .etq a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .etq a:hover {
+    color: var(--enlace);
+    text-decoration: underline;
+  }
+  .etq small {
+    margin-left: var(--e-2);
+    color: var(--tinta-2);
+  }
+  .pista {
+    height: 0.75rem;
+    border-radius: var(--r-pildora);
+    background: var(--superficie-2);
+    overflow: hidden;
+  }
+  .relleno {
+    display: block;
+    width: var(--p);
+    height: 100%;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--marca) 55%, var(--superficie-2));
+  }
+  .valor {
+    font: 700 var(--t-l) / 1 var(--fuente-rotulo-pila);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .destacada .etq,
+  .destacada .etq a {
+    font-weight: 700;
+  }
+  .destacada .relleno {
+    background: var(--acento);
+  }
+  .destacada .valor {
+    color: var(--acento);
+  }
+  @media (max-width: 40rem) {
+    .barras {
+      grid-template-columns: 1fr auto;
+    }
+    .etq {
+      grid-column: 1 / -1;
+      white-space: normal;
+    }
+    .pista {
+      grid-column: 1;
+    }
+  }
+</style>

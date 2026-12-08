@@ -1,7 +1,12 @@
 ---
 // Sistema de diseño: tokens y componentes en claro y en oscuro. Página interna, no se indexa.
 import Seccion from '../components/sistema/Seccion.astro';
+import { getCollection } from 'astro:content';
 import Aviso from '../components/ui/Aviso.astro';
+import BarrasPrecio from '../components/ui/BarrasPrecio.astro';
+import Forfait from '../components/ui/Forfait.astro';
+import RangoCota from '../components/ui/RangoCota.astro';
+import TarjetaEstacion from '../components/ui/TarjetaEstacion.astro';
 import Boton from '../components/ui/Boton.astro';
 import Chip from '../components/ui/Chip.astro';
 import Cifras from '../components/ui/Cifras.astro';
@@ -10,7 +15,9 @@ import IconoDificultad from '../components/ui/IconoDificultad.astro';
 import InsigniaEstado from '../components/ui/InsigniaEstado.astro';
 import Base from '../layouts/Base.astro';
 import { DIFICULTADES, ORDEN_DIFICULTADES } from '../lib/dificultad.ts';
-import type { Estado } from '../lib/estado.ts';
+import { distKm } from '../lib/distancia.ts';
+import { estadoDe, type Estado } from '../lib/estado.ts';
+import { comparable } from '../lib/precios.ts';
 
 const grupos: { titulo: string; tokens: string[] }[] = [
   { titulo: 'Marca', tokens: ['marca', 'marca-hover', 'marca-suave', 'banda', 'acento'] },
@@ -51,6 +58,9 @@ const indice = [
   ['controles', 'Controles'],
   ['estado', 'Estado de una estación'],
   ['avisos', 'Avisos y cifras'],
+  ['tarjeta', 'Tarjeta de estación'],
+  ['forfait', 'Forfait'],
+  ['graficos', 'Precios y cotas'],
 ];
 const estados: Estado[] = [
   { clave: 'abierta', texto: 'Abierta hoy', inicio: null, fin: null, parte: null },
@@ -58,6 +68,35 @@ const estados: Estado[] = [
   { clave: 'info', texto: 'En temporada desde el 5 dic', inicio: null, fin: null, parte: null },
   { clave: 'cerrada', texto: 'Cerrada esta temporada', inicio: null, fin: null, parte: null },
 ];
+// Datos reales para las muestras
+const todas = (await getCollection('estaciones')).map((c) => c.data);
+const porId = (id: string) => todas.find((e) => e.id === id)!;
+const hoy = new Date();
+const zaragoza = { lat: 41.6488, lng: -0.8891 };
+const muestrasTarjeta = ['candanchu', 'navafria', 'el-morredero', 'madrid-snowzone'].map(porId);
+const candanchu = porId('candanchu');
+const filasForfait = candanchu.precios.forfait.slice(0, 5);
+const barras = todas
+  .filter((e) => e.tipo === 'alpina' && comparable(e))
+  .sort((a, b) => b.forfait_ref!.precio - a.forfait_ref!.precio)
+  .slice(0, 12)
+  .map((e) => ({
+    etiqueta: e.nombre,
+    valor: e.forfait_ref!.precio,
+    href: `/estacion/${e.id}/`,
+    destacada: e.id === 'candanchu',
+  }));
+const rangos = todas
+  .filter((e) => e.tipo === 'alpina' && e.altitud.min != null && e.altitud.max != null)
+  .sort((a, b) => b.altitud.max! - a.altitud.max!)
+  .slice(0, 10)
+  .map((e) => ({
+    etiqueta: e.nombre,
+    min: e.altitud.min!,
+    max: e.altitud.max!,
+    href: `/estacion/${e.id}/`,
+    destacada: e.id === 'candanchu',
+  }));
 const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-24'];
 ---
 
@@ -123,7 +162,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
         ))}
       </dl>
       <p class="cifras rotulo num" aria-label="Ejemplo de cifras tabulares">
-        <span>1.630 m</span>
+        <span>1630 m</span>
         <span>59,50 €</span>
         <span>183 pistas</span>
       </p>
@@ -244,17 +283,71 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
         <Cifras
           cifras={[
             { etiqueta: 'Km esquiables', valor: '169' },
-            { etiqueta: 'Cota máxima', valor: '2.610', unidad: 'm' },
-            { etiqueta: 'Desnivel', valor: '1.110', unidad: 'm' },
+            { etiqueta: 'Cota máxima', valor: '2610', unidad: 'm' },
+            { etiqueta: 'Desnivel', valor: '1110', unidad: 'm' },
             { etiqueta: 'Remontes', valor: '36' },
           ]}
         />
       </div>
     </Seccion>
+    <Seccion
+      id="tarjeta"
+      titulo="Tarjeta de estación"
+      descripcion="Toda la tarjeta es pulsable, pero el teclado solo encuentra un enlace (el nombre). Se adapta a su contenedor: apilada en columnas estrechas, con el precio como talón cuando hay sitio. Distancias desde Zaragoza."
+    >
+      <div class="rejilla-tarjetas">
+        {muestrasTarjeta.map((e) => (
+          <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} distanciaKm={distKm(zaragoza, e.coordenadas)} />
+        ))}
+      </div>
+      <div class="tarjeta-ancha">
+        <TarjetaEstacion
+          e={candanchu}
+          estado={estadoDe(candanchu, hoy)}
+          distanciaKm={distKm(zaragoza, candanchu.coordenadas)}
+        />
+      </div>
+    </Seccion>
+
+    <Seccion
+      id="forfait"
+      titulo="Forfait"
+      descripcion="La pieza de marca: un forfait de cartón con troqueles y código de barras. Al aparecer en pantalla entra como si te lo entregaran en taquilla (salvo con «reducir movimiento»)."
+      dosTemas
+    >
+      {(tema: string) => (
+        <Forfait
+          id={`forfait-muestra-${tema}`}
+          estacion={candanchu.nombre}
+          temporada={candanchu.precios.temporada}
+          filas={filasForfait}
+          destacado={candanchu.forfait_ref?.concepto}
+        />
+      )}
+    </Seccion>
+
+    <Seccion
+      id="graficos"
+      titulo="Precios y cotas"
+      descripcion="Gráficos hechos con listas y CSS: se leen igual con lector de pantalla, sin JavaScript y al imprimir. El rojo pista marca la estación que se está viendo."
+    >
+      <h3 class="h-grupo">Forfait alpino de adulto, un día: las más caras</h3>
+      <BarrasPrecio titulo="Forfait adulto de un día por estación" items={barras} />
+      <h3 class="h-grupo">De la base a la cima</h3>
+      <RangoCota titulo="Cota mínima y máxima por estación" items={rangos} />
+    </Seccion>
   </div>
 </Base>
 
 <style>
+  .rejilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-4);
+  }
+  .tarjeta-ancha {
+    max-width: 48rem;
+  }
   .fila-demo {
     display: flex;
     flex-wrap: wrap;
