@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
   <title>Plano de muestra (ilustración ficticia para el sistema de diseño)</title>
   <defs>
     <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6f5"/><stop offset="1" stop-color="#eef4fb"/></linearGradient>

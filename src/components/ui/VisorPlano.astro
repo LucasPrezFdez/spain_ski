@@ -1,5 +1,6 @@
 ---
-// Plano oficial de pistas: miniatura que abre un diálogo modal con la imagen.
+// Plano oficial de pistas: un enlace que abre la imagen en un diálogo a pantalla completa,
+// donde se mueve arrastrando y se acerca con la rueda, pellizcando, con doble clic o con el teclado.
 // El plano pertenece a la estación: se enlaza desde su web, nunca se copia.
 interface Props {
   id: string;
@@ -20,6 +21,7 @@ const peso = kb
       ? `${mb.toFixed(1).replace('.', ',')} MB`
       : `${kb} KB`
   : null;
+const oficial = pdf ?? pagina;
 ---
 
 <visor-plano>
@@ -36,28 +38,75 @@ const peso = kb
   <dialog aria-labelledby={`${id}-titulo`} class="dialogo">
     <div class="barra">
       <h2 id={`${id}-titulo`}>Plano de pistas de {estacion}</h2>
-      <div class="acciones">
-        <button type="button" class="boton peq fantasma" data-zoom aria-pressed="false">
-          Tamaño real
-        </button>
-        {(pdf || pagina) && (
-          <a class="boton peq fantasma" href={pdf ?? pagina} target="_blank" rel="noopener">
-            {pdf ? 'PDF oficial' : 'Web oficial'}
-            <span class="vh"> (se abre en otra pestaña)</span>
-          </a>
-        )}
-        <button type="button" class="boton peq cerrar" data-cerrar>
+      {oficial && (
+        <a class="boton peq fantasma" href={oficial} target="_blank" rel="noopener">
+          {pdf ? 'PDF oficial' : 'Web oficial'}
+          <span class="vh"> (se abre en otra pestaña)</span>
+        </a>
+      )}
+      <button type="button" class="boton peq cerrar" data-cerrar>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        Cerrar
+      </button>
+    </div>
+    <div class="marco">
+      <div
+        class="lienzo"
+        data-lienzo
+        data-estado="espera"
+        role="region"
+        aria-label="Plano"
+        aria-describedby={`${id}-ayuda`}
+        tabindex="0"
+        autofocus
+      >
+        <img
+          data-src={imagen}
+          alt={`Plano oficial de pistas de ${estacion}`}
+          decoding="async"
+          draggable="false"
+          referrerpolicy="no-referrer"
+        />
+        <p class="carga">Cargando el plano{peso && ` (${peso})`}…</p>
+        <p class="fallo">
+          No se ha podido cargar el plano.
+          {oficial && (
+            <a href={oficial} target="_blank" rel="noopener">
+              Ábrelo en la web de la estación<span class="vh"> (se abre en otra pestaña)</span>
+            </a>
+          )}
+        </p>
+      </div>
+      <div class="controles" role="group" aria-label="Zoom">
+        <button type="button" data-acercar aria-label="Acercar">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M12 5v14M5 12h14"></path>
           </svg>
-          Cerrar
+        </button>
+        <span class="nivel num" data-nivel aria-hidden="true">
+          —
+        </span>
+        <button type="button" data-alejar aria-label="Alejar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14"></path>
+          </svg>
+        </button>
+        <button type="button" data-ajustar aria-label="Ver el plano entero">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path>
+          </svg>
         </button>
       </div>
     </div>
-    <div class="lienzo">
-      <img data-src={imagen} alt={`Plano oficial de pistas de ${estacion}`} decoding="async" />
+    <div class="pie-dialogo">
+      <p id={`${id}-ayuda`}>
+        <span class="con-raton">Arrastra para moverte. Rueda o doble clic para acercar. Teclado: flechas, + y −.</span>
+        <span class="tactil">Arrastra para moverte. Pellizca o toca dos veces para acercar.</span>
+      </p>
+      <p>© {estacion}. Plano mostrado desde su web oficial.</p>
     </div>
-    <p class="credito">© {estacion}. Plano mostrado desde su web oficial.</p>
   </dialog>
 </visor-plano>
 
@@ -102,24 +151,29 @@ const peso = kb
     color: var(--enlace);
   }
 
+  /* ---------- Diálogo a pantalla completa ---------- */
+  :global(html:has(visor-plano dialog[open])) {
+    overflow: hidden;
+  }
   .dialogo {
-    width: min(100vw - 2rem, 72rem);
-    max-width: none;
-    height: min(100dvh - 2rem, 56rem);
-    max-height: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--r-l);
     background: var(--superficie);
     color: var(--tinta);
-    box-shadow: var(--sombra-3);
+    overscroll-behavior: contain;
   }
   .dialogo[open] {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .dialogo::backdrop {
-    background: rgb(6 14 28 / 0.72);
+    background: rgb(6 14 28 / 0.8);
   }
   @media (prefers-reduced-motion: no-preference) {
     .dialogo[open] {
@@ -129,47 +183,154 @@ const peso = kb
   @keyframes aparece {
     from {
       opacity: 0;
-      transform: translateY(0.75rem) scale(0.98);
     }
   }
   .barra {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--e-2) var(--e-4);
-    padding: var(--e-3) var(--e-4);
+    gap: var(--e-2);
+    padding: var(--e-2) var(--e-3) var(--e-2) var(--e-4);
     border-bottom: 1px solid var(--linea);
   }
   .barra h2 {
-    font-size: var(--t-xl);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--t-l);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
-  .acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--e-2);
+
+  /* ---------- Lienzo: la imagen se coloca con transform desde la esquina ---------- */
+  .marco {
+    position: relative;
   }
   .lienzo {
-    overflow: auto;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
     background: var(--superficie-2);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lienzo:focus-visible {
+    outline-offset: -3px;
+  }
+  .lienzo[data-estado='listo'] {
+    cursor: grab;
+  }
+  .lienzo[data-arrastrando] {
+    cursor: grabbing;
   }
   .lienzo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    cursor: zoom-in;
-  }
-  .lienzo.real img {
-    width: auto;
-    height: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
     max-width: none;
-    object-fit: unset;
-    cursor: zoom-out;
+    transform-origin: 0 0;
+    will-change: transform;
+    visibility: hidden;
+    -webkit-user-drag: none;
   }
-  .credito {
+  .lienzo[data-estado='listo'] img {
+    visibility: visible;
+  }
+  .carga,
+  .fallo {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-content: center;
+    gap: var(--e-2);
+    padding: var(--e-6);
+    color: var(--tinta-2);
+    text-align: center;
+  }
+  .lienzo[data-estado='cargando'] .carga,
+  .lienzo[data-estado='fallo'] .fallo {
+    display: grid;
+  }
+
+  /* ---------- Controles de zoom: flotan sobre el plano ---------- */
+  .controles {
+    position: absolute;
+    right: var(--e-4);
+    bottom: var(--e-4);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--linea-control);
+    border-radius: var(--r-m);
+    background: var(--superficie);
+    box-shadow: var(--sombra-2);
+    overflow: hidden;
+  }
+  .lienzo:not([data-estado='listo']) + .controles {
+    display: none;
+  }
+  .controles button {
+    display: grid;
+    place-items: center;
+    width: var(--alto-control);
+    height: var(--alto-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .controles button + button,
+  .nivel + button {
+    border-top: 1px solid var(--linea);
+  }
+  .controles button:hover {
+    background: var(--superficie-2);
+  }
+  .controles button[aria-disabled='true'] {
+    color: var(--tinta-3);
+    background: none;
+    cursor: default;
+  }
+  .controles button:focus-visible {
+    outline-offset: -3px;
+  }
+  .controles svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nivel {
+    padding: 2px 0;
+    border-top: 1px solid var(--linea);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    text-align: center;
+    color: var(--tinta-2);
+  }
+
+  .pie-dialogo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-1) var(--e-4);
     padding: var(--e-2) var(--e-4);
+    border-top: 1px solid var(--linea);
     font-size: var(--t-xs);
     color: var(--tinta-2);
-    border-top: 1px solid var(--linea);
+  }
+  .tactil {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .con-raton {
+      display: none;
+    }
+    .tactil {
+      display: inline;
+    }
   }
 </style>
