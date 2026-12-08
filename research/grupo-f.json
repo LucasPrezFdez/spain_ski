@@ -212,8 +212,8 @@
       "temporada": "2026-27",
       "moneda": "EUR",
       "forfait": [
-        { "concepto": "Pase de pistas adulto 1 día (tarifa general)", "precio": 8.5, "nota": "Dato de Turismo de Castilla y León, sin fecha. El operador vende el forfait de día solo en la taquilla y no publica el precio." },
-        { "concepto": "Pase de pistas 1 día (tarifa reducida)", "precio": 7, "nota": "Turismo de Castilla y León, sin fecha y sin detallar a quién se aplica." },
+        { "concepto": "Pase de pistas adulto 1 día (tarifa general)", "precio": 8.5, "nota": "La estación solo lo vende en taquilla y no publica el precio. Este es de Turismo de Castilla y León y no lleva fecha." },
+        { "concepto": "Pase de pistas 1 día (tarifa reducida)", "precio": 7, "nota": "De Turismo de Castilla y León, sin fecha. No dice a quién se aplica." },
         { "concepto": "Forfait de temporada", "precio": 140, "nota": "Tienda online de Doble Huella." },
         { "concepto": "Forfait de temporada (promoción)", "precio": 120, "nota": "A la venta en noviembre de 2026; la imagen del producto aún pone '25-26'." }
       ],

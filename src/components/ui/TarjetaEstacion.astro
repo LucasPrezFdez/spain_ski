@@ -1,7 +1,7 @@
 ---
-// Tarjeta de una estación para listas y resultados del buscador.
-// Toda la tarjeta es pulsable (el enlace del nombre se extiende), pero solo hay un enlace para el teclado.
-// Con consultas de contenedor: apilada en columnas estrechas, en fila cuando hay sitio.
+// Una estación como fila de un listado, al estilo del parte de nieve: nombre, estado, cifras y precio.
+// Toda la fila es pulsable (el enlace del nombre se extiende), pero el teclado solo encuentra un enlace.
+// Estrecha: nombre y precio arriba, estado y cifras debajo. Ancha (≥46rem): una sola línea en columnas.
 import type { Estacion } from '../../lib/esquema.ts';
 import type { Estado } from '../../lib/estado.ts';
 import { fmtE, fmtKm, fmtN } from '../../lib/formato.ts';
@@ -13,188 +13,200 @@ interface Props {
   estado: Estado;
   /** Distancia desde la ubicación del usuario, si se conoce */
   distanciaKm?: number | null;
-  /** Nivel del encabezado del nombre según dónde se use la tarjeta */
+  /** Nivel del encabezado del nombre según dónde se use la fila */
   nivel?: 2 | 3 | 4;
 }
 const { e, estado, distanciaKm = null, nivel = 3 } = Astro.props;
 const H = `h${nivel}` as const;
 const TIPO = { alpina: 'Alpina', nordica: 'Nórdica', indoor: 'Pista cubierta' } as const;
 
-const cifras =
-  e.tipo === 'indoor'
-    ? []
-    : [
-        e.km_esquiables != null && {
-          etiqueta: e.tipo === 'nordica' ? 'km de circuitos' : 'km',
-          valor: fmtN(e.km_esquiables),
-        },
-        e.altitud.max != null && { etiqueta: 'm de cota máx.', valor: fmtN(e.altitud.max) },
-        e.tipo === 'alpina' && e.remontes != null && { etiqueta: 'remontes', valor: fmtN(e.remontes) },
-      ].filter((c): c is { etiqueta: string; valor: string } => !!c);
+const km = e.tipo !== 'indoor' && e.km_esquiables != null ? fmtN(e.km_esquiables) : null;
+const cota = e.tipo !== 'indoor' && e.altitud.max != null ? fmtN(e.altitud.max) : null;
+const remontes = e.tipo === 'alpina' && e.remontes != null ? fmtN(e.remontes) : null;
 const precio = comparable(e) ? e.forfait_ref!.precio : null;
 ---
 
-<article class="tarjeta" data-id={e.id} data-tipo={e.tipo} data-lat={e.coordenadas.lat} data-lng={e.coordenadas.lng}>
+<article class="fila" data-id={e.id} data-tipo={e.tipo} data-lat={e.coordenadas.lat} data-lng={e.coordenadas.lng}>
   <div class="interior">
-    <div class="cuerpo">
-      <div class="cabeza">
-        <H class="nombre">
-          <a href={`/estacion/${e.id}/`}>{e.nombre}</a>
-        </H>
-        <p class="lugar">
-          {e.tipo !== 'alpina' && <span class="tipo">{TIPO[e.tipo]} · </span>}
-          {e.localidad === e.provincia ? e.provincia : `${e.localidad}, ${e.provincia}`}
-        </p>
-      </div>
-      <div class="estado">
-        <InsigniaEstado estado={estado} />
-        {distanciaKm != null && <span class="distancia num">a {fmtKm(distanciaKm)}</span>}
-      </div>
-      {cifras.length > 0 && (
-        <ul class="datos">
-          {cifras.map((c) => (
-            <li>
-              <b class="num">{c.valor}</b> {c.etiqueta}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-    {precio != null && (
-      <p class="precio">
-        <span class="concepto">Forfait adulto 1 día</span>
-        <span class="importe num">{fmtE(precio)}</span>
+    <div class="quien">
+      <H class="nombre">
+        <a href={`/estacion/${e.id}/`}>{e.nombre}</a>
+      </H>
+      <p class="lugar">
+        {e.tipo !== 'alpina' && <span class="tipo">{TIPO[e.tipo]} · </span>}
+        {e.localidad === e.provincia ? e.provincia : `${e.localidad}, ${e.provincia}`}
       </p>
-    )}
+    </div>
+    <div class="estado">
+      <InsigniaEstado estado={estado} />
+      {distanciaKm != null && <span class="distancia num">a {fmtKm(distanciaKm)}</span>}
+    </div>
+    <dl class="datos">
+      {km && (
+        <div class="km">
+          <dt class="vh">{e.tipo === 'nordica' ? 'Circuitos' : 'Pistas'}</dt>
+          <dd>
+            <b class="num">{km}</b> km
+          </dd>
+        </div>
+      )}
+      {cota && (
+        <div class="cota">
+          <dt class="vh">Cota máxima</dt>
+          <dd>
+            <b class="num">{cota}</b> m<span class="sufijo"> de altura</span>
+          </dd>
+        </div>
+      )}
+      {remontes && (
+        <div class="remontes">
+          <dt class="vh">Remontes</dt>
+          <dd>
+            <b class="num">{remontes}</b> remontes
+          </dd>
+        </div>
+      )}
+    </dl>
+    <p class="precio">
+      {precio != null ? (
+        <>
+          <span class="vh">Forfait adulto de un día: </span>
+          <span class="importe num">{fmtE(precio)}</span>
+        </>
+      ) : (
+        <span class="sin-precio">
+          <span aria-hidden="true">—</span>
+          <span class="vh">Sin precio comparable</span>
+        </span>
+      )}
+    </p>
   </div>
 </article>
 
 <style>
-  .tarjeta {
+  .fila {
     container-type: inline-size;
     position: relative;
-    padding: var(--e-4) var(--e-5);
-    border: 1px solid var(--linea);
-    border-radius: var(--r-l);
-    background: var(--superficie-3);
-    box-shadow: var(--sombra-1);
-    transition:
-      box-shadow var(--dur-media) var(--curva-salida),
-      border-color var(--dur-media) var(--curva-salida),
-      transform var(--dur-media) var(--curva-salida);
+    border-bottom: 1px solid var(--linea);
   }
-  .tarjeta:hover {
-    border-color: color-mix(in srgb, var(--marca) 45%, var(--linea));
-    box-shadow: var(--sombra-2);
+  .fila:hover {
+    background: var(--superficie-2);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .tarjeta:hover {
-      transform: translateY(-2px);
-    }
-  }
-  .tarjeta:has(a:focus-visible) {
+  .fila:has(a:focus-visible) {
     outline: 3px solid var(--foco);
-    outline-offset: 2px;
+    outline-offset: -3px;
   }
   .interior {
     display: grid;
-    gap: var(--e-3);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'quien precio'
+      'estado estado'
+      'datos datos';
+    gap: var(--e-1) var(--e-4);
+    padding: var(--e-3) var(--e-2);
   }
-  .cuerpo {
-    display: grid;
-    gap: var(--e-2);
+  .quien {
+    grid-area: quien;
+  }
+  .estado {
+    grid-area: estado;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+  }
+  .datos {
+    grid-area: datos;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-4);
+    margin: 0;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .datos dd {
+    margin: 0;
+  }
+  .datos b {
+    font-weight: 600;
+    color: var(--tinta);
+  }
+  .precio {
+    grid-area: precio;
+    text-align: right;
   }
   .nombre {
-    font-size: var(--t-xl);
-    line-height: 1.05;
+    font-size: var(--t-l);
+    line-height: 1.1;
   }
   .nombre a {
     color: var(--tinta);
     text-decoration: none;
   }
-  /* Enlace extendido: toda la tarjeta lleva a la estación */
+  /* Enlace extendido: toda la fila lleva a la estación */
   .nombre a::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
   }
   .nombre a:focus-visible {
     outline: none;
   }
-  .tarjeta:hover .nombre a {
+  .fila:hover .nombre a {
     color: var(--enlace);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
   }
   .lugar {
-    margin-top: 2px;
     font-size: var(--t-s);
     color: var(--tinta-2);
   }
   .tipo {
     font-weight: 600;
   }
-  .estado {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--e-2) var(--e-3);
-  }
   .distancia {
     font-size: var(--t-s);
     font-weight: 600;
     color: var(--tinta-2);
   }
-  .datos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--e-1) var(--e-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--t-s);
-    color: var(--tinta-2);
-  }
-  .datos b {
-    font: 700 var(--t-l) / 1 var(--fuente-rotulo-pila);
-    color: var(--tinta);
-  }
-  .precio {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--e-3);
-    padding-top: var(--e-3);
-    border-top: 1px dashed var(--linea);
-  }
-  .concepto {
-    font-size: var(--t-xs);
-    color: var(--tinta-2);
-  }
   .importe {
-    font: 800 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+    font: 700 var(--t-l) / 1.1 var(--fuente-rotulo-pila);
     color: var(--acento);
     white-space: nowrap;
   }
+  .sin-precio {
+    color: var(--tinta-3);
+  }
 
-  /* Con sitio: datos a la izquierda y el precio como talón a la derecha */
-  @container (min-width: 34rem) {
+  /* Ancha: una línea con columnas fijas, para que las cifras queden alineadas de una fila a otra */
+  @container (min-width: 46rem) {
     .interior {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      column-gap: var(--e-6);
+      grid-template-columns: minmax(0, 1fr) 11rem 4.5rem 5rem 6.5rem 5rem;
+      grid-template-areas: 'quien estado datos datos datos precio';
+      align-items: baseline;
+      gap: var(--e-4);
+      padding-block: var(--e-2);
     }
-    .precio {
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--e-1);
-      padding: 0 0 0 var(--e-5);
-      border-top: 0;
-      border-left: 1px dashed var(--linea);
-      align-self: stretch;
-      justify-content: center;
+    .datos {
+      display: grid;
+      grid-template-columns: subgrid;
     }
-    .importe {
-      font-size: var(--t-2xl);
+    .datos .km {
+      grid-column: 1;
+    }
+    .datos .cota {
+      grid-column: 2;
+    }
+    .datos .remontes {
+      grid-column: 3;
+    }
+    .datos div {
+      text-align: right;
+    }
+    .sufijo {
+      display: none;
     }
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-// Página provisional de cada estación con los componentes del sistema de diseño.
+// Página provisional de cada estación.
 // La ficha completa (secciones, mapa y visor 3D) llega en las fases 2 y 4.
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
@@ -69,8 +69,8 @@ const forfait = e.precios.forfait.slice(0, 6);
           />
         )}
         <Aviso>
-          Página provisional del rediseño. Las tarifas cambian: confírmalas siempre en la
-          {e.contacto.web ? <a href={e.contacto.web}>web oficial</a> : 'web oficial'}.
+          Precios de la temporada {e.precios.temporada ?? 'actual'}. Cambian a menudo, así que compruébalos en
+          {e.contacto.web ? <a href={e.contacto.web}>la web de la estación</a> : 'la web de la estación'} antes de ir.
         </Aviso>
       </div>
     </div>

@@ -77,28 +77,13 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-/* Seleccionado: anillo que late bajo la chincheta */
+/* Seleccionado: anillo bajo la chincheta */
 .marcador[data-activo] .marcador-sombra::after {
   content: '';
   position: absolute;
   inset: -8px -12px;
   border: 2px solid var(--m-color);
   border-radius: 50%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .marcador[data-activo] .marcador-sombra::after {
-    animation: onda 1.6s var(--curva-salida) infinite;
-  }
-}
-@keyframes onda {
-  from {
-    opacity: 1;
-    transform: scale(0.6);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.6);
-  }
 }
 
 /* «Tú»: la ubicación del usuario */
@@ -127,20 +112,9 @@
   left: calc(100% + 4px);
   top: 50%;
   padding: 0 6px;
-  border-radius: var(--r-pildora);
+  border-radius: var(--r-s);
   background: var(--marca);
   color: var(--marca-tinta);
   font: 700 var(--t-xs) / 1.5 var(--fuente-texto-pila);
   transform: translateY(-50%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .marcador-tu-halo {
-    animation: respira 2.4s var(--curva-suave) infinite;
-  }
-}
-@keyframes respira {
-  50% {
-    transform: scale(1.25);
-    opacity: 0.55;
-  }
 }

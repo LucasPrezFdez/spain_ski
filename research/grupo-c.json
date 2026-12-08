@@ -35,12 +35,12 @@
       "temporada": "2026-27",
       "moneda": "EUR",
       "forfait": [
-        { "concepto": "Adulto 1 día (online, desde)", "precio": 53.5, "nota": "Precio dinámico: varía según la fecha y la antelación. La Maleta Inquieta (oct.–dic. 2026) recoge un rango online de 54,80–65 € (61,10 € en el puente de diciembre; 65 € en Navidad). Adulto: nacidos entre 1962 y 2014." },
-        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 63, "nota": "Rango en taquilla 63–67 € según La Maleta Inquieta." },
-        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 42.9, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 43,90–51,90 € según La Maleta Inquieta." },
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 53.5, "nota": "Precio dinámico según la fecha y la antelación: de 54,80 a 65 € (61,10 € en el puente de diciembre y 65 € en Navidad). Adulto: nacidos entre 1962 y 2014." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 63, "nota": "De 63 a 67 € según la fecha." },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 42.9, "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 43,90 a 51,90 €." },
         { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 50, "nota": "" },
         { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 10, "nota": "Chiquitín: nacidos en 2021 o después; Súper Veterano: nacidos en 1954 o antes. Mismo precio online y en taquilla." },
-        { "concepto": "Adulto 1 día solo sector Panticosa (online, desde)", "precio": 45, "nota": "La web oficial muestra 63 € 'desde' en taquilla también para el sector Panticosa; La Maleta Inquieta da 53–56 € en taquilla (posible errata en la web)." },
+        { "concepto": "Adulto 1 día solo sector Panticosa (online, desde)", "precio": 45, "nota": "La web oficial da 63 € también para este sector, pero otras fuentes dan 53–56 € en taquilla; puede ser una errata." },
         { "concepto": "Infantil / Veterano 1 día solo sector Panticosa (online, desde)", "precio": 36.1, "nota": "" },
         { "concepto": "Medio día adulto sector Formigal (desde 13:00, desde)", "precio": 51.5, "nota": "Solo en taquilla; no acumulable a descuentos." },
         { "concepto": "Medio día infantil / veterano sector Formigal (desde)", "precio": 41.5, "nota": "Solo en taquilla." },
@@ -142,9 +142,9 @@
       "temporada": "2026-27",
       "moneda": "EUR",
       "forfait": [
-        { "concepto": "Adulto 1 día (online, desde)", "precio": 50.1, "nota": "Precio dinámico según fecha. La Maleta Inquieta recoge un rango online de 51,30–60,10 €." },
-        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 59, "nota": "Rango en taquilla 59–62 € según La Maleta Inquieta." },
-        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 39.9, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 40,90–48 € según La Maleta Inquieta." },
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 50.1, "nota": "Precio dinámico: de 51,30 a 60,10 € según la fecha." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 59, "nota": "De 59 a 62 € según la fecha." },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 39.9, "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 40,90 a 48 €." },
         { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 47, "nota": "" },
         { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 10, "nota": "" },
         { "concepto": "Debutante adulto (desde)", "precio": 33.5, "nota": "Infantil/veterano: 27 €. Tarifas especiales solo en taquilla." },
@@ -265,7 +265,7 @@
       "otros": [
         { "concepto": "Jardín de nieve 1 día (1–6 años)", "precio": 70, "nota": "Medio día 42,50 €; 1 hora 23,50 €; abre fines de semana y festivos." },
         { "concepto": "Tarjeta recargable de forfait", "precio": 3, "nota": "No reembolsable." },
-        { "concepto": "Parking VIP (día, desde)", "precio": 5, "nota": "Según La Maleta Inquieta; la web oficial remite a la tienda online sin mostrar precio." },
+        { "concepto": "Parking VIP (día, desde)", "precio": 5, "nota": "La web oficial no muestra el precio; el dato es de otras fuentes." },
         { "concepto": "Bus lanzadera Astún–Candanchú", "precio": 0, "nota": "Gratuito." }
       ]
     },

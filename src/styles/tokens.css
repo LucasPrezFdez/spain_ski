@@ -1,9 +1,8 @@
-/* Tokens del sistema de diseño · Estaciones de esquí de España
-   VOZ      alegre pero precisa: se consulta antes de un viaje a la nieve
-   IDEA     el panel de pistas a pie de remonte y el forfait de cartón con troquel
-   COLOR    nieve blanca, azul pista #1557c0 en la banda, rojo pista solo para lo que importa;
-            la interfaz no usa los colores de dificultad (esos son de las pistas)
-   TIPO     Barlow Condensed para rótulos y cifras, Barlow para el texto
+/* Tokens del sistema de diseño
+   Referencias: los carteles de pista, el panel de estado de remontes a pie de pista y el forfait
+   de papel. Azul pista #1557c0 en la banda; rojo pista solo para precios. Los colores de
+   dificultad son de las pistas, no de la interfaz. Barlow Condensed para rótulos y cifras,
+   Barlow para el texto.
    Los colores de dificultad se generan desde src/lib/dificultad.ts (variables --dif-*).
    Cortes de diseño (no se pueden usar variables en @media): 40rem (640), 64rem (1024), 90rem (1440). */
 
@@ -77,10 +76,10 @@
   --e-16: 4rem;
   --e-24: 6rem;
 
-  /* Radios */
-  --r-s: 6px;
-  --r-m: 10px;
-  --r-l: 16px;
+  /* Radios: casi rectos, como un cartel o un forfait impreso. La píldora solo para interruptores */
+  --r-s: 2px;
+  --r-m: 4px;
+  --r-l: 6px;
   --r-pildora: 999px;
 
   /* Sombras */

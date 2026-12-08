@@ -1,50 +1,62 @@
 ---
-// Portada provisional con los componentes del sistema de diseño: el buscador y las 48 estaciones.
-// La portada definitiva (mapa de España, resumen y filtros) llega en la fase 2.
+// Portada provisional: el buscador y el listado de las 48 estaciones.
+// La portada definitiva (mapa de España y filtros) llega en la fase 2.
 import { getCollection } from 'astro:content';
 import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
 import TarjetaEstacion from '../components/ui/TarjetaEstacion.astro';
 import Base from '../layouts/Base.astro';
 import { estadoDe } from '../lib/estado.ts';
+import { fmtD, parseD } from '../lib/formato.ts';
 
+const hoy = new Date();
 const estaciones = (await getCollection('estaciones'))
   .map((e) => e.data)
-  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-const hoy = new Date();
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+  .map((e) => ({ e, estado: estadoDe(e, hoy) }));
+const abiertas = estaciones.filter((x) => x.estado.clave === 'abierta').length;
+const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fecha);
 ---
 
 <Base titulo="Estaciones de esquí de España">
   <section class="banda" aria-labelledby="titulo-portada">
-    <div class="contenedor pila">
+    <div class="contenedor">
       <h1 id="titulo-portada">Estaciones de esquí de España</h1>
-      <p class="entradilla">Encuentra la más cercana, mira si abre hoy y cuánto cuesta el forfait.</p>
+      <p class="resumen">
+        <b class="num">{abiertas}</b> de {estaciones.length} abiertas hoy
+        {fechaParte && `, según el parte del ${fmtD(fechaParte, false)}`}.
+      </p>
       <BuscadorUbicacion sobreBanda />
     </div>
   </section>
-  <div class="contenedor provisional">
-    <h2 class="vh">Todas las estaciones</h2>
-    <p class="secundario">
-      Versión en construcción del rediseño · {estaciones.length} estaciones, por orden alfabético.
-    </p>
-    <ul class="rejilla">
-      {estaciones.map((e) => (
+  <section class="contenedor listado" aria-labelledby="titulo-listado">
+    <h2 id="titulo-listado">Todas las estaciones</h2>
+    <div class="cabeza-listado" aria-hidden="true">
+      <span>Estación</span>
+      <span>Estado</span>
+      <span class="der">Pistas</span>
+      <span class="der">Cota máx.</span>
+      <span class="der">Remontes</span>
+      <span class="der">Forfait día</span>
+    </div>
+    <ul class="lista">
+      {estaciones.map(({ e, estado }) => (
         <li>
-          <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} />
+          <TarjetaEstacion e={e} estado={estado} />
         </li>
       ))}
     </ul>
-  </div>
+  </section>
 </Base>
 
 <script>
-  // Provisional: al elegir un punto de partida, ordena las tarjetas por distancia y la añade a cada una
+  // Provisional: al elegir un punto de partida, ordena el listado por distancia y la añade a cada fila
   import { distKm } from '../lib/distancia.ts';
   import { fmtKm } from '../lib/formato.ts';
   import type { Ubicacion } from '../scripts/buscador-ubicacion.ts';
 
   document.addEventListener('ubicacion', (ev) => {
     const u = (ev as CustomEvent<Ubicacion>).detail;
-    const lista = document.querySelector('.rejilla');
+    const lista = document.querySelector('.lista');
     if (!lista) return;
     const items = [...lista.children] as HTMLElement[];
     const distancia = (li: HTMLElement) => {
@@ -62,55 +74,69 @@ const hoy = new Date();
       etiqueta.textContent = `a ${fmtKm(d)}`;
     }
     lista.append(...con.map((x) => x.li));
+    const titulo = document.getElementById('titulo-listado');
+    if (titulo) titulo.textContent = `Más cerca de ${u.nombre}`;
   });
 </script>
 
 <style>
   .banda {
-    padding-block: var(--e-10) var(--e-12);
+    padding-block: var(--e-8) var(--e-10);
     background: var(--banda);
     color: var(--banda-tinta);
   }
-  .banda .pila {
-    --pila-hueco: var(--e-4);
-    max-width: calc(52rem + 2 * var(--margen));
-    margin-inline: 0 auto;
+  .banda .contenedor {
+    display: grid;
+    gap: var(--e-3);
   }
-  @media (min-width: 64rem) {
-    .banda .pila {
-      margin-inline: auto;
-      max-width: calc(var(--ancho-max) + 2 * var(--margen));
-    }
-    .banda :global(buscador-ubicacion) {
-      max-width: 48rem;
-    }
+  .banda :global(buscador-ubicacion) {
+    max-width: 48rem;
+    margin-top: var(--e-4);
   }
   h1 {
-    font-size: var(--t-4xl);
+    font-size: var(--t-3xl);
   }
-  .entradilla {
+  .resumen {
     font-size: var(--t-l);
     color: var(--banda-tinta-2);
-    max-width: 40ch;
   }
-  .provisional {
-    display: grid;
-    gap: var(--e-4);
+  .resumen b {
+    color: var(--banda-tinta);
+  }
+  .listado {
+    container-type: inline-size;
     padding-block: var(--e-8);
   }
-  .rejilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--e-4);
+  .listado h2 {
+    font-size: var(--t-2xl);
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .lista {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .rejilla > li {
-    display: grid;
+  /* Encabezado de columnas: solo cuando las filas van en una línea (mismas columnas que la fila) */
+  .cabeza-listado {
+    display: none;
   }
-  .rejilla :global(.distancia-js) {
-    margin-left: var(--e-3);
+  @container (min-width: 46rem) {
+    .cabeza-listado {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem 4.5rem 5rem 6.5rem 5rem;
+      gap: var(--e-4);
+      padding: var(--e-2) var(--e-2);
+      border-bottom: 1px solid var(--linea);
+      font-size: var(--t-xs);
+      font-weight: 600;
+      color: var(--tinta-2);
+    }
+  }
+  .der {
+    text-align: right;
+  }
+  .lista :global(.distancia-js) {
     font-size: var(--t-s);
     font-weight: 600;
     color: var(--tinta-2);

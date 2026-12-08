@@ -4,67 +4,41 @@ const ano = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <div class="contenedor rejilla">
-    <div class="pila">
-      <p class="rotulo titulo">Estaciones de esquí de España</p>
-      <p class="secundario">
-        Estado del día, pistas, precios y mapa de cada estación alpina y nórdica, en una sola web.
-      </p>
-    </div>
-    <div class="pila">
-      <p class="rotulo">De dónde salen los datos</p>
-      <ul>
-        <li>
-          Precios, horarios y temporada: webs oficiales de cada estación. Las tarifas cambian: confírmalas siempre allí.
-        </li>
-        <li>
-          Pistas y remontes: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{' '}
-          (ODbL).
-        </li>
-      </ul>
-    </div>
-    <div class="pila">
-      <p class="rotulo">Privacidad</p>
-      <p class="secundario">Tu ubicación no sale de tu navegador. No usamos cookies.</p>
-    </div>
-  </div>
-  <div class="contenedor legal secundario">
-    <p>© {ano} · Web independiente, sin relación con las estaciones.</p>
+  <div class="contenedor">
+    <p class="rotulo titulo">Estaciones de esquí de España</p>
+    <p>
+      Precios, temporada y horarios, de la web de cada estación; cambian a menudo, así que compruébalos antes de ir.
+      Pistas y remontes, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (© sus colaboradores,
+      licencia ODbL).
+    </p>
+    <p>Sin cookies. La ubicación que uses para ordenar las estaciones no sale de tu navegador.</p>
+    <p class="legal">© {ano} · No tenemos relación con ninguna estación.</p>
   </div>
 </footer>
 
 <style>
   .pie {
     margin-top: var(--e-16);
-    padding-block: var(--e-10) var(--e-6);
-    background: var(--superficie-2);
-    border-top: 1px solid var(--linea);
+    padding-block: var(--e-8) var(--e-6);
+    border-top: 2px solid var(--tinta);
     font-size: var(--t-s);
+    color: var(--tinta-2);
   }
-  .rejilla {
+  .contenedor {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--e-8);
-    --pila-hueco: var(--e-2);
+    gap: var(--e-2);
   }
-  .rotulo {
-    font-size: var(--t-l);
+  .contenedor > p:not(.titulo) {
+    max-width: var(--ancho-texto);
   }
   .titulo {
-    font-size: var(--t-xl);
+    margin-bottom: var(--e-1);
+    font-size: var(--t-l);
     font-weight: 800;
-  }
-  ul {
-    margin: 0;
-    padding-inline-start: 1.1em;
-    color: var(--tinta-2);
-    display: grid;
-    gap: var(--e-1);
+    color: var(--tinta);
   }
   .legal {
-    margin-top: var(--e-8);
-    padding-top: var(--e-4);
-    border-top: 1px solid var(--linea);
+    margin-top: var(--e-4);
     font-size: var(--t-xs);
   }
 </style>

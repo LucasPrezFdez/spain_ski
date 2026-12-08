@@ -64,7 +64,7 @@ const indice = [
   ['controles', 'Controles'],
   ['estado', 'Estado de una estación'],
   ['avisos', 'Avisos y cifras'],
-  ['tarjeta', 'Tarjeta de estación'],
+  ['tarjeta', 'Fila de estación'],
   ['forfait', 'Forfait'],
   ['graficos', 'Precios y cotas'],
   ['tabla', 'Tabla ordenable'],
@@ -158,7 +158,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="color"
       titulo="Color"
-      descripcion="La interfaz usa el azul de marca; el rojo pista se reserva para el precio que importa. Los colores de dificultad son solo de las pistas."
+      descripcion="Azul para enlaces y botones, rojo solo para precios. Los colores de dificultad se usan solo en las pistas."
       dosTemas
     >
       {grupos.map((g) => (
@@ -179,7 +179,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="tipografia"
       titulo="Tipografía"
-      descripcion="Barlow Condensed para rótulos y cifras (recuerda a los carteles de pista); Barlow para el texto. Tamaños fluidos en rem: respetan el zoom del navegador."
+      descripcion="Barlow Condensed en rótulos y cifras, Barlow en el texto."
     >
       <dl class="escala">
         {escala.map(([t, uso]) => (
@@ -203,7 +203,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
       </p>
     </Seccion>
 
-    <Seccion id="espaciado" titulo="Espaciado, radios y sombras" descripcion="Espaciado en múltiplos de 4 px.">
+    <Seccion id="espaciado" titulo="Espaciado, radios y sombras" descripcion="Múltiplos de 4 px.">
       <ul class="espacios">
         {espacios.map((e) => (
           <li>
@@ -228,7 +228,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="dificultad"
       titulo="Dificultad"
-      descripcion="Cada dificultad tiene forma y color, para que se distinga también sin ver los colores. Una sola fuente: src/lib/dificultad.ts."
+      descripcion="Forma y color, como en las señales de pista. Se definen en src/lib/dificultad.ts."
       dosTemas
     >
       <ul class="difs">
@@ -251,7 +251,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="controles"
       titulo="Controles"
-      descripcion="Botones (primario para la acción principal de cada vista; fantasma para acciones secundarias), chips de filtro y control segmentado. Todos con objetivo táctil de al menos 36 px."
+      descripcion="Un botón primario por vista; el resto, fantasma. Objetivo táctil mínimo de 36 px."
       dosTemas
     >
       {(tema: string) => (
@@ -301,7 +301,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="estado"
       titulo="Estado de una estación"
-      descripcion="Tinta sobre fondo tintado y un punto de color; el texto siempre dice el estado, el color solo lo refuerza. «Abierta hoy» late suavemente (salvo con «reducir movimiento»)."
+      descripcion="Como en el panel de remontes: cuadro de color y texto. Cerrada lleva el cuadro vacío."
       dosTemas
     >
       <div class="fila-demo">
@@ -313,7 +313,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
 
     <Seccion id="avisos" titulo="Avisos y cifras" dosTemas>
       <div class="pila">
-        <Aviso>Las tarifas cambian: confírmalas siempre en la web oficial de la estación.</Aviso>
+        <Aviso>Los precios cambian a menudo; compruébalos en la web de la estación.</Aviso>
         <Aviso tipo="atencion">El parte de hoy aún no se ha publicado; mostramos el de ayer.</Aviso>
         <Cifras
           cifras={[
@@ -327,29 +327,28 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     </Seccion>
     <Seccion
       id="tarjeta"
-      titulo="Tarjeta de estación"
-      descripcion="Toda la tarjeta es pulsable, pero el teclado solo encuentra un enlace (el nombre). Se adapta a su contenedor: apilada en columnas estrechas, con el precio como talón cuando hay sitio. Distancias desde Zaragoza."
+      titulo="Fila de estación"
+      descripcion="Fila del listado. Con sitio va en una línea; en estrecho, en tres. Distancias desde Zaragoza."
     >
-      <div class="rejilla-tarjetas">
-        {muestrasTarjeta.map((e) => (
-          <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} distanciaKm={distKm(zaragoza, e.coordenadas)} />
-        ))}
-      </div>
-      <div class="tarjeta-ancha">
-        <TarjetaEstacion
-          e={candanchu}
-          estado={estadoDe(candanchu, hoy)}
-          distanciaKm={distKm(zaragoza, candanchu.coordenadas)}
-        />
+      <div class="muestras-fila">
+        <ul class="lista-filas estrecha">
+          {muestrasTarjeta.map((e) => (
+            <li>
+              <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} distanciaKm={distKm(zaragoza, e.coordenadas)} />
+            </li>
+          ))}
+        </ul>
+        <ul class="lista-filas">
+          {muestrasTarjeta.map((e) => (
+            <li>
+              <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} />
+            </li>
+          ))}
+        </ul>
       </div>
     </Seccion>
 
-    <Seccion
-      id="forfait"
-      titulo="Forfait"
-      descripcion="La pieza de marca: un forfait de cartón con troqueles y código de barras. Al aparecer en pantalla entra como si te lo entregaran en taquilla (salvo con «reducir movimiento»)."
-      dosTemas
-    >
+    <Seccion id="forfait" titulo="Forfait" descripcion="Los precios de cada estación, en forma de forfait." dosTemas>
       {(tema: string) => (
         <Forfait
           id={`forfait-muestra-${tema}`}
@@ -364,7 +363,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="graficos"
       titulo="Precios y cotas"
-      descripcion="Gráficos hechos con listas y CSS: se leen igual con lector de pantalla, sin JavaScript y al imprimir. El rojo pista marca la estación que se está viendo."
+      descripcion="Listas con CSS, sin JavaScript. En rojo, la estación que se está viendo."
     >
       <h3 class="h-grupo">Forfait alpino de adulto, un día: las más caras</h3>
       <BarrasPrecio titulo="Forfait adulto de un día por estación" items={barras} />
@@ -374,7 +373,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="tabla"
       titulo="Tabla ordenable"
-      descripcion="Sin JavaScript es una tabla normal; con él, los encabezados son botones que ordenan, el orden se refleja en aria-sort y se anuncia. Las filas sin dato van siempre al final."
+      descripcion="Pulsa un encabezado para ordenar. Las filas sin dato quedan al final."
     >
       <TablaOrdenable
         id="tabla-muestra"
@@ -388,7 +387,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="buscador"
       titulo="Buscador de ubicación"
-      descripcion="Combobox accesible: flechas para recorrer las sugerencias, Intro para elegir, Esc para cerrar o borrar. Acepta ciudades sin tildes y coordenadas en varios formatos. La ubicación no sale del navegador."
+      descripcion="Ciudad (con o sin tildes) o coordenadas. Flechas, Intro y Esc."
     >
       <div class="demo-buscador">
         <BuscadorUbicacion id="ubic-muestra" />
@@ -405,7 +404,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="marcadores"
       titulo="Marcadores del mapa"
-      descripcion="Chincheta del color del estado con el pictograma del tipo (alpina o nórdica). Al pasar el ratón o enfocarla se agranda y muestra el nombre; la seleccionada late. El punto azul es la ubicación del usuario."
+      descripcion="Color del estado y pictograma del tipo. El punto azul es «Tú»."
       dosTemas
     >
       <div class="lamina-mapa">
@@ -420,7 +419,7 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
     <Seccion
       id="plano"
       titulo="Plano oficial"
-      descripcion="Diálogo modal nativo: atrapa el foco, se cierra con Esc o pulsando fuera y devuelve el foco al botón. La imagen solo se descarga al abrirlo. (Plano de muestra ficticio.)"
+      descripcion="La imagen se descarga al abrir. Plano de muestra inventado."
     >
       <div class="plano-demo">
         <VisorPlano
@@ -492,13 +491,18 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
   .plano-demo {
     max-width: 34rem;
   }
-  .rejilla-tarjetas {
+  .muestras-fila {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: var(--e-4);
+    gap: var(--e-8);
   }
-  .tarjeta-ancha {
-    max-width: 48rem;
+  .lista-filas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--tinta);
+  }
+  .lista-filas.estrecha {
+    max-width: 24rem;
   }
   .fila-demo {
     display: flex;

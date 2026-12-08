@@ -12,17 +12,18 @@ interface Props {
   kb?: number;
 }
 const { id, estacion, imagen, pagina, pdf, kb } = Astro.props;
-const peso = kb ? (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB` : `${kb} KB`) : null;
+const mb = kb ? kb / 1024 : 0;
+const peso = kb
+  ? mb >= 10
+    ? `${Math.round(mb)} MB`
+    : mb >= 1
+      ? `${mb.toFixed(1).replace('.', ',')} MB`
+      : `${kb} KB`
+  : null;
 ---
 
 <visor-plano>
   <a class="miniatura" href={imagen} data-abrir aria-haspopup="dialog">
-    <span class="icono" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"></path>
-        <path d="M9 4v13.5M15 6.5V20"></path>
-      </svg>
-    </span>
     <span class="textos">
       <span class="titulo">Plano oficial de pistas</span>
       <span class="detalle">
@@ -70,7 +71,7 @@ const peso = kb ? (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB`
   }
   .miniatura {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: var(--e-3) var(--e-4);
     padding: var(--e-3) var(--e-4);
@@ -85,19 +86,6 @@ const peso = kb ? (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB`
     border-color: var(--enlace);
     color: var(--tinta);
     text-decoration: none;
-  }
-  .icono {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: var(--r-m);
-    background: var(--marca-suave);
-    color: var(--enlace);
-  }
-  .icono svg {
-    width: 1.4rem;
-    height: 1.4rem;
   }
   .textos {
     display: grid;
@@ -132,7 +120,6 @@ const peso = kb ? (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')} MB`
   }
   .dialogo::backdrop {
     background: rgb(6 14 28 / 0.72);
-    backdrop-filter: blur(3px);
   }
   @media (prefers-reduced-motion: no-preference) {
     .dialogo[open] {

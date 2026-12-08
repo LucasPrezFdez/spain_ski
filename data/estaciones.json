@@ -646,7 +646,7 @@
     {
      "concepto": "Parking VIP (día, desde)",
      "precio": 5,
-     "nota": "Según La Maleta Inquieta; la web oficial remite a la tienda online sin mostrar precio."
+     "nota": "La web oficial no muestra el precio; el dato es de otras fuentes."
     },
     {
      "concepto": "Bus lanzadera Astún–Candanchú",
@@ -1659,17 +1659,17 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 50.1,
-     "nota": "Precio dinámico según fecha. La Maleta Inquieta recoge un rango online de 51,30–60,10 €."
+     "nota": "Precio dinámico: de 51,30 a 60,10 € según la fecha."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
      "precio": 59,
-     "nota": "Rango en taquilla 59–62 € según La Maleta Inquieta."
+     "nota": "De 59 a 62 € según la fecha."
     },
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 39.9,
-     "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 40,90–48 € según La Maleta Inquieta."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 40,90 a 48 €."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -2060,12 +2060,12 @@
     {
      "concepto": "Pase de pistas adulto 1 día (tarifa general)",
      "precio": 8.5,
-     "nota": "Dato de Turismo de Castilla y León, sin fecha. El operador vende el forfait de día solo en la taquilla y no publica el precio."
+     "nota": "La estación solo lo vende en taquilla y no publica el precio. Este es de Turismo de Castilla y León y no lleva fecha."
     },
     {
      "concepto": "Pase de pistas 1 día (tarifa reducida)",
      "precio": 7,
-     "nota": "Turismo de Castilla y León, sin fecha y sin detallar a quién se aplica."
+     "nota": "De Turismo de Castilla y León, sin fecha. No dice a quién se aplica."
     },
     {
      "concepto": "Forfait de temporada",
@@ -2483,17 +2483,17 @@
     {
      "concepto": "Adulto 1 día (online, desde)",
      "precio": 53.5,
-     "nota": "Precio dinámico: varía según la fecha y la antelación. La Maleta Inquieta (oct.–dic. 2026) recoge un rango online de 54,80–65 € (61,10 € en el puente de diciembre; 65 € en Navidad). Adulto: nacidos entre 1962 y 2014."
+     "nota": "Precio dinámico según la fecha y la antelación: de 54,80 a 65 € (61,10 € en el puente de diciembre y 65 € en Navidad). Adulto: nacidos entre 1962 y 2014."
     },
     {
      "concepto": "Adulto 1 día (taquilla, desde)",
      "precio": 63,
-     "nota": "Rango en taquilla 63–67 € según La Maleta Inquieta."
+     "nota": "De 63 a 67 € según la fecha."
     },
     {
      "concepto": "Infantil / Veterano 1 día (online, desde)",
      "precio": 42.9,
-     "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 43,90–51,90 € según La Maleta Inquieta."
+     "nota": "Infantil: nacidos en 2015–2020; veterano: nacidos en 1955–1961. Online, el infantil va de 43,90 a 51,90 €."
     },
     {
      "concepto": "Infantil / Veterano 1 día (taquilla, desde)",
@@ -2508,7 +2508,7 @@
     {
      "concepto": "Adulto 1 día solo sector Panticosa (online, desde)",
      "precio": 45,
-     "nota": "La web oficial muestra 63 € 'desde' en taquilla también para el sector Panticosa; La Maleta Inquieta da 53–56 € en taquilla (posible errata en la web)."
+     "nota": "La web oficial da 63 € también para este sector, pero otras fuentes dan 53–56 € en taquilla; puede ser una errata."
     },
     {
      "concepto": "Infantil / Veterano 1 día solo sector Panticosa (online, desde)",
@@ -6217,12 +6217,12 @@
     {
      "concepto": "Adulto 1 día",
      "precio": 30,
-     "nota": "Fuente: iloveski.org; no indica la temporada ni hay confirmación oficial."
+     "nota": "Dato no oficial y sin temporada."
     },
     {
      "concepto": "Medio día",
      "precio": 25,
-     "nota": "Fuente: iloveski.org; no indica la temporada."
+     "nota": "Dato no oficial y sin temporada."
     }
    ],
    "alquiler": [],
@@ -7053,17 +7053,17 @@
     {
      "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más baja",
      "precio": 55.1,
-     "nota": "Precio variable según el calendario de tarifas (bandas T1–T7 y S1–S3). En taquilla va de 55,10 € a 68,40 €. Online la tarifa es dinámica y puede ser más baja según la antelación; Hosteltur da «desde 56 €». Fuente: granadadirect (revisado el 25/11/2026)."
+     "nota": "Según el calendario de tarifas, en taquilla va de 55,10 a 68,40 €. Online el precio es dinámico y puede salir más barato comprando con antelación."
     },
     {
      "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más alta (Navidad y Nochevieja)",
      "precio": 68.4,
-     "nota": "Infonieve también muestra 68,4 € como precio de día."
+     "nota": ""
     },
     {
      "concepto": "Adulto 1 día «Día del Esquiador» (miércoles seleccionados), desde",
      "precio": 53.5,
-     "nota": "Días 2, 9, 16 y 23 de diciembre; 13 y 20 de enero; 3, 10, 17 y 31 de marzo; 7 y 14 de abril (Hosteltur)."
+     "nota": "Días 2, 9, 16 y 23 de diciembre; 13 y 20 de enero; 3, 10, 17 y 31 de marzo; 7 y 14 de abril."
     },
     {
      "concepto": "Infantil (menor de 16) 1 día, taquilla, desde",
@@ -7088,7 +7088,7 @@
     {
      "concepto": "Adulto medio día (desde las 13:00), desde",
      "precio": 41,
-     "nota": "Rango de 41 € a 54 € (granadadirect; LoveGranada da hasta 55 €)."
+     "nota": "De 41 a 54 € según la fecha."
     },
     {
      "concepto": "Infantil medio día, desde",
@@ -7098,7 +7098,7 @@
     {
      "concepto": "Sénior medio día, desde",
      "precio": 32,
-     "nota": "Rango de 32 € a 44 € (LoveGranada da 33–42 €)."
+     "nota": "De 32 a 44 €."
     },
     {
      "concepto": "Benjamín (0-5 años) y Sénior+ (70+) por día",
@@ -7108,7 +7108,7 @@
     {
      "concepto": "Fórmula Familiar (mínimo 3 personas), desde",
      "precio": 162.45,
-     "nota": "Hosteltur."
+     "nota": ""
     },
     {
      "concepto": "Abono 10 días adulto",
@@ -7145,7 +7145,7 @@
     {
      "concepto": "Equipo completo esquí adulto 1 día, desde",
      "precio": 17,
-     "nota": "Proveedor: tiendas privadas de Pradollano (LoveGranada, 2026-27). Por tienda: Adventure Ski 17 €, Blanca Nieve 19 €, Río Sport 23 €, Masim 23 €, Mulhacén Ski 26 €. Cetursa también alquila en Borreguiles y Pradollano, pero no publica precios en abierto (reserva online)."
+     "nota": "Tiendas privadas de Pradollano, temporada 2026-27: Adventure Ski 17 €, Blanca Nieve 19 €, Río Sport 23 €, Masim 23 €, Mulhacén Ski 26 €. Cetursa también alquila en Borreguiles y Pradollano, pero solo da el precio al reservar online."
     },
     {
      "concepto": "Equipo completo esquí infantil 1 día, desde",
@@ -7167,7 +7167,7 @@
     {
      "concepto": "Clase particular 1 hora (1 persona), desde",
      "precio": 45,
-     "nota": "Escuelas privadas (granadadirect, 2026-27): Güéjar Aventura 45 €, Sulayr 49 €, BigFootSki 50 €, Adventure & Ski 52 €, Ski and Do 56 €, Snowmotion 60 €. Por la tarde hay ofertas desde 30 €/h."
+     "nota": "Escuelas privadas, temporada 2026-27: Güéjar Aventura 45 €, Sulayr 49 €, BigFootSki 50 €, Adventure & Ski 52 €, Ski and Do 56 €, Snowmotion 60 €. Por la tarde hay ofertas desde 30 €/h."
     },
     {
      "concepto": "Clase particular 1 hora (4 personas), desde",
@@ -7229,7 +7229,7 @@
     {
      "concepto": "Raquetas de nieve (actividad)",
      "precio": 40.5,
-     "nota": "Bajo petición (Hosteltur). Trineo Mirlo desde 7,50 €; Mirlo Blanco desde 12 €."
+     "nota": "Bajo petición. Trineo Mirlo desde 7,50 €; Mirlo Blanco desde 12 €."
     }
    ]
   },

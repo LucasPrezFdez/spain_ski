@@ -1,27 +1,11 @@
 ---
-// Aviso breve: información o advertencia («Las tarifas cambian: confírmalas en la web oficial»)
+// Nota breve con un filete a la izquierda: información o advertencia
 interface Props {
   tipo?: 'info' | 'atencion';
 }
 const { tipo = 'info' } = Astro.props;
-const iconos = {
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
-  atencion: '<path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.5v.01"/>',
-};
 ---
 
 <div class="aviso" data-tipo={tipo}>
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    set:html={iconos[tipo]}
-  />
-  <div>
-    <slot />
-  </div>
+  <slot />
 </div>
