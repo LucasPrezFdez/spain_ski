@@ -2,6 +2,12 @@
 import { distKm, type Punto } from './distancia.ts';
 import { norm } from './texto.ts';
 
+/** Punto de partida elegido por el usuario */
+export interface Ubicacion extends Punto {
+  nombre: string;
+  origen: 'ciudad' | 'coordenadas' | 'gps';
+}
+
 export interface Ciudad extends Punto {
   /** Nombre */
   n: string;
@@ -60,4 +66,17 @@ export function mensajeErrorGeo(codigo: number | null): string {
   if (codigo === null) return 'Tu navegador no permite compartir la ubicación. Escribe tu ciudad o unas coordenadas.';
   if (codigo === 1) return 'No se ha dado permiso para usar tu ubicación. Escribe tu ciudad o unas coordenadas.';
   return 'No hemos podido localizarte. Escribe tu ciudad o unas coordenadas.';
+}
+
+/**
+ * Ubicación a partir del texto de «?desde=» (enlaces compartidos y formulario sin JavaScript):
+ * unas coordenadas o el nombre de una ciudad conocida (la que coincide del todo o, si no, la primera sugerencia).
+ */
+export function resolverDesde(texto: string, ciudades: readonly Ciudad[]): Ubicacion | null {
+  const c = parseCoords(texto);
+  if (c === 'fuera') return null;
+  if (c) return { ...c, nombre: `${c.lat.toFixed(4)}, ${c.lng.toFixed(4)}`, origen: 'coordenadas' };
+  const q = norm(texto);
+  const ciudad = ciudades.find((x) => norm(x.n) === q) ?? buscarCiudades(texto, ciudades, 1)[0];
+  return ciudad ? { lat: ciudad.lat, lng: ciudad.lng, nombre: ciudad.n, origen: 'ciudad' } : null;
 }

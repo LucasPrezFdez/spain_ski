@@ -2,13 +2,17 @@
 // «combobox con autocompletado de lista»), coordenadas escritas a mano y geolocalización del navegador.
 // Emite el evento «ubicacion» con { lat, lng, nombre, origen } cuando el usuario elige un punto.
 import ciudades from '../data/ciudades.json';
-import type { Punto } from '../lib/distancia.ts';
-import { buscarCiudades, ciudadCercana, mensajeErrorGeo, parseCoords, type Ciudad } from '../lib/ubicacion.ts';
+import {
+  buscarCiudades,
+  ciudadCercana,
+  mensajeErrorGeo,
+  parseCoords,
+  type Ciudad,
+  type Ubicacion,
+} from '../lib/ubicacion.ts';
+import { guardarUbicacion } from './ubicacion-guardada.ts';
 
-export interface Ubicacion extends Punto {
-  nombre: string;
-  origen: 'ciudad' | 'coordenadas' | 'gps';
-}
+export type { Ubicacion };
 
 interface Opcion {
   texto: string;
@@ -221,6 +225,7 @@ class BuscadorUbicacion extends HTMLElement {
   }
 
   #emitir(u: Ubicacion): void {
+    guardarUbicacion(u);
     this.#avisar(`Mostrando las estaciones más cercanas a ${u.origen === 'gps' ? 'tu ubicación' : u.nombre}.`);
     this.dispatchEvent(new CustomEvent<Ubicacion>('ubicacion', { detail: u, bubbles: true }));
   }

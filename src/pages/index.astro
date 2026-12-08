@@ -1,24 +1,44 @@
 ---
-// Portada provisional: el buscador y el listado de las 48 estaciones.
-// La portada definitiva (mapa de España y filtros) llega en la fase 2.
+// Portada: «¿Desde dónde sales?», resumen de las más cercanas, filtros, listado de las 48 estaciones y mapa.
+// Sin JavaScript queda el listado completo por orden alfabético (filtros, mapa y distancias necesitan JS).
 import { getCollection } from 'astro:content';
+import Filtros from '../components/portada/Filtros.astro';
+import MapaEspana from '../components/portada/MapaEspana.astro';
 import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
+import EstadoVivo from '../components/ui/EstadoVivo.astro';
 import TarjetaEstacion from '../components/ui/TarjetaEstacion.astro';
 import Base from '../layouts/Base.astro';
 import { estadoDe } from '../lib/estado.ts';
 import { fmtD, parseD } from '../lib/formato.ts';
+import type { FichaIndice } from '../lib/portada.ts';
+import { comparable } from '../lib/precios.ts';
+import { norm } from '../lib/texto.ts';
+import { zonas } from '../lib/zonas.ts';
 
 const hoy = new Date();
 const estaciones = (await getCollection('estaciones'))
   .map((e) => e.data)
-  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
-  .map((e) => ({ e, estado: estadoDe(e, hoy) }));
-const abiertas = estaciones.filter((x) => x.estado.clave === 'abierta').length;
-const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fecha);
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const conEstado = estaciones.map((e) => ({ e, estado: estadoDe(e, hoy) }));
+const abiertas = conEstado.filter((x) => x.estado.clave === 'abierta').length;
+const fechaParte = parseD(estaciones.find((e) => e.estado_fecha)?.estado_fecha);
+
+const indice: FichaIndice[] = estaciones.map((e) => ({
+  id: e.id,
+  nombre: e.nombre,
+  tipo: e.tipo,
+  estado: e.estado,
+  lat: e.coordenadas.lat,
+  lng: e.coordenadas.lng,
+  precio: comparable(e) ? e.forfait_ref!.precio : null,
+  km: e.km_esquiables,
+  busca: norm([e.nombre, e.localidad, e.provincia, e.comunidad].join(' ')),
+}));
+const porZona = zonas(estaciones);
 ---
 
 <Base titulo="Estaciones de esquí de España">
-  <script is:inline slot="cabeza" define:vars={{ ids: estaciones.map((x) => x.e.id) }}>
+  <script is:inline slot="cabeza" define:vars={{ ids: estaciones.map((e) => e.id) }}>
     // Los enlaces de la web anterior eran «/#<id>»: llevan a la ficha nueva de la estación
     const id = decodeURIComponent(location.hash.slice(1));
     if (ids.includes(id)) location.replace('/estacion/' + id + '/');
@@ -27,61 +47,81 @@ const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fec
     <div class="contenedor">
       <h1 id="titulo-portada">Estaciones de esquí de España</h1>
       <p class="resumen">
-        <b class="num">{abiertas}</b> de {estaciones.length} abiertas hoy
-        {fechaParte && `, según el parte del ${fmtD(fechaParte, false)}`}.
+        <b class="num" data-abiertas>
+          {abiertas}
+        </b>{' '}
+        de {estaciones.length} abiertas hoy{fechaParte && `, según el parte del ${fmtD(fechaParte, false)}`}.
       </p>
       <BuscadorUbicacion sobreBanda />
     </div>
   </section>
-  <section class="contenedor listado" aria-labelledby="titulo-listado">
-    <h2 id="titulo-listado">Todas las estaciones</h2>
-    <div class="cabeza-listado" aria-hidden="true">
-      <span>Estación</span>
-      <span>Estado</span>
-      <span class="der">Pistas</span>
-      <span class="der">Cota máx.</span>
-      <span class="der">Remontes</span>
-      <span class="der">Forfait día</span>
+
+  <div class="contenedor portada">
+    <section class="cerca" data-cerca aria-labelledby="t-cerca" hidden>
+      <div class="cerca-cabeza">
+        <h2 id="t-cerca" data-cerca-titulo>
+          Cerca de ti
+        </h2>
+        <button type="button" class="boton fantasma" data-olvidar>
+          Olvidar mi ubicación
+        </button>
+      </div>
+      <ul class="cerca-lista" data-cerca-lista></ul>
+    </section>
+
+    <Filtros />
+
+    <div class="explorar">
+      <MapaEspana />
+      <section class="listado" aria-labelledby="titulo-listado">
+        <div class="listado-cabeza">
+          <h2 id="titulo-listado">Estaciones</h2>
+          <p class="recuento" data-recuento role="status">
+            {estaciones.length} estaciones
+          </p>
+        </div>
+        <div class="cabeza-columnas" aria-hidden="true">
+          <span>Estación</span>
+          <span>Estado</span>
+          <span class="der">Pistas</span>
+          <span class="der">Cota máx.</span>
+          <span class="der">Remontes</span>
+          <span class="der">Forfait día</span>
+        </div>
+        <ul class="lista" data-lista>
+          {conEstado.map(({ e, estado }) => (
+            <li>
+              <TarjetaEstacion e={e} estado={estado} />
+            </li>
+          ))}
+        </ul>
+        <p class="vacio" data-vacio hidden>
+          Ninguna estación cumple estos filtros.
+          <button type="button" class="boton fantasma" data-quitar>
+            Quitar filtros
+          </button>
+        </p>
+      </section>
     </div>
-    <ul class="lista">
-      {estaciones.map(({ e, estado }) => (
-        <li>
-          <TarjetaEstacion e={e} estado={estado} />
-        </li>
-      ))}
-    </ul>
-  </section>
+
+    <section class="zonas" aria-labelledby="t-zonas">
+      <h2 id="t-zonas">Por zonas</h2>
+      <ul>
+        {porZona.map((z) => (
+          <li>
+            <a href={`/zona/${z.slug}/`}>{z.nombre}</a> <span class="num">{z.estaciones}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <EstadoVivo estaciones={estaciones} />
+  <script type="application/json" id="indice-estaciones" set:html={JSON.stringify(indice)} />
 </Base>
 
 <script>
-  // Provisional: al elegir un punto de partida, ordena el listado por distancia y la añade a cada fila
-  import { distKm } from '../lib/distancia.ts';
-  import { fmtKm } from '../lib/formato.ts';
-  import type { Ubicacion } from '../scripts/buscador-ubicacion.ts';
-
-  document.addEventListener('ubicacion', (ev) => {
-    const u = (ev as CustomEvent<Ubicacion>).detail;
-    const lista = document.querySelector('.lista');
-    if (!lista) return;
-    const items = [...lista.children] as HTMLElement[];
-    const distancia = (li: HTMLElement) => {
-      const t = li.querySelector<HTMLElement>('[data-lat]');
-      return t ? distKm(u, { lat: Number(t.dataset.lat), lng: Number(t.dataset.lng) }) : Infinity;
-    };
-    const con = items.map((li) => ({ li, d: distancia(li) })).sort((a, b) => a.d - b.d);
-    for (const { li, d } of con) {
-      let etiqueta = li.querySelector<HTMLElement>('.distancia-js');
-      if (!etiqueta) {
-        etiqueta = document.createElement('span');
-        etiqueta.className = 'distancia-js';
-        li.querySelector('.insignia')?.after(etiqueta);
-      }
-      etiqueta.textContent = `a ${fmtKm(d)}`;
-    }
-    lista.append(...con.map((x) => x.li));
-    const titulo = document.getElementById('titulo-listado');
-    if (titulo) titulo.textContent = `Más cerca de ${u.nombre}`;
-  });
+  import '../scripts/portada.ts';
 </script>
 
 <style>
@@ -108,26 +148,128 @@ const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fec
   .resumen b {
     color: var(--banda-tinta);
   }
-  .listado {
-    container-type: inline-size;
-    padding-block: var(--e-8);
+
+  .portada {
+    display: grid;
+    gap: var(--e-8);
+    padding-block: var(--e-8) 0;
   }
-  .listado h2 {
+  h2 {
     font-size: var(--t-2xl);
+  }
+
+  /* Cerca de…: tres respuestas en columnas separadas por filetes */
+  .cerca {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .cerca[hidden] {
+    display: none;
+  }
+  .cerca-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-4);
     padding-bottom: var(--e-2);
     border-bottom: 2px solid var(--tinta);
+  }
+  .cerca-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cerca-lista :global(.punto) {
+    display: grid;
+    align-content: start;
+    gap: var(--e-1);
+    padding: var(--e-3) var(--e-4) var(--e-3) 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  @media (min-width: 52rem) {
+    .cerca-lista :global(.punto) {
+      padding-inline: var(--e-4);
+      border-bottom: 0;
+      border-left: 1px solid var(--linea);
+    }
+    .cerca-lista :global(.punto:first-child) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  .cerca-lista :global(.titulo) {
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+  .cerca-lista :global(.nombre) {
+    font: 800 var(--t-xl) / 1.1 var(--fuente-rotulo-pila);
+  }
+  .cerca-lista :global(.linea) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+    font-size: var(--t-s);
+  }
+  .cerca-lista :global(.ninguna) {
+    color: var(--tinta-2);
+  }
+
+  /* Mapa y listado: en pantallas anchas, el mapa fijo a la derecha */
+  .explorar {
+    display: grid;
+    gap: var(--e-6);
+  }
+  @media (min-width: 64rem) {
+    .explorar {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 38%);
+      grid-template-areas: 'lista mapa';
+      align-items: start;
+    }
+    .explorar :global(mapa-espana) {
+      grid-area: mapa;
+      position: sticky;
+      top: var(--e-4);
+    }
+    .listado {
+      grid-area: lista;
+    }
+  }
+  .listado {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .listado-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-1) var(--e-4);
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .recuento {
+    font-size: var(--t-s);
+    color: var(--tinta-2);
   }
   .lista {
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  .lista > li[hidden] {
+    display: none;
+  }
   /* Encabezado de columnas: solo cuando las filas van en una línea (mismas columnas que la fila) */
-  .cabeza-listado {
+  .cabeza-columnas {
     display: none;
   }
   @container (min-width: 46rem) {
-    .cabeza-listado {
+    .cabeza-columnas {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 11rem 4.5rem 5rem 6.5rem 5rem;
       gap: var(--e-4);
@@ -145,5 +287,41 @@ const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fec
     font-size: var(--t-s);
     font-weight: 600;
     color: var(--tinta-2);
+  }
+  .vacio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    padding-block: var(--e-6);
+    color: var(--tinta-2);
+  }
+  .vacio[hidden] {
+    display: none;
+  }
+
+  .zonas {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .zonas h2 {
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .zonas ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-l);
+  }
+  .zonas a {
+    font-weight: 600;
+  }
+  .zonas .num {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
   }
 </style>

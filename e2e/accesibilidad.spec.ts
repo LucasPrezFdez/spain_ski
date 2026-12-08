@@ -53,3 +53,17 @@ test('el enlace «Saltar al contenido» es el primer elemento enfocable', async 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
 });
+
+test('la portada no tiene errores de accesibilidad con el mapa cargado', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?desde=Zaragoza');
+  const mapa = page.locator('mapa-espana');
+  await mapa.scrollIntoViewIfNeeded();
+  await expect(mapa).toHaveAttribute('data-estado', 'listo');
+  // La vista «cerca» encuadra las tres más cercanas a Zaragoza; Candanchú es una de ellas
+  await mapa.locator('.marcador', { hasText: 'Candanchú' }).click({ force: true });
+  await expect(page.locator('.popup-estacion')).toBeVisible();
+  const r = await new AxeBuilder({ page }).withTags(NORMAS).analyze();
+  const errores = r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+  expect(errores, errores.join('\n')).toEqual([]);
+});

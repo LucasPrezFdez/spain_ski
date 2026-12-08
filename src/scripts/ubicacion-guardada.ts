@@ -1,5 +1,5 @@
 // La ubicación elegida en el buscador se recuerda 30 días en este navegador (nunca sale de él).
-import type { Ubicacion } from './buscador-ubicacion.ts';
+import type { Ubicacion } from '../lib/ubicacion.ts';
 
 const CLAVE = 'esqui-es:ubicacion';
 const CADUCA_MS = 30 * 24 * 3600 * 1000;

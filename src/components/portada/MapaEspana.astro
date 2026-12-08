@@ -1,0 +1,142 @@
+---
+// Mapa de las estaciones de la portada (lo dibuja src/scripts/mapa-espana.ts). Sin JavaScript no se muestra:
+// la lista tiene la misma información.
+---
+
+<mapa-espana hidden>
+  <div class="caja" data-mapa role="region" aria-label="Mapa de las estaciones">
+    <p class="sin-mapa">
+      <span class="cargando">Cargando el mapa…</span>
+      <span class="error">No se ha podido cargar el mapa.</span>
+    </p>
+  </div>
+  <div class="pie">
+    <ul class="leyenda">
+      <li>
+        <span class="punto" data-clave="abierta"></span>Abierta hoy
+      </li>
+      <li>
+        <span class="punto" data-clave="pronto"></span>Aún sin abrir
+      </li>
+      <li>
+        <span class="punto" data-clave="info"></span>Sin parte de hoy
+      </li>
+      <li>
+        <span class="punto" data-clave="cerrada"></span>Cerrada
+      </li>
+    </ul>
+    <div class="vistas">
+      <span>Ver:</span>
+      <button type="button" data-vista="espana">
+        España
+      </button>
+      <button type="button" data-vista="pirineo">
+        Pirineo
+      </button>
+      <button type="button" data-vista="cerca" hidden>
+        Cerca de ti
+      </button>
+    </div>
+  </div>
+</mapa-espana>
+
+<script>
+  import '../../scripts/mapa-espana.ts';
+</script>
+
+<style>
+  mapa-espana {
+    display: grid;
+    gap: var(--e-2);
+  }
+  mapa-espana[hidden] {
+    display: none;
+  }
+  .caja {
+    position: relative;
+    height: clamp(16rem, 45svh, 26rem);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-m);
+    background: var(--superficie-2);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  @media (min-width: 64rem) {
+    .caja {
+      height: min(calc(100svh - var(--e-16)), 46rem);
+    }
+  }
+  .sin-mapa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--tinta-2);
+  }
+  .sin-mapa span {
+    display: none;
+  }
+  mapa-espana[data-estado='espera'] .cargando,
+  mapa-espana[data-estado='cargando'] .cargando,
+  mapa-espana[data-estado='error'] .error {
+    display: inline;
+  }
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-1) var(--e-4);
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .leyenda li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+  }
+  .punto {
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background: var(--info-marca);
+  }
+  .punto[data-clave='abierta'] {
+    background: var(--abierta-marca);
+  }
+  .punto[data-clave='pronto'] {
+    background: var(--pronto-marca);
+  }
+  .punto[data-clave='cerrada'] {
+    background: var(--cerrada-marca);
+  }
+  .vistas {
+    display: flex;
+    align-items: center;
+    gap: var(--e-1);
+  }
+  .vistas button {
+    min-height: 2rem;
+    padding: 0 var(--e-2);
+    border: 0;
+    border-radius: var(--r-s);
+    background: none;
+    color: var(--enlace);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .vistas button:hover {
+    background: var(--superficie-2);
+  }
+  .vistas button[hidden] {
+    display: none;
+  }
+</style>

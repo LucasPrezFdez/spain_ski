@@ -15,6 +15,11 @@ import Base from '../layouts/Base.astro';
   </div>
 </Base>
 
+<script>
+  // El buscador ya ha guardado la ubicación: la portada ordena las estaciones desde ella
+  document.addEventListener('ubicacion', () => location.assign('/?orden=distancia'));
+</script>
+
 <style>
   .error {
     display: grid;
