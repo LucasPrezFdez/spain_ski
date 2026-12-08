@@ -63,8 +63,12 @@ describe('pistas y remontes', () => {
 });
 
 describe('colores de dificultad', () => {
-  it.each(Object.entries(DIFICULTADES))('%s tiene contraste suficiente sobre blanco', (_d, info) => {
+  it.each(Object.entries(DIFICULTADES))('%s tiene contraste suficiente en claro y en oscuro', (_d, info) => {
     expect(contraste(info.color, '#ffffff')).toBeGreaterThanOrEqual(3);
     expect(contraste(info.colorTexto, '#ffffff')).toBeGreaterThanOrEqual(4.5);
+    // Superficies del tema oscuro (--superficie, --superficie-2 y --superficie-3)
+    for (const fondo of ['#0b1220', '#111b2e', '#16223a']) {
+      expect(contraste(info.textoOscuro, fondo)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

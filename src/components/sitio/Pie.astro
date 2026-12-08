@@ -1,0 +1,70 @@
+---
+// Pie del sitio: procedencia de los datos, licencias y privacidad
+const ano = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor rejilla">
+    <div class="pila">
+      <p class="rotulo titulo">Estaciones de esquí de España</p>
+      <p class="secundario">
+        Estado del día, pistas, precios y mapa de cada estación alpina y nórdica, en una sola web.
+      </p>
+    </div>
+    <div class="pila">
+      <p class="rotulo">De dónde salen los datos</p>
+      <ul>
+        <li>
+          Precios, horarios y temporada: webs oficiales de cada estación. Las tarifas cambian: confírmalas siempre allí.
+        </li>
+        <li>
+          Pistas y remontes: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>{' '}
+          (ODbL).
+        </li>
+      </ul>
+    </div>
+    <div class="pila">
+      <p class="rotulo">Privacidad</p>
+      <p class="secundario">Tu ubicación no sale de tu navegador. No usamos cookies.</p>
+    </div>
+  </div>
+  <div class="contenedor legal secundario">
+    <p>© {ano} · Web independiente, sin relación con las estaciones.</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    margin-top: var(--e-16);
+    padding-block: var(--e-10) var(--e-6);
+    background: var(--superficie-2);
+    border-top: 1px solid var(--linea);
+    font-size: var(--t-s);
+  }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--e-8);
+    --pila-hueco: var(--e-2);
+  }
+  .rotulo {
+    font-size: var(--t-l);
+  }
+  .titulo {
+    font-size: var(--t-xl);
+    font-weight: 800;
+  }
+  ul {
+    margin: 0;
+    padding-inline-start: 1.1em;
+    color: var(--tinta-2);
+    display: grid;
+    gap: var(--e-1);
+  }
+  .legal {
+    margin-top: var(--e-8);
+    padding-top: var(--e-4);
+    border-top: 1px solid var(--linea);
+    font-size: var(--t-xs);
+  }
+</style>

@@ -1,0 +1,171 @@
+/* Estilos base: normalización, elementos HTML y utilidades. Los componentes llevan su propio CSS. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--e-16);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: var(--t-m) / var(--interlineado) var(--fuente-texto-pila);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fuente-rotulo-pila);
+  font-weight: 700;
+  line-height: var(--interlineado-rotulo);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--t-3xl);
+  font-weight: 800;
+}
+h2 {
+  font-size: var(--t-2xl);
+}
+h3 {
+  font-size: var(--t-xl);
+}
+h4 {
+  font-size: var(--t-l);
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--enlace);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--enlace-hover);
+  text-decoration-thickness: 2px;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+}
+:disabled {
+  cursor: not-allowed;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--seleccion);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Utilidades ---------- */
+
+/* Oculto a la vista pero accesible para lectores de pantalla */
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Contenedor centrado con márgenes laterales fluidos */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-max) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+/* Cifras alineadas en columnas */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rótulo: la voz de los carteles de pista */
+.rotulo {
+  font-family: var(--fuente-rotulo-pila);
+  font-weight: 700;
+  line-height: var(--interlineado-rotulo);
+}
+
+/* Antetítulo en versalitas */
+.antetitulo {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+/* Texto secundario */
+.secundario {
+  color: var(--tinta-2);
+}
+
+/* Pila vertical con separación uniforme */
+.pila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pila-hueco, var(--e-4));
+}

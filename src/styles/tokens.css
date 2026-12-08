@@ -1,0 +1,123 @@
+/* Tokens del sistema de diseño · Estaciones de esquí de España
+   VOZ      alegre pero precisa: se consulta antes de un viaje a la nieve
+   IDEA     el panel de pistas a pie de remonte y el forfait de cartón con troquel
+   COLOR    nieve blanca, azul pista #1557c0 en la banda, rojo pista solo para lo que importa;
+            la interfaz no usa los colores de dificultad (esos son de las pistas)
+   TIPO     Barlow Condensed para rótulos y cifras, Barlow para el texto
+   Los colores de dificultad se generan desde src/lib/dificultad.ts (variables --dif-*).
+   Cortes de diseño (no se pueden usar variables en @media): 40rem (640), 64rem (1024), 90rem (1440). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Marca */
+  --marca: #1557c0;
+  --marca-hover: #11489f;
+  --marca-tinta: #ffffff;
+  --marca-suave: light-dark(#e6eefb, #15284a);
+  --banda: light-dark(#1557c0, #0d2a5e);
+  --banda-tinta: #ffffff;
+  --banda-tinta-2: rgb(255 255 255 / 0.86);
+  /* Rojo pista: el precio que importa y los avisos; nunca para decorar */
+  --acento: light-dark(#c62a22, #ff8a80);
+
+  /* Superficies y tinta */
+  --superficie: light-dark(#ffffff, #0b1220);
+  --superficie-2: light-dark(#f3f6fa, #111b2e);
+  --superficie-3: light-dark(#ffffff, #16223a);
+  --tinta: light-dark(#0e1a2b, #e9f0fa);
+  --tinta-2: light-dark(#475569, #a7b6cc);
+  --tinta-3: light-dark(#5b6878, #8f9db3);
+  --linea: light-dark(#dbe3ee, #24324a);
+  /* Bordes de controles (campos, casillas): contraste ≥ 3:1 con el fondo */
+  --linea-control: light-dark(#7d8ca1, #6b7c96);
+  --enlace: light-dark(#1557c0, #8db4ff);
+  --enlace-hover: light-dark(#0d3f8f, #b5cfff);
+  --foco: light-dark(#1557c0, #8db4ff);
+  --seleccion: light-dark(#cfe0fb, #23406f);
+
+  /* Estados de una estación: tinta sobre fondo tintado y color de marca (mapas, puntos) */
+  --abierta-tinta: light-dark(#12703b, #8fe0b0);
+  --abierta-fondo: light-dark(#dcf3e5, #10301f);
+  --abierta-marca: #1f9d55;
+  --pronto-tinta: light-dark(#8a4b00, #ffc27a);
+  --pronto-fondo: light-dark(#fdecd3, #3a2508);
+  --pronto-marca: #f39200;
+  --info-tinta: light-dark(#1d4f99, #9cc2ff);
+  --info-fondo: light-dark(#e3ecfa, #13284a);
+  --info-marca: #4f86d9;
+  --cerrada-tinta: light-dark(#4a5566, #b4c0d0);
+  --cerrada-fondo: light-dark(#e8ecf1, #1e2838);
+  --cerrada-marca: #9aa6b6;
+
+  /* Tipografía: tamaños fluidos en rem (respetan el zoom del usuario) */
+  --fuente-texto-pila: var(--fuente-texto), system-ui, 'Segoe UI', sans-serif;
+  --fuente-rotulo-pila: var(--fuente-rotulo), 'Arial Narrow', sans-serif;
+  --t-xs: 0.8125rem;
+  --t-s: 0.875rem;
+  --t-m: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-l: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --t-xl: clamp(1.375rem, 1.22rem + 0.75vw, 1.75rem);
+  --t-2xl: clamp(1.75rem, 1.45rem + 1.5vw, 2.5rem);
+  --t-3xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.5rem);
+  --t-4xl: clamp(2.75rem, 1.95rem + 4vw, 4.75rem);
+  --interlineado: 1.55;
+  --interlineado-rotulo: 1.05;
+
+  /* Espaciado: múltiplos de 4 px */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.25rem;
+  --e-6: 1.5rem;
+  --e-8: 2rem;
+  --e-10: 2.5rem;
+  --e-12: 3rem;
+  --e-16: 4rem;
+  --e-24: 6rem;
+
+  /* Radios */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 16px;
+  --r-pildora: 999px;
+
+  /* Sombras */
+  --sombra-1: 0 1px 2px light-dark(rgb(10 30 60 / 0.08), rgb(0 0 0 / 0.4));
+  --sombra-2:
+    0 1px 2px light-dark(rgb(10 30 60 / 0.06), rgb(0 0 0 / 0.35)),
+    0 6px 18px light-dark(rgb(10 30 60 / 0.1), rgb(0 0 0 / 0.35));
+  --sombra-3:
+    0 2px 6px light-dark(rgb(10 30 60 / 0.1), rgb(0 0 0 / 0.4)),
+    0 18px 48px light-dark(rgb(10 30 60 / 0.18), rgb(0 0 0 / 0.5));
+
+  /* Movimiento */
+  --dur-rapida: 120ms;
+  --dur-media: 240ms;
+  --dur-lenta: 450ms;
+  --curva-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-suave: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Maquetación */
+  --ancho-max: 80rem;
+  --ancho-texto: 68ch;
+  --margen: clamp(1rem, 4vw, 2.5rem);
+  --alto-control: 2.75rem;
+}
+
+/* Tema elegido por el usuario (sin atributo: el del sistema) */
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 1ms;
+    --dur-media: 1ms;
+    --dur-lenta: 1ms;
+  }
+}

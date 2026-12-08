@@ -1,0 +1,12 @@
+---
+// Logotipo: dos cumbres nevadas con sus sombras en azul pista
+interface Props {
+  class?: string;
+}
+const { class: clase } = Astro.props;
+---
+
+<svg class={clase} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <path d="M4 54 24 20l8 12 8-14 20 36z" fill="#fff"></path>
+  <path d="M24 20l-5 8.5 5-2 4 3zM40 18l-4.6 8 4.6-2 4.5 3z" fill="#1f6fe0"></path>
+</svg>

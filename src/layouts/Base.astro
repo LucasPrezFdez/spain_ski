@@ -1,12 +1,23 @@
 ---
-// Plantilla base. En la fase 1 recibe el sistema de diseño (tokens, fuentes, cabecera y pie).
+// Plantilla base: metadatos, fuentes, tokens, tema sin parpadeo, cabecera y pie
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Cabecera from '../components/sitio/Cabecera.astro';
+import Pie from '../components/sitio/Pie.astro';
+import SpriteDificultad from '../components/ui/SpriteDificultad.astro';
+import { cssDificultades } from '../lib/dificultad.ts';
+
 interface Props {
   titulo: string;
   descripcion?: string;
+  /** Mientras dura el rediseño ninguna página se indexa (la fase 2 añade el SEO) */
+  indexar?: boolean;
 }
 const {
   titulo,
   descripcion = 'Mapa, buscador y fichas de las estaciones de esquí de España: estado de hoy, pistas, precios y mapa 3D.',
+  indexar = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -19,9 +30,55 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="noindex" />
+    {!indexar && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1557c0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d2a5e" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Tema elegido por el usuario, antes de pintar (ver src/scripts/tema-toggle.ts)
+      try {
+        const t = localStorage.getItem('esqui-es:tema');
+        if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t;
+      } catch {
+        /* almacenamiento bloqueado: tema del sistema */
+      }
+    </script>
+    <Font cssVariable="--fuente-texto" preload={[{ weight: 400 }, { weight: 600 }]} />
+    <Font cssVariable="--fuente-rotulo" preload={[{ weight: 800 }]} />
+    <style set:html={cssDificultades()}></style>
+    <slot name="cabeza" />
   </head>
   <body>
-    <slot />
+    <a class="saltar" href="#contenido">
+      Saltar al contenido
+    </a>
+    <SpriteDificultad />
+    <Cabecera />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
   </body>
 </html>
+
+<style>
+  .saltar {
+    position: absolute;
+    top: var(--e-2);
+    left: var(--e-2);
+    z-index: 100;
+    padding: var(--e-2) var(--e-4);
+    border-radius: var(--r-m);
+    background: var(--superficie);
+    color: var(--enlace);
+    font-weight: 600;
+    box-shadow: var(--sombra-3);
+    transform: translateY(-200%);
+  }
+  .saltar:focus {
+    transform: none;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

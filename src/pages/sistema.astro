@@ -1,0 +1,300 @@
+---
+// Sistema de diseño: tokens y componentes en claro y en oscuro. Página interna, no se indexa.
+import Seccion from '../components/sistema/Seccion.astro';
+import IconoDificultad from '../components/ui/IconoDificultad.astro';
+import Base from '../layouts/Base.astro';
+import { DIFICULTADES, ORDEN_DIFICULTADES } from '../lib/dificultad.ts';
+
+const grupos: { titulo: string; tokens: string[] }[] = [
+  { titulo: 'Marca', tokens: ['marca', 'marca-hover', 'marca-suave', 'banda', 'acento'] },
+  {
+    titulo: 'Superficies y tinta',
+    tokens: ['superficie', 'superficie-2', 'superficie-3', 'tinta', 'tinta-2', 'tinta-3', 'linea', 'linea-control'],
+  },
+  { titulo: 'Enlaces y foco', tokens: ['enlace', 'enlace-hover', 'foco', 'seleccion'] },
+  {
+    titulo: 'Estados',
+    tokens: [
+      'abierta-tinta',
+      'abierta-fondo',
+      'pronto-tinta',
+      'pronto-fondo',
+      'info-tinta',
+      'info-fondo',
+      'cerrada-tinta',
+      'cerrada-fondo',
+    ],
+  },
+];
+const escala = [
+  ['t-4xl', 'Rótulo de portada'],
+  ['t-3xl', 'Título de página (h1)'],
+  ['t-2xl', 'Sección (h2)'],
+  ['t-xl', 'Subsección (h3)'],
+  ['t-l', 'Entradilla'],
+  ['t-m', 'Texto'],
+  ['t-s', 'Texto secundario'],
+  ['t-xs', 'Notas y leyendas'],
+];
+const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-24'];
+---
+
+<Base titulo="Sistema de diseño · Estaciones de esquí de España">
+  <div class="contenedor">
+    <header class="intro pila">
+      <p class="antetitulo">Interno</p>
+      <h1>Sistema de diseño</h1>
+      <p class="entradilla">
+        Tokens y componentes de la web, en claro y en oscuro. Todo lo que hay aquí sale de las mismas variables y
+        componentes que usan las páginas.
+      </p>
+      <nav aria-label="Secciones del sistema">
+        <ul class="indice">
+          <li>
+            <a href="#color">Color</a>
+          </li>
+          <li>
+            <a href="#tipografia">Tipografía</a>
+          </li>
+          <li>
+            <a href="#espaciado">Espaciado, radios y sombras</a>
+          </li>
+          <li>
+            <a href="#dificultad">Dificultad</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <Seccion
+      id="color"
+      titulo="Color"
+      descripcion="La interfaz usa el azul de marca; el rojo pista se reserva para el precio que importa. Los colores de dificultad son solo de las pistas."
+      dosTemas
+    >
+      {grupos.map((g) => (
+        <div class="pila grupo">
+          <h3 class="h-grupo">{g.titulo}</h3>
+          <ul class="muestras">
+            {g.tokens.map((t) => (
+              <li>
+                <span class="muestra" style={`background: var(--${t})`} />
+                <code>--{t}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Seccion>
+
+    <Seccion
+      id="tipografia"
+      titulo="Tipografía"
+      descripcion="Barlow Condensed para rótulos y cifras (recuerda a los carteles de pista); Barlow para el texto. Tamaños fluidos en rem: respetan el zoom del navegador."
+    >
+      <dl class="escala">
+        {escala.map(([t, uso]) => (
+          <div>
+            <dt>
+              <code>--{t}</code> · {uso}
+            </dt>
+            <dd
+              class={t === 't-4xl' || t === 't-3xl' || t === 't-2xl' || t === 't-xl' ? 'rotulo' : ''}
+              style={`font-size: var(--${t})`}
+            >
+              Candanchú abre el 4 de diciembre
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="cifras rotulo num" aria-label="Ejemplo de cifras tabulares">
+        <span>1.630 m</span>
+        <span>59,50 €</span>
+        <span>183 pistas</span>
+      </p>
+    </Seccion>
+
+    <Seccion id="espaciado" titulo="Espaciado, radios y sombras" descripcion="Espaciado en múltiplos de 4 px.">
+      <ul class="espacios">
+        {espacios.map((e) => (
+          <li>
+            <span class="barra" style={`width: var(--${e})`} />
+            <code>--{e}</code>
+          </li>
+        ))}
+      </ul>
+      <ul class="cajas">
+        <li style="border-radius: var(--r-s); box-shadow: var(--sombra-1)">
+          <code>--r-s</code> <code>--sombra-1</code>
+        </li>
+        <li style="border-radius: var(--r-m); box-shadow: var(--sombra-2)">
+          <code>--r-m</code> <code>--sombra-2</code>
+        </li>
+        <li style="border-radius: var(--r-l); box-shadow: var(--sombra-3)">
+          <code>--r-l</code> <code>--sombra-3</code>
+        </li>
+      </ul>
+    </Seccion>
+
+    <Seccion
+      id="dificultad"
+      titulo="Dificultad"
+      descripcion="Cada dificultad tiene forma y color, para que se distinga también sin ver los colores. Una sola fuente: src/lib/dificultad.ts."
+      dosTemas
+    >
+      <ul class="difs">
+        {ORDEN_DIFICULTADES.map((d) => (
+          <li>
+            <IconoDificultad dificultad={d} tamano={1.5} />
+            <span style={`color: var(--dif-${d}-texto)`} class="rotulo">
+              {DIFICULTADES[d].nombre}
+            </span>
+            <span class="trazo" style={`--c: var(--dif-${d})`} data-discontinua={DIFICULTADES[d].discontinua} />
+          </li>
+        ))}
+        <li>
+          <span class="cable-icono" aria-hidden="true"></span>
+          <span class="rotulo">Remonte</span>
+          <span class="trazo cable"></span>
+        </li>
+      </ul>
+    </Seccion>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding-block: var(--e-12) var(--e-8);
+    max-width: var(--ancho-texto);
+    --pila-hueco: var(--e-3);
+  }
+  .entradilla {
+    font-size: var(--t-l);
+    color: var(--tinta-2);
+  }
+  .indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  code {
+    font:
+      0.85em/1.4 ui-monospace,
+      'Cascadia Mono',
+      Consolas,
+      monospace;
+    color: var(--tinta-2);
+  }
+  .h-grupo {
+    font-size: var(--t-l);
+  }
+  .grupo {
+    --pila-hueco: var(--e-2);
+  }
+  .muestras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .muestras li {
+    display: grid;
+    gap: var(--e-1);
+  }
+  .muestra {
+    height: 2.75rem;
+    border-radius: var(--r-m);
+    border: 1px solid var(--linea);
+  }
+  .escala {
+    display: grid;
+    gap: var(--e-5);
+    margin: 0;
+  }
+  .escala dt {
+    font-size: var(--t-xs);
+    color: var(--tinta-2);
+  }
+  .escala dd {
+    margin: 0;
+    line-height: 1.15;
+  }
+  .cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-6);
+    font-size: var(--t-2xl);
+  }
+  .espacios {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .espacios li {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+  }
+  .barra {
+    height: 1rem;
+    border-radius: 2px;
+    background: var(--marca);
+  }
+  .cajas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-8);
+    margin: var(--e-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cajas li {
+    display: grid;
+    place-content: center;
+    gap: var(--e-1);
+    width: 11rem;
+    height: 7rem;
+    background: var(--superficie-3);
+    border: 1px solid var(--linea);
+    text-align: center;
+  }
+  .difs {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .difs li {
+    display: grid;
+    grid-template-columns: 1.5rem 11rem 1fr;
+    align-items: center;
+    gap: var(--e-3);
+    font-size: var(--t-l);
+  }
+  .trazo {
+    height: 0;
+    border-top: 4px solid var(--c);
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px light-dark(#fff, transparent);
+  }
+  .trazo[data-discontinua='true'] {
+    border-top-style: dashed;
+  }
+  .trazo.cable {
+    border-top: 2px dotted var(--remonte);
+    box-shadow: none;
+  }
+  .cable-icono {
+    width: 1.5rem;
+    height: 0;
+    border-top: 2px dotted var(--remonte);
+  }
+</style>

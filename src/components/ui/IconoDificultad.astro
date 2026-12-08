@@ -1,0 +1,42 @@
+---
+// Icono de dificultad: forma + color, como en los carteles de pista.
+// Si va junto a su nombre es decorativo; con `etiqueta` se anuncia («Pista roja»).
+import { DIFICULTADES, type Dificultad } from '../../lib/dificultad.ts';
+
+interface Props {
+  dificultad: Dificultad;
+  /** Anunciar la dificultad a los lectores de pantalla (cuando no hay texto al lado) */
+  etiqueta?: boolean;
+  /** Tamaño en em (por defecto, 1em: el del texto que acompaña) */
+  tamano?: number;
+}
+const { dificultad, etiqueta = false, tamano = 1 } = Astro.props;
+const info = DIFICULTADES[dificultad];
+---
+
+<svg
+  class="icono-dif"
+  viewBox="0 0 24 24"
+  style={`--c: var(--dif-${dificultad}); width:${tamano}em; height:${tamano}em`}
+  role={etiqueta ? 'img' : undefined}
+  aria-label={etiqueta ? info.nombre : undefined}
+  aria-hidden={etiqueta ? undefined : 'true'}
+  focusable="false"
+>
+  <use href={`#forma-${info.forma}`}></use>
+</svg>
+
+<style>
+  .icono-dif {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.15em;
+    color: var(--c);
+    fill: currentColor;
+    /* Halo: invisible sobre blanco, imprescindible para la pista negra sobre fondo oscuro */
+    stroke: light-dark(transparent, rgb(233 240 250 / 0.9));
+    stroke-width: 1.4px;
+    paint-order: stroke;
+    overflow: visible;
+  }
+</style>

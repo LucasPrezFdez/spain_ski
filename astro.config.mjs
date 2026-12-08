@@ -1,10 +1,36 @@
 // Configuración de Astro: sitio estático, una carpeta por página (/estacion/<id>/)
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
+
+// Fuentes autoalojadas desde los paquetes de Fontsource (sin red al compilar), solo el subconjunto latino:
+// cubre castellano, catalán (incluida la ela geminada), gallego y euskera.
+// Astro genera @font-face, precargas y fuentes de reserva con métricas ajustadas (sin saltos de texto).
+const variantes = (paquete, archivo, pesos) =>
+  pesos.map((peso) => ({
+    weight: peso,
+    style: 'normal',
+    src: [`@fontsource/${paquete}/files/${archivo}-latin-${peso}-normal.woff2`],
+  }));
 
 export default defineConfig({
-  // Provisional hasta crear el proyecto en Cloudflare Pages o tener dominio propio
+  // Provisional hasta tener dominio propio
   site: process.env.SITIO_URL ?? 'https://estaciones-esqui.pages.dev',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Barlow',
+      cssVariable: '--fuente-texto',
+      fallbacks: ['system-ui', 'Segoe UI', 'sans-serif'],
+      options: { variants: variantes('barlow', 'barlow', [400, 500, 600, 700]) },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Barlow Condensed',
+      cssVariable: '--fuente-rotulo',
+      fallbacks: ['Arial Narrow', 'sans-serif'],
+      options: { variants: variantes('barlow-condensed', 'barlow-condensed', [600, 700, 800]) },
+    },
+  ],
 });

@@ -1,0 +1,61 @@
+---
+// Sección de la página /sistema/: título, descripción y, si se pide, la misma muestra en claro y en oscuro
+interface Props {
+  id: string;
+  titulo: string;
+  descripcion?: string;
+  /** Mostrar el contenido dos veces, forzando el tema claro y el oscuro */
+  dosTemas?: boolean;
+}
+const { id, titulo, descripcion, dosTemas = false } = Astro.props;
+const html = dosTemas ? await Astro.slots.render('default') : '';
+---
+
+<section class="seccion" aria-labelledby={`s-${id}`} id={id}>
+  <header class="pila">
+    <h2 id={`s-${id}`}>{titulo}</h2>
+    {descripcion && <p class="secundario">{descripcion}</p>}
+  </header>
+  {dosTemas ? (
+    <div class="temas">
+      <div class="tema" style="color-scheme: light">
+        <p class="antetitulo">Claro</p>
+        <Fragment set:html={html} />
+      </div>
+      <div class="tema" style="color-scheme: dark">
+        <p class="antetitulo">Oscuro</p>
+        <Fragment set:html={html} />
+      </div>
+    </div>
+  ) : (
+    <slot />
+  )}
+</section>
+
+<style>
+  .seccion {
+    display: grid;
+    gap: var(--e-6);
+    padding-block: var(--e-12);
+    border-top: 1px solid var(--linea);
+  }
+  header {
+    --pila-hueco: var(--e-2);
+    max-width: var(--ancho-texto);
+  }
+  .temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: var(--e-4);
+  }
+  .tema {
+    display: grid;
+    gap: var(--e-4);
+    align-content: start;
+    padding: var(--e-6);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-l);
+    background: var(--superficie);
+    color: var(--tinta);
+  }
+</style>

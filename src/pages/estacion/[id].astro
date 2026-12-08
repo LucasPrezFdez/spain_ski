@@ -17,7 +17,7 @@ const estado = estadoDe(e, new Date());
 ---
 
 <Base titulo={`${e.nombre} · Estaciones de esquí de España`}>
-  <main>
+  <div class="contenedor provisional">
     <p>
       <a href="/">Todas las estaciones</a>
     </p>
@@ -38,5 +38,13 @@ const estado = estadoDe(e, new Date());
       <dt>Forfait adulto 1 día</dt>
       <dd>{fmtE(e.forfait_ref?.precio)}</dd>
     </dl>
-  </main>
+  </div>
 </Base>
+
+<style>
+  .provisional {
+    display: grid;
+    gap: var(--e-4);
+    padding-block: var(--e-8);
+  }
+</style>

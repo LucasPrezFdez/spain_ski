@@ -1,0 +1,106 @@
+---
+// Cabecera del sitio: la banda azul con la marca, la navegación y el selector de tema
+import Logo from './Logo.astro';
+import TemaToggle from './TemaToggle.astro';
+
+const ruta = Astro.url.pathname;
+const enlaces = [{ href: '/', texto: 'Estaciones', activo: ruta === '/' || ruta.startsWith('/estacion/') }];
+---
+
+<header class="cabecera">
+  <div class="contenedor fila">
+    <a class="marca" href="/">
+      <Logo class="logo" />
+      <span class="nombre">
+        Estaciones de esquí <span class="de">de España</span>
+      </span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {enlaces.map((e) => (
+          <li>
+            <a href={e.href} aria-current={e.activo ? 'page' : undefined}>
+              {e.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <TemaToggle />
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    --foco: #ffffff;
+    background: var(--banda);
+    color: var(--banda-tinta);
+  }
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4) var(--e-6);
+    min-height: 4rem;
+    padding-block: var(--e-2);
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    color: inherit;
+    text-decoration: none;
+    margin-inline-end: auto;
+  }
+  .marca :global(.logo) {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.15));
+  }
+  .nombre {
+    font: 800 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+    letter-spacing: -0.005em;
+  }
+  .de {
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  ul {
+    display: flex;
+    gap: var(--e-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alto-control);
+    padding-inline: var(--e-3);
+    border-radius: var(--r-pildora);
+    color: var(--banda-tinta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background: rgb(255 255 255 / 0.14);
+    color: var(--banda-tinta);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  @media (max-width: 40rem) {
+    .de {
+      display: none;
+    }
+    .nombre {
+      white-space: nowrap;
+    }
+    /* Con un solo enlace (que repite el de la marca) no compensa ocupar sitio; la fase 2 trae el menú móvil */
+    nav:has(li:only-child) {
+      display: none;
+    }
+  }
+</style>

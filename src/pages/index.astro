@@ -11,7 +11,7 @@ const hoy = new Date();
 ---
 
 <Base titulo="Estaciones de esquí de España">
-  <main>
+  <div class="contenedor provisional">
     <h1>Estaciones de esquí de España</h1>
     <p>Versión en construcción del rediseño: {estaciones.length} estaciones.</p>
     <ul>
@@ -21,5 +21,13 @@ const hoy = new Date();
         </li>
       ))}
     </ul>
-  </main>
+  </div>
 </Base>
+
+<style>
+  .provisional {
+    display: grid;
+    gap: var(--e-4);
+    padding-block: var(--e-8);
+  }
+</style>

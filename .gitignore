@@ -8,3 +8,5 @@ dist/
 .astro/
 # Caché local del relieve descargado (fase 3)
 research/dem/
+test-results/
+playwright-report/

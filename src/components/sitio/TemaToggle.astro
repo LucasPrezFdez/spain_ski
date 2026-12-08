@@ -1,0 +1,91 @@
+---
+// Selector de tema: Sistema / Claro / Oscuro (botones de opción nativos, manejables con teclado)
+const opciones = [
+  {
+    valor: 'sistema',
+    etiqueta: 'Tema del sistema',
+    icono: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  },
+  {
+    valor: 'claro',
+    etiqueta: 'Tema claro',
+    icono:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  },
+  { valor: 'oscuro', etiqueta: 'Tema oscuro', icono: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>' },
+];
+---
+
+<tema-toggle hidden>
+  <fieldset>
+    <legend class="vh">Tema de color</legend>
+    {opciones.map((o) => (
+      <label title={o.etiqueta}>
+        <input type="radio" name="tema-sitio" value={o.valor} checked={o.valor === 'sistema'} />
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          set:html={o.icono}
+        />
+        <span class="vh">{o.etiqueta}</span>
+      </label>
+    ))}
+  </fieldset>
+</tema-toggle>
+
+<script>
+  import '../../scripts/tema-toggle.ts';
+</script>
+
+<style>
+  tema-toggle {
+    display: block;
+  }
+  fieldset {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    border-radius: var(--r-pildora);
+    background: rgb(255 255 255 / 0.14);
+  }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--r-pildora);
+    color: var(--banda-tinta);
+    cursor: pointer;
+    transition: background var(--dur-rapida) var(--curva-suave);
+  }
+  label:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  label:has(input:checked) {
+    background: #ffffff;
+    color: #1557c0;
+  }
+  label:has(input:focus-visible) {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+</style>
