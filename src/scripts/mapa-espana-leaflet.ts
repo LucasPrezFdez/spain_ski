@@ -70,7 +70,13 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
   };
 
   const encuadrar = (puntos: L.LatLngExpression[], maxZoom: number) => {
-    if (puntos.length) mapa.fitBounds(L.latLngBounds(puntos), { padding: [28, 28], maxZoom });
+    if (puntos.length)
+      // Más margen arriba: la chincheta sobresale por encima de su punto
+      mapa.fitBounds(L.latLngBounds(puntos), {
+        paddingTopLeft: [28, TAMANO_MARCADOR.alto + 16],
+        paddingBottomRight: [28, 20],
+        maxZoom,
+      });
   };
 
   const api: ApiMapa = {
