@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Buscador de estaciones cercanas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f2f6fb}
+a{color:#1557c0}a:hover{color:#0d3d8c}
+*{box-sizing:border-box}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #f39200;outline-offset:2px}
+@keyframes pulso{0%{transform:scale(.7);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+.pulso{animation:pulso 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.pulso{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f2f6fb; color: #0e1a2b; font-family: Barlow, 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+
+<header style="background: {{banda}}; color: #ffffff">
+<div style="max-width: 1360px; margin: 0 auto; padding: 28px 32px 34px; display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 440px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px">
+<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 24 20l8 12 8-14 20 36z" fill="#ffffff"></path><path d="M24 20l-5 8.5 5-2 4 3zM40 18l-4.6 8 4.6-2 4.5 3z" fill="#1557c0"></path></svg>
+<span>Estaciones de esquí de España</span>
+</div>
+<h1 style="margin: 16px 0 10px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(38px, 4vw, 54px); line-height: 1.02; letter-spacing: -0.01em">¿Qué estación te pilla más cerca?</h1>
+<p style="margin: 0; max-width: 58ch; font-size: 17px; color: rgba(255,255,255,0.9)">Dinos desde dónde sales y ordenamos las 48 estaciones de España por distancia, con su estado de hoy, sus pistas y lo que cuesta un día de esquí.</p>
+</div>
+<div style="flex: 1 1 440px; max-width: 600px; background: #ffffff; color: #0e1a2b; border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 12px 32px rgba(4,22,56,0.28)">
+<label for="ubic" style="display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px">¿Desde dónde sales?</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="position: relative; flex: 1 1 250px; min-width: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 13px; top: 14px; color: #4a5a70"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"></circle><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
+<input id="ubic" type="text" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" onFocus="{{abrir}}" onBlur="{{cerrar}}" placeholder="Tu ciudad o coordenadas (42.57, -0.55)" autoComplete="off" style="width: 100%; height: 48px; padding: 0 14px 0 42px; border: 1.5px solid #9fb0c6; border-radius: 10px; font-size: 16px; background: #ffffff">
+<sc-if value="{{verSugs}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 54px; z-index: 60; background: #ffffff; border: 1px solid #dbe3ee; border-radius: 12px; box-shadow: 0 12px 28px rgba(10,30,60,0.18); padding: 6px; display: flex; flex-direction: column">
+<sc-for list="{{sugs}}" as="s" hint-placeholder-count="4">
+<button type="button" onClick="{{s.pick}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: {{s.fondo}}; text-align: left">
+<span style="font-weight: 600">{{s.n}}</span>
+<span style="font-size: 14px; color: #4a5a70">{{s.p}}</span>
+</button>
+</sc-for>
+<sc-if value="{{sinSugs}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 10px 12px; font-size: 14px; color: #4a5a70">{{sinSugsTxt}}</p>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<button type="button" onClick="{{usarGps}}" style="height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: #c62a22; color: #ffffff; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor"></circle><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+<span>{{gpsTxt}}</span>
+</button>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #4a5a70; display: flex; align-items: center; gap: 6px">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="#c62a22" stroke-width="2.2"></path><circle cx="12" cy="9.5" r="2.4" fill="#c62a22"></circle></svg>
+<span>{{locMsg}}</span>
+</p>
+<sc-if value="{{hayErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 6px 0 0; font-size: 14px; font-weight: 600; color: #a3201a">{{err}}</p>
+</sc-if>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{hayLoc}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Resumen" style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{resumen}}" as="r" hint-placeholder-count="3">
+<div style="flex: 1 1 280px; min-width: 0; background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #4a5a70">{{r.eyebrow}}</p>
+<p style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.05">{{r.n}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px">
+<strong>{{r.dist}}</strong>
+<span style="padding: 1px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; color: {{r.estC}}; background: {{r.estBg}}">{{r.estTxt}}</span>
+<span style="color: #4a5a70">{{r.extra}}</span>
+</div>
+<sc-if value="{{r.hay}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{r.pick}}" style="align-self: flex-start; margin-top: 6px; min-height: 44px; padding: 0 16px; border: 1.5px solid #1557c0; border-radius: 10px; background: #ffffff; color: #1557c0; font-weight: 700">Ver ficha</button>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{sinLoc}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Sin ubicación" style="background: #ffffff; border: 1.5px dashed #9fb0c6; border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="#c62a22" stroke-width="1.8"></path><circle cx="12" cy="9.5" r="2.4" fill="#c62a22"></circle></svg>
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">Dinos desde dónde sales</p>
+<p style="margin: 4px 0 0; color: #4a5a70">Escribe tu ciudad arriba o pulsa «Usar mi ubicación» y ordenaremos las estaciones de la más cercana a la más lejana. Mientras tanto, aquí las tienes por orden alfabético.</p>
+</div>
+</section>
+</sc-if>
+
+<section aria-label="Filtros" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 10px 16px">
+<input type="search" aria-label="Buscar estación" value="{{fq}}" onChange="{{onFq}}" placeholder="Buscar estación o provincia" style="flex: 1 1 220px; max-width: 300px; height: 44px; padding: 0 12px; border: 1.5px solid #c3cfde; border-radius: 9px; background: #f7f9fc; font-size: 15px">
+<div role="group" aria-label="Tipo de esquí" style="display: flex; gap: 3px; padding: 3px; background: #eef2f7; border-radius: 10px">
+<sc-for list="{{tipos}}" as="tp" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{tp.on}}" onClick="{{tp.pick}}" style="min-height: 38px; padding: 0 14px; border: 0; border-radius: 8px; font-weight: 600; font-size: 15px; background: {{tp.bg}}; color: {{tp.c}}; box-shadow: {{tp.sh}}">{{tp.t}}</button>
+</sc-for>
+</div>
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; cursor: pointer">
+<input type="checkbox" checked="{{soloAbiertas}}" onChange="{{tgAbiertas}}" style="width: 18px; height: 18px; margin: 0; accent-color: #1557c0">
+<span>Solo abiertas hoy</span>
+</label>
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; cursor: pointer">
+<input type="checkbox" checked="{{conCerradas}}" onChange="{{tgCerradas}}" style="width: 18px; height: 18px; margin: 0; accent-color: #1557c0">
+<span>Incluir cerradas</span>
+</label>
+<label style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px">
+<span>Ordenar por</span>
+<select value="{{orden}}" onChange="{{onOrden}}" style="height: 44px; padding: 0 10px; border: 1.5px solid #c3cfde; border-radius: 9px; background: #ffffff; font-size: 15px">
+<option value="dist">Distancia</option>
+<option value="precio">Forfait más barato</option>
+<option value="km">Más km esquiables</option>
+<option value="nombre">Nombre</option>
+</select>
+</label>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section aria-label="Estaciones" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 0 4px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">{{listaTit}}</h2>
+<p aria-live="polite" style="margin: 0; font-size: 13.5px; color: #4a5a70">{{cuenta}}</p>
+</div>
+<sc-for list="{{lista}}" as="e" hint-placeholder-count="8">
+<button type="button" onClick="{{e.pick}}" aria-current="{{e.cur}}" style="display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; text-align: left; border: 1.5px solid {{e.borde}}; border-radius: 12px; background: {{e.fondo}}">
+<span style="width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: {{e.rankBg}}; color: {{e.rankC}}">{{e.rank}}</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.1">{{e.n}}</span>
+<span style="font-size: 13.5px; line-height: 1.3; color: #4a5a70">{{e.sub}}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 3px">
+<span style="padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: {{e.estC}}; background: {{e.estBg}}">{{e.estTxt}}</span>
+<span style="font-size: 13px; color: #33445a; white-space: nowrap">{{e.precio}}</span>
+</span>
+</span>
+<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; line-height: 1; white-space: nowrap">{{e.dist}}</span>
+</button>
+</sc-for>
+<sc-if value="{{vacia}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 18px; border: 1.5px dashed #c3cfde; border-radius: 12px; color: #4a5a70; text-align: center">Ninguna estación coincide con los filtros.</p>
+</sc-if>
+<sc-if value="{{hayMas}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{verMas}}" style="min-height: 44px; border: 1.5px solid #c3cfde; border-radius: 10px; background: #ffffff; font-weight: 600">{{masTxt}}</button>
+</sc-if>
+</section>
+
+<section aria-label="Mapa" style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">Mapa</h2>
+<div role="group" aria-label="Encuadre del mapa" style="display: flex; gap: 3px; padding: 3px; background: #eef2f7; border-radius: 10px">
+<sc-for list="{{vistas}}" as="v" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{v.on}}" disabled="{{v.off}}" onClick="{{v.pick}}" style="min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; font-weight: 600; font-size: 14px; background: {{v.bg}}; color: {{v.c}}; box-shadow: {{v.sh}}; opacity: {{v.op}}">{{v.t}}</button>
+</sc-for>
+</div>
+</div>
+<div style="position: relative; width: 100%; aspect-ratio: 1000 / 820; background: #d3e2f2; border-radius: 12px; overflow: hidden">
+<svg viewBox="{{vb}}" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="__PORTUGAL__" fill="#e8ecf1" stroke="#c3cdd9" style="stroke-width: 1px; vector-effect: non-scaling-stroke"></path>
+<path d="__FRANCIA__" fill="#e8ecf1" stroke="#c3cdd9" style="stroke-width: 1px; vector-effect: non-scaling-stroke"></path>
+<path d="__ISLAS__" fill="#ffffff" stroke="#9fb0c6" style="stroke-width: 1.5px; vector-effect: non-scaling-stroke"></path>
+<path d="__ESPANA__" fill="#ffffff" stroke="#9fb0c6" style="stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke"></path>
+<g fill="#55667d" text-anchor="middle" style="font-family: Barlow, sans-serif; font-weight: 600; letter-spacing: 0.08em; font-size: {{fs}}px">
+<text x="803" y="40">FRANCIA</text>
+<text x="92" y="407">PORTUGAL</text>
+<text x="384" y="18">MAR CANTÁBRICO</text>
+<text x="745" y="700">MAR MEDITERRÁNEO</text>
+</g>
+<line x1="{{lin.x1}}" y1="{{lin.y1}}" x2="{{lin.x2}}" y2="{{lin.y2}}" stroke="#c62a22" style="stroke-width: 2.5px; stroke-dasharray: 7 6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: {{lin.o}}"></line>
+</svg>
+<sc-for list="{{marcas}}" as="m" hint-placeholder-count="12">
+<button type="button" onClick="{{m.pick}}" aria-label="{{m.n}}" title="{{m.n}}" style="position: absolute; left: {{m.x}}%; top: {{m.y}}%; transform: translate(-50%, -50%); width: {{m.s}}px; height: {{m.s}}px; padding: 0; border: 2px solid #ffffff; border-radius: {{m.r}}; background: {{m.c}}; box-shadow: {{m.sh}}; z-index: {{m.z}}"></button>
+</sc-for>
+<sc-if value="{{hayYo}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: {{yo.x}}%; top: {{yo.y}}%; width: 18px; height: 18px; transform: translate(-50%, -50%); z-index: 40; pointer-events: none">
+<span class="pulso" style="position: absolute; inset: 0; border-radius: 50%; background: rgba(198,42,34,0.45)"></span>
+<span style="position: absolute; inset: 0; border-radius: 50%; background: #c62a22; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.35)"></span>
+<span style="position: absolute; left: 22px; top: -3px; padding: 0 7px; border-radius: 6px; background: #0e1a2b; color: #ffffff; font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap">Tú</span>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: #33445a">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1f9d55"></span>Abierta hoy</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #f39200"></span>Sin abrir aún</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #4f86d9"></span>Sin parte de hoy</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #9aa6b6"></span>Cerrada o sin confirmar</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #55667d"></span>Nórdica</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #c62a22; box-shadow: 0 0 0 2px #f4c9c6"></span>Tú</span>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4a5a70">Distancias en línea recta. El tiempo real de viaje depende de la carretera: «Cómo llegar» abre la ruta en Google Maps.</p>
+</div>
+
+<div style="background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 16px 18px 18px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">Abiertas hoy</h2>
+<p style="margin: 2px 0 12px; font-size: 14px; color: #4a5a70">Según los partes publicados el 8 de diciembre de 2026.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{abiertas}}" as="a" hint-placeholder-count="7">
+<button type="button" onClick="{{a.pick}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 1.5px solid #b7e0c6; border-radius: 999px; background: #f0faf3; font-weight: 600; font-size: 15px">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #1f9d55"></span>
+<span>{{a.n}}</span>
+<span style="font-weight: 500; color: #33445a">{{a.dist}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<aside aria-label="Ficha de la estación" style="flex: 1 1 370px; min-width: 0">
+<sc-if value="{{hayD}}" hint-placeholder-val="{{ true }}">
+<article style="background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; overflow: hidden">
+<div style="background: #0e1a2b; color: #ffffff; padding: 18px 20px 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #a9c4ea">{{d.eyebrow}}</p>
+<h2 style="margin: 4px 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 38px; line-height: 1.02">{{d.n}}</h2>
+<p style="margin: 0; font-size: 15px; color: rgba(255,255,255,0.85)">{{d.lugar}}</p>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span style="padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: {{d.estC}}; background: {{d.estBg}}">{{d.estTxt}}</span>
+<sc-if value="{{d.hayDist}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px"><strong>{{d.dist}}</strong> desde {{d.desde}}</span>
+</sc-if>
+</div>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{d.stats}}" as="k" hint-placeholder-count="4">
+<div style="background: #f2f6fb; border-radius: 10px; padding: 9px 12px">
+<p style="margin: 0; font-size: 13px; color: #4a5a70">{{k.l}}</p>
+<p style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">{{k.v}}</p>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{d.hayPistas}}" hint-placeholder-val="{{ true }}">
+<div>
+<h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 700">{{d.pistasTit}}</h3>
+<div style="display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden">
+<sc-for list="{{d.segs}}" as="g" hint-placeholder-count="4">
+<span style="flex: {{g.n}} 1 0px; background: {{g.c}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px">
+<sc-for list="{{d.segs}}" as="g" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{g.c}}"></span><strong>{{g.n}}</strong> {{g.l}}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div>
+<h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 700">Temporada y horario</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 15px">
+<dt style="color: #4a5a70">Temporada</dt><dd style="margin: 0; font-weight: 600">{{d.temp}}</dd>
+<dt style="color: #4a5a70">Remontes</dt><dd style="margin: 0; font-weight: 600">{{d.hr}}</dd>
+<dt style="color: #4a5a70">Taquillas</dt><dd style="margin: 0; font-weight: 600">{{d.tq}}</dd>
+</dl>
+</div>
+<div>
+<h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 700">{{d.ptemp}}</h3>
+<sc-for list="{{d.precios}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-top: 1px solid #e3e9f1">
+<div style="min-width: 0">
+<p style="margin: 0; font-size: 15px; font-weight: 600">{{p.l}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #4a5a70">{{p.nota}}</p>
+</div>
+<p style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; white-space: nowrap">{{p.v}}</p>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{d.haySv}}" hint-placeholder-val="{{ true }}">
+<div>
+<h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 700">Servicios</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{d.serv}}" as="sv" hint-placeholder-count="6">
+<span style="padding: 3px 10px; border-radius: 999px; background: #eef2f7; font-size: 13.5px">{{sv.t}}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{d.hayNota}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #f7f9fc; font-size: 13.5px; line-height: 1.45; color: #33445a">{{d.nota}}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{d.ruta}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #c62a22; color: #ffffff; font-weight: 700; text-decoration: none">{{d.rutaTxt}}</a>
+<sc-if value="{{d.hayWeb}}" hint-placeholder-val="{{ true }}">
+<a href="{{d.web}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 10px; border: 1.5px solid #1557c0; color: #1557c0; font-weight: 700; text-decoration: none">Web oficial</a>
+</sc-if>
+<sc-if value="{{d.hayPlano}}" hint-placeholder-val="{{ true }}">
+<a href="{{d.plano}}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 10px; border: 1.5px solid #1557c0; color: #1557c0; font-weight: 700; text-decoration: none">Plano de pistas</a>
+</sc-if>
+</div>
+</div>
+</article>
+</sc-if>
+</aside>
+
+</div>
+</main>
+
+<footer style="max-width: 1360px; margin: 0 auto; padding: 0 32px 40px; font-size: 13.5px; color: #4a5a70">
+<p style="margin: 0; max-width: 110ch">Datos recopilados de las webs oficiales de cada estación y de los partes publicados el 8 de diciembre de 2026. Precios de referencia de la temporada 2026-27: confirma tarifas y apertura en la web oficial antes de viajar. El contorno del mapa está simplificado.</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"banda":{"editor":"color","default":"#1557c0","options":["#1557c0","#0e1a2b","#0b6e6e","#b8321f"],"section":"Estilo"},"inicio":{"editor":"enum","default":"Con ubicación de ejemplo","options":["Con ubicación de ejemplo","Sin ubicación"],"section":"Estado inicial"},"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  datos() {
+    if (!this._d) {
+      const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      const D = __DATA__;
+      const C = __CIUDADES__;
+      D.forEach(e => { e.k = norm([e.n, e.prov, e.com, e.loc, e.cord].join(' ')); });
+      C.forEach(c => { c.k = norm(c.n); });
+      this._d = { D, C, norm };
+    }
+    return this._d;
+  }
+
+  renderVals() {
+    const { D, C, norm } = this.datos();
+    const st = this.state || {};
+    const set = o => this.setState(o);
+    const banda = this.props.banda ?? '#1557c0';
+    const MADRID = { lat: 40.4168, lng: -3.7038, label: 'Madrid', modo: 'ejemplo' };
+    const loc = st.loc !== undefined ? st.loc : (this.props.inicio === 'Sin ubicación' ? null : MADRID);
+
+    const HOY = new Date(2026, 11, 8);
+    const nf = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+    const eur = n => n == null ? null : n === 0 ? 'Incluido' : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+    const fecha = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    const fd = (d, ano) => d.toLocaleDateString('es-ES', ano ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+    const R = Math.PI / 180;
+    const distKm = (a, b) => { const h = Math.sin((b.lat - a.lat) * R / 2) ** 2 + Math.cos(a.lat * R) * Math.cos(b.lat * R) * Math.sin((b.lng - a.lng) * R / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+    const kmTxt = k => k == null ? '' : nf.format(k < 10 ? Math.round(k * 10) / 10 : Math.round(k)) + ' km';
+
+    const COL = {
+      abierta: { c: '#12703b', bg: '#dcf3e5', m: '#1f9d55' },
+      pronto: { c: '#8a4b00', bg: '#fdecd3', m: '#f39200' },
+      info: { c: '#1d4f99', bg: '#e3ecfa', m: '#4f86d9' },
+      cerrada: { c: '#4a5566', bg: '#e8ecf1', m: '#9aa6b6' },
+    };
+    const estado = e => {
+      if (e.st === 'cerrada') return { k: 'cerrada', txt: 'Cerrada' };
+      if (e.st === 'incierta') return { k: 'cerrada', txt: 'Sin confirmar' };
+      if (e.hoy === 'abierta') return { k: 'abierta', txt: 'Abierta hoy' };
+      if (e.hoy === 'pendiente') { const i = fecha(e.ini); return { k: 'pronto', txt: i && i > HOY ? 'Abre el ' + fd(i) : 'Sin abrir aún' }; }
+      if (e.t === 'indoor') return { k: 'info', txt: 'Abierta todo el año' };
+      return { k: 'info', txt: 'Sin parte de hoy' };
+    };
+    const TIPO = { alpina: 'Esquí alpino', nordica: 'Esquí nórdico', indoor: 'Pista cubierta' };
+    const TIPO_C = { alpina: 'Alpina', nordica: 'Nórdica', indoor: 'Cubierta' };
+    const todas = D.map(e => { const es = estado(e); return Object.assign({}, e, { es, col: COL[es.k], d: loc && e.lat != null ? distKm(loc, e) : null }); });
+    const pick = id => () => set({ sel: id });
+
+    // Filtros y orden
+    const tipo = st.tipo || '';
+    const soloAbiertas = !!st.soloAbiertas;
+    const conCerradas = !!st.conCerradas;
+    const fq = st.fq || '';
+    const nfq = norm(fq);
+    const orden = st.orden || 'dist';
+    const ordenEf = orden === 'dist' && !loc ? 'nombre' : orden;
+    const filtradas = todas.filter(e => (!tipo || e.t === tipo) && (!soloAbiertas || e.es.k === 'abierta') && (conCerradas || e.st !== 'cerrada') && (!nfq || e.k.includes(nfq)));
+    const CMP = {
+      dist: (a, b) => a.d - b.d,
+      precio: (a, b) => (a.fp ?? 1e9) - (b.fp ?? 1e9) || a.n.localeCompare(b.n, 'es'),
+      km: (a, b) => (b.km ?? -1) - (a.km ?? -1),
+      nombre: (a, b) => a.n.localeCompare(b.n, 'es'),
+    };
+    filtradas.sort(CMP[ordenEf]);
+
+    const porDefecto = filtradas.find(e => e.t !== 'indoor') || filtradas[0];
+    const selId = st.sel && todas.some(e => e.id === st.sel) ? st.sel : (porDefecto && porDefecto.id);
+    const sel = todas.find(e => e.id === selId) || null;
+
+    const n = st.n || 10;
+    const lista = filtradas.slice(0, n).map((e, i) => {
+      const on = e.id === selId;
+      return {
+        n: e.n, rank: String(i + 1), sub: [TIPO_C[e.t], e.prov, e.t === 'indoor' ? '' : e.cord].filter(Boolean).join(' · '),
+        estTxt: e.es.txt, estC: e.col.c, estBg: e.col.bg,
+        dist: loc ? kmTxt(e.d) : '',
+        precio: e.fp != null ? 'Forfait ' + eur(e.fp) : 'Forfait sin dato',
+        fondo: on ? '#eef4fc' : '#ffffff', borde: on ? banda : '#dbe3ee',
+        rankBg: on ? banda : '#eef2f7', rankC: on ? '#ffffff' : '#33445a',
+        cur: on ? 'true' : 'false', pick: pick(e.id),
+      };
+    });
+
+    // Resumen: la más cercana, la más cercana abierta y la más barata cerca
+    const abiertasArr = todas.filter(e => e.es.k === 'abierta');
+    let resumen = [];
+    if (loc) {
+      const card = (eyebrow, e) => e
+        ? { eyebrow, n: e.n, dist: 'a ' + kmTxt(e.d), estTxt: e.es.txt, estC: e.col.c, estBg: e.col.bg, extra: e.fp != null ? 'Forfait ' + eur(e.fp) : '', hay: true, pick: pick(e.id) }
+        : { eyebrow, n: 'Ninguna', dist: '', estTxt: '', estC: '#4a5a70', estBg: 'transparent', extra: 'No hay ninguna en ese radio.', hay: false, pick: null };
+      const porDist = arr => arr.slice().sort((a, b) => a.d - b.d)[0];
+      const baratas = todas.filter(e => e.t === 'alpina' && e.st === 'operativa' && e.fp != null && e.ptemp === '2026-27' && e.d <= 300).sort((a, b) => a.fp - b.fp);
+      resumen = [
+        card('Estación de montaña más cercana', porDist(todas.filter(e => e.st === 'operativa' && e.t !== 'indoor'))),
+        card('La más cercana abierta hoy', porDist(abiertasArr)),
+        card('Forfait alpino más barato a menos de 300 km', baratas[0]),
+      ];
+    }
+    const abiertas = abiertasArr.slice().sort((a, b) => loc ? a.d - b.d : a.n.localeCompare(b.n, 'es')).map(e => ({ n: e.n, dist: loc ? kmTxt(e.d) : '', pick: pick(e.id) }));
+
+    // Mapa
+    const PX = lng => (lng + 9.5) * 76.92, PY = lat => (43.95 - lat) * 100.42;
+    const vista = st.vista || 'espana';
+    let V = { x: 0, y: 0, w: 1000, h: 820 };
+    if (vista === 'pirineo') V = { x: 538, y: -45, w: 470, h: 470 * 0.82 };
+    if (vista === 'ruta' && loc && sel) {
+      const x1 = PX(loc.lng), y1 = PY(loc.lat), x2 = PX(sel.lng), y2 = PY(sel.lat);
+      const w = Math.max(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1) / 0.82) * 1.45, 160);
+      V = { x: (x1 + x2) / 2 - w / 2, y: (y1 + y2) / 2 - w * 0.41, w, h: w * 0.82 };
+    }
+    const vb = [V.x, V.y, V.w, V.h].map(v => v.toFixed(1)).join(' ');
+    const fs = (24 * V.w / 1000).toFixed(2);
+    const pct = (lng, lat) => ({ x: (PX(lng) - V.x) / V.w * 100, y: (PY(lat) - V.y) / V.h * 100 });
+    const enVista = p => p.x > -1 && p.x < 101 && p.y > -1 && p.y < 101;
+    const visibles = new Set(filtradas.map(e => e.id));
+    const marcas = [];
+    todas.forEach(e => {
+      if (e.lat == null || !(visibles.has(e.id) || e.id === selId)) return;
+      const p = pct(e.lng, e.lat);
+      if (!enVista(p)) return;
+      const on = e.id === selId;
+      marcas.push({
+        n: e.n + ', ' + e.es.txt.toLowerCase(), x: p.x.toFixed(2), y: p.y.toFixed(2),
+        s: on ? 22 : e.es.k === 'cerrada' ? 11 : 15, r: e.t === 'nordica' ? '4px' : '50%', c: e.col.m,
+        sh: on ? '0 0 0 3px #0e1a2b, 0 2px 6px rgba(0,0,0,0.35)' : '0 1px 3px rgba(0,0,0,0.3)',
+        z: on ? 30 : e.es.k === 'abierta' ? 20 : 10, pick: pick(e.id),
+      });
+    });
+    const lin = loc && sel
+      ? { x1: PX(loc.lng).toFixed(1), y1: PY(loc.lat).toFixed(1), x2: PX(sel.lng).toFixed(1), y2: PY(sel.lat).toFixed(1), o: 1 }
+      : { x1: 0, y1: 0, x2: 0, y2: 0, o: 0 };
+    const yoP = loc ? pct(loc.lng, loc.lat) : null;
+    const vistas = [['espana', 'España'], ['pirineo', 'Pirineo'], ['ruta', 'Tú y la estación']].map(([k, t]) => {
+      const off = k === 'ruta' && !(loc && sel);
+      const on = vista === k && !off;
+      return { t, on: on ? 'true' : 'false', off, op: off ? 0.5 : 1, bg: on ? '#ffffff' : 'transparent', c: on ? '#0e1a2b' : '#33445a', sh: on ? '0 1px 3px rgba(10,30,60,0.18)' : 'none', pick: () => set({ vista: k }) };
+    });
+
+    // Ubicación: ciudad, coordenadas o geolocalización
+    const q = st.q ?? '';
+    const nq = norm(q);
+    const parse = s => {
+      const t = s.trim();
+      const m = /^(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)$/.exec(t) || /^(-?\d{1,2}(?:,\d+)?)\s*[;\s]\s*(-?\d{1,3}(?:,\d+)?)$/.exec(t);
+      if (!m) return null;
+      const lat = +m[1].replace(',', '.'), lng = +m[2].replace(',', '.');
+      return lat > 27 && lat < 44.5 && lng > -19 && lng < 5 ? { lat, lng } : 'fuera';
+    };
+    const coordTxt = c => c.lat.toFixed(3) + ', ' + c.lng.toFixed(3);
+    const usarLoc = (l, extra) => set(Object.assign({ loc: l, sel: null, abierto: false, err: '', n: 10 }, extra || {}));
+    const pc = nq ? parse(q) : null;
+    let sugs = [];
+    if (pc && pc !== 'fuera') {
+      sugs.push({ n: 'Usar estas coordenadas', p: coordTxt(pc), pick: () => usarLoc(Object.assign({}, pc, { label: coordTxt(pc), modo: 'coords' }), { q: coordTxt(pc) }) });
+    } else if (nq.length >= 2) {
+      const empiezan = C.filter(c => c.k.startsWith(nq));
+      const contienen = C.filter(c => !c.k.startsWith(nq) && c.k.includes(nq));
+      sugs = empiezan.concat(contienen).slice(0, 6).map(c => ({ n: c.n, p: c.p, pick: () => usarLoc({ lat: c.lat, lng: c.lng, label: c.n, modo: 'ciudad' }, { q: c.n }) }));
+    }
+    sugs = sugs.map((s, i) => Object.assign({}, s, { fondo: i === 0 ? '#eef4fc' : '#ffffff' }));
+    const elegido = !!(loc && loc.label && norm(loc.label) === nq);
+    const verSugs = !!st.abierto && nq.length >= 2 && !elegido;
+    const noEncontrado = pc === 'fuera' ? 'Esas coordenadas quedan fuera de España.' : 'No tenemos «' + q.trim() + '» en la lista. Prueba con la capital de tu provincia o escribe coordenadas.';
+    const onKey = ev => {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (sugs[0]) sugs[0].pick();
+        else if (q.trim()) set({ err: noEncontrado, abierto: false });
+      } else if (ev.key === 'Escape') set({ abierto: false });
+    };
+    const usarGps = () => {
+      const g = typeof navigator !== 'undefined' && navigator.geolocation;
+      if (!g) { set({ err: 'Tu navegador no permite compartir la ubicación. Escribe tu ciudad o unas coordenadas.' }); return; }
+      set({ gps: true, err: '' });
+      g.getCurrentPosition(p => {
+        const c = { lat: p.coords.latitude, lng: p.coords.longitude };
+        const cerca = C.slice().sort((a, b) => distKm(c, a) - distKm(c, b))[0];
+        this.setState({ gps: false, q: '', sel: null, abierto: false, err: '', n: 10, loc: Object.assign(c, { label: 'tu ubicación', modo: 'gps', cerca: cerca && distKm(c, cerca) < 60 ? cerca.n : '' }) });
+      }, e => {
+        this.setState({ gps: false, err: e && e.code === 1 ? 'No se ha dado permiso para usar tu ubicación. Escribe tu ciudad o unas coordenadas.' : 'No hemos podido localizarte. Escribe tu ciudad o unas coordenadas.' });
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    };
+    const locMsg = !loc ? 'Sin ubicación todavía.'
+      : loc.modo === 'ejemplo' ? 'Ejemplo: distancias desde Madrid. Escribe tu ciudad o usa tu ubicación.'
+      : loc.modo === 'gps' ? 'Distancias desde tu ubicación actual' + (loc.cerca ? ', cerca de ' + loc.cerca : '') + '.'
+      : loc.modo === 'coords' ? 'Distancias desde las coordenadas ' + loc.label + '.'
+      : 'Distancias desde ' + loc.label + '.';
+    const desde = !loc ? '' : loc.modo === 'gps' ? 'tu ubicación' : loc.modo === 'coords' ? 'tus coordenadas' : loc.label;
+
+    // Ficha de la estación elegida
+    let d = null;
+    if (sel) {
+      const e = sel;
+      const ini = fecha(e.ini), fin = fecha(e.fin);
+      const NOM = [['verde', 'verdes', '#1f9d55'], ['azul', 'azules', '#1f6fe0'], ['roja', 'rojas', '#e0322b'], ['negra', 'negras', '#111111']];
+      const segs = e.pt ? NOM.map((x, i) => ({ n: e.pt[i], c: x[2], l: e.pt[i] === 1 ? x[0] : x[1] })).filter(s => s.n > 0) : [];
+      const clasif = segs.reduce((s, x) => s + x.n, 0);
+      const total = e.pt && e.pt[4];
+      const linea = (l, x) => x ? { l, v: eur(x.p) || 'Consultar', nota: x.c } : { l, v: 'Sin dato', nota: 'Sin información recopilada' };
+      d = {
+        n: e.n, eyebrow: e.t === 'indoor' ? TIPO[e.t] : TIPO[e.t] + ' · ' + e.cord,
+        lugar: [e.loc, e.prov].filter(Boolean).join(', ') + (e.com && e.com !== e.prov ? ' · ' + e.com : ''),
+        estTxt: e.es.txt, estC: e.col.c, estBg: e.col.bg,
+        hayDist: !!loc, dist: kmTxt(e.d), desde,
+        stats: [
+          { l: 'Cota', v: e.amin != null && e.amax != null ? nf.format(e.amin) + '–' + nf.format(e.amax) + ' m' : e.amax != null ? 'Hasta ' + nf.format(e.amax) + ' m' : 'Sin dato' },
+          { l: e.t === 'nordica' ? 'Km de circuitos' : 'Km esquiables', v: e.km != null ? kmTxt(e.km) : 'Sin dato' },
+          { l: 'Remontes', v: e.rem != null ? String(e.rem) : 'Sin dato' },
+          { l: 'Cañones de nieve', v: e.can != null ? nf.format(e.can) : 'Sin dato' },
+        ],
+        segs, hayPistas: segs.length > 0,
+        pistasTit: total ? total + ' pistas' + (total > clasif ? ' · ' + clasif + ' por color' : '') : 'Pistas por dificultad',
+        temp: ini && fin ? 'Del ' + fd(ini, true) + ' al ' + fd(fin, true) : ini ? 'Desde el ' + fd(ini, true) : fin ? 'Hasta el ' + fd(fin, true) : 'Fechas sin publicar',
+        hr: e.hr || 'Sin dato', tq: e.tq || 'Sin dato',
+        ptemp: e.ptemp && /^\d{4}-\d{2}$/.test(e.ptemp) ? 'Precios ' + e.ptemp : 'Precios',
+        precios: [
+          { l: 'Forfait adulto, 1 día', v: e.fp != null ? eur(e.fp) : 'Sin dato', nota: e.fc || 'Sin información recopilada' },
+          linea('Alquiler de equipo', e.alq),
+          linea('Escuela', e.esc),
+        ],
+        serv: (e.serv || []).map(t => ({ t })), haySv: !!(e.serv && e.serv.length),
+        nota: e.nota, hayNota: !!e.nota,
+        web: e.web || '', hayWeb: !!e.web, plano: e.plano || '', hayPlano: !!e.plano,
+        ruta: loc
+          ? 'https://www.google.com/maps/dir/?api=1&origin=' + loc.lat.toFixed(5) + ',' + loc.lng.toFixed(5) + '&destination=' + e.lat + ',' + e.lng
+          : 'https://www.google.com/maps/search/?api=1&query=' + e.lat + ',' + e.lng,
+        rutaTxt: loc ? 'Cómo llegar' : 'Ver en el mapa',
+      };
+    }
+
+    const TIT = { dist: 'Más cercanas', precio: 'Forfait más barato', km: 'Más km esquiables', nombre: 'Por orden alfabético' };
+    return {
+      banda,
+      q, onQ: ev => set({ q: ev.target.value, abierto: true, err: '' }), onKey,
+      abrir: () => set({ abierto: true }),
+      cerrar: () => { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ abierto: false }), 180); },
+      verSugs, sugs, sinSugs: verSugs && sugs.length === 0, sinSugsTxt: noEncontrado,
+      usarGps, gpsTxt: st.gps ? 'Localizando…' : 'Usar mi ubicación',
+      locMsg, hayErr: !!st.err, err: st.err || '',
+      hayLoc: !!loc, sinLoc: !loc, resumen,
+      fq, onFq: ev => set({ fq: ev.target.value, n: 10 }),
+      tipos: [['', 'Todas'], ['alpina', 'Alpinas'], ['nordica', 'Nórdicas']].map(([k, t]) => {
+        const on = tipo === k;
+        return { t, on: on ? 'true' : 'false', bg: on ? '#ffffff' : 'transparent', c: on ? '#0e1a2b' : '#33445a', sh: on ? '0 1px 3px rgba(10,30,60,0.18)' : 'none', pick: () => set({ tipo: k, n: 10 }) };
+      }),
+      soloAbiertas, tgAbiertas: () => set({ soloAbiertas: !soloAbiertas, n: 10 }),
+      conCerradas, tgCerradas: () => set({ conCerradas: !conCerradas, n: 10 }),
+      orden, onOrden: ev => set({ orden: ev.target.value }),
+      cuenta: filtradas.length + (filtradas.length === 1 ? ' estación' : ' estaciones') + ' · ' + abiertasArr.length + ' abiertas hoy' + (loc ? ' · distancias en línea recta' : ''),
+      listaTit: TIT[ordenEf],
+      lista, vacia: filtradas.length === 0,
+      hayMas: filtradas.length > n, masTxt: 'Mostrar más (quedan ' + Math.max(0, filtradas.length - n) + ')', verMas: () => set({ n: n + 10 }),
+      vb, fs, marcas, lin, vistas, abiertas,
+      hayYo: !!(yoP && enVista(yoP)), yo: yoP ? { x: yoP.x.toFixed(2), y: yoP.y.toFixed(2) } : { x: 0, y: 0 },
+      hayD: !!d, d: d || { stats: [], segs: [], precios: [], serv: [] },
+    };
+  }
+}
+</script>
+</body>
+</html>
