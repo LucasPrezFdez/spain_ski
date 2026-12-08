@@ -1,19 +1,23 @@
-// Sistema de diseño: accesibilidad (axe) en los dos temas y selector de tema
+// Accesibilidad (axe) de las páginas en los dos temas, selector de tema y enlace de salto
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const NORMAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-for (const esquema of ['light', 'dark'] as const) {
-  test(`/sistema/ no tiene errores de accesibilidad (${esquema})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: esquema, reducedMotion: 'reduce' });
-    await page.goto('/sistema/');
-    const r = await new AxeBuilder({ page }).withTags(NORMAS).analyze();
-    const errores = r.violations.map(
-      (v) => `${v.id} (${v.nodes.length}): ${v.help}\n  ${v.nodes.map((n) => n.target.join(' ')).join('\n  ')}`,
-    );
-    expect(errores, errores.join('\n')).toEqual([]);
-  });
+const PAGINAS = ['/', '/sistema/', '/estacion/candanchu/', '/estacion/navafria/'];
+
+for (const ruta of PAGINAS) {
+  for (const esquema of ['light', 'dark'] as const) {
+    test(`${ruta} no tiene errores de accesibilidad (${esquema})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: esquema, reducedMotion: 'reduce' });
+      await page.goto(ruta);
+      const r = await new AxeBuilder({ page }).withTags(NORMAS).analyze();
+      const errores = r.violations.map(
+        (v) => `${v.id} (${v.nodes.length}): ${v.help}\n  ${v.nodes.map((n) => n.target.join(' ')).join('\n  ')}`,
+      );
+      expect(errores, errores.join('\n')).toEqual([]);
+    });
+  }
 }
 
 test('el selector de tema aplica el tema elegido y lo recuerda', async ({ page }) => {

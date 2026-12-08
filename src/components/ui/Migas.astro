@@ -1,0 +1,62 @@
+---
+// Migas de pan: dónde está la página dentro del sitio. El último paso es la página actual (sin enlace).
+interface Paso {
+  texto: string;
+  href?: string;
+}
+interface Props {
+  pasos: Paso[];
+}
+const { pasos } = Astro.props;
+---
+
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+    {pasos.map((p, i) => (
+      <li>
+        {i === pasos.length - 1 ? (
+          <span aria-current="page">{p.texto}</span>
+        ) : p.href ? (
+          <a href={p.href}>{p.texto}</a>
+        ) : (
+          <span>{p.texto}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  li:not(:last-child)::after {
+    content: '';
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin: 0 0.7em 0.1em 0.55em;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.7;
+  }
+  a {
+    color: var(--tinta-2);
+  }
+  a:hover {
+    color: var(--enlace);
+  }
+  [aria-current='page'] {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+</style>

@@ -1,11 +1,18 @@
 ---
-// Fase 0: página provisional de cada estación. La ficha completa (con el visor 3D) llega en las fases 2 y 4.
+// Página provisional de cada estación con los componentes del sistema de diseño.
+// La ficha completa (secciones, mapa y visor 3D) llega en las fases 2 y 4.
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import Aviso from '../../components/ui/Aviso.astro';
+import Cifras from '../../components/ui/Cifras.astro';
+import Forfait from '../../components/ui/Forfait.astro';
+import InsigniaEstado from '../../components/ui/InsigniaEstado.astro';
+import Migas from '../../components/ui/Migas.astro';
+import VisorPlano from '../../components/ui/VisorPlano.astro';
 import Base from '../../layouts/Base.astro';
 import type { Estacion } from '../../lib/esquema.ts';
 import { estadoDe } from '../../lib/estado.ts';
-import { fmtE, fmtN } from '../../lib/formato.ts';
+import { fmtN } from '../../lib/formato.ts';
 
 export const getStaticPaths = (async () => {
   const estaciones = await getCollection('estaciones');
@@ -14,37 +21,80 @@ export const getStaticPaths = (async () => {
 
 const { e } = Astro.props as { e: Estacion };
 const estado = estadoDe(e, new Date());
+const desnivel = e.altitud.min != null && e.altitud.max != null ? e.altitud.max - e.altitud.min : null;
+const cifras = [
+  e.km_esquiables != null && {
+    etiqueta: e.tipo === 'nordica' ? 'Km de circuitos' : 'Km esquiables',
+    valor: fmtN(e.km_esquiables),
+  },
+  e.altitud.max != null && { etiqueta: 'Cota máxima', valor: fmtN(e.altitud.max), unidad: 'm' },
+  desnivel != null && desnivel > 0 && { etiqueta: 'Desnivel', valor: fmtN(desnivel), unidad: 'm' },
+  e.remontes != null && e.tipo !== 'nordica' && { etiqueta: 'Remontes', valor: fmtN(e.remontes) },
+  e.pistas.total != null && { etiqueta: 'Pistas', valor: fmtN(e.pistas.total) },
+].filter((c): c is { etiqueta: string; valor: string; unidad?: string } => !!c);
+const forfait = e.precios.forfait.slice(0, 6);
 ---
 
 <Base titulo={`${e.nombre} · Estaciones de esquí de España`}>
   <div class="contenedor provisional">
-    <p>
-      <a href="/">Todas las estaciones</a>
-    </p>
-    <h1>{e.nombre}</h1>
-    <p>
-      {e.localidad}, {e.provincia} ({e.comunidad}) · {e.cordillera}
-    </p>
-    <p>{estado.texto}</p>
-    <dl>
-      <dt>Km esquiables</dt>
-      <dd>{fmtN(e.km_esquiables)}</dd>
-      <dt>Cota</dt>
-      <dd>
-        {fmtN(e.altitud.min)}–{fmtN(e.altitud.max)} m
-      </dd>
-      <dt>Remontes</dt>
-      <dd>{fmtN(e.remontes)}</dd>
-      <dt>Forfait adulto 1 día</dt>
-      <dd>{fmtE(e.forfait_ref?.precio)}</dd>
-    </dl>
+    <Migas pasos={[{ texto: 'Estaciones', href: '/' }, { texto: e.cordillera }, { texto: e.nombre }]} />
+    <header class="pila cabeza">
+      <h1>{e.nombre}</h1>
+      <p class="secundario">
+        {e.localidad}, {e.provincia} ({e.comunidad})
+      </p>
+      <InsigniaEstado estado={estado} />
+    </header>
+    {cifras.length > 0 && <Cifras cifras={cifras} />}
+    {e.estado_nota && <p class="nota">{e.estado_nota}</p>}
+    <div class="columnas">
+      {forfait.length > 0 && (
+        <Forfait
+          estacion={e.nombre}
+          temporada={e.precios.temporada}
+          filas={forfait}
+          destacado={e.forfait_ref?.concepto}
+          nivel={2}
+        />
+      )}
+      <div class="pila">
+        {e.mapa_pistas.imagen && (
+          <VisorPlano
+            id="plano"
+            estacion={e.nombre}
+            imagen={e.mapa_pistas.imagen}
+            pagina={e.mapa_pistas.pagina}
+            pdf={e.mapa_pistas.pdf}
+            kb={e.mapa_pistas.imagen_kb}
+          />
+        )}
+        <Aviso>
+          Página provisional del rediseño. Las tarifas cambian: confírmalas siempre en la
+          {e.contacto.web ? <a href={e.contacto.web}>web oficial</a> : 'web oficial'}.
+        </Aviso>
+      </div>
+    </div>
   </div>
 </Base>
 
 <style>
   .provisional {
     display: grid;
-    gap: var(--e-4);
-    padding-block: var(--e-8);
+    gap: var(--e-6);
+    padding-block: var(--e-6) var(--e-8);
+  }
+  .cabeza {
+    --pila-hueco: var(--e-2);
+    align-items: flex-start;
+  }
+  .nota {
+    max-width: var(--ancho-texto);
+    color: var(--tinta-2);
+  }
+  .columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--e-8);
+    align-items: start;
   }
 </style>

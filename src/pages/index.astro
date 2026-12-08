@@ -1,6 +1,9 @@
 ---
-// Fase 0: índice provisional de las 48 estaciones. La portada definitiva llega en la fase 2.
+// Portada provisional con los componentes del sistema de diseño: el buscador y las 48 estaciones.
+// La portada definitiva (mapa de España, resumen y filtros) llega en la fase 2.
 import { getCollection } from 'astro:content';
+import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
+import TarjetaEstacion from '../components/ui/TarjetaEstacion.astro';
 import Base from '../layouts/Base.astro';
 import { estadoDe } from '../lib/estado.ts';
 
@@ -11,23 +14,105 @@ const hoy = new Date();
 ---
 
 <Base titulo="Estaciones de esquí de España">
+  <section class="banda" aria-labelledby="titulo-portada">
+    <div class="contenedor pila">
+      <h1 id="titulo-portada">Estaciones de esquí de España</h1>
+      <p class="entradilla">Encuentra la más cercana, mira si abre hoy y cuánto cuesta el forfait.</p>
+      <BuscadorUbicacion sobreBanda />
+    </div>
+  </section>
   <div class="contenedor provisional">
-    <h1>Estaciones de esquí de España</h1>
-    <p>Versión en construcción del rediseño: {estaciones.length} estaciones.</p>
-    <ul>
+    <h2 class="vh">Todas las estaciones</h2>
+    <p class="secundario">
+      Versión en construcción del rediseño · {estaciones.length} estaciones, por orden alfabético.
+    </p>
+    <ul class="rejilla">
       {estaciones.map((e) => (
         <li>
-          <a href={`/estacion/${e.id}/`}>{e.nombre}</a> · {e.provincia} · {estadoDe(e, hoy).texto}
+          <TarjetaEstacion e={e} estado={estadoDe(e, hoy)} />
         </li>
       ))}
     </ul>
   </div>
 </Base>
 
+<script>
+  // Provisional: al elegir un punto de partida, ordena las tarjetas por distancia y la añade a cada una
+  import { distKm } from '../lib/distancia.ts';
+  import { fmtKm } from '../lib/formato.ts';
+  import type { Ubicacion } from '../scripts/buscador-ubicacion.ts';
+
+  document.addEventListener('ubicacion', (ev) => {
+    const u = (ev as CustomEvent<Ubicacion>).detail;
+    const lista = document.querySelector('.rejilla');
+    if (!lista) return;
+    const items = [...lista.children] as HTMLElement[];
+    const distancia = (li: HTMLElement) => {
+      const t = li.querySelector<HTMLElement>('[data-lat]');
+      return t ? distKm(u, { lat: Number(t.dataset.lat), lng: Number(t.dataset.lng) }) : Infinity;
+    };
+    const con = items.map((li) => ({ li, d: distancia(li) })).sort((a, b) => a.d - b.d);
+    for (const { li, d } of con) {
+      let etiqueta = li.querySelector<HTMLElement>('.distancia-js');
+      if (!etiqueta) {
+        etiqueta = document.createElement('span');
+        etiqueta.className = 'distancia-js';
+        li.querySelector('.insignia')?.after(etiqueta);
+      }
+      etiqueta.textContent = `a ${fmtKm(d)}`;
+    }
+    lista.append(...con.map((x) => x.li));
+  });
+</script>
+
 <style>
+  .banda {
+    padding-block: var(--e-10) var(--e-12);
+    background: var(--banda);
+    color: var(--banda-tinta);
+  }
+  .banda .pila {
+    --pila-hueco: var(--e-4);
+    max-width: calc(52rem + 2 * var(--margen));
+    margin-inline: 0 auto;
+  }
+  @media (min-width: 64rem) {
+    .banda .pila {
+      margin-inline: auto;
+      max-width: calc(var(--ancho-max) + 2 * var(--margen));
+    }
+    .banda :global(buscador-ubicacion) {
+      max-width: 48rem;
+    }
+  }
+  h1 {
+    font-size: var(--t-4xl);
+  }
+  .entradilla {
+    font-size: var(--t-l);
+    color: var(--banda-tinta-2);
+    max-width: 40ch;
+  }
   .provisional {
     display: grid;
     gap: var(--e-4);
     padding-block: var(--e-8);
+  }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rejilla > li {
+    display: grid;
+  }
+  .rejilla :global(.distancia-js) {
+    margin-left: var(--e-3);
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: var(--tinta-2);
   }
 </style>
