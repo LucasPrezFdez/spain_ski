@@ -34,6 +34,9 @@
   --enlace-hover: light-dark(#0d3f8f, #b5cfff);
   --foco: light-dark(#1557c0, #8db4ff);
   --seleccion: light-dark(#cfe0fb, #23406f);
+  /* Barras de las gráficas (precios, cotas): más claras en el tema oscuro para que se lean sobre el fondo */
+  --barra: light-dark(#1557c0, #5b8ff0);
+  --barra-pista: light-dark(#e6ebf2, #1b2638);
 
   /* Estados de una estación: tinta sobre fondo tintado y color de marca (mapas, puntos) */
   --abierta-tinta: light-dark(#12703b, #8fe0b0);

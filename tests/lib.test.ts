@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import ciudades from '../src/data/ciudades.json';
 import { contraste } from '../src/lib/color.ts';
 import { distKm, enlaceRuta } from '../src/lib/distancia.ts';
-import { diasEntre, fmtD, fmtE, fmtKm, fmtN, parseD } from '../src/lib/formato.ts';
+import { diasEntre, fmtD, fmtE, fmtKm, fmtKmPistas, fmtN, lugarCorto, parseD } from '../src/lib/formato.ts';
 import { norm, slug } from '../src/lib/texto.ts';
 import { buscarCiudades, ciudadCercana, mensajeErrorGeo, parseCoords } from '../src/lib/ubicacion.ts';
 
@@ -84,5 +84,18 @@ describe('color', () => {
   it('calcula el contraste WCAG', () => {
     expect(contraste('#000000', '#ffffff')).toBeCloseTo(21, 5);
     expect(contraste('#1557c0', '#ffffff')).toBeGreaterThan(6);
+  });
+});
+
+describe('textos cortos de las fichas', () => {
+  it('quita la aclaración entre paréntesis de la localidad', () => {
+    expect(lugarCorto('Brañavieja (Hermandad de Campoo de Suso)')).toBe('Brañavieja');
+    expect(lugarCorto('Lles de Cerdanya (Aransa)')).toBe('Lles de Cerdanya');
+    expect(lugarCorto('Jaca')).toBe('Jaca');
+  });
+  it('km de pistas: un decimal por debajo de 100, enteros por encima', () => {
+    expect(fmtKmPistas(30.38)).toBe('30,4');
+    expect(fmtKmPistas(114.77)).toBe('115');
+    expect(fmtKmPistas(32)).toBe('32');
   });
 });

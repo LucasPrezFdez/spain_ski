@@ -1,5 +1,4 @@
-// Mapa de España con Leaflet: una chincheta por estación (color del estado, pictograma del tipo),
-// el punto «Tú» y vistas rápidas. Lo carga src/scripts/mapa-espana.ts.
+// Mapa de España con Leaflet: un cuadro por estación (color del estado), el punto «Tú» y vistas rápidas. Lo carga src/scripts/mapa-espana.ts.
 import { CAPAS } from '../lib/capas.ts';
 import { distKm } from '../lib/distancia.ts';
 import { fmtE, fmtKm } from '../lib/formato.ts';
@@ -15,6 +14,7 @@ const PIRINEO: L.LatLngBoundsExpression = [
 export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
   const caja = raiz.querySelector<HTMLElement>('[data-mapa]')!;
   caja.querySelector('.sin-mapa')?.remove();
+  caja.classList.add('mapa-gris');
   const mapa = crearMapa(caja, {
     minZoom: 5,
     maxZoom: 14,
@@ -30,6 +30,17 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
   ]);
   capaTeselas(CAPAS.ignBase).addTo(mapa);
   L.control.scale({ imperial: false }).addTo(mapa);
+  // Con el mapa cerca caben todos los nombres
+  const nombres = () => caja.classList.toggle('con-nombres', mapa.getZoom() >= 9);
+  mapa.on('zoomend', nombres);
+  // Las vistas rápidas se marcan como pulsadas hasta que se mueve el mapa a mano
+  const marcarVista = (v: Vista | null) => {
+    for (const b of raiz.querySelectorAll<HTMLElement>('[data-vista]'))
+      b.setAttribute('aria-pressed', String(b.dataset.vista === v));
+  };
+  mapa.on('dragstart', () => marcarVista(null));
+  // Avisa a la portada de la estación bajo el puntero, para destacar su fila
+  const avisar = (id: string | null) => raiz.dispatchEvent(new CustomEvent('marca-activa', { detail: id }));
 
   const grupo = L.layerGroup().addTo(mapa);
   const marcadores = new Map<string, { m: L.Marker; clave: string }>();
@@ -43,7 +54,7 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
       className: 'marcador-leaflet',
       iconSize: [TAMANO_MARCADOR.ancho, TAMANO_MARCADOR.alto],
       iconAnchor: [TAMANO_MARCADOR.anclaX, TAMANO_MARCADOR.anclaY],
-      popupAnchor: [0, -TAMANO_MARCADOR.alto + 4],
+      popupAnchor: [0, -TAMANO_MARCADOR.alto / 2],
     });
 
   // Ficha breve al pulsar una chincheta (texto con textContent: nada de HTML de los datos)
@@ -71,10 +82,8 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
 
   const encuadrar = (puntos: L.LatLngExpression[], maxZoom: number) => {
     if (puntos.length)
-      // Más margen arriba: la chincheta sobresale por encima de su punto
       mapa.fitBounds(L.latLngBounds(puntos), {
-        paddingTopLeft: [28, TAMANO_MARCADOR.alto + 16],
-        paddingBottomRight: [28, 20],
+        padding: [28, 28],
         maxZoom,
       });
   };
@@ -90,6 +99,8 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
         if (!r) {
           const m = L.marker([x.lat, x.lng], { icon: icono(x, activo), keyboard: false, riseOnHover: true });
           m.bindPopup(() => popup(x.id), { autoPanPadding: [24, 24] });
+          m.on('mouseover', () => avisar(x.id));
+          m.on('mouseout', () => avisar(null));
           r = { m, clave };
           marcadores.set(x.id, r);
         } else if (r.clave !== clave) {
@@ -123,6 +134,7 @@ export function crearMapaEspana(raiz: HTMLElement): ApiMapa {
     },
 
     vista(v: Vista) {
+      marcarVista(v);
       if (v === 'pirineo') return void mapa.fitBounds(PIRINEO);
       const visibles = ultimo.marcas.filter((x) => x.visible);
       const u = ultimo.ubicacion;

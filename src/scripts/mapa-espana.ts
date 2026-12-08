@@ -34,7 +34,7 @@ export interface ApiMapa {
 export class MapaEspana extends HTMLElement {
   #estado: EstadoMapa = { marcas: [], ubicacion: null, activo: null };
   #api: ApiMapa | null = null;
-  #ubicacionPintada = false;
+  #primeraVez = false;
 
   connectedCallback(): void {
     this.dataset.estado = 'espera';
@@ -67,8 +67,10 @@ export class MapaEspana extends HTMLElement {
     const clave = u ? `${u.lat},${u.lng}` : '';
     const cambio = clave !== (this.dataset.ubicacion ?? '');
     this.dataset.ubicacion = clave;
-    this.#api.pintar(this.#estado, cambio || (!!u && !this.#ubicacionPintada));
-    this.#ubicacionPintada = !!u;
+    // La primera vez se encuadra siempre: las estaciones o, si se sabe, la ubicación
+    const primera = !this.#primeraVez && this.#estado.marcas.length > 0;
+    this.#api.pintar(this.#estado, cambio || primera);
+    if (primera) this.#primeraVez = true;
   }
 }
 

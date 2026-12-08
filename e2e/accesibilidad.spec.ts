@@ -64,7 +64,8 @@ test('la portada no tiene errores de accesibilidad con el mapa cargado', async (
   await mapa.scrollIntoViewIfNeeded();
   await expect(mapa).toHaveAttribute('data-estado', 'listo');
   // La vista «cerca» encuadra las tres más cercanas a Zaragoza; Candanchú es una de ellas
-  await mapa.locator('.marcador', { hasText: 'Candanchú' }).click({ force: true });
+  // (Astún está a 3 km y su cuadro tapa el de Candanchú: el clic se envía al marcador directamente)
+  await mapa.locator('.leaflet-marker-icon', { hasText: 'Candanchú' }).dispatchEvent('click');
   await expect(page.locator('.popup-estacion')).toBeVisible();
   const r = await new AxeBuilder({ page }).withTags(NORMAS).analyze();
   const errores = r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);

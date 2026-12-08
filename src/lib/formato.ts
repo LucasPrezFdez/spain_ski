@@ -60,3 +60,9 @@ export const fmtHoras = (s: string): string => s.replace(/(^|[^\d])0(\d):/g, '$1
 
 /** Teléfono español legible: «+34 974 373 194» → «974 373 194» */
 export const fmtTelefono = (t: string): string => t.replace(/^\+34\s*/, '');
+
+/** Km de pistas o circuitos: un decimal como mucho («30,38» → «30,4»), sin decimales desde 100 km */
+export const fmtKmPistas = (km: number): string => fmtN(km >= 100 ? Math.round(km) : Math.round(km * 10) / 10);
+
+/** Localidad sin la aclaración entre paréntesis: «Brañavieja (Hermandad de Campoo de Suso)» → «Brañavieja» */
+export const lugarCorto = (localidad: string): string => localidad.replace(/\s*\([^)]*\)/g, '').trim();

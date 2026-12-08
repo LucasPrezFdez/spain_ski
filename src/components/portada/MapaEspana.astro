@@ -16,24 +16,23 @@
         <span class="punto" data-clave="abierta"></span>Abierta hoy
       </li>
       <li>
-        <span class="punto" data-clave="pronto"></span>Aún sin abrir
+        <span class="punto" data-clave="pronto"></span>Sin abrir aún
       </li>
       <li>
-        <span class="punto" data-clave="info"></span>Sin parte de hoy
+        <span class="punto" data-clave="info"></span>Sin parte de hoy o todo el año
       </li>
       <li>
         <span class="punto" data-clave="cerrada"></span>Cerrada
       </li>
     </ul>
-    <div class="vistas">
-      <span>Ver:</span>
-      <button type="button" data-vista="espana">
+    <div class="vistas" role="group" aria-label="Encuadre del mapa">
+      <button type="button" data-vista="espana" aria-pressed="false">
         España
       </button>
-      <button type="button" data-vista="pirineo">
+      <button type="button" data-vista="pirineo" aria-pressed="false">
         Pirineo
       </button>
-      <button type="button" data-vista="cerca" hidden>
+      <button type="button" data-vista="cerca" aria-pressed="false" hidden>
         Cerca de ti
       </button>
     </div>
@@ -56,7 +55,7 @@
     position: relative;
     height: clamp(16rem, 45svh, 26rem);
     border: 1px solid var(--linea);
-    border-radius: var(--r-m);
+    border-radius: var(--r-s);
     background: var(--superficie-2);
     overflow: hidden;
     isolation: isolate;
@@ -102,11 +101,16 @@
     align-items: center;
     gap: var(--e-1);
   }
+  /* Los mismos cuadros que en el mapa */
   .punto {
-    width: 0.7em;
-    height: 0.7em;
-    border-radius: 50%;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 1px;
     background: var(--info-marca);
+  }
+  .leyenda li:first-child .punto {
+    width: 0.95em;
+    height: 0.95em;
   }
   .punto[data-clave='abierta'] {
     background: var(--abierta-marca);
@@ -115,26 +119,34 @@
     background: var(--pronto-marca);
   }
   .punto[data-clave='cerrada'] {
-    background: var(--cerrada-marca);
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--cerrada-marca);
   }
+  /* Encuadres: botones pegados, como el control segmentado */
   .vistas {
-    display: flex;
-    align-items: center;
-    gap: var(--e-1);
+    display: inline-flex;
+    border: 1px solid var(--linea-control);
+    border-radius: var(--r-s);
   }
   .vistas button {
     min-height: 2rem;
-    padding: 0 var(--e-2);
+    padding: 0 var(--e-3);
     border: 0;
-    border-radius: var(--r-s);
-    background: none;
-    color: var(--enlace);
-    font: inherit;
-    font-weight: 600;
+    border-left: 1px solid var(--linea-control);
+    background: var(--superficie);
+    color: var(--tinta);
+    font: 600 var(--t-s) / 1 var(--fuente-texto-pila);
     cursor: pointer;
+  }
+  .vistas button:first-child {
+    border-left: 0;
   }
   .vistas button:hover {
     background: var(--superficie-2);
+  }
+  .vistas button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--superficie);
   }
   .vistas button[hidden] {
     display: none;

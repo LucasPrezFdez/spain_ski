@@ -1,0 +1,43 @@
+---
+// Sierra dibujada con las estaciones reales (src/lib/perfil.ts): cierra la banda azul por abajo.
+// Dos planos: uno de fondo, un poco más claro que la banda, y el de delante del color de la página.
+// Las cumbres son de verdad: de oeste a este, cada estación en su longitud y a su cota máxima.
+import { getCollection } from 'astro:content';
+import type { Estacion } from '../../lib/esquema.ts';
+import { perfilSierra } from '../../lib/perfil.ts';
+
+interface Props {
+  /** Alto del dibujo en unidades (el ancho es 1200) */
+  alto?: number;
+  /** Estaciones que forman la sierra (por defecto, todas) */
+  estaciones?: Estacion[];
+}
+const { alto = 140 } = Astro.props;
+const base = Astro.props.estaciones ?? (await getCollection('estaciones')).map((x) => x.data);
+const cumbres = base
+  .filter((e) => e.estado !== 'cerrada' && e.tipo !== 'indoor' && e.altitud.max != null)
+  .map((e) => ({ id: e.id, nombre: e.nombre, lng: e.coordenadas.lng, cota: e.altitud.max! }));
+const fondo = perfilSierra(cumbres, { alto, semilla: 3, realce: 300, pendiente: 10, corrimiento: 18 });
+const frente = perfilSierra(cumbres, { alto, semilla: 11 });
+---
+
+<svg class="sierra" viewBox={`0 0 1200 ${alto}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="fondo" d={fondo.silueta}></path>
+  <path class="frente" d={frente.silueta}></path>
+</svg>
+
+<style>
+  /* -1 px abajo: sin rendija entre el dibujo y la página */
+  .sierra {
+    display: block;
+    margin-bottom: -1px;
+    width: 100%;
+    height: clamp(2.75rem, 6.5vw, 6rem);
+  }
+  .fondo {
+    fill: color-mix(in srgb, var(--banda) 78%, #ffffff);
+  }
+  .frente {
+    fill: var(--superficie);
+  }
+</style>

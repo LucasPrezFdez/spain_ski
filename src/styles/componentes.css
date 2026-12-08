@@ -108,15 +108,16 @@ button.chip[aria-pressed='true']::before {
     center / contain no-repeat;
 }
 
-/* ---------- Estado de una estación: como en el panel de remontes (cuadro de color y texto) ---------- */
+/* ---------- Estado de una estación: como en el panel de remontes (cuadro de color y texto) ----------
+   Solo «Abierta hoy» lleva el texto en color: el resto, en gris con su cuadro, para que lo abierto destaque. */
 .insignia {
-  --i-tinta: var(--info-tinta);
+  --i-tinta: var(--tinta-2);
   --i-marca: var(--info-marca);
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
   color: var(--i-tinta);
-  font: 700 var(--t-s) / 1.2 var(--fuente-texto-pila);
+  font: 600 var(--t-s) / 1.2 var(--fuente-texto-pila);
   white-space: nowrap;
 }
 .insignia::before {
@@ -130,14 +131,13 @@ button.chip[aria-pressed='true']::before {
 .insignia[data-clave='abierta'] {
   --i-tinta: var(--abierta-tinta);
   --i-marca: var(--abierta-marca);
+  font-weight: 700;
 }
 .insignia[data-clave='pronto'] {
-  --i-tinta: var(--pronto-tinta);
   --i-marca: var(--pronto-marca);
 }
 /* Cerrada: cuadro vacío, para que no dependa solo del color */
 .insignia[data-clave='cerrada'] {
-  --i-tinta: var(--cerrada-tinta);
   --i-marca: var(--cerrada-marca);
 }
 .insignia[data-clave='cerrada']::before {
@@ -216,31 +216,159 @@ button.chip[aria-pressed='true']::before {
   --a-filete: var(--pronto-marca);
 }
 
-/* ---------- Cifras clave (km, cotas, remontes…) ---------- */
+/* ---------- Cifras clave (km, cotas, remontes…): una fila apretada separada por filetes ---------- */
 .cifras {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--cifra-min, 6.5rem), 1fr));
-  gap: var(--e-3);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--e-3);
   margin: 0;
 }
 .cifras > div {
   display: flex;
   flex-direction: column-reverse;
-  gap: 2px;
+  justify-content: start;
+  gap: var(--e-1);
+  padding: 0 var(--e-6) 0 var(--e-4);
+  border-left: 1px solid var(--linea);
+}
+.cifras > div:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 .cifras dt {
   font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--tinta-2);
 }
 .cifras dd {
   margin: 0;
-  font: 700 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+  font: 700 var(--t-2xl) / 1 var(--fuente-rotulo-pila);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .cifras dd small {
   margin-left: 0.15em;
-  font-size: 0.6em;
+  font-size: 0.55em;
   font-weight: 600;
   color: var(--tinta-2);
+}
+/* En móvil, rejilla de tres con filetes, sin huérfanas a la izquierda */
+@media (max-width: 40rem) {
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cifras > div,
+  .cifras > div:first-child {
+    padding: 0 var(--e-2);
+    border-left: 1px solid var(--linea);
+  }
+  .cifras > div:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- Campos de formulario: texto, búsqueda, desplegable y casilla ---------- */
+.campo-texto {
+  width: 100%;
+  height: var(--alto-control);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--linea-control);
+  border-radius: var(--r-m);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+}
+.campo-texto::placeholder {
+  color: var(--tinta-3);
+  opacity: 1;
+}
+.campo-texto:hover,
+.desplegable select:hover {
+  border-color: var(--tinta-2);
+}
+/* Búsqueda con lupa dibujada (sin icono en caja) */
+.campo-texto[type='search'] {
+  padding-left: 2.25rem;
+  background: var(--superficie)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d8ca1' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")
+    no-repeat 0.75rem 50% / 1rem;
+}
+.campo-texto[type='search']::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+/* Desplegable: el select nativo sin su flecha, con un chevrón del color del texto */
+.desplegable {
+  position: relative;
+  display: inline-grid;
+}
+.desplegable select {
+  appearance: none;
+  height: var(--alto-control);
+  padding: 0 2.5rem 0 var(--e-3);
+  border: 1px solid var(--linea-control);
+  border-radius: var(--r-m);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.desplegable::after {
+  content: '';
+  position: absolute;
+  right: 0.95rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.35rem;
+  border-right: 2px solid var(--tinta-2);
+  border-bottom: 2px solid var(--tinta-2);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Casilla: cuadro propio con la marca de verificación en blanco sobre el azul de marca */
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--alto-control);
+  cursor: pointer;
+}
+.casilla input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  border: 1.5px solid var(--linea-control);
+  border-radius: var(--r-s);
+  background: var(--superficie);
+  cursor: pointer;
+}
+.casilla input::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.35rem;
+  border-left: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+  opacity: 0;
+}
+.casilla input:checked {
+  border-color: var(--marca);
+  background: var(--marca);
+}
+.casilla input:checked::before {
+  opacity: 1;
+}
+.casilla:hover input:not(:checked) {
+  border-color: var(--tinta-2);
 }

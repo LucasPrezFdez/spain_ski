@@ -6,9 +6,11 @@ import {
   filtrosAGuardar,
   filtrosDeURL,
   filtrosGuardados,
+  claveOrdenEstado,
   ordenar,
   pasaFiltros,
   resumenCerca,
+  titularAbiertas,
   urlDeFiltros,
   type FichaIndice,
 } from '../src/lib/portada.ts';
@@ -22,6 +24,7 @@ const ficha = (p: Partial<FichaIndice> & { id: string }): FichaIndice => ({
   lng: -0.5,
   precio: null,
   km: null,
+  provincia: 'Huesca',
   busca: p.id,
   ...p,
 });
@@ -98,6 +101,32 @@ describe('ordenar', () => {
   it('por precio, sin precio al final', () =>
     expect(ids('precio')).toEqual(['candanchu', 'astun', 'linza', 'madrid-snowzone']));
   it('por km, de más a menos', () => expect(ids('km')).toEqual(['candanchu', 'astun', 'linza', 'madrid-snowzone']));
+  it('por estado: abiertas, luego las que abren antes, luego el resto', () => {
+    const d = (s: string) => new Date(s);
+    const e = (clave: ClaveEstado, inicio: Date | null = null) => claveOrdenEstado({ clave, inicio });
+    const l = [
+      { f: linza, d: null, e: e('cerrada') },
+      { f: astun, d: null, e: e('pronto', d('2026-12-19')) },
+      { f: snowzone, d: null, e: e('info') },
+      { f: valcotos, d: null, e: e('pronto', d('2026-12-12')) },
+      { f: candanchu, d: null, e: e('abierta', d('2026-12-01')) },
+    ];
+    expect(ordenar(l, 'estado').map((x) => x.f.id)).toEqual([
+      'candanchu',
+      'valcotos',
+      'astun',
+      'madrid-snowzone',
+      'linza',
+    ]);
+  });
+});
+
+describe('titular de la portada', () => {
+  it('concuerda con el número', () => {
+    expect(titularAbiertas(0)).toBe('Hoy no hay estaciones abiertas');
+    expect(titularAbiertas(1)).toBe('1 estación de esquí abierta hoy');
+    expect(titularAbiertas(7)).toBe('7 estaciones de esquí abiertas hoy');
+  });
 });
 
 describe('resumenCerca', () => {
@@ -126,7 +155,7 @@ describe('filtros en la dirección y en el navegador', () => {
     );
     expect(urlDeFiltros({ ...FILTROS_INICIALES, orden: 'distancia' }, null, true).toString()).toBe('');
   });
-  it('guarda y recupera (versión 2), sin la búsqueda de texto', () => {
+  it('guarda y recupera (versión 3), sin la búsqueda de texto', () => {
     const f = { q: 'jaca', tipo: 'alpina', abiertas: true, cerradas: true, orden: 'km' } as const;
     expect(filtrosGuardados(filtrosAGuardar(f))).toEqual({ ...f, q: '' });
     expect(filtrosGuardados('{"tipo":"alpina"}')).toEqual(FILTROS_INICIALES);

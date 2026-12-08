@@ -10,9 +10,10 @@ import ControlSegmentado from '../ui/ControlSegmentado.astro';
     </label>
     <input
       id="filtro-q"
+      class="campo-texto"
       name="q"
       type="search"
-      placeholder="Nombre o provincia"
+      placeholder="Buscar estación o provincia"
       autocomplete="off"
       spellcheck="false"
       enterkeyhint="search"
@@ -28,24 +29,29 @@ import ControlSegmentado from '../ui/ControlSegmentado.astro';
       { valor: 'nordica', etiqueta: 'Nórdicas' },
     ]}
   />
-  <label class="casilla">
-    <input type="checkbox" name="abiertas" />
-    <span>
-      Solo abiertas hoy <span class="num cuantas" data-n-abiertas></span>
-    </span>
-  </label>
-  <label class="casilla">
-    <input type="checkbox" name="cerradas" />
-    <span>Incluir cerradas esta temporada</span>
-  </label>
+  <div class="casillas">
+    <label class="casilla">
+      <input type="checkbox" name="abiertas" />
+      <span>
+        Solo abiertas hoy <span class="num cuantas" data-n-abiertas></span>
+      </span>
+    </label>
+    <label class="casilla">
+      <input type="checkbox" name="cerradas" />
+      <span>Incluir las cerradas</span>
+    </label>
+  </div>
   <label class="orden">
     <span>Ordenar por</span>
-    <select name="orden">
-      <option value="distancia">Distancia</option>
-      <option value="nombre">Nombre</option>
-      <option value="precio">Forfait más barato</option>
-      <option value="km">Más km de pistas</option>
-    </select>
+    <span class="desplegable">
+      <select name="orden">
+        <option value="estado">Abiertas primero</option>
+        <option value="distancia">Distancia</option>
+        <option value="nombre">Nombre</option>
+        <option value="precio">Forfait más barato</option>
+        <option value="km">Más km de pistas</option>
+      </select>
+    </span>
   </label>
 </form>
 
@@ -55,7 +61,7 @@ import ControlSegmentado from '../ui/ControlSegmentado.astro';
     flex-wrap: wrap;
     align-items: center;
     gap: var(--e-3) var(--e-6);
-    padding-block: var(--e-3);
+    padding-block: var(--e-4);
     border-block: 1px solid var(--linea);
   }
   .filtros[hidden] {
@@ -63,46 +69,31 @@ import ControlSegmentado from '../ui/ControlSegmentado.astro';
   }
   .buscar {
     flex: 1 1 14rem;
-    max-width: 22rem;
+    max-width: 20rem;
   }
-  input[type='search'],
-  select {
-    width: 100%;
-    height: var(--alto-control);
-    padding: 0 var(--e-3);
-    border: 1px solid var(--linea-control);
-    border-radius: var(--r-m);
-    background: var(--superficie);
-    color: var(--tinta);
-    font: inherit;
+  .casillas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--e-5);
   }
-  input[type='search']::placeholder {
-    color: var(--tinta-3);
-    opacity: 1;
-  }
-  .casilla {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--e-2);
-    min-height: var(--alto-control);
-    cursor: pointer;
-  }
-  .casilla input {
-    width: 1.1rem;
-    height: 1.1rem;
-    margin: 0;
-    accent-color: var(--marca);
-  }
+  /* El número de abiertas, como una cifra del parte */
   .cuantas {
-    color: var(--tinta-2);
+    display: inline-block;
+    min-width: 1.5em;
+    margin-left: var(--e-1);
+    padding: 0 0.35em;
+    border-radius: var(--r-s);
+    background: var(--abierta-fondo);
+    color: var(--abierta-tinta);
+    font-weight: 700;
+    text-align: center;
   }
   .orden {
     display: inline-flex;
     align-items: center;
     gap: var(--e-2);
+    margin-left: auto;
     white-space: nowrap;
-  }
-  .orden select {
-    width: auto;
+    color: var(--tinta-2);
   }
 </style>

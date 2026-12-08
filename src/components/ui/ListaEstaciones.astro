@@ -16,10 +16,10 @@ const { estaciones, nivel = 3 } = Astro.props;
   <div class="cabeza-columnas" aria-hidden="true">
     <span>Estación</span>
     <span>Estado</span>
-    <span class="der">Pistas</span>
+    <span class="der">Km</span>
     <span class="der">Cota máx.</span>
     <span class="der">Remontes</span>
-    <span class="der">Forfait día</span>
+    <span class="der">Forfait</span>
   </div>
   <ul data-lista>
     {estaciones.map(({ e, estado, distanciaKm }) => (
@@ -50,9 +50,9 @@ const { estaciones, nivel = 3 } = Astro.props;
   @container (min-width: 46rem) {
     .cabeza-columnas {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 11rem 4.5rem 5rem 6.5rem 5rem;
-      gap: var(--e-4);
-      padding: var(--e-2) var(--e-2);
+      grid-template-columns: minmax(0, 1fr) 10rem 4rem 4.5rem 4.5rem 4.5rem;
+      gap: var(--e-3);
+      padding: var(--e-2) var(--e-2) var(--e-2) var(--e-3);
       border-bottom: 1px solid var(--linea);
       font-size: var(--t-xs);
       font-weight: 600;

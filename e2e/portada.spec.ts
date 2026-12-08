@@ -13,14 +13,21 @@ const nombres = (page: Page) => filas(page).locator('.nombre').allTextContents()
 
 test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('lista las 48 estaciones por orden alfabético, sin filtros ni mapa', async ({ page }) => {
+  test('lista las 48 estaciones con las abiertas primero, sin filtros ni mapa', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('[data-lista] > li')).toHaveCount(48);
-    const n = (await nombres(page)).map((x) => x.trim());
-    expect(n).toEqual([...n].sort((a, b) => a.localeCompare(b, 'es')));
+    // Las abiertas (según el día de la compilación) van antes que las demás
+    const claves = await page
+      .locator('[data-lista] .insignia')
+      .evaluateAll((l) => l.map((x) => x.getAttribute('data-clave')));
+    const primeraNoAbierta = claves.findIndex((c) => c !== 'abierta');
+    expect(claves.slice(primeraNoAbierta)).not.toContain('abierta');
     await expect(page.locator('[data-filtros]')).toBeHidden();
     await expect(page.locator('mapa-espana')).toBeHidden();
-    await expect(page.getByRole('link', { name: 'Candanchú' })).toHaveAttribute('href', '/estacion/candanchu/');
+    await expect(page.getByRole('link', { name: 'Candanchú', exact: true })).toHaveAttribute(
+      'href',
+      '/estacion/candanchu/',
+    );
   });
 });
 
@@ -75,7 +82,7 @@ test('?desde=Zaragoza ordena por distancia, resume las cercanas y se puede olvid
   await cerca.getByRole('button', { name: 'Olvidar mi ubicación' }).click();
   await expect(cerca).toBeHidden();
   await expect(page.locator('.distancia-js')).toHaveCount(0);
-  await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('nombre');
+  await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('estado');
   await page.reload();
   await expect(cerca).toBeHidden();
 });
@@ -116,4 +123,31 @@ test('desde la página de error, elegir ciudad lleva a la portada ordenada', asy
     .click();
   await expect(page).toHaveURL(/\/\?.*desde=Huesca/);
   await expect(page.locator('[data-cerca] h2')).toHaveText('Cerca de Huesca');
+});
+
+test('el titular y el parte de hoy cuentan las abiertas con la fecha de quien visita', async ({ page }) => {
+  await page.goto('/');
+  const n = await page.locator('[data-lista] .insignia[data-clave="abierta"]').count();
+  await expect(page.locator('[data-titular]')).toHaveText(
+    n === 0
+      ? 'Hoy no hay estaciones abiertas'
+      : n === 1
+        ? '1 estación de esquí abierta hoy'
+        : `${n} estaciones de esquí abiertas hoy`,
+  );
+  if (n > 0) await expect(page.locator('[data-parte-lista] li')).toHaveCount(n);
+  // Por defecto, las abiertas primero
+  await expect(page.getByRole('combobox', { name: 'Ordenar por' })).toHaveValue('estado');
+  if (n > 0) await expect(filas(page).first().locator('.insignia')).toHaveAttribute('data-clave', 'abierta');
+});
+
+test('al pasar por un marcador del mapa se destaca su fila', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Sin puntero en móvil');
+  await page.goto('/');
+  const mapa = page.locator('mapa-espana');
+  await mapa.scrollIntoViewIfNeeded();
+  await expect(mapa).toHaveAttribute('data-estado', 'listo');
+  await mapa.locator('.leaflet-marker-icon', { hasText: 'Sierra Nevada' }).dispatchEvent('mouseover');
+  await expect(page.locator('[data-lista] > li[data-desde-mapa]')).toHaveCount(1);
+  await expect(page.locator('[data-lista] > li[data-desde-mapa] .nombre')).toHaveText('Sierra Nevada');
 });

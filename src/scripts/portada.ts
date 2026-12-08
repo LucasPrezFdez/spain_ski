@@ -3,15 +3,18 @@
 import ciudades from '../data/ciudades.json';
 import { distKm } from '../lib/distancia.ts';
 import { estadoDe, type ClaveEstado, type DatosEstado } from '../lib/estado.ts';
-import { fmtE, fmtKm } from '../lib/formato.ts';
+import { fmtD, fmtE, fmtKm, fmtKmPistas } from '../lib/formato.ts';
 import {
   FILTROS_INICIALES,
+  claveOrdenEstado,
   filtrosAGuardar,
   filtrosDeURL,
   filtrosGuardados,
+  ordenPorDefecto,
   ordenar,
   pasaFiltros,
   resumenCerca,
+  titularAbiertas,
   urlDeFiltros,
   type FichaIndice,
   type Filtros,
@@ -28,6 +31,7 @@ const datosEstado = json<Record<string, DatosEstado>>('datos-estado');
 const hoy = new Date();
 const estados = new Map(fichas.map((f) => [f.id, estadoDe(datosEstado[f.id]!, hoy)]));
 const claves = new Map<string, ClaveEstado>([...estados].map(([id, e]) => [id, e.clave]));
+const ordenEstado = new Map([...estados].map(([id, e]) => [id, claveOrdenEstado(e)]));
 
 const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
 const lista = document.querySelector<HTMLUListElement>('[data-lista]')!;
@@ -56,7 +60,7 @@ const desdeURL = desde ? resolverDesde(desde, ciudades as Ciudad[]) : null;
 if (desdeURL) guardarUbicacion(desdeURL);
 let ubicacion: Ubicacion | null = desdeURL ?? leerUbicacion();
 if (desdeURL && !params.has('orden')) filtros.orden = 'distancia';
-if (!ubicacion && filtros.orden === 'distancia') filtros.orden = 'nombre';
+if (!ubicacion && filtros.orden === 'distancia') filtros.orden = ordenPorDefecto(false);
 
 function aControles(): void {
   control<HTMLInputElement>('q')!.value = filtros.q;
@@ -76,7 +80,7 @@ function deControles(): Filtros {
     tipo: (datos.get('tipo') as Filtros['tipo']) ?? 'todas',
     abiertas: datos.has('abiertas'),
     cerradas: datos.has('cerradas'),
-    orden: (datos.get('orden') as Filtros['orden']) ?? 'nombre',
+    orden: (datos.get('orden') as Filtros['orden']) ?? ordenPorDefecto(!!ubicacion),
   };
 }
 
@@ -87,7 +91,7 @@ function distanciaEnFila(li: HTMLElement, d: number | null): void {
   if (!etiqueta) {
     etiqueta = document.createElement('span');
     etiqueta.className = 'distancia-js num';
-    li.querySelector('.insignia')?.after(etiqueta);
+    li.querySelector('.estado')?.append(etiqueta);
   }
   etiqueta.textContent = `a ${fmtKm(d)}`;
 }
@@ -127,8 +131,44 @@ function pintarResumen(): void {
   cerca.querySelector('[data-cerca-lista]')!.replaceChildren(...items);
 }
 
+// Parte de hoy en la banda: las abiertas (por cercanía si se sabe desde dónde sale) o las próximas en abrir
+const parteTitulo = document.querySelector('[data-parte-titulo]');
+const parteLista = document.querySelector('[data-parte-lista]');
+function pintarParte(conD: { f: FichaIndice; d: number | null }[]): void {
+  if (!parteLista || !parteTitulo) return;
+  const abiertas = conD.filter((x) => claves.get(x.f.id) === 'abierta');
+  const proximas = ordenar(
+    conD.filter((x) => claves.get(x.f.id) === 'pronto' && estados.get(x.f.id)!.inicio),
+    'estado',
+  ).slice(0, 6);
+  const lista = abiertas.length ? ordenar(abiertas, ubicacion ? 'distancia' : 'nombre') : proximas;
+  parteTitulo.textContent = abiertas.length ? 'Abiertas hoy' : 'Próximas aperturas';
+  parteLista.replaceChildren(
+    ...lista.map(({ f, d }) => {
+      const li = document.createElement('li');
+      const a = crear('a', '');
+      a.href = `/estacion/${f.id}/`;
+      const dato = abiertas.length
+        ? d != null
+          ? `a ${fmtKm(d)}`
+          : f.km != null
+            ? `${fmtKmPistas(f.km)} km`
+            : ''
+        : fmtD(estados.get(f.id)!.inicio, false);
+      a.append(
+        crear('span', 'p-nombre', f.nombre),
+        crear('span', 'p-donde', f.provincia),
+        crear('span', 'p-dato num', dato),
+        crear('span', 'p-precio num', f.precio != null ? fmtE(f.precio) : ''),
+      );
+      li.append(a);
+      return li;
+    }),
+  );
+}
+
 function aplicar(): void {
-  const conD = fichas.map((f) => ({ f, d: ubicacion ? distKm(ubicacion, f) : null }));
+  const conD = fichas.map((f) => ({ f, d: ubicacion ? distKm(ubicacion, f) : null, e: ordenEstado.get(f.id) }));
   const visibles = new Set(conD.filter((x) => pasaFiltros(x.f, filtros, claves.get(x.f.id)!)).map((x) => x.f.id));
   const ordenadas = ordenar(conD, filtros.orden);
   for (const { f, d } of ordenadas) {
@@ -141,7 +181,9 @@ function aplicar(): void {
   const n = visibles.size;
   recuento.textContent = n === fichas.length ? `${n} estaciones` : `${n} de ${fichas.length} estaciones`;
   vacio.hidden = n > 0;
+  lista.toggleAttribute('data-con-distancia', !!ubicacion);
   pintarResumen();
+  pintarParte(conD);
 
   mapa?.actualizar({
     ubicacion,
@@ -173,9 +215,9 @@ function aplicar(): void {
 // ---------- Arranque ----------
 const abiertasHoy = [...claves.values()].filter((c) => c === 'abierta').length;
 const nAbiertas = form.querySelector('[data-n-abiertas]');
-if (nAbiertas) nAbiertas.textContent = `(${abiertasHoy})`;
-const resumenBanda = document.querySelector('[data-abiertas]');
-if (resumenBanda) resumenBanda.textContent = String(abiertasHoy);
+if (nAbiertas) nAbiertas.textContent = String(abiertasHoy);
+const titular = document.querySelector('[data-titular]');
+if (titular) titular.textContent = titularAbiertas(abiertasHoy);
 
 if (ubicacion && entradaBuscador) {
   entradaBuscador.value = ubicacion.nombre;
@@ -206,7 +248,7 @@ document.addEventListener('ubicacion', (ev) => {
 cerca.querySelector('[data-olvidar]')?.addEventListener('click', () => {
   olvidarUbicacion();
   ubicacion = null;
-  if (filtros.orden === 'distancia') filtros.orden = 'nombre';
+  if (filtros.orden === 'distancia') filtros.orden = ordenPorDefecto(false);
   if (entradaBuscador) {
     entradaBuscador.value = '';
     entradaBuscador
@@ -234,3 +276,9 @@ const activar = (ev: Event) => {
 lista.addEventListener('mouseover', activar);
 lista.addEventListener('focusin', activar);
 lista.addEventListener('mouseleave', () => mapa?.actualizar({ activo: null }));
+// …y al pasar por una chincheta, su fila se destaca en el listado
+mapa?.addEventListener('marca-activa', (ev) => {
+  const id = (ev as CustomEvent<string | null>).detail;
+  for (const li of lista.querySelectorAll('[data-desde-mapa]')) li.removeAttribute('data-desde-mapa');
+  if (id) filas.get(id)?.setAttribute('data-desde-mapa', '');
+});
