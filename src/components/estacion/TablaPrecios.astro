@@ -1,0 +1,60 @@
+---
+// Precios secundarios de una estación (alquiler, escuela, otros): concepto, nota y precio
+import type { LineaPrecio } from '../../lib/esquema.ts';
+import { fmtE } from '../../lib/formato.ts';
+
+interface Props {
+  titulo: string;
+  filas: LineaPrecio[];
+}
+const { titulo, filas } = Astro.props;
+const precio = (n: number | null) => (n === 0 ? 'Gratis' : fmtE(n));
+---
+
+<div class="precios">
+  <h3>{titulo}</h3>
+  <dl>
+    {filas.map((f) => (
+      <div>
+        <dt>
+          {f.concepto}
+          {f.nota && <small>{f.nota}</small>}
+        </dt>
+        <dd class="num">{precio(f.precio)}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  h3 {
+    font-size: var(--t-l);
+    padding-bottom: var(--e-1);
+    border-bottom: 2px solid var(--tinta);
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--e-4);
+    align-items: baseline;
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  dt {
+    font-weight: 500;
+  }
+  dt small {
+    display: block;
+    font-weight: 400;
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

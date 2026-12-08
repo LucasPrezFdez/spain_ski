@@ -1,0 +1,93 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { Estacion } from '../src/lib/esquema.ts';
+import { cercanas, descripcionFicha, dominio, jsonldFicha } from '../src/lib/ficha.ts';
+import { agruparPistas, listaRemontes, type DatosPistas } from '../src/lib/pistas.ts';
+import { zonaDe, zonas } from '../src/lib/zonas.ts';
+
+const estaciones: Estacion[] = JSON.parse(readFileSync('data/estaciones.json', 'utf8'));
+const porId = (id: string) => estaciones.find((e) => e.id === id)!;
+const pistas = (id: string): DatosPistas => JSON.parse(readFileSync(`data/pistas/${id}.json`, 'utf8'));
+
+describe('agruparPistas', () => {
+  const grupos = agruparPistas(pistas('candanchu').pistas);
+  it('ordena las dificultades de verde a negra', () => {
+    const orden = grupos.map((g) => g.dificultad);
+    expect(orden.indexOf('verde')).toBeLessThan(orden.indexOf('azul'));
+    expect(orden.indexOf('roja')).toBeLessThan(orden.indexOf('negra'));
+  });
+  it('junta los tramos con el mismo nombre y conserva la longitud total', () => {
+    const total = pistas('candanchu').pistas.reduce((s, p) => s + p.l, 0);
+    expect(grupos.reduce((s, g) => s + g.metros, 0)).toBeCloseTo(total, 6);
+    for (const g of grupos) {
+      const nombres = g.pistas.map((p) => p.nombre.toLowerCase());
+      expect(new Set(nombres).size).toBe(nombres.length);
+    }
+  });
+  it('cuenta los tramos sin nombre aparte', () => {
+    const g = agruparPistas([
+      { id: 1, n: '', d: 'azul', a: 0, c: [], l: 100 },
+      { id: 2, n: 'Tubo', d: 'azul', a: 0, c: [], l: 200 },
+      { id: 3, n: 'tubo', d: 'azul', a: 0, c: [], l: 50 },
+      { id: 4, n: 'X', d: 'rara', a: 0, c: [], l: 10 },
+    ]);
+    expect(g[0]).toMatchObject({
+      dificultad: 'azul',
+      metros: 350,
+      sinNombre: 1,
+      pistas: [{ nombre: 'Tubo', metros: 250, tramos: 2 }],
+    });
+    expect(g[1]!.dificultad).toBe('sin-dato');
+  });
+});
+
+describe('listaRemontes', () => {
+  it('pone primero los que tienen nombre y traduce el tipo', () => {
+    const l = listaRemontes([
+      { id: 1, n: '', t: 'drag_lift', c: [], l: 300 },
+      { id: 2, n: 'Tuca Blanca', t: 'chair_lift', c: [], l: 900, cap: 1800, pl: 4 },
+    ]);
+    expect(l.map((r) => r.nombre)).toEqual(['Tuca Blanca', '']);
+    expect(l[0]).toMatchObject({ tipo: 'Telesilla', capacidad: 1800, plazas: 4 });
+  });
+});
+
+describe('zonas', () => {
+  it('da un slug por cordillera y deja fuera la pista cubierta', () => {
+    expect(zonaDe('Cordillera Cantábrica')).toEqual({ nombre: 'Cordillera Cantábrica', slug: 'cordillera-cantabrica' });
+    expect(zonaDe('Pista cubierta')).toBeNull();
+    const z = zonas(estaciones);
+    expect(z[0]!.nombre).toBe('Pirineo');
+    expect(z.reduce((s, x) => s + x.estaciones, 0)).toBe(
+      estaciones.filter((e) => e.cordillera !== 'Pista cubierta').length,
+    );
+  });
+});
+
+describe('ficha', () => {
+  it('las cercanas de Candanchú empiezan por Astún y no incluyen cerradas', () => {
+    const c = cercanas(porId('candanchu'), estaciones);
+    expect(c[0]!.e.id).toBe('astun');
+    expect(c).toHaveLength(4);
+    expect(c.every((x) => x.e.estado !== 'cerrada')).toBe(true);
+    expect(c.map((x) => x.km)).toEqual([...c.map((x) => x.km)].sort((a, b) => a - b));
+  });
+  it('la descripción cabe en lo que muestran los buscadores', () => {
+    for (const e of estaciones) expect(descripcionFicha(e).length, e.id).toBeLessThanOrEqual(175);
+    expect(descripcionFicha(porId('candanchu'))).toBe(
+      'Candanchú (Aísa, Huesca): 50,5 km de pistas, cota máxima de 2400 m, forfait de día a 59,50 €. Si abre hoy, precios, plano de pistas y cómo llegar.',
+    );
+  });
+  it('genera SkiResort y BreadcrumbList', () => {
+    const url = new URL('https://ejemplo.es/estacion/candanchu/');
+    const [estacion, migas] = jsonldFicha(porId('candanchu'), url, [
+      { nombre: 'Estaciones', url: new URL('https://ejemplo.es/') },
+      { nombre: 'Candanchú', url },
+    ]);
+    expect(estacion).toMatchObject({ '@type': 'SkiResort', name: 'Candanchú', telephone: '+34 974 373 194' });
+    expect(migas).toMatchObject({ '@type': 'BreadcrumbList' });
+  });
+  it('dominio quita el www', () => {
+    expect(dominio('https://www.baqueira.es/es/forfaits')).toBe('baqueira.es');
+  });
+});

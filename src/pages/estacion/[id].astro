@@ -1,100 +1,585 @@
 ---
-// Página provisional de cada estación.
-// La ficha completa (secciones, mapa y visor 3D) llega en las fases 2 y 4.
+// Ficha de una estación: estado, temporada y horario, pistas y remontes (con mapa), precios, plano oficial,
+// cómo llegar, servicios, fuentes y estaciones cercanas. El visor 3D se añade en la fase 4.
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import ListaPistas from '../../components/estacion/ListaPistas.astro';
+import MapaPistas from '../../components/estacion/MapaPistas.astro';
+import NavSecciones from '../../components/estacion/NavSecciones.astro';
+import TablaPrecios from '../../components/estacion/TablaPrecios.astro';
 import Aviso from '../../components/ui/Aviso.astro';
 import Cifras from '../../components/ui/Cifras.astro';
+import EstadoVivo from '../../components/ui/EstadoVivo.astro';
 import Forfait from '../../components/ui/Forfait.astro';
+import IconoDificultad from '../../components/ui/IconoDificultad.astro';
 import InsigniaEstado from '../../components/ui/InsigniaEstado.astro';
 import Migas from '../../components/ui/Migas.astro';
+import TarjetaEstacion from '../../components/ui/TarjetaEstacion.astro';
 import VisorPlano from '../../components/ui/VisorPlano.astro';
 import Base from '../../layouts/Base.astro';
+import { leerPistas } from '../../lib/datos-pistas.ts';
+import type { Dificultad } from '../../lib/dificultad.ts';
+import { enlaceRuta } from '../../lib/distancia.ts';
 import type { Estacion } from '../../lib/esquema.ts';
 import { estadoDe } from '../../lib/estado.ts';
-import { fmtN } from '../../lib/formato.ts';
+import { TEXTO_CONFIANZA, cercanas, descripcionFicha, jsonldFicha } from '../../lib/ficha.ts';
+import { fmtD, fmtDLargo, fmtE, fmtHoras, fmtN, fmtTelefono, parseD } from '../../lib/formato.ts';
+import { agruparPistas } from '../../lib/pistas.ts';
+import { comparable } from '../../lib/precios.ts';
+import { zonaDe } from '../../lib/zonas.ts';
 
 export const getStaticPaths = (async () => {
-  const estaciones = await getCollection('estaciones');
-  return estaciones.map((e) => ({ params: { id: e.id }, props: { e: e.data } }));
+  const estaciones = (await getCollection('estaciones')).map((x) => x.data);
+  return estaciones.map((e) => ({ params: { id: e.id }, props: { e, todas: estaciones } }));
 }) satisfies GetStaticPaths;
 
-const { e } = Astro.props as { e: Estacion };
-const estado = estadoDe(e, new Date());
+const { e, todas } = Astro.props as { e: Estacion; todas: Estacion[] };
+const hoy = new Date();
+const estado = estadoDe(e, hoy);
+const textos = e.textos;
+const zona = zonaDe(e.cordillera);
+const nordica = e.tipo === 'nordica';
+const cerrada = e.estado === 'cerrada';
+
+// Cabecera
 const desnivel = e.altitud.min != null && e.altitud.max != null ? e.altitud.max - e.altitud.min : null;
 const cifras = [
-  e.km_esquiables != null && {
-    etiqueta: e.tipo === 'nordica' ? 'Km de circuitos' : 'Km esquiables',
-    valor: fmtN(e.km_esquiables),
-  },
+  e.km_esquiables != null && { etiqueta: nordica ? 'Km de circuitos' : 'Km de pistas', valor: fmtN(e.km_esquiables) },
   e.altitud.max != null && { etiqueta: 'Cota máxima', valor: fmtN(e.altitud.max), unidad: 'm' },
   desnivel != null && desnivel > 0 && { etiqueta: 'Desnivel', valor: fmtN(desnivel), unidad: 'm' },
-  e.remontes != null && e.tipo !== 'nordica' && { etiqueta: 'Remontes', valor: fmtN(e.remontes) },
-  e.pistas.total != null && { etiqueta: 'Pistas', valor: fmtN(e.pistas.total) },
+  e.remontes != null && !nordica && { etiqueta: 'Remontes', valor: fmtN(e.remontes) },
+  e.pistas.total != null && { etiqueta: nordica ? 'Circuitos' : 'Pistas', valor: fmtN(e.pistas.total) },
 ].filter((c): c is { etiqueta: string; valor: string; unidad?: string } => !!c);
-const forfait = e.precios.forfait.slice(0, 6);
+
+// Temporada
+const inicio = parseD(e.temporada.inicio_previsto);
+const fin = parseD(e.temporada.fin_previsto);
+const temporada =
+  inicio && fin
+    ? `Del ${fmtDLargo(inicio, inicio.getFullYear() !== fin.getFullYear())} al ${fmtDLargo(fin)}`
+    : inicio
+      ? `Desde el ${fmtDLargo(inicio)}`
+      : fin
+        ? `Hasta el ${fmtDLargo(fin)}`
+        : null;
+const temporadaCorta = inicio && fin ? `${fmtD(inicio, false)} – ${fmtD(fin, false)}` : null;
+const etiquetaHorario = nordica || e.tipo === 'indoor' ? 'Horario' : 'Remontes';
+
+// Pistas
+const osm = leerPistas(e.id);
+const dificultadesOsm = osm ? agruparPistas(osm.pistas).map((g) => g.dificultad) : [];
+const NOMBRES: Record<string, [string, string]> = {
+  verde: ['verde', 'verdes'],
+  azul: ['azul', 'azules'],
+  roja: ['roja', 'rojas'],
+  negra: ['negra', 'negras'],
+};
+const oficiales = (
+  [
+    ['verde', e.pistas.verdes],
+    ['azul', e.pistas.azules],
+    ['roja', e.pistas.rojas],
+    ['negra', e.pistas.negras],
+  ] as [Dificultad, number | null][]
+).filter((x): x is [Dificultad, number] => x[1] != null && x[1] > 0);
+const hayPistas = oficiales.length > 0 || !!osm || !!textos?.otras;
+
+// Precios
+const precio = comparable(e) ? e.forfait_ref!.precio : null;
+const otrosPrecios = [
+  { titulo: 'Alquiler de material', filas: e.precios.alquiler },
+  { titulo: 'Escuela', filas: e.precios.escuela },
+  { titulo: 'Otros', filas: e.precios.otros },
+].filter((p) => p.filas.length > 0);
+const hayPrecios = e.precios.forfait.length > 0 || otrosPrecios.length > 0;
+
+// Plano
+const plano = e.mapa_pistas;
+const hayPlano = !!(plano.imagen || plano.pdf || plano.pagina);
+const pesoPdf = plano.pdf_kb
+  ? plano.pdf_kb >= 1024
+    ? `${Math.round(plano.pdf_kb / 1024)} MB`
+    : `${plano.pdf_kb} KB`
+  : null;
+
+// Fuentes
+const fuentes = e.fuentes.map((u) => ({
+  url: u,
+  texto: u
+    .replace(/^https?:\/\/(www\.)?/, '')
+    .replace(/[?#].*$/, '')
+    .replace(/\/$/, ''),
+}));
+const consultado = parseD(e.fecha_consulta);
+
+const proximas = cercanas(e, todas, 4);
+const ruta = enlaceRuta(e.coordenadas);
+
+const secciones = [
+  !cerrada && { id: 'temporada', texto: 'Temporada' },
+  hayPistas && { id: 'pistas', texto: nordica ? 'Circuitos' : 'Pistas' },
+  hayPrecios && { id: 'precios', texto: 'Precios' },
+  hayPlano && { id: 'plano', texto: 'Plano' },
+  { id: 'llegar', texto: 'Cómo llegar' },
+  e.servicios.length > 0 && { id: 'servicios', texto: 'Servicios' },
+  { id: 'fuentes', texto: 'Fuentes' },
+  { id: 'cercanas', texto: 'Cerca' },
+].filter((s): s is { id: string; texto: string } => !!s);
+
+// SEO
+const url = new URL(Astro.url.pathname, Astro.site);
+const migas = [
+  { texto: 'Estaciones', href: '/' },
+  ...(zona ? [{ texto: zona.nombre, href: `/zona/${zona.slug}/` }] : []),
+  { texto: e.nombre },
+];
+const jsonld = jsonldFicha(
+  e,
+  url,
+  migas.map((m) => ({ nombre: m.texto, url: new URL(m.href ?? Astro.url.pathname, Astro.site) })),
+);
+const tipoTexto = nordica ? 'Esquí nórdico · ' : e.tipo === 'indoor' ? 'Pista cubierta · ' : '';
 ---
 
-<Base titulo={`${e.nombre} · Estaciones de esquí de España`}>
-  <div class="contenedor provisional">
-    <Migas pasos={[{ texto: 'Estaciones', href: '/' }, { texto: e.cordillera }, { texto: e.nombre }]} />
-    <header class="pila cabeza">
-      <h1>{e.nombre}</h1>
-      <p class="secundario">
-        {e.localidad}, {e.provincia} ({e.comunidad})
-      </p>
-      <InsigniaEstado estado={estado} />
-    </header>
+<Base titulo={`${e.nombre} · Estaciones de esquí de España`} descripcion={descripcionFicha(e)} jsonld={jsonld}>
+  <div class="contenedor cabeza">
+    <Migas pasos={migas} />
+    <h1>{e.nombre}</h1>
+    <p class="lugar">
+      {tipoTexto}
+      {e.localidad}, {e.provincia} ({e.comunidad})
+    </p>
+    <div class="estado">
+      <InsigniaEstado estado={estado} id={e.id} />
+      {(textos?.estado ?? e.estado_nota) && <p>{textos?.estado ?? e.estado_nota}</p>}
+    </div>
     {cifras.length > 0 && <Cifras cifras={cifras} />}
-    {e.estado_nota && <p class="nota">{e.estado_nota}</p>}
-    <div class="columnas">
-      {forfait.length > 0 && (
-        <Forfait
-          estacion={e.nombre}
-          temporada={e.precios.temporada}
-          filas={forfait}
-          destacado={e.forfait_ref?.concepto}
-          nivel={2}
-        />
-      )}
-      <div class="pila">
-        {e.mapa_pistas.imagen && (
-          <VisorPlano
-            id="plano"
-            estacion={e.nombre}
-            imagen={e.mapa_pistas.imagen}
-            pagina={e.mapa_pistas.pagina}
-            pdf={e.mapa_pistas.pdf}
-            kb={e.mapa_pistas.imagen_kb}
-          />
+  </div>
+
+  <NavSecciones secciones={secciones} />
+
+  <div class="contenedor cuerpo" data-estacion-lat={e.coordenadas.lat} data-estacion-lng={e.coordenadas.lng}>
+    <aside class="esencial" aria-label="Lo esencial">
+      <dl>
+        {precio != null && (
+          <div>
+            <dt>Forfait adulto 1 día</dt>
+            <dd class="importe num">{fmtE(precio)}</dd>
+          </div>
         )}
-        <Aviso>
-          Precios de la temporada {e.precios.temporada ?? 'actual'}. Cambian a menudo, así que compruébalos en
-          {e.contacto.web ? <a href={e.contacto.web}>la web de la estación</a> : 'la web de la estación'} antes de ir.
-        </Aviso>
-      </div>
+        {temporadaCorta && !cerrada && (
+          <div>
+            <dt>Temporada</dt>
+            <dd>{temporadaCorta}</dd>
+          </div>
+        )}
+        {e.horario.remontes && !cerrada && (
+          <div>
+            <dt>{etiquetaHorario}</dt>
+            <dd>{fmtHoras(e.horario.remontes)}</dd>
+          </div>
+        )}
+      </dl>
+      <ul class="acciones">
+        {e.contacto.web && (
+          <li>
+            <a class="boton primario completo" href={e.contacto.web} rel="noopener">
+              Web de la estación
+            </a>
+          </li>
+        )}
+        <li>
+          <a class="boton fantasma completo" href={ruta} data-ruta rel="noopener">
+            Cómo llegar
+          </a>
+        </li>
+        {e.contacto.telefono && (
+          <li>
+            <a class="boton fantasma completo" href={`tel:${e.contacto.telefono.replace(/\s/g, '')}`}>
+              Llamar al {fmtTelefono(e.contacto.telefono)}
+            </a>
+          </li>
+        )}
+      </ul>
+    </aside>
+
+    <div class="principal">
+      {!cerrada && (
+        <section id="temporada" aria-labelledby="t-temporada">
+          <h2 id="t-temporada">Temporada y horario</h2>
+          <dl class="datos">
+            <div>
+              <dt>Temporada</dt>
+              <dd>{temporada ?? 'Sin fechas publicadas'}</dd>
+            </div>
+            <div>
+              <dt>{etiquetaHorario}</dt>
+              <dd>{e.horario.remontes ? fmtHoras(e.horario.remontes) : 'Sin horario publicado'}</dd>
+            </div>
+            {e.horario.taquillas && (
+              <div>
+                <dt>Taquillas</dt>
+                <dd>{fmtHoras(e.horario.taquillas)}</dd>
+              </div>
+            )}
+          </dl>
+          {textos?.temporada && <p>{textos.temporada}</p>}
+          {textos?.horario && <p>{textos.horario}</p>}
+        </section>
+      )}
+
+      {hayPistas && (
+        <section id="pistas" aria-labelledby="t-pistas">
+          <h2 id="t-pistas">{nordica ? 'Circuitos' : 'Pistas y remontes'}</h2>
+          {oficiales.length > 0 && (
+            <ul class="oficiales">
+              {oficiales.map(([d, n]) => (
+                <li>
+                  <IconoDificultad dificultad={d} tamano={1.25} />
+                  <b class="num">{fmtN(n)}</b> {NOMBRES[d]![n === 1 ? 0 : 1]}
+                </li>
+              ))}
+            </ul>
+          )}
+          {textos?.otras && <p>{textos.otras}</p>}
+          {osm ? (
+            <>
+              <MapaPistas
+                id={e.id}
+                nombre={e.nombre}
+                lat={e.coordenadas.lat}
+                lng={e.coordenadas.lng}
+                dificultades={dificultadesOsm}
+                hayRemontes={osm.remontes.length > 0}
+              />
+              <h3>En el mapa</h3>
+              <ListaPistas datos={osm} />
+            </>
+          ) : (
+            <p class="secundario">OpenStreetMap todavía no tiene dibujado el trazado de esta estación.</p>
+          )}
+        </section>
+      )}
+
+      {hayPrecios && (
+        <section id="precios" aria-labelledby="t-precios">
+          <h2 id="t-precios">Precios</h2>
+          {e.precios.forfait.length > 0 && (
+            <Forfait
+              estacion={e.nombre}
+              temporada={e.precios.temporada}
+              filas={e.precios.forfait}
+              destacado={e.forfait_ref?.concepto}
+            />
+          )}
+          {otrosPrecios.length > 0 && (
+            <div class="otros-precios">
+              {otrosPrecios.map((p) => (
+                <TablaPrecios titulo={p.titulo} filas={p.filas} />
+              ))}
+            </div>
+          )}
+          <Aviso>
+            Precios de la temporada {e.precios.temporada ?? 'actual'}. Cambian a menudo, así que compruébalos en
+            {e.contacto.web ? <a href={e.contacto.web}>la web de la estación</a> : 'la web de la estación'} antes de ir.
+          </Aviso>
+        </section>
+      )}
+
+      {hayPlano && (
+        <section id="plano" aria-labelledby="t-plano">
+          <h2 id="t-plano">Plano oficial</h2>
+          {plano.imagen ? (
+            <VisorPlano
+              id="plano-oficial"
+              estacion={e.nombre}
+              imagen={plano.imagen}
+              pagina={plano.pagina}
+              pdf={plano.pdf}
+              kb={plano.imagen_kb}
+            />
+          ) : (
+            <p>
+              <a href={(plano.pdf ?? plano.pagina)!} rel="noopener">
+                Plano de pistas en la web de la estación
+              </a>
+              {plano.pdf && pesoPdf && ` (PDF, ${pesoPdf})`}
+            </p>
+          )}
+        </section>
+      )}
+
+      <section id="llegar" aria-labelledby="t-llegar">
+        <h2 id="t-llegar">Cómo llegar</h2>
+        <p>
+          {e.localidad}, {e.provincia}. Coordenadas:{' '}
+          <span class="num">
+            {e.coordenadas.lat.toFixed(5)}, {e.coordenadas.lng.toFixed(5)}
+          </span>
+          .
+        </p>
+        <p class="distancia-tuya" data-distancia hidden></p>
+        <p>
+          <a class="boton fantasma" href={ruta} data-ruta rel="noopener">
+            Abrir en Google Maps
+          </a>
+        </p>
+      </section>
+
+      {e.servicios.length > 0 && (
+        <section id="servicios" aria-labelledby="t-servicios">
+          <h2 id="t-servicios">Servicios y contacto</h2>
+          <ul class="servicios">
+            {e.servicios.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          <dl class="datos">
+            {e.contacto.web && (
+              <div>
+                <dt>Web</dt>
+                <dd>
+                  <a href={e.contacto.web} rel="noopener">
+                    {e.contacto.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {e.contacto.telefono && (
+              <div>
+                <dt>Teléfono</dt>
+                <dd>
+                  <a href={`tel:${e.contacto.telefono.replace(/\s/g, '')}`}>{fmtTelefono(e.contacto.telefono)}</a>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
+
+      <section id="fuentes" aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">De dónde salen los datos</h2>
+        <p>
+          Revisados el {fmtDLargo(consultado)}. {TEXTO_CONFIANZA[e.confianza]}
+          {osm && ' El trazado de pistas y remontes es de OpenStreetMap (© sus colaboradores, licencia ODbL).'}
+        </p>
+        <details class="fuentes">
+          <summary>{fmtN(fuentes.length)} páginas consultadas</summary>
+          <ul>
+            {fuentes.map((f) => (
+              <li>
+                <a href={f.url} rel="noopener nofollow">
+                  {f.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <section id="cercanas" aria-labelledby="t-cercanas">
+        <h2 id="t-cercanas">Cerca de {e.nombre}</h2>
+        <ul class="lista-filas">
+          {proximas.map((p) => (
+            <li>
+              <TarjetaEstacion e={p.e} estado={estadoDe(p.e, hoy)} distanciaKm={p.km} />
+            </li>
+          ))}
+        </ul>
+        <p class="secundario">Distancias en línea recta.</p>
+      </section>
     </div>
   </div>
+  <EstadoVivo estaciones={[e, ...proximas.map((p) => p.e)]} />
 </Base>
 
+<script>
+  // Con una ubicación guardada (la del buscador de la portada), «Cómo llegar» traza la ruta desde ella
+  import { distKm, enlaceRuta } from '../../lib/distancia.ts';
+  import { fmtKm } from '../../lib/formato.ts';
+  import { leerUbicacion } from '../../scripts/ubicacion-guardada.ts';
+
+  const u = leerUbicacion();
+  const cuerpo = document.querySelector<HTMLElement>('[data-estacion-lat]');
+  if (u && cuerpo) {
+    const estacion = { lat: Number(cuerpo.dataset.estacionLat), lng: Number(cuerpo.dataset.estacionLng) };
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-ruta]')) a.href = enlaceRuta(estacion, u);
+    const p = document.querySelector<HTMLElement>('[data-distancia]');
+    if (p) {
+      p.textContent = `A ${fmtKm(distKm(u, estacion))} en línea recta de ${u.nombre}.`;
+      p.hidden = false;
+    }
+  }
+</script>
+
 <style>
-  .provisional {
-    display: grid;
-    gap: var(--e-6);
-    padding-block: var(--e-6) var(--e-8);
-  }
   .cabeza {
-    --pila-hueco: var(--e-2);
-    align-items: flex-start;
+    display: grid;
+    gap: var(--e-3);
+    padding-block: var(--e-6);
   }
-  .nota {
-    max-width: var(--ancho-texto);
+  h1 {
+    font-size: var(--t-3xl);
+  }
+  .lugar {
     color: var(--tinta-2);
   }
-  .columnas {
+  .estado {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--e-1);
+    max-width: var(--ancho-texto);
+  }
+  .estado p {
+    color: var(--tinta-2);
+  }
+  .cabeza :global(.cifras) {
+    margin-top: var(--e-2);
+  }
+
+  .cuerpo {
+    display: grid;
     gap: var(--e-8);
+    padding-block: var(--e-8) 0;
+  }
+  @media (min-width: 64rem) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      align-items: start;
+    }
+    .esencial {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: calc(var(--alto-control) + var(--e-6));
+    }
+    .principal {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  .esencial {
+    display: grid;
+    gap: var(--e-4);
+    padding: var(--e-4);
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--marca);
+    border-radius: var(--r-m);
+    background: var(--superficie-2);
+  }
+  .esencial dl {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+  }
+  .esencial dt {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+  .esencial dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .esencial .importe {
+    font: 800 var(--t-2xl) / 1 var(--fuente-rotulo-pila);
+    color: var(--acento);
+  }
+  .acciones {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principal {
+    display: grid;
+    gap: var(--e-12);
+    min-width: 0;
+  }
+  section {
+    display: grid;
+    gap: var(--e-4);
+  }
+  section > p {
+    max-width: var(--ancho-texto);
+  }
+  h2 {
+    font-size: var(--t-2xl);
+  }
+  h3 {
+    font-size: var(--t-l);
+    margin-top: var(--e-2);
+  }
+  .datos {
+    display: grid;
+    margin: 0;
+    border-top: 2px solid var(--tinta);
+  }
+  .datos div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--e-4);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .datos dt {
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+  .datos dd {
+    margin: 0;
+  }
+  .oficiales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .oficiales li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+  }
+  .oficiales b {
+    font: 700 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+  }
+  .otros-precios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--e-6) var(--e-8);
     align-items: start;
+  }
+  .servicios {
+    columns: 14rem;
+    column-gap: var(--e-8);
+    margin: 0;
+    padding-left: 1.1em;
+  }
+  .servicios li {
+    break-inside: avoid;
+    padding: 2px 0;
+  }
+  .fuentes summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--enlace);
+  }
+  .fuentes ul {
+    margin: var(--e-2) 0 0;
+    padding-left: 1.1em;
+    font-size: var(--t-s);
+    overflow-wrap: anywhere;
+  }
+  .lista-filas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--tinta);
+  }
+  .distancia-tuya {
+    font-weight: 600;
   }
 </style>

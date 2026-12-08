@@ -1,0 +1,114 @@
+---
+// Mapa 2D con el trazado de pistas y remontes (OpenStreetMap) y su leyenda.
+// El mapa en sí lo dibuja src/scripts/mapa-pistas.ts cuando se acerca a la pantalla.
+import type { Dificultad } from '../../lib/dificultad.ts';
+import { DIFICULTADES } from '../../lib/dificultad.ts';
+import IconoDificultad from '../ui/IconoDificultad.astro';
+
+interface Props {
+  id: string;
+  nombre: string;
+  lat: number;
+  lng: number;
+  dificultades: Dificultad[];
+  hayRemontes: boolean;
+}
+const { id, nombre, lat, lng, dificultades, hayRemontes } = Astro.props;
+---
+
+<mapa-pistas data-id={id} data-lat={lat} data-lng={lng}>
+  <figure>
+    <div class="caja" data-mapa role="region" aria-label={`Mapa de pistas y remontes de ${nombre}`}>
+      <p class="sin-mapa">
+        <span class="sin-js">El mapa necesita JavaScript.</span>
+        <span class="cargando">Cargando el mapa…</span>
+        <span class="error">No se ha podido cargar el mapa.</span>
+      </p>
+    </div>
+    <figcaption>
+      <ul class="leyenda">
+        {dificultades.map((d) => (
+          <li>
+            <IconoDificultad dificultad={d} />
+            {DIFICULTADES[d].plural}
+          </li>
+        ))}
+        {hayRemontes && (
+          <li>
+            <span class="remonte" aria-hidden="true" />
+            Remontes
+          </li>
+        )}
+      </ul>
+      <p>
+        Trazado de OpenStreetMap: puede no coincidir del todo con el plano oficial. Pulsa en el mapa para acercarte con
+        la rueda.
+      </p>
+    </figcaption>
+  </figure>
+</mapa-pistas>
+
+<script>
+  import '../../scripts/mapa-pistas.ts';
+</script>
+
+<style>
+  mapa-pistas {
+    display: block;
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    gap: var(--e-2);
+  }
+  .caja {
+    position: relative;
+    height: clamp(20rem, 60vh, 34rem);
+    border: 1px solid var(--linea);
+    border-radius: var(--r-m);
+    background: var(--superficie-2);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sin-mapa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--tinta-2);
+  }
+  .sin-mapa span {
+    display: none;
+  }
+  mapa-pistas:not([data-estado]) .sin-js,
+  mapa-pistas[data-estado='espera'] .cargando,
+  mapa-pistas[data-estado='cargando'] .cargando,
+  mapa-pistas[data-estado='error'] .error {
+    display: inline;
+  }
+  figcaption {
+    display: grid;
+    gap: var(--e-1);
+    font-size: var(--t-s);
+    color: var(--tinta-2);
+  }
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--tinta);
+  }
+  .leyenda li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+  }
+  .remonte {
+    width: 1.4em;
+    height: 0;
+    border-top: 3px dotted var(--remonte);
+  }
+</style>

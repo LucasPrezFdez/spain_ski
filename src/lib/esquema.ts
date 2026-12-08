@@ -65,6 +65,8 @@ export const esquemaEstacion = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
+  /** Textos para la web, reescritos a partir de las notas de investigación (research/textos.json) */
+  textos: z.object({ estado: textoONulo, temporada: textoONulo, horario: textoONulo, otras: textoONulo }).optional(),
   /** Forfait de adulto de un día usado para comparar estaciones */
   forfait_ref: z.object({ precio: z.number(), concepto: texto }).nullable(),
 });

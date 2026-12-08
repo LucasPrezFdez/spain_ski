@@ -1,0 +1,188 @@
+---
+// Pistas (agrupadas por dificultad y nombre) y remontes según OpenStreetMap, en listas plegables
+import { DIFICULTADES, type Dificultad } from '../../lib/dificultad.ts';
+import { fmtKm, fmtN } from '../../lib/formato.ts';
+import { agruparPistas, listaRemontes, type DatosPistas } from '../../lib/pistas.ts';
+import IconoDificultad from '../ui/IconoDificultad.astro';
+
+interface Props {
+  datos: DatosPistas;
+}
+const { datos } = Astro.props;
+const grupos = agruparPistas(datos.pistas);
+const remontes = listaRemontes(datos.remontes);
+const n = (x: number, uno: string, varios: string) => `${fmtN(x)} ${x === 1 ? uno : varios}`;
+const NOMBRE: Partial<Record<Dificultad, [string, string]>> = {
+  nordica: ['circuito', 'circuitos'],
+  itinerario: ['itinerario', 'itinerarios'],
+  snowpark: ['snowpark', 'snowparks'],
+};
+const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pistas'];
+---
+
+<div class="listas">
+  {grupos.map((g) => {
+    const total = g.pistas.length + g.sinNombre;
+    return (
+      <details>
+        <summary>
+          <IconoDificultad dificultad={g.dificultad} />
+          <span class="nombre">{DIFICULTADES[g.dificultad].plural}</span>
+          <span class="resumen num">
+            {g.pistas.length ? n(g.pistas.length, ...nombre(g.dificultad)) : n(total, 'tramo', 'tramos')} ·{' '}
+            {fmtKm(g.metros / 1000)}
+          </span>
+        </summary>
+        <ul>
+          {g.pistas.map((p) => (
+            <li>
+              <span>{p.nombre}</span>
+              <span class="num">{fmtKm(p.metros / 1000)}</span>
+            </li>
+          ))}
+          {g.sinNombre > 0 && g.pistas.length > 0 && (
+            <li class="sin-nombre">Y {n(g.sinNombre, 'tramo', 'tramos')} sin nombre en el mapa</li>
+          )}
+        </ul>
+      </details>
+    );
+  })}
+  {remontes.length > 0 && (
+    <details>
+      <summary>
+        <span class="remonte" aria-hidden="true" />
+        <span class="nombre">Remontes</span>
+        <span class="resumen num">{fmtN(remontes.length)}</span>
+      </summary>
+      <div class="tabla-remontes">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Tipo</th>
+              <th scope="col" class="der">
+                Longitud
+              </th>
+              <th scope="col" class="der">
+                Personas/hora
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {remontes.map((r) => (
+              <tr>
+                <td>{r.nombre || <span class="sin-nombre">Sin nombre</span>}</td>
+                <td>
+                  {r.tipo}
+                  {r.plazas && r.plazas > 1 ? ` de ${r.plazas} plazas` : ''}
+                </td>
+                <td class="der num">{fmtN(r.metros)} m</td>
+                <td class="der num">{r.capacidad ? fmtN(r.capacidad) : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  )}
+</div>
+
+<style>
+  .listas {
+    border-top: 2px solid var(--tinta);
+  }
+  details {
+    border-bottom: 1px solid var(--linea);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: var(--alto-control);
+    padding: var(--e-1) var(--e-1);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: var(--e-2);
+    border-right: 2px solid var(--tinta-2);
+    border-bottom: 2px solid var(--tinta-2);
+    transform: rotate(45deg) translateY(-25%);
+  }
+  details[open] summary::after {
+    transform: rotate(225deg) translateY(-25%);
+  }
+  summary:hover {
+    background: var(--superficie-2);
+  }
+  .nombre {
+    font-weight: 600;
+  }
+  .resumen {
+    margin-left: auto;
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+  ul {
+    columns: 16rem;
+    column-gap: var(--e-8);
+    margin: 0;
+    padding: 0 var(--e-1) var(--e-3) calc(1em + var(--e-3));
+    list-style: none;
+    font-size: var(--t-s);
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding: 2px 0;
+    break-inside: avoid;
+  }
+  li .num {
+    color: var(--tinta-2);
+    white-space: nowrap;
+  }
+  .sin-nombre {
+    color: var(--tinta-2);
+    font-style: italic;
+  }
+  .remonte {
+    width: 1em;
+    border-top: 3px dotted var(--remonte);
+  }
+  .tabla-remontes {
+    overflow-x: auto;
+    padding-bottom: var(--e-3);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-s);
+  }
+  th {
+    font-weight: 600;
+    text-align: left;
+    color: var(--tinta-2);
+    border-bottom: 1px solid var(--linea);
+  }
+  th,
+  td {
+    padding: var(--e-1) var(--e-2);
+  }
+  td {
+    border-bottom: 1px solid var(--linea);
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  .der {
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>

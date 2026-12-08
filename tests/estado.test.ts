@@ -5,7 +5,7 @@ type Datos = Parameters<typeof estadoDe>[0];
 const base: Datos = {
   estado: 'operativa',
   tipo: 'alpina',
-  temporada: { inicio_previsto: '2026-12-04', fin_previsto: '2027-04-13', nota: '' },
+  temporada: { inicio_previsto: '2026-12-04', fin_previsto: '2027-04-13' },
   estado_hoy: 'abierta',
   estado_fecha: '2026-12-08',
 };
@@ -45,7 +45,7 @@ describe('estadoDe', () => {
     const sinParte: Datos = { ...base, estado_hoy: undefined, estado_fecha: undefined };
     expect(estadoDe(sinParte, dia(1))).toMatchObject({ clave: 'pronto', texto: 'Abre el 4 dic' });
     expect(estadoDe(sinParte, dia(8))).toMatchObject({ clave: 'info', texto: 'En temporada desde el 4 dic' });
-    const sinNada: Datos = { ...sinParte, temporada: { inicio_previsto: null, fin_previsto: null, nota: '' } };
+    const sinNada: Datos = { ...sinParte, temporada: { inicio_previsto: null, fin_previsto: null } };
     expect(estadoDe(sinNada, dia(8))).toMatchObject({ clave: 'info', texto: 'Sin parte de hoy' });
   });
   it('las cerradas, inciertas y terminadas van antes que cualquier parte', () => {

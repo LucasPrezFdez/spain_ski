@@ -1,0 +1,96 @@
+---
+// Índice de la ficha, fijo arriba al desplazarse. Marca la sección que se está leyendo.
+interface Props {
+  secciones: { id: string; texto: string }[];
+}
+const { secciones } = Astro.props;
+---
+
+<nav class="secciones" aria-label="Secciones de la ficha">
+  <ul class="contenedor">
+    {secciones.map((s) => (
+      <li>
+        <a href={`#${s.id}`}>{s.texto}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.secciones a')];
+  const secciones = enlaces.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => !!s);
+  const marcar = () => {
+    // Sección actual: la última que empieza en el tercio superior de la pantalla;
+    // al llegar al final de la página, la última
+    const limite = innerHeight / 3;
+    let actual = secciones[0];
+    for (const s of secciones) if (s.getBoundingClientRect().top < limite) actual = s;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones.at(-1);
+    for (const a of enlaces) {
+      if (actual && a.hash === `#${actual.id}` && window.scrollY > 0) {
+        if (a.getAttribute('aria-current') !== 'location') {
+          a.setAttribute('aria-current', 'location');
+          // En móvil la barra se desplaza en horizontal: que el enlace actual quede a la vista
+          const ul = a.closest('ul')!;
+          if (a.offsetLeft < ul.scrollLeft || a.offsetLeft + a.offsetWidth > ul.scrollLeft + ul.clientWidth)
+            ul.scrollTo({ left: a.offsetLeft - 16 });
+        }
+      } else a.removeAttribute('aria-current');
+    }
+  };
+  let pendiente = false;
+  addEventListener(
+    'scroll',
+    () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        marcar();
+      });
+    },
+    { passive: true },
+  );
+  marcar();
+</script>
+
+<style>
+  .secciones {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--superficie);
+    border-block: 1px solid var(--linea);
+  }
+  ul {
+    display: flex;
+    gap: var(--e-1);
+    margin: 0 auto;
+    padding-block: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  li {
+    flex: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alto-control);
+    padding-inline: var(--e-3);
+    border-bottom: 3px solid transparent;
+    color: var(--tinta-2);
+    font-weight: 600;
+    font-size: var(--t-s);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    color: var(--tinta);
+  }
+  a[aria-current='location'] {
+    color: var(--tinta);
+    border-bottom-color: var(--marca);
+  }
+</style>

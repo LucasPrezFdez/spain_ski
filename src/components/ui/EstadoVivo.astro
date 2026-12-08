@@ -1,0 +1,26 @@
+---
+// Datos mínimos para recalcular en el navegador el estado de las estaciones de la página
+// (ver src/scripts/estado-vivo.ts). Las insignias se marcan con data-estado-de.
+import type { Estacion } from '../../lib/esquema.ts';
+
+interface Props {
+  estaciones: Estacion[];
+}
+const datos = Object.fromEntries(
+  Astro.props.estaciones.map((e) => [
+    e.id,
+    {
+      estado: e.estado,
+      tipo: e.tipo,
+      temporada: { inicio_previsto: e.temporada.inicio_previsto, fin_previsto: e.temporada.fin_previsto },
+      estado_hoy: e.estado_hoy,
+      estado_fecha: e.estado_fecha,
+    },
+  ]),
+);
+---
+
+<script type="application/json" id="datos-estado" set:html={JSON.stringify(datos)} />
+<script>
+  import '../../scripts/estado-vivo.ts';
+</script>

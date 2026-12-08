@@ -4,7 +4,14 @@ import { expect, test } from '@playwright/test';
 
 const NORMAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-const PAGINAS = ['/', '/sistema/', '/estacion/candanchu/', '/estacion/navafria/'];
+const PAGINAS = [
+  '/',
+  '/sistema/',
+  '/estacion/candanchu/',
+  '/estacion/navafria/',
+  '/estacion/el-morredero/',
+  '/404.html',
+];
 
 for (const ruta of PAGINAS) {
   for (const esquema of ['light', 'dark'] as const) {

@@ -1,14 +1,15 @@
 ---
-// Insignia del estado de una estación («Abierta hoy», «Abre el 19 dic»…).
-// Se calcula al compilar; en la fase 2 un script la recalcula con la fecha del visitante.
+// Estado de una estación («Abierta hoy», «Abre el 19 dic»…), calculado al compilar.
+// Con `id`, src/scripts/estado-vivo.ts lo recalcula con la fecha de quien visita la página.
 import type { Estado } from '../../lib/estado.ts';
 
 interface Props {
   estado: Estado;
+  id?: string;
 }
-const { estado } = Astro.props;
+const { estado, id } = Astro.props;
 ---
 
-<span class="insignia" data-clave={estado.clave}>
+<span class="insignia" data-clave={estado.clave} data-estado-de={id}>
   {estado.texto}
 </span>

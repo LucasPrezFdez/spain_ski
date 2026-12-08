@@ -57,6 +57,11 @@ const overrides = fs.existsSync(path.join(dirRes, 'ajustes.json'))
   ? JSON.parse(fs.readFileSync(path.join(dirRes, 'ajustes.json'), 'utf8'))
   : {};
 
+// Textos para la web, reescritos a partir de las notas de investigación
+const textos = fs.existsSync(path.join(dirRes, 'textos.json'))
+  ? JSON.parse(fs.readFileSync(path.join(dirRes, 'textos.json'), 'utf8'))
+  : {};
+
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(+v) ? null : +v);
 // Fecha de los partes que reflejan los campos estado_hoy
 const fechaParte = overrides._parte?.fecha ?? null;
@@ -74,6 +79,8 @@ for (const e of todas) {
   Object.assign(e, aj.campos || {});
   e.forfait_ref = 'forfait_ref' in aj ? aj.forfait_ref : forfaitRef(e.precios?.forfait ?? []);
   if (e.estado_hoy && fechaParte) e.estado_fecha = fechaParte;
+  if (textos[id]) e.textos = textos[id];
+  else console.warn('Sin textos para la web:', id);
   if (e.mapa_pistas)
     for (const k of ['imagen', 'pdf']) {
       const t = tamanos[id]?.[k];

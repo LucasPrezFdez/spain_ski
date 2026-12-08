@@ -17,7 +17,9 @@ export interface Estado {
 /** Días durante los que se sigue mostrando un parte antes de volver a las fechas de temporada. */
 export const DIAS_PARTE_VIGENTE = 3;
 
-type DatosEstado = Pick<Estacion, 'estado' | 'tipo' | 'temporada' | 'estado_hoy' | 'estado_fecha'>;
+export type DatosEstado = Pick<Estacion, 'estado' | 'tipo' | 'estado_hoy' | 'estado_fecha'> & {
+  temporada: Pick<Estacion['temporada'], 'inicio_previsto' | 'fin_previsto'>;
+};
 
 export function estadoDe(e: DatosEstado, hoy: Date = new Date()): Estado {
   const inicio = parseD(e.temporada.inicio_previsto);

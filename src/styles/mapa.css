@@ -118,3 +118,70 @@
   font: 700 var(--t-xs) / 1.5 var(--fuente-texto-pila);
   transform: translateY(-50%);
 }
+
+/* ---------- Leaflet con los colores del sitio ---------- */
+:root {
+  --filtro-teselas: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --filtro-teselas: brightness(0.8) contrast(1.05);
+  }
+}
+:root[data-tema='oscuro'] {
+  --filtro-teselas: brightness(0.8) contrast(1.05);
+}
+.leaflet-container {
+  background: var(--superficie-2);
+  font: 400 var(--t-xs) / 1.4 var(--fuente-texto-pila);
+}
+.leaflet-tile-pane {
+  filter: var(--filtro-teselas);
+}
+.leaflet-container a {
+  color: var(--enlace);
+}
+.leaflet-bar,
+.leaflet-control-layers {
+  border: 1px solid var(--linea-control) !important;
+  border-radius: var(--r-m) !important;
+  box-shadow: var(--sombra-2) !important;
+  background: var(--superficie);
+  color: var(--tinta);
+}
+.leaflet-bar a {
+  background: var(--superficie);
+  color: var(--tinta);
+  border-bottom-color: var(--linea);
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  line-height: 2.25rem !important;
+}
+.leaflet-bar a:hover {
+  background: var(--superficie-2);
+}
+.leaflet-control-layers-expanded {
+  padding: var(--e-2) var(--e-3);
+  font-size: var(--t-s);
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--superficie) 85%, transparent) !important;
+  color: var(--tinta-2);
+}
+.leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--superficie) 80%, transparent);
+  border-color: var(--tinta-2);
+  color: var(--tinta);
+}
+.leaflet-tooltip {
+  padding: var(--e-1) var(--e-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-s);
+  background: var(--superficie);
+  color: var(--tinta);
+  box-shadow: var(--sombra-2);
+  font: 400 var(--t-s) / 1.35 var(--fuente-texto-pila);
+}
+.leaflet-tooltip-top::before {
+  border-top-color: var(--superficie);
+}

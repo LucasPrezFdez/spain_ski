@@ -45,3 +45,18 @@ export const inicioDia = (d: Date): Date => new Date(d.getFullYear(), d.getMonth
 /** Días completos entre dos fechas (b − a), ignorando la hora. */
 export const diasEntre = (a: Date, b: Date): number =>
   Math.round((inicioDia(b).getTime() - inicioDia(a).getTime()) / 86_400_000);
+
+/** «4 de diciembre de 2026» o, sin año, «4 de diciembre». */
+export function fmtDLargo(d: Date | null | undefined, conAno = true): string {
+  if (!d) return 'Sin fecha';
+  return d.toLocaleDateString(
+    'es-ES',
+    conAno ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' },
+  );
+}
+
+/** Horas sin cero inicial («09:00–16:45» → «9:00–16:45»), como se escriben en español */
+export const fmtHoras = (s: string): string => s.replace(/(^|[^\d])0(\d):/g, '$1$2:');
+
+/** Teléfono español legible: «+34 974 373 194» → «974 373 194» */
+export const fmtTelefono = (t: string): string => t.replace(/^\+34\s*/, '');

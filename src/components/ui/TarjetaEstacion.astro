@@ -38,7 +38,7 @@ const precio = comparable(e) ? e.forfait_ref!.precio : null;
       </p>
     </div>
     <div class="estado">
-      <InsigniaEstado estado={estado} />
+      <InsigniaEstado estado={estado} id={e.id} />
       {distanciaKm != null && <span class="distancia num">a {fmtKm(distanciaKm)}</span>}
     </div>
     <dl class="datos">
