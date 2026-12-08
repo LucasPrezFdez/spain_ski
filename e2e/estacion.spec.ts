@@ -78,3 +78,43 @@ test('con una ubicación guardada, «Cómo llegar» sale de ella', async ({ page
   await expect(page.locator('[data-distancia]')).toHaveText(/^A \d+ km en línea recta de Zaragoza\.$/);
   await expect(page.locator('[data-ruta]').first()).toHaveAttribute('href', /origin=41\.6488/);
 });
+
+test.describe('zonas, comparar y acerca', () => {
+  test('la zona lista sus estaciones y enlaza las demás', async ({ page }) => {
+    await page.goto('/zona/pirineo/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Estaciones de esquí del Pirineo');
+    await expect(page.locator('[data-lista] > li')).toHaveCount(26);
+    await expect(page.getByRole('link', { name: 'Candanchú' }).first()).toHaveAttribute('href', '/estacion/candanchu/');
+    const otras = page.getByRole('navigation', { name: 'Otras zonas' });
+    await expect(otras.getByRole('link')).toHaveCount(5);
+    await otras.getByRole('link', { name: 'Sierra Nevada' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Estaciones de esquí de Sierra Nevada');
+  });
+
+  test('las migas de la ficha llevan a su zona', async ({ page }) => {
+    await page.goto('/estacion/navacerrada/');
+    await page.getByRole('navigation', { name: 'Migas de pan' }).getByRole('link', { name: 'Sistema Central' }).click();
+    await expect(page).toHaveURL(/\/zona\/sistema-central\/$/);
+  });
+
+  test('comparar: barras de precio y tabla ordenable', async ({ page }) => {
+    await page.goto('/comparar/');
+    const alpinas = page.getByRole('list', { name: /estaciones alpinas, de más barato/ });
+    const precios = (await alpinas.locator('.valor').allTextContents()).map((t) =>
+      Number(t.replace(/[^\d,]/g, '').replace(',', '.')),
+    );
+    expect(precios.length).toBeGreaterThan(10);
+    expect(precios).toEqual([...precios].sort((a, b) => a - b));
+
+    const tabla = page.locator('#tabla-comparar');
+    await tabla.getByRole('button', { name: 'Cota máx.' }).click();
+    await expect(tabla.locator('th', { hasText: 'Cota máx.' })).toHaveAttribute('aria-sort', /ascending|descending/);
+  });
+
+  test('acerca explica fuentes, licencias y privacidad', async ({ page }) => {
+    await page.goto('/acerca/');
+    for (const t of ['De dónde salen los datos', 'Mapas y licencias', 'Privacidad'])
+      await expect(page.getByRole('heading', { name: t, level: 2 })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'ODbL' })).toBeVisible();
+  });
+});

@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "datos": "node tools/build-estaciones.mjs && node tools/build-pistas.mjs research/osm/osm-pistas-espana.json data/estaciones.json",
-    "verifica": "npm run lint && npm run check && npm test && npm run build && npm run e2e",
+    "verifica": "npm run lint && npm run check && npm test && npm run build && npm run espacios && npm run e2e",
+    "espacios": "node tools/comprobar-espacios.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {

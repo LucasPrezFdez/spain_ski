@@ -60,12 +60,16 @@ export function jsonldFicha(e: Estacion, url: URL, migas: { nombre: string; url:
   if (e.contacto.web) estacion.sameAs = [e.contacto.web];
   if (e.contacto.telefono) estacion.telephone = e.contacto.telefono;
   if (comparable(e)) estacion.priceRange = fmtE(e.forfait_ref!.precio);
-  const migasLd = {
+  return [estacion, jsonldMigas(migas)];
+}
+
+/** Migas de pan en schema.org */
+export function jsonldMigas(migas: { nombre: string; url: URL }[]): Record<string, unknown> {
+  return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: m.url.href })),
   };
-  return [estacion, migasLd];
 }
 
 /** Nombre del sitio web a partir de su dirección («candanchu.com») */

@@ -16,6 +16,9 @@ export default defineConfig({
   // Provisional hasta tener dominio propio
   site: process.env.SITIO_URL ?? 'https://estaciones-esqui.pages.dev',
   output: 'static',
+  // `true` explícito: el valor por defecto de Astro 7 quita los saltos de línea entre una expresión o un enlace
+  // y el texto siguiente («13de esquí»). tools/comprobar-espacios.mjs lo vigila tras compilar.
+  compressHTML: true,
   // El sistema de diseño es interno: fuera del mapa del sitio
   integrations: [sitemap({ filter: (pagina) => !pagina.includes('/sistema/') })],
   trailingSlash: 'always',

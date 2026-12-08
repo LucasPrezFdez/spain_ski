@@ -10,6 +10,9 @@ const PAGINAS = [
   '/estacion/candanchu/',
   '/estacion/navafria/',
   '/estacion/el-morredero/',
+  '/zona/pirineo/',
+  '/comparar/',
+  '/acerca/',
   '/404.html',
 ];
 

@@ -1,0 +1,177 @@
+---
+// Comparativa de las estaciones en marcha: forfait de un día, cotas y una tabla con todas las cifras.
+import { getCollection } from 'astro:content';
+import BarrasPrecio from '../components/ui/BarrasPrecio.astro';
+import RangoCota from '../components/ui/RangoCota.astro';
+import TablaOrdenable from '../components/ui/TablaOrdenable.astro';
+import Base from '../layouts/Base.astro';
+import type { Estacion } from '../lib/esquema.ts';
+import { jsonldMigas } from '../lib/ficha.ts';
+import { fmtE, fmtN } from '../lib/formato.ts';
+import { comparable, TEMPORADA } from '../lib/precios.ts';
+import { zonaDe } from '../lib/zonas.ts';
+
+const estaciones = (await getCollection('estaciones'))
+  .map((x) => x.data)
+  .filter((e) => e.estado !== 'cerrada')
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const conPrecio = estaciones.filter(comparable).sort((a, b) => a.forfait_ref!.precio - b.forfait_ref!.precio);
+const alpinas = conPrecio.filter((e) => e.tipo === 'alpina');
+const nordicas = conPrecio.filter((e) => e.tipo === 'nordica');
+const sinPrecio = estaciones.filter((e) => e.estado === 'operativa' && e.tipo !== 'indoor' && !comparable(e));
+const rangos = estaciones
+  .filter((e) => e.tipo === 'alpina' && e.altitud.min != null && e.altitud.max != null)
+  .sort((a, b) => b.altitud.max! - a.altitud.max!);
+
+const barras = (l: Estacion[]) =>
+  l.map((e) => ({ etiqueta: e.nombre, valor: e.forfait_ref!.precio, href: `/estacion/${e.id}/` }));
+const lista = (l: Estacion[]) => new Intl.ListFormat('es', { type: 'conjunction' }).format(l.map((e) => e.nombre));
+const TIPO = { alpina: 'Alpina', nordica: 'Nórdica', indoor: 'Cubierta' } as const;
+const n = (v: number | null, unidad = '') => ({ texto: v == null ? '–' : `${fmtN(v)}${unidad}`, valor: v });
+
+const columnas = [
+  { clave: 'nombre', titulo: 'Estación' },
+  { clave: 'zona', titulo: 'Zona' },
+  { clave: 'tipo', titulo: 'Tipo' },
+  { clave: 'km', titulo: 'Km', numerica: true },
+  { clave: 'cota', titulo: 'Cota máx.', numerica: true },
+  { clave: 'desnivel', titulo: 'Desnivel', numerica: true },
+  { clave: 'remontes', titulo: 'Remontes', numerica: true },
+  { clave: 'forfait', titulo: 'Forfait día', numerica: true },
+];
+const filas = estaciones.map((e) => {
+  const desnivel = e.altitud.min != null && e.altitud.max != null ? e.altitud.max - e.altitud.min : null;
+  const precio = comparable(e) ? e.forfait_ref!.precio : null;
+  return {
+    nombre: { texto: e.nombre, href: `/estacion/${e.id}/` },
+    zona: { texto: zonaDe(e.cordillera)?.nombre ?? '–' },
+    tipo: { texto: TIPO[e.tipo] },
+    km: n(e.km_esquiables),
+    cota: n(e.altitud.max, ' m'),
+    desnivel: n(desnivel, ' m'),
+    remontes: n(e.tipo === 'alpina' ? e.remontes : null),
+    forfait: { texto: precio == null ? '–' : fmtE(precio), valor: precio },
+  };
+});
+
+const migas = [
+  { nombre: 'Estaciones', url: new URL('/', Astro.site) },
+  { nombre: 'Comparar', url: new URL(Astro.url.pathname, Astro.site) },
+];
+---
+
+<Base
+  titulo="Comparar estaciones · Estaciones de esquí de España"
+  descripcion={`Forfait de un día, cotas, km de pistas y remontes de las ${estaciones.length} estaciones de esquí de España que funcionan esta temporada, una al lado de otra.`}
+  jsonld={[jsonldMigas(migas)]}
+>
+  <div class="contenedor comparar">
+    <div class="cabeza">
+      <h1>Comparar estaciones</h1>
+      <p class="intro">
+        Las {estaciones.length} estaciones que funcionan esta temporada, una al lado de otra. Pulsa en un nombre para
+        ver su ficha.
+      </p>
+    </div>
+
+    <section aria-labelledby="t-forfait">
+      <h2 id="t-forfait">Forfait de adulto, un día</h2>
+      <p class="nota">
+        Temporada {TEMPORADA}. Es la tarifa general de taquilla cuando la estación publica varias; comprando por
+        internet o con antelación suele salir más barato.
+      </p>
+      <div class="dos">
+        <div>
+          <h3>Alpinas</h3>
+          <BarrasPrecio
+            titulo="Forfait de un día en las estaciones alpinas, de más barato a más caro"
+            items={barras(alpinas)}
+          />
+        </div>
+        <div>
+          <h3>Nórdicas</h3>
+          <BarrasPrecio
+            titulo="Pase de un día en las estaciones nórdicas, de más barato a más caro"
+            items={barras(nordicas)}
+          />
+        </div>
+      </div>
+      {sinPrecio.length > 0 && <p class="secundario">Sin precio de esta temporada publicado: {lista(sinPrecio)}.</p>}
+    </section>
+
+    <section aria-labelledby="t-cotas">
+      <h2 id="t-cotas">De la base a la cima</h2>
+      <p class="nota">
+        Estaciones alpinas, de la cota más alta a la más baja. La barra va de la cota mínima a la máxima.
+      </p>
+      <RangoCota
+        titulo="Cota mínima y máxima de las estaciones alpinas"
+        items={rangos.map((e) => ({
+          etiqueta: e.nombre,
+          min: e.altitud.min!,
+          max: e.altitud.max!,
+          href: `/estacion/${e.id}/`,
+        }))}
+      />
+    </section>
+
+    <section aria-labelledby="t-tabla">
+      <h2 id="t-tabla">Todas las cifras</h2>
+      <TablaOrdenable
+        id="tabla-comparar"
+        titulo="Cifras de cada estación. Pulsa en un encabezado para ordenar."
+        columnas={columnas}
+        filas={filas}
+        orden={{ clave: 'nombre', dir: 'ascending' }}
+      />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .comparar {
+    display: grid;
+    gap: var(--e-12);
+    padding-block: var(--e-8) 0;
+  }
+  .cabeza {
+    display: grid;
+    gap: var(--e-3);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+  }
+  .intro {
+    max-width: var(--ancho-texto);
+    font-size: var(--t-l);
+    color: var(--tinta-2);
+  }
+  section {
+    display: grid;
+    gap: var(--e-4);
+    min-width: 0;
+  }
+  h2 {
+    font-size: var(--t-2xl);
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  h3 {
+    font-size: var(--t-l);
+    margin-bottom: var(--e-3);
+  }
+  .nota {
+    max-width: var(--ancho-texto);
+    color: var(--tinta-2);
+  }
+  .dos {
+    display: grid;
+    gap: var(--e-8) var(--e-12);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .dos {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+</style>

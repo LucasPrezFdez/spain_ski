@@ -1,0 +1,189 @@
+---
+// Portada de una zona (cordillera): sus estaciones, forfait y cotas comparados, y el resto de zonas.
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BarrasPrecio from '../../components/ui/BarrasPrecio.astro';
+import Cifras from '../../components/ui/Cifras.astro';
+import EstadoVivo from '../../components/ui/EstadoVivo.astro';
+import ListaEstaciones from '../../components/ui/ListaEstaciones.astro';
+import Migas from '../../components/ui/Migas.astro';
+import RangoCota from '../../components/ui/RangoCota.astro';
+import Base from '../../layouts/Base.astro';
+import type { Estacion } from '../../lib/esquema.ts';
+import { estadoDe } from '../../lib/estado.ts';
+import { jsonldMigas } from '../../lib/ficha.ts';
+import { fmtE, fmtN } from '../../lib/formato.ts';
+import { comparable } from '../../lib/precios.ts';
+import { deZona, provinciasDe, zonaDe, zonas, type Zona } from '../../lib/zonas.ts';
+
+export const getStaticPaths = (async () => {
+  const todas = (await getCollection('estaciones')).map((x) => x.data);
+  return zonas(todas).map((zona) => ({ params: { zona: zona.slug }, props: { zona, todas } }));
+}) satisfies GetStaticPaths;
+
+const { zona, todas } = Astro.props as { zona: Zona; todas: Estacion[] };
+const hoy = new Date();
+const estaciones = todas
+  .filter((e) => zonaDe(e.cordillera)?.slug === zona.slug)
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const enMarcha = estaciones.filter((e) => e.estado !== 'cerrada');
+const alpinas = enMarcha.filter((e) => e.tipo === 'alpina');
+const nordicas = enMarcha.filter((e) => e.tipo === 'nordica');
+const cerradas = estaciones.length - enMarcha.length;
+
+const kmAlpinos = alpinas.reduce((s, e) => s + (e.km_esquiables ?? 0), 0);
+const cimas = enMarcha.filter((e) => e.altitud.max != null).sort((a, b) => b.altitud.max! - a.altitud.max!);
+const conPrecio = estaciones.filter(comparable).sort((a, b) => a.forfait_ref!.precio - b.forfait_ref!.precio);
+const preciosAlpinos = conPrecio.filter((e) => e.tipo === 'alpina');
+const preciosNordicos = conPrecio.filter((e) => e.tipo === 'nordica');
+const rangos = alpinas
+  .filter((e) => e.altitud.min != null && e.altitud.max != null)
+  .sort((a, b) => b.altitud.max! - a.altitud.max!);
+
+const cifras = [
+  { etiqueta: 'Estaciones', valor: fmtN(enMarcha.length) },
+  alpinas.length > 0 && { etiqueta: 'Km de pistas alpinas', valor: fmtN(Math.round(kmAlpinos)) },
+  cimas[0] && { etiqueta: `Cota más alta (${cimas[0].nombre})`, valor: fmtN(cimas[0].altitud.max!), unidad: 'm' },
+  preciosAlpinos[0] && { etiqueta: 'Forfait alpino más barato', valor: fmtE(preciosAlpinos[0].forfait_ref!.precio) },
+].filter((c): c is { etiqueta: string; valor: string; unidad?: string } => !!c);
+
+const partes = [
+  alpinas.length && `${fmtN(alpinas.length)} ${alpinas.length === 1 ? 'alpina' : 'alpinas'}`,
+  nordicas.length && `${fmtN(nordicas.length)} de esquí nórdico`,
+].filter(Boolean);
+const intro =
+  `${fmtN(enMarcha.length)} ${enMarcha.length === 1 ? 'estación' : 'estaciones'} en ${provinciasDe(enMarcha)}` +
+  (partes.length > 1 ? `: ${partes.join(' y ')}.` : '.') +
+  (cerradas ? ` Además, ${fmtN(cerradas)} ${cerradas === 1 ? 'cerrada' : 'cerradas'} esta temporada.` : '');
+
+const otras = zonas(todas).filter((z) => z.slug !== zona.slug);
+const titulo = `Estaciones de esquí ${deZona(zona.nombre)}`;
+const cola = ' Cuáles abren hoy, precio del forfait y cotas.';
+const descripcion = (intro + cola).length <= 165 ? intro + cola : intro;
+const migas = [{ texto: 'Estaciones', href: '/' }, { texto: zona.nombre }];
+const jsonld = [
+  jsonldMigas(migas.map((m) => ({ nombre: m.texto, url: new URL(m.href ?? Astro.url.pathname, Astro.site) }))),
+];
+const barras = (l: Estacion[]) =>
+  l.map((e) => ({ etiqueta: e.nombre, valor: e.forfait_ref!.precio, href: `/estacion/${e.id}/` }));
+---
+
+<Base titulo={`${titulo} · Estaciones de esquí de España`} descripcion={descripcion} jsonld={jsonld}>
+  <div class="contenedor zona">
+    <div class="cabeza">
+      <Migas pasos={migas} />
+      <h1>{titulo}</h1>
+      <p class="intro">{intro}</p>
+      <Cifras cifras={cifras} />
+    </div>
+
+    <section aria-labelledby="t-lista">
+      <h2 id="t-lista">Estaciones</h2>
+      <ListaEstaciones estaciones={estaciones.map((e) => ({ e, estado: estadoDe(e, hoy) }))} />
+    </section>
+
+    {conPrecio.length > 1 && (
+      <section aria-labelledby="t-precios">
+        <h2 id="t-precios">Forfait de adulto, un día</h2>
+        {preciosAlpinos.length > 0 && (
+          <>
+            {preciosNordicos.length > 0 && <h3>Alpinas</h3>}
+            <BarrasPrecio
+              titulo={`Forfait de un día en las estaciones alpinas ${deZona(zona.nombre)}`}
+              items={barras(preciosAlpinos)}
+            />
+          </>
+        )}
+        {preciosNordicos.length > 0 && (
+          <>
+            {preciosAlpinos.length > 0 && <h3>Nórdicas</h3>}
+            <BarrasPrecio
+              titulo={`Pase de un día en las estaciones nórdicas ${deZona(zona.nombre)}`}
+              items={barras(preciosNordicos)}
+            />
+          </>
+        )}
+        <p class="secundario">
+          Temporada 2026-27, tarifa general en taquilla cuando la estación publica varias. Solo entran las que han
+          publicado precio.
+        </p>
+      </section>
+    )}
+
+    {rangos.length > 1 && (
+      <section aria-labelledby="t-cotas">
+        <h2 id="t-cotas">De la base a la cima</h2>
+        <RangoCota
+          titulo={`Cota mínima y máxima de las estaciones alpinas ${deZona(zona.nombre)}`}
+          items={rangos.map((e) => ({
+            etiqueta: e.nombre,
+            min: e.altitud.min!,
+            max: e.altitud.max!,
+            href: `/estacion/${e.id}/`,
+          }))}
+        />
+      </section>
+    )}
+
+    <nav class="otras" aria-labelledby="t-otras">
+      <h2 id="t-otras">Otras zonas</h2>
+      <ul>
+        {otras.map((z) => (
+          <li>
+            <a href={`/zona/${z.slug}/`}>{z.nombre}</a> <span class="num">{z.estaciones}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <EstadoVivo estaciones={estaciones} />
+</Base>
+
+<style>
+  .zona {
+    display: grid;
+    gap: var(--e-12);
+    padding-block: var(--e-6) 0;
+  }
+  .cabeza {
+    display: grid;
+    gap: var(--e-3);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+  }
+  .intro {
+    max-width: var(--ancho-texto);
+    font-size: var(--t-l);
+    color: var(--tinta-2);
+  }
+  section,
+  .otras {
+    display: grid;
+    gap: var(--e-4);
+  }
+  h2 {
+    font-size: var(--t-2xl);
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+  }
+  h3 {
+    font-size: var(--t-l);
+  }
+  .otras ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-l);
+  }
+  .otras a {
+    font-weight: 600;
+  }
+  .otras .num {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
+  }
+</style>

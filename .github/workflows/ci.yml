@@ -41,9 +41,11 @@ jobs:
         run: npm run build
       - name: La compilación incluye las 48 estaciones
         run: test "$(ls dist/estacion | wc -l)" -eq 48
+      - name: Sin palabras pegadas en el HTML
+        run: npm run espacios
       - name: Navegador para las pruebas de extremo a extremo
         run: npx playwright install --with-deps chromium
-      - name: Pruebas de extremo a extremo (accesibilidad, tema)
+      - name: Pruebas de extremo a extremo
         run: npm run e2e
       - name: Trazas de las pruebas fallidas
         if: failure()
