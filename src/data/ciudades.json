@@ -1,0 +1,374 @@
+[
+ {
+  "n": "Madrid",
+  "p": "Comunidad de Madrid",
+  "lat": 40.4168,
+  "lng": -3.7038
+ },
+ {
+  "n": "Barcelona",
+  "p": "Cataluña",
+  "lat": 41.3874,
+  "lng": 2.1686
+ },
+ {
+  "n": "Valencia",
+  "p": "Comunidad Valenciana",
+  "lat": 39.4699,
+  "lng": -0.3763
+ },
+ {
+  "n": "Sevilla",
+  "p": "Andalucía",
+  "lat": 37.3891,
+  "lng": -5.9845
+ },
+ {
+  "n": "Zaragoza",
+  "p": "Aragón",
+  "lat": 41.6488,
+  "lng": -0.8891
+ },
+ {
+  "n": "Málaga",
+  "p": "Andalucía",
+  "lat": 36.7213,
+  "lng": -4.4214
+ },
+ {
+  "n": "Murcia",
+  "p": "Región de Murcia",
+  "lat": 37.9922,
+  "lng": -1.1307
+ },
+ {
+  "n": "Bilbao",
+  "p": "País Vasco",
+  "lat": 43.263,
+  "lng": -2.935
+ },
+ {
+  "n": "Alicante",
+  "p": "Comunidad Valenciana",
+  "lat": 38.3452,
+  "lng": -0.481
+ },
+ {
+  "n": "Córdoba",
+  "p": "Andalucía",
+  "lat": 37.8882,
+  "lng": -4.7794
+ },
+ {
+  "n": "Valladolid",
+  "p": "Castilla y León",
+  "lat": 41.6523,
+  "lng": -4.7245
+ },
+ {
+  "n": "Vigo",
+  "p": "Galicia",
+  "lat": 42.2406,
+  "lng": -8.7207
+ },
+ {
+  "n": "Gijón",
+  "p": "Asturias",
+  "lat": 43.5322,
+  "lng": -5.6611
+ },
+ {
+  "n": "A Coruña",
+  "p": "Galicia",
+  "lat": 43.3623,
+  "lng": -8.4115
+ },
+ {
+  "n": "Vitoria-Gasteiz",
+  "p": "País Vasco",
+  "lat": 42.8467,
+  "lng": -2.6716
+ },
+ {
+  "n": "Granada",
+  "p": "Andalucía",
+  "lat": 37.1773,
+  "lng": -3.5986
+ },
+ {
+  "n": "Oviedo",
+  "p": "Asturias",
+  "lat": 43.3614,
+  "lng": -5.8593
+ },
+ {
+  "n": "Pamplona",
+  "p": "Navarra",
+  "lat": 42.8125,
+  "lng": -1.6458
+ },
+ {
+  "n": "Almería",
+  "p": "Andalucía",
+  "lat": 36.834,
+  "lng": -2.4637
+ },
+ {
+  "n": "San Sebastián",
+  "p": "País Vasco",
+  "lat": 43.3183,
+  "lng": -1.9812
+ },
+ {
+  "n": "Santander",
+  "p": "Cantabria",
+  "lat": 43.4623,
+  "lng": -3.81
+ },
+ {
+  "n": "Burgos",
+  "p": "Castilla y León",
+  "lat": 42.3439,
+  "lng": -3.6969
+ },
+ {
+  "n": "Albacete",
+  "p": "Castilla-La Mancha",
+  "lat": 38.9943,
+  "lng": -1.8585
+ },
+ {
+  "n": "Castellón de la Plana",
+  "p": "Comunidad Valenciana",
+  "lat": 39.9864,
+  "lng": -0.0513
+ },
+ {
+  "n": "Logroño",
+  "p": "La Rioja",
+  "lat": 42.4627,
+  "lng": -2.445
+ },
+ {
+  "n": "Badajoz",
+  "p": "Extremadura",
+  "lat": 38.8794,
+  "lng": -6.9707
+ },
+ {
+  "n": "Salamanca",
+  "p": "Castilla y León",
+  "lat": 40.9701,
+  "lng": -5.6635
+ },
+ {
+  "n": "Huelva",
+  "p": "Andalucía",
+  "lat": 37.2614,
+  "lng": -6.9447
+ },
+ {
+  "n": "Lleida",
+  "p": "Cataluña",
+  "lat": 41.6176,
+  "lng": 0.62
+ },
+ {
+  "n": "Tarragona",
+  "p": "Cataluña",
+  "lat": 41.1189,
+  "lng": 1.2445
+ },
+ {
+  "n": "León",
+  "p": "Castilla y León",
+  "lat": 42.5987,
+  "lng": -5.5671
+ },
+ {
+  "n": "Cádiz",
+  "p": "Andalucía",
+  "lat": 36.5271,
+  "lng": -6.2886
+ },
+ {
+  "n": "Jaén",
+  "p": "Andalucía",
+  "lat": 37.7796,
+  "lng": -3.7849
+ },
+ {
+  "n": "Ourense",
+  "p": "Galicia",
+  "lat": 42.3358,
+  "lng": -7.8639
+ },
+ {
+  "n": "Girona",
+  "p": "Cataluña",
+  "lat": 41.9794,
+  "lng": 2.8214
+ },
+ {
+  "n": "Lugo",
+  "p": "Galicia",
+  "lat": 43.0097,
+  "lng": -7.5568
+ },
+ {
+  "n": "Cáceres",
+  "p": "Extremadura",
+  "lat": 39.4753,
+  "lng": -6.3724
+ },
+ {
+  "n": "Santiago de Compostela",
+  "p": "Galicia",
+  "lat": 42.8782,
+  "lng": -8.5448
+ },
+ {
+  "n": "Guadalajara",
+  "p": "Castilla-La Mancha",
+  "lat": 40.633,
+  "lng": -3.1669
+ },
+ {
+  "n": "Toledo",
+  "p": "Castilla-La Mancha",
+  "lat": 39.8628,
+  "lng": -4.0273
+ },
+ {
+  "n": "Pontevedra",
+  "p": "Galicia",
+  "lat": 42.431,
+  "lng": -8.6444
+ },
+ {
+  "n": "Palencia",
+  "p": "Castilla y León",
+  "lat": 42.0095,
+  "lng": -4.5288
+ },
+ {
+  "n": "Ciudad Real",
+  "p": "Castilla-La Mancha",
+  "lat": 38.9848,
+  "lng": -3.9274
+ },
+ {
+  "n": "Zamora",
+  "p": "Castilla y León",
+  "lat": 41.5034,
+  "lng": -5.7467
+ },
+ {
+  "n": "Ávila",
+  "p": "Castilla y León",
+  "lat": 40.6565,
+  "lng": -4.6818
+ },
+ {
+  "n": "Cuenca",
+  "p": "Castilla-La Mancha",
+  "lat": 40.0704,
+  "lng": -2.1374
+ },
+ {
+  "n": "Huesca",
+  "p": "Aragón",
+  "lat": 42.1401,
+  "lng": -0.4089
+ },
+ {
+  "n": "Segovia",
+  "p": "Castilla y León",
+  "lat": 40.9429,
+  "lng": -4.1088
+ },
+ {
+  "n": "Soria",
+  "p": "Castilla y León",
+  "lat": 41.7666,
+  "lng": -2.479
+ },
+ {
+  "n": "Teruel",
+  "p": "Aragón",
+  "lat": 40.3456,
+  "lng": -1.1065
+ },
+ {
+  "n": "Jerez de la Frontera",
+  "p": "Andalucía",
+  "lat": 36.685,
+  "lng": -6.1261
+ },
+ {
+  "n": "Cartagena",
+  "p": "Región de Murcia",
+  "lat": 37.6257,
+  "lng": -0.9966
+ },
+ {
+  "n": "Elche",
+  "p": "Comunidad Valenciana",
+  "lat": 38.2699,
+  "lng": -0.6983
+ },
+ {
+  "n": "Marbella",
+  "p": "Andalucía",
+  "lat": 36.5101,
+  "lng": -4.8825
+ },
+ {
+  "n": "Algeciras",
+  "p": "Andalucía",
+  "lat": 36.1408,
+  "lng": -5.4562
+ },
+ {
+  "n": "Ponferrada",
+  "p": "Castilla y León",
+  "lat": 42.5466,
+  "lng": -6.5962
+ },
+ {
+  "n": "Manresa",
+  "p": "Cataluña",
+  "lat": 41.7251,
+  "lng": 1.8266
+ },
+ {
+  "n": "Jaca",
+  "p": "Aragón",
+  "lat": 42.5694,
+  "lng": -0.549
+ },
+ {
+  "n": "Puigcerdà",
+  "p": "Cataluña",
+  "lat": 42.4318,
+  "lng": 1.9282
+ },
+ {
+  "n": "Mérida",
+  "p": "Extremadura",
+  "lat": 38.9161,
+  "lng": -6.3437
+ },
+ {
+  "n": "Talavera de la Reina",
+  "p": "Castilla-La Mancha",
+  "lat": 39.9635,
+  "lng": -4.8308
+ },
+ {
+  "n": "Benidorm",
+  "p": "Comunidad Valenciana",
+  "lat": 38.5411,
+  "lng": -0.1225
+ }
+]

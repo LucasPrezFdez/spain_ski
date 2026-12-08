@@ -1,0 +1,13 @@
+# Web antigua (se elimina en la fase 6), datos generados y dependencias
+index.html
+js/
+css/
+vendor/
+maqueta/
+data/
+research/
+dist/
+.astro/
+node_modules/
+package-lock.json
+*.md

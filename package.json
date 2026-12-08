@@ -1,0 +1,39 @@
+{
+  "name": "estaciones-esqui-espana",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mapa, buscador y fichas de las estaciones de esquí de España, con mapa 3D ilustrado de cada estación",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "datos": "node tools/build-estaciones.mjs && node tools/build-pistas.mjs research/osm/osm-pistas-espana.json data/estaciones.json",
+    "verifica": "npm run lint && npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

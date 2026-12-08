@@ -1,4 +1,8 @@
 {
+  "_parte": {
+    "fecha": "2026-12-08",
+    "nota": "Fecha de los partes de nieve que reflejan los campos estado_hoy. Actualízala al revisar los partes."
+  },
   "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 8 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
   "astun": {
     "campos": {

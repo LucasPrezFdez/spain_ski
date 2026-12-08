@@ -1,0 +1,27 @@
+---
+// Plantilla base. En la fase 1 recibe el sistema de diseño (tokens, fuentes, cabecera y pie).
+interface Props {
+  titulo: string;
+  descripcion?: string;
+}
+const {
+  titulo,
+  descripcion = 'Mapa, buscador y fichas de las estaciones de esquí de España: estado de hoy, pistas, precios y mapa 3D.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

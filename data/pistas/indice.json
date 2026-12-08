@@ -1,0 +1,242 @@
+{
+ "alto-campoo": {
+  "pistas": 34,
+  "remontes": 11,
+  "km": 19.5
+ },
+ "aransa": {
+  "pistas": 5,
+  "remontes": 0,
+  "km": 2.5
+ },
+ "astun": {
+  "pistas": 79,
+  "remontes": 17,
+  "km": 36
+ },
+ "baqueira-beret": {
+  "pistas": 183,
+  "remontes": 36,
+  "km": 158
+ },
+ "boi-taull": {
+  "pistas": 53,
+  "remontes": 9,
+  "km": 35.9
+ },
+ "candanchu": {
+  "pistas": 70,
+  "remontes": 24,
+  "km": 33.4
+ },
+ "cerler": {
+  "pistas": 178,
+  "remontes": 21,
+  "km": 65
+ },
+ "el-morredero": {
+  "pistas": 10,
+  "remontes": 0,
+  "km": 4
+ },
+ "pineta": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "navafria": {
+  "pistas": 18,
+  "remontes": 0,
+  "km": 20.1
+ },
+ "espot": {
+  "pistas": 30,
+  "remontes": 6,
+  "km": 20
+ },
+ "formigal-panticosa": {
+  "pistas": 161,
+  "remontes": 40,
+  "km": 123
+ },
+ "fuentes-de-invierno": {
+  "pistas": 17,
+  "remontes": 5,
+  "km": 10.8
+ },
+ "guils-fontanera": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "abodi": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "javalambre": {
+  "pistas": 17,
+  "remontes": 9,
+  "km": 9.1
+ },
+ "la-molina": {
+  "pistas": 70,
+  "remontes": 13,
+  "km": 38.6
+ },
+ "la-pinilla": {
+  "pistas": 30,
+  "remontes": 13,
+  "km": 12
+ },
+ "larra-belagua": {
+  "pistas": 27,
+  "remontes": 0,
+  "km": 11.5
+ },
+ "linza": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "llanos-del-hospital": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "lles-de-cerdanya": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "lunada": {
+  "pistas": 16,
+  "remontes": 5,
+  "km": 6.6
+ },
+ "madrid-snowzone": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "manzaneda": {
+  "pistas": 30,
+  "remontes": 6,
+  "km": 13.2
+ },
+ "masella": {
+  "pistas": 109,
+  "remontes": 21,
+  "km": 58.8
+ },
+ "port-aine": {
+  "pistas": 47,
+  "remontes": 8,
+  "km": 21.9
+ },
+ "port-del-comte": {
+  "pistas": 37,
+  "remontes": 13,
+  "km": 26.8
+ },
+ "puerto-de-la-ragua": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "navacerrada": {
+  "pistas": 3,
+  "remontes": 6,
+  "km": 0.8
+ },
+ "santa-ines": {
+  "pistas": 3,
+  "remontes": 2,
+  "km": 1
+ },
+ "rasos-de-peguera": {
+  "pistas": 13,
+  "remontes": 5,
+  "km": 5.8
+ },
+ "san-isidro": {
+  "pistas": 41,
+  "remontes": 15,
+  "km": 31.3
+ },
+ "sant-joan-de-lerm": {
+  "pistas": 32,
+  "remontes": 0,
+  "km": 21.5
+ },
+ "la-covatilla": {
+  "pistas": 24,
+  "remontes": 4,
+  "km": 14.7
+ },
+ "sierra-nevada": {
+  "pistas": 166,
+  "remontes": 25,
+  "km": 108.8
+ },
+ "tavascan": {
+  "pistas": 11,
+  "remontes": 3,
+  "km": 4.2
+ },
+ "tuixent-la-vansa": {
+  "pistas": 13,
+  "remontes": 0,
+  "km": 20
+ },
+ "valcotos": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ },
+ "valdelinares": {
+  "pistas": 20,
+  "remontes": 12,
+  "km": 9.9
+ },
+ "valdesqui": {
+  "pistas": 62,
+  "remontes": 15,
+  "km": 20.5
+ },
+ "valdezcaray": {
+  "pistas": 47,
+  "remontes": 10,
+  "km": 16.4
+ },
+ "valgrande-pajares": {
+  "pistas": 47,
+  "remontes": 7,
+  "km": 21.9
+ },
+ "vall-de-nuria": {
+  "pistas": 21,
+  "remontes": 7,
+  "km": 6.5
+ },
+ "valle-del-sol": {
+  "pistas": 3,
+  "remontes": 0,
+  "km": 1.4
+ },
+ "leitariegos": {
+  "pistas": 19,
+  "remontes": 6,
+  "km": 6.6
+ },
+ "vallter": {
+  "pistas": 40,
+  "remontes": 9,
+  "km": 14.5
+ },
+ "viros-vallferrera": {
+  "pistas": 0,
+  "remontes": 0,
+  "km": 0
+ }
+}

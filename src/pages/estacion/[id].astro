@@ -1,0 +1,42 @@
+---
+// Fase 0: página provisional de cada estación. La ficha completa (con el visor 3D) llega en las fases 2 y 4.
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import type { Estacion } from '../../lib/esquema.ts';
+import { estadoDe } from '../../lib/estado.ts';
+import { fmtE, fmtN } from '../../lib/formato.ts';
+
+export const getStaticPaths = (async () => {
+  const estaciones = await getCollection('estaciones');
+  return estaciones.map((e) => ({ params: { id: e.id }, props: { e: e.data } }));
+}) satisfies GetStaticPaths;
+
+const { e } = Astro.props as { e: Estacion };
+const estado = estadoDe(e, new Date());
+---
+
+<Base titulo={`${e.nombre} · Estaciones de esquí de España`}>
+  <main>
+    <p>
+      <a href="/">Todas las estaciones</a>
+    </p>
+    <h1>{e.nombre}</h1>
+    <p>
+      {e.localidad}, {e.provincia} ({e.comunidad}) · {e.cordillera}
+    </p>
+    <p>{estado.texto}</p>
+    <dl>
+      <dt>Km esquiables</dt>
+      <dd>{fmtN(e.km_esquiables)}</dd>
+      <dt>Cota</dt>
+      <dd>
+        {fmtN(e.altitud.min)}–{fmtN(e.altitud.max)} m
+      </dd>
+      <dt>Remontes</dt>
+      <dd>{fmtN(e.remontes)}</dd>
+      <dt>Forfait adulto 1 día</dt>
+      <dd>{fmtE(e.forfait_ref?.precio)}</dd>
+    </dl>
+  </main>
+</Base>

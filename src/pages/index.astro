@@ -1,0 +1,25 @@
+---
+// Fase 0: índice provisional de las 48 estaciones. La portada definitiva llega en la fase 2.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { estadoDe } from '../lib/estado.ts';
+
+const estaciones = (await getCollection('estaciones'))
+  .map((e) => e.data)
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const hoy = new Date();
+---
+
+<Base titulo="Estaciones de esquí de España">
+  <main>
+    <h1>Estaciones de esquí de España</h1>
+    <p>Versión en construcción del rediseño: {estaciones.length} estaciones.</p>
+    <ul>
+      {estaciones.map((e) => (
+        <li>
+          <a href={`/estacion/${e.id}/`}>{e.nombre}</a> · {e.provincia} · {estadoDe(e, hoy).texto}
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
