@@ -1,0 +1,41 @@
+---
+// Botón o enlace con aspecto de botón. Con `href` es un enlace (navega); sin él, un <button> (actúa).
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'type'> {
+  variante?: 'primario' | 'secundario' | 'fantasma';
+  peq?: boolean;
+  completo?: boolean;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  /** Para enlaces externos: abre en otra pestaña y lo anuncia */
+  externo?: boolean;
+}
+const {
+  variante = 'secundario',
+  peq = false,
+  completo = false,
+  href,
+  type = 'button',
+  externo = false,
+  class: clase,
+  ...resto
+} = Astro.props;
+const clases = ['boton', variante, { peq, completo }, clase];
+---
+
+{href ? (
+  <a
+    class:list={clases}
+    href={href}
+    {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
+    {...(resto as HTMLAttributes<'a'>)}
+  >
+    <slot />
+    {externo && <span class="vh"> (se abre en otra pestaña)</span>}
+  </a>
+) : (
+  <button class:list={clases} type={type} {...resto}>
+    <slot />
+  </button>
+)}

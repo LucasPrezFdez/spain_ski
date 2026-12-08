@@ -1,0 +1,20 @@
+---
+// Chip: etiqueta estática (servicios, tipo) o, con `pulsable`, un filtro que se activa y desactiva
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  pulsable?: boolean;
+  pulsado?: boolean;
+}
+const { pulsable = false, pulsado = false, class: clase, ...resto } = Astro.props;
+---
+
+{pulsable ? (
+  <button type="button" class:list={['chip', clase]} aria-pressed={pulsado ? 'true' : 'false'} {...resto}>
+    <slot />
+  </button>
+) : (
+  <span class:list={['chip', clase]}>
+    <slot />
+  </span>
+)}

@@ -1,0 +1,279 @@
+/* Componentes básicos como clases globales: los usan los componentes de Astro y también
+   los scripts del cliente cuando generan HTML (los estilos con ámbito de Astro no les llegarían). */
+
+/* ---------- Botón ---------- */
+.boton {
+  --b-fondo: var(--superficie);
+  --b-tinta: var(--tinta);
+  --b-borde: var(--linea-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--alto-control);
+  padding: 0 var(--e-5);
+  border: 1px solid var(--b-borde);
+  border-radius: var(--r-pildora);
+  background: var(--b-fondo);
+  color: var(--b-tinta);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--dur-rapida) var(--curva-suave),
+    border-color var(--dur-rapida) var(--curva-suave),
+    transform var(--dur-rapida) var(--curva-suave);
+}
+.boton:hover {
+  --b-borde: var(--enlace);
+  color: var(--b-tinta);
+  text-decoration: none;
+}
+.boton:active {
+  transform: translateY(1px);
+}
+.boton.primario {
+  --b-fondo: var(--marca);
+  --b-tinta: var(--marca-tinta);
+  --b-borde: var(--marca);
+}
+.boton.primario:hover {
+  --b-fondo: var(--marca-hover);
+  --b-borde: var(--marca-hover);
+}
+.boton.fantasma {
+  --b-fondo: transparent;
+  --b-borde: transparent;
+  --b-tinta: var(--enlace);
+}
+.boton.fantasma:hover {
+  --b-fondo: var(--marca-suave);
+  --b-borde: transparent;
+}
+.boton.peq {
+  min-height: 2.25rem;
+  padding-inline: var(--e-4);
+  font-size: var(--t-s);
+}
+.boton.completo {
+  width: 100%;
+}
+.boton svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Chip: etiqueta estática o filtro que se activa ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: 1.75rem;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pildora);
+  background: var(--superficie-2);
+  color: var(--tinta-2);
+  font: 600 var(--t-s) / 1.1 var(--fuente-texto-pila);
+  white-space: nowrap;
+}
+button.chip {
+  min-height: 2.25rem;
+  border-color: var(--linea-control);
+  background: var(--superficie);
+  color: var(--tinta);
+  transition:
+    background var(--dur-rapida) var(--curva-suave),
+    border-color var(--dur-rapida) var(--curva-suave);
+}
+button.chip:hover {
+  border-color: var(--enlace);
+}
+/* Activo: color y además una marca de verificación (no depende solo del color) */
+button.chip[aria-pressed='true'] {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: var(--marca-tinta);
+}
+button.chip[aria-pressed='true']::before {
+  content: '';
+  width: 0.9em;
+  height: 0.9em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5 9.5 18 20 6.5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* ---------- Insignia de estado de una estación ---------- */
+.insignia {
+  --i-fondo: var(--info-fondo);
+  --i-tinta: var(--info-tinta);
+  --i-marca: var(--info-marca);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.25em 0.75em 0.25em 0.6em;
+  border-radius: var(--r-pildora);
+  background: var(--i-fondo);
+  color: var(--i-tinta);
+  font: 600 var(--t-s) / 1.2 var(--fuente-texto-pila);
+  white-space: nowrap;
+}
+.insignia::before {
+  content: '';
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--i-marca);
+}
+.insignia[data-clave='abierta'] {
+  --i-fondo: var(--abierta-fondo);
+  --i-tinta: var(--abierta-tinta);
+  --i-marca: var(--abierta-marca);
+}
+.insignia[data-clave='pronto'] {
+  --i-fondo: var(--pronto-fondo);
+  --i-tinta: var(--pronto-tinta);
+  --i-marca: var(--pronto-marca);
+}
+.insignia[data-clave='cerrada'] {
+  --i-fondo: var(--cerrada-fondo);
+  --i-tinta: var(--cerrada-tinta);
+  --i-marca: var(--cerrada-marca);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .insignia[data-clave='abierta']::before {
+    animation: latido 2.4s var(--curva-suave) infinite;
+  }
+}
+@keyframes latido {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--i-marca) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.45em color-mix(in srgb, var(--i-marca) 0%, transparent);
+  }
+}
+
+/* ---------- Control segmentado (botones de opción nativos) ---------- */
+.segmentado {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmentado legend {
+  padding: 0;
+  margin-bottom: var(--e-2);
+  font-size: var(--t-s);
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.segmentado .opciones {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 3px;
+  border: 1px solid var(--linea-control);
+  border-radius: var(--r-pildora);
+  background: var(--superficie-2);
+}
+.segmentado label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--e-3);
+  border-radius: var(--r-pildora);
+  font-weight: 600;
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+  cursor: pointer;
+  transition:
+    background var(--dur-media) var(--curva-salida),
+    color var(--dur-media) var(--curva-salida);
+}
+.segmentado input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segmentado label:hover {
+  color: var(--tinta);
+}
+.segmentado label:has(input:checked) {
+  background: var(--marca);
+  color: var(--marca-tinta);
+  box-shadow: var(--sombra-1);
+}
+.segmentado label:has(input:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Aviso ---------- */
+.aviso {
+  --a-fondo: var(--info-fondo);
+  --a-tinta: var(--info-tinta);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-3);
+  align-items: start;
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-m);
+  background: var(--a-fondo);
+  color: var(--tinta);
+  font-size: var(--t-s);
+}
+.aviso > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1em;
+  color: var(--a-tinta);
+}
+.aviso[data-tipo='atencion'] {
+  --a-fondo: var(--pronto-fondo);
+  --a-tinta: var(--pronto-tinta);
+}
+
+/* ---------- Cifras clave (km, cotas, remontes…) ---------- */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--cifra-min, 6.5rem), 1fr));
+  gap: var(--e-3);
+  margin: 0;
+}
+.cifras > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.cifras dt {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+.cifras dd {
+  margin: 0;
+  font: 700 var(--t-xl) / 1 var(--fuente-rotulo-pila);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cifras dd small {
+  margin-left: 0.15em;
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--tinta-2);
+}

@@ -4,11 +4,16 @@ interface Props {
   id: string;
   titulo: string;
   descripcion?: string;
-  /** Mostrar el contenido dos veces, forzando el tema claro y el oscuro */
+  /**
+   * Mostrar el contenido dos veces, forzando el tema claro y el oscuro.
+   * Si el contenido es una función, recibe 'claro' u 'oscuro' (para que ids y nombres no se repitan).
+   */
   dosTemas?: boolean;
 }
 const { id, titulo, descripcion, dosTemas = false } = Astro.props;
-const html = dosTemas ? await Astro.slots.render('default') : '';
+const [claro, oscuro] = dosTemas
+  ? await Promise.all([Astro.slots.render('default', ['claro']), Astro.slots.render('default', ['oscuro'])])
+  : ['', ''];
 ---
 
 <section class="seccion" aria-labelledby={`s-${id}`} id={id}>
@@ -20,11 +25,11 @@ const html = dosTemas ? await Astro.slots.render('default') : '';
     <div class="temas">
       <div class="tema" style="color-scheme: light">
         <p class="antetitulo">Claro</p>
-        <Fragment set:html={html} />
+        <Fragment set:html={claro} />
       </div>
       <div class="tema" style="color-scheme: dark">
         <p class="antetitulo">Oscuro</p>
-        <Fragment set:html={html} />
+        <Fragment set:html={oscuro} />
       </div>
     </div>
   ) : (

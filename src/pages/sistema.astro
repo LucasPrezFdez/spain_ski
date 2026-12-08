@@ -1,9 +1,16 @@
 ---
 // Sistema de diseño: tokens y componentes en claro y en oscuro. Página interna, no se indexa.
 import Seccion from '../components/sistema/Seccion.astro';
+import Aviso from '../components/ui/Aviso.astro';
+import Boton from '../components/ui/Boton.astro';
+import Chip from '../components/ui/Chip.astro';
+import Cifras from '../components/ui/Cifras.astro';
+import ControlSegmentado from '../components/ui/ControlSegmentado.astro';
 import IconoDificultad from '../components/ui/IconoDificultad.astro';
+import InsigniaEstado from '../components/ui/InsigniaEstado.astro';
 import Base from '../layouts/Base.astro';
 import { DIFICULTADES, ORDEN_DIFICULTADES } from '../lib/dificultad.ts';
+import type { Estado } from '../lib/estado.ts';
 
 const grupos: { titulo: string; tokens: string[] }[] = [
   { titulo: 'Marca', tokens: ['marca', 'marca-hover', 'marca-suave', 'banda', 'acento'] },
@@ -36,6 +43,21 @@ const escala = [
   ['t-s', 'Texto secundario'],
   ['t-xs', 'Notas y leyendas'],
 ];
+const indice = [
+  ['color', 'Color'],
+  ['tipografia', 'Tipografía'],
+  ['espaciado', 'Espaciado, radios y sombras'],
+  ['dificultad', 'Dificultad'],
+  ['controles', 'Controles'],
+  ['estado', 'Estado de una estación'],
+  ['avisos', 'Avisos y cifras'],
+];
+const estados: Estado[] = [
+  { clave: 'abierta', texto: 'Abierta hoy', inicio: null, fin: null, parte: null },
+  { clave: 'pronto', texto: 'Abre el 19 dic', inicio: null, fin: null, parte: null },
+  { clave: 'info', texto: 'En temporada desde el 5 dic', inicio: null, fin: null, parte: null },
+  { clave: 'cerrada', texto: 'Cerrada esta temporada', inicio: null, fin: null, parte: null },
+];
 const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-24'];
 ---
 
@@ -50,18 +72,11 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
       </p>
       <nav aria-label="Secciones del sistema">
         <ul class="indice">
-          <li>
-            <a href="#color">Color</a>
-          </li>
-          <li>
-            <a href="#tipografia">Tipografía</a>
-          </li>
-          <li>
-            <a href="#espaciado">Espaciado, radios y sombras</a>
-          </li>
-          <li>
-            <a href="#dificultad">Dificultad</a>
-          </li>
+          {indice.map(([id, texto]) => (
+            <li>
+              <a href={`#${id}`}>{texto}</a>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>
@@ -159,10 +174,93 @@ const espacios = ['e-1', 'e-2', 'e-3', 'e-4', 'e-6', 'e-8', 'e-12', 'e-16', 'e-2
         </li>
       </ul>
     </Seccion>
+    <Seccion
+      id="controles"
+      titulo="Controles"
+      descripcion="Botones (primario para la acción principal de cada vista; fantasma para acciones secundarias), chips de filtro y control segmentado. Todos con objetivo táctil de al menos 36 px."
+      dosTemas
+    >
+      {(tema: string) => (
+        <div class="pila">
+          <div class="fila-demo">
+            <Boton variante="primario">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+              Usar mi ubicación
+            </Boton>
+            <Boton>Ver en el mapa</Boton>
+            <Boton variante="fantasma">Olvidar mi ubicación</Boton>
+            <Boton peq>Pequeño</Boton>
+            <Boton disabled>No disponible</Boton>
+          </div>
+          <div class="fila-demo">
+            <Chip pulsable pulsado>
+              Abiertas hoy
+            </Chip>
+            <Chip pulsable>Con nocturno</Chip>
+            <Chip pulsable>Snowpark</Chip>
+            <Chip>Alquiler</Chip>
+            <Chip>Escuela</Chip>
+          </div>
+          <ControlSegmentado
+            nombre={`tipo-${tema}`}
+            leyenda="Tipo de estación"
+            opciones={[
+              { valor: 'todas', etiqueta: 'Todas' },
+              { valor: 'alpina', etiqueta: 'Alpinas' },
+              { valor: 'nordica', etiqueta: 'Nórdicas' },
+            ]}
+          />
+        </div>
+      )}
+    </Seccion>
+
+    <Seccion
+      id="estado"
+      titulo="Estado de una estación"
+      descripcion="Tinta sobre fondo tintado y un punto de color; el texto siempre dice el estado, el color solo lo refuerza. «Abierta hoy» late suavemente (salvo con «reducir movimiento»)."
+      dosTemas
+    >
+      <div class="fila-demo">
+        {estados.map((e) => (
+          <InsigniaEstado estado={e} />
+        ))}
+      </div>
+    </Seccion>
+
+    <Seccion id="avisos" titulo="Avisos y cifras" dosTemas>
+      <div class="pila">
+        <Aviso>Las tarifas cambian: confírmalas siempre en la web oficial de la estación.</Aviso>
+        <Aviso tipo="atencion">El parte de hoy aún no se ha publicado; mostramos el de ayer.</Aviso>
+        <Cifras
+          cifras={[
+            { etiqueta: 'Km esquiables', valor: '169' },
+            { etiqueta: 'Cota máxima', valor: '2.610', unidad: 'm' },
+            { etiqueta: 'Desnivel', valor: '1.110', unidad: 'm' },
+            { etiqueta: 'Remontes', valor: '36' },
+          ]}
+        />
+      </div>
+    </Seccion>
   </div>
 </Base>
 
 <style>
+  .fila-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+  }
   .intro {
     padding-block: var(--e-12) var(--e-8);
     max-width: var(--ancho-texto);

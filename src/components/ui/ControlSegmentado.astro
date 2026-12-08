@@ -1,0 +1,29 @@
+---
+// Control segmentado: un grupo de botones de opción nativos (teclado con flechas, funciona sin JavaScript)
+interface Opcion {
+  valor: string;
+  etiqueta: string;
+}
+interface Props {
+  nombre: string;
+  leyenda: string;
+  opciones: Opcion[];
+  valor?: string;
+  /** La leyenda se muestra encima; si no, solo la oyen los lectores de pantalla */
+  leyendaVisible?: boolean;
+  class?: string;
+}
+const { nombre, leyenda, opciones, valor = opciones[0]?.valor, leyendaVisible = true, class: clase } = Astro.props;
+---
+
+<fieldset class:list={['segmentado', clase]}>
+  <legend class:list={{ vh: !leyendaVisible }}>{leyenda}</legend>
+  <div class="opciones">
+    {opciones.map((o) => (
+      <label>
+        <input type="radio" name={nombre} value={o.valor} checked={o.valor === valor} />
+        <span>{o.etiqueta}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,27 @@
+---
+// Cifras clave en una lista de definiciones: la cifra destaca y la etiqueta la explica
+export interface Cifra {
+  etiqueta: string;
+  valor: string;
+  unidad?: string;
+}
+interface Props {
+  cifras: Cifra[];
+  /** Ancho mínimo de cada cifra (por defecto 6,5rem) */
+  min?: string;
+  class?: string;
+}
+const { cifras, min, class: clase } = Astro.props;
+---
+
+<dl class:list={['cifras', clase]} style={min ? `--cifra-min: ${min}` : undefined}>
+  {cifras.map((c) => (
+    <div>
+      <dt>{c.etiqueta}</dt>
+      <dd>
+        {c.valor}
+        {c.unidad && <small>{c.unidad}</small>}
+      </dd>
+    </div>
+  ))}
+</dl>
