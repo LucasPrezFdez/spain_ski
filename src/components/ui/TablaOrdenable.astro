@@ -79,33 +79,37 @@ const valorDe = (c: Celda | undefined) => (c?.valor === null ? '' : String(c?.va
   tabla-ordenable {
     display: block;
   }
+  /* Tabla sobre filetes, sin caja: como un parte impreso */
   .marco {
     overflow-x: auto;
-    border: 1px solid var(--linea);
-    border-radius: var(--r-l);
-    background: var(--superficie-3);
+    border-top: 2px solid var(--tinta);
   }
   table {
     width: 100%;
     font-size: var(--t-s);
   }
   caption {
-    padding: var(--e-3) var(--e-4);
+    padding: var(--e-2) 0;
     text-align: left;
-    font: 700 var(--t-l) / 1.2 var(--fuente-rotulo-pila);
+    font-size: var(--t-s);
+    color: var(--tinta-2);
     border-bottom: 1px solid var(--linea);
   }
   th,
   td {
-    padding: var(--e-2) var(--e-4);
+    padding: var(--e-2) var(--e-3);
     text-align: left;
     vertical-align: middle;
     border-bottom: 1px solid var(--linea);
   }
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
   thead th {
     position: sticky;
     top: 0;
-    background: var(--superficie-2);
+    background: var(--superficie);
     font-weight: 600;
     color: var(--tinta-2);
     white-space: nowrap;
@@ -114,11 +118,8 @@ const valorDe = (c: Celda | undefined) => (c?.valor === null ? '' : String(c?.va
     font-weight: 600;
     white-space: nowrap;
   }
-  tbody tr:last-child > * {
-    border-bottom: 0;
-  }
   tbody tr:hover {
-    background: color-mix(in srgb, var(--marca-suave) 55%, transparent);
+    background: var(--superficie-2);
   }
   .num {
     text-align: right;
@@ -126,6 +127,10 @@ const valorDe = (c: Celda | undefined) => (c?.valor === null ? '' : String(c?.va
   }
   tbody a {
     color: var(--tinta);
+    text-decoration: none;
+  }
+  tbody a:hover {
+    text-decoration: underline;
   }
   tbody a:hover {
     color: var(--enlace);

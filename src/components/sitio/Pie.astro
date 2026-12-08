@@ -1,21 +1,77 @@
 ---
-// Pie del sitio: procedencia de los datos, licencias y privacidad
+// Pie del sitio: zonas, páginas, fecha de los datos, licencias y privacidad, en columnas con filetes
+import { getCollection } from 'astro:content';
+import { fmtDLargo, parseD } from '../../lib/formato.ts';
+import { zonas } from '../../lib/zonas.ts';
+
+const estaciones = (await getCollection('estaciones')).map((x) => x.data);
+const porZona = zonas(estaciones);
+const ultima = (campo: 'estado_fecha' | 'fecha_consulta') =>
+  parseD(
+    estaciones
+      .map((e) => e[campo])
+      .filter((x): x is string => !!x)
+      .sort()
+      .at(-1),
+  );
+const parte = ultima('estado_fecha');
+const revisado = ultima('fecha_consulta');
 const ano = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <div class="contenedor">
-    <p class="rotulo titulo">Estaciones de esquí de España</p>
-    <p>
-      Precios, temporada y horarios, de la web de cada estación; cambian a menudo, así que compruébalos antes de ir.
-      Pistas y remontes, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (© sus colaboradores,
-      licencia ODbL).
-    </p>
-    <p>
-      Sin cookies. La ubicación que uses para ordenar las estaciones no sale de tu navegador.{' '}
-      <a href="/acerca/">Más sobre los datos y las licencias</a>.
-    </p>
-    <p class="legal">© {ano} · No tenemos relación con ninguna estación.</p>
+  <div class="contenedor rejilla">
+    <div class="col marca">
+      <p class="titulo">Estaciones de esquí de España</p>
+      <p>
+        Precios, temporada y horarios, de la web de cada estación. Cambian a menudo: compruébalos antes de ir. No
+        tenemos relación con ninguna estación.
+      </p>
+    </div>
+    <nav class="col" aria-label="Zonas">
+      <p class="cab">Zonas</p>
+      <ul>
+        {porZona.map((z) => (
+          <li>
+            <a href={`/zona/${z.slug}/`}>{z.nombre}</a> <span class="num">{z.estaciones}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav class="col" aria-label="El sitio">
+      <p class="cab">El sitio</p>
+      <ul>
+        <li>
+          <a href="/">Todas las estaciones</a>
+        </li>
+        <li>
+          <a href="/comparar/">Comparar precios y cotas</a>
+        </li>
+        <li>
+          <a href="/acerca/">De dónde salen los datos</a>
+        </li>
+        <li>
+          <a href="/acerca/#privacidad">Privacidad</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="col datos">
+      <p class="cab">Datos</p>
+      <ul>
+        {parte && <li>Parte del {fmtDLargo(parte)}</li>}
+        {revisado && <li>Fichas revisadas hasta el {fmtDLargo(revisado)}</li>}
+        <li>
+          Pistas: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)
+        </li>
+        <li>Mapa base: IGN (CC BY 4.0)</li>
+        <li>
+          Tiempo: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor legal">
+    <p>© {ano} · Sin cookies. Tu ubicación no sale de tu navegador.</p>
   </div>
 </footer>
 
@@ -27,21 +83,65 @@ const ano = new Date().getFullYear();
     font-size: var(--t-s);
     color: var(--tinta-2);
   }
-  .contenedor {
+  .rejilla {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--e-6) var(--e-8);
+  }
+  @media (min-width: 64rem) {
+    .rejilla {
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    }
+  }
+  .col {
+    display: grid;
+    align-content: start;
     gap: var(--e-2);
   }
-  .contenedor > p:not(.titulo) {
-    max-width: var(--ancho-texto);
-  }
   .titulo {
-    margin-bottom: var(--e-1);
-    font-size: var(--t-l);
-    font-weight: 800;
+    font: 800 var(--t-l) / 1.1 var(--fuente-rotulo-pila);
     color: var(--tinta);
   }
-  .legal {
-    margin-top: var(--e-4);
+  .marca p:not(.titulo) {
+    max-width: 30ch;
+  }
+  .cab {
+    padding-bottom: var(--e-1);
+    border-bottom: 1px solid var(--linea);
     font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta);
+  }
+  ul {
+    display: grid;
+    gap: var(--e-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: var(--tinta-2);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--enlace);
+    text-decoration: underline;
+  }
+  /* Los enlaces dentro de una frase, subrayados */
+  .datos a {
+    text-decoration: underline;
+  }
+  .num {
+    color: var(--tinta-3);
+  }
+  .legal {
+    margin-top: var(--e-8);
+    font-size: var(--t-xs);
+  }
+  .legal p {
+    padding-top: var(--e-4);
+    border-top: 1px solid var(--linea);
   }
 </style>

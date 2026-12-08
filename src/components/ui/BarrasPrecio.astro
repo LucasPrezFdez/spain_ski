@@ -14,9 +14,11 @@ interface Props {
   items: BarraPrecio[];
   /** Título accesible de la lista */
   titulo: string;
+  /** Valor del final de la escala, para comparar varias listas con la misma (por defecto, el mayor) */
+  max?: number;
 }
 const { items, titulo } = Astro.props;
-const max = Math.max(...items.map((i) => i.valor));
+const max = Astro.props.max ?? Math.max(...items.map((i) => i.valor));
 ---
 
 <ol class="barras" aria-label={titulo}>
@@ -52,9 +54,7 @@ const max = Math.max(...items.map((i) => i.valor));
   .etq {
     font-size: var(--t-s);
     font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
   }
   .etq a {
     color: var(--tinta);
@@ -71,7 +71,7 @@ const max = Math.max(...items.map((i) => i.valor));
   .pista {
     height: 0.75rem;
     border-radius: var(--r-s);
-    background: var(--superficie-2);
+    background: var(--barra-pista);
     overflow: hidden;
   }
   .relleno {
@@ -79,7 +79,7 @@ const max = Math.max(...items.map((i) => i.valor));
     width: var(--p);
     height: 100%;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--marca) 55%, var(--superficie-2));
+    background: var(--barra);
   }
   .valor {
     font: 700 var(--t-l) / 1 var(--fuente-rotulo-pila);

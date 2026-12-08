@@ -7,7 +7,7 @@ import TablaOrdenable from '../components/ui/TablaOrdenable.astro';
 import Base from '../layouts/Base.astro';
 import type { Estacion } from '../lib/esquema.ts';
 import { jsonldMigas } from '../lib/ficha.ts';
-import { fmtE, fmtN } from '../lib/formato.ts';
+import { fmtE, fmtKmPistas, fmtN } from '../lib/formato.ts';
 import { comparable, TEMPORADA } from '../lib/precios.ts';
 import { zonaDe } from '../lib/zonas.ts';
 
@@ -23,6 +23,8 @@ const rangos = estaciones
   .filter((e) => e.tipo === 'alpina' && e.altitud.min != null && e.altitud.max != null)
   .sort((a, b) => b.altitud.max! - a.altitud.max!);
 
+// Alpinas y nórdicas, en la misma escala de euros
+const maxPrecio = conPrecio.at(-1)?.forfait_ref?.precio;
 const barras = (l: Estacion[]) =>
   l.map((e) => ({ etiqueta: e.nombre, valor: e.forfait_ref!.precio, href: `/estacion/${e.id}/` }));
 const lista = (l: Estacion[]) => new Intl.ListFormat('es', { type: 'conjunction' }).format(l.map((e) => e.nombre));
@@ -46,7 +48,7 @@ const filas = estaciones.map((e) => {
     nombre: { texto: e.nombre, href: `/estacion/${e.id}/` },
     zona: { texto: zonaDe(e.cordillera)?.nombre ?? '–' },
     tipo: { texto: TIPO[e.tipo] },
-    km: n(e.km_esquiables),
+    km: { texto: e.km_esquiables == null ? '–' : fmtKmPistas(e.km_esquiables), valor: e.km_esquiables },
     cota: n(e.altitud.max, ' m'),
     desnivel: n(desnivel, ' m'),
     remontes: n(e.tipo === 'alpina' ? e.remontes : null),
@@ -78,7 +80,7 @@ const migas = [
       <h2 id="t-forfait">Forfait de adulto, un día</h2>
       <p class="nota">
         Temporada {TEMPORADA}. Es la tarifa general de taquilla cuando la estación publica varias; comprando por
-        internet o con antelación suele salir más barato.
+        internet o con antelación suele salir más barato. Las dos listas usan la misma escala.
       </p>
       <div class="dos">
         <div>
@@ -86,6 +88,7 @@ const migas = [
           <BarrasPrecio
             titulo="Forfait de un día en las estaciones alpinas, de más barato a más caro"
             items={barras(alpinas)}
+            max={maxPrecio}
           />
         </div>
         <div>
@@ -93,6 +96,7 @@ const migas = [
           <BarrasPrecio
             titulo="Pase de un día en las estaciones nórdicas, de más barato a más caro"
             items={barras(nordicas)}
+            max={maxPrecio}
           />
         </div>
       </div>

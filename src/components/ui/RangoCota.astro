@@ -74,9 +74,7 @@ for (let m = bajo; m <= alto; m += paso) marcas.push(m);
   .etq {
     font-size: var(--t-s);
     font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
   }
   .etq a {
     color: var(--tinta);
@@ -89,19 +87,18 @@ for (let m = bajo; m <= alto; m += paso) marcas.push(m);
   .pista {
     position: relative;
     height: 0.75rem;
-    border-radius: var(--r-s);
-    background: var(--superficie-2);
+    border-radius: 1px;
+    background: var(--barra-pista);
   }
   .tramo {
     position: absolute;
     top: 0;
     bottom: 0;
-    border-radius: var(--r-s);
-    /* De la base (prado) a la cima (nieve) */
-    background: linear-gradient(90deg, color-mix(in srgb, var(--marca) 45%, var(--superficie-2)), var(--marca));
+    border-radius: 1px;
+    background: var(--barra);
   }
   .destacada .tramo {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--acento) 45%, var(--superficie-2)), var(--acento));
+    background: var(--acento);
   }
   .destacada .etq,
   .destacada .etq a {

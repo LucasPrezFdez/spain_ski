@@ -1,18 +1,38 @@
 ---
 // Página de error. Cloudflare Pages sirve 404.html para cualquier dirección que no existe.
+// La misma banda que la portada, con el buscador por cercanía, y debajo las zonas.
+import { getCollection } from 'astro:content';
+import Sierra from '../components/sitio/Sierra.astro';
 import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
 import Base from '../layouts/Base.astro';
+import { zonas } from '../lib/zonas.ts';
+
+const porZona = zonas((await getCollection('estaciones')).map((x) => x.data));
 ---
 
 <Base titulo="Página no encontrada · Estaciones de esquí de España" indexar={false}>
-  <div class="contenedor error">
-    <h1>Esta página no existe</h1>
-    <p>
-      Puede que el enlace esté mal copiado o que la página haya cambiado de dirección. Todas las estaciones están en{' '}
-      <a href="/">la portada</a>, o búscalas por cercanía:
-    </p>
-    <BuscadorUbicacion id="ubic-404" />
-  </div>
+  <section class="banda" aria-labelledby="t-error">
+    <div class="contenedor error">
+      <p class="codigo">Error 404</p>
+      <h1 id="t-error">Esta página no existe</h1>
+      <p>
+        Puede que el enlace esté mal copiado o que la página haya cambiado de dirección. Todas las estaciones están en{' '}
+        <a href="/">la portada</a>, o búscalas por cercanía:
+      </p>
+      <BuscadorUbicacion id="ubic-404" sobreBanda />
+    </div>
+    <Sierra />
+  </section>
+  <nav class="contenedor zonas" aria-labelledby="t-zonas">
+    <h2 id="t-zonas">O por zonas</h2>
+    <ul>
+      {porZona.map((z) => (
+        <li>
+          <a href={`/zona/${z.slug}/`}>{z.nombre}</a> <span class="num">{z.estaciones}</span>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </Base>
 
 <script>
@@ -21,16 +41,73 @@ import Base from '../layouts/Base.astro';
 </script>
 
 <style>
+  .banda {
+    padding-top: var(--e-10);
+    background: var(--banda);
+    color: var(--banda-tinta);
+  }
   .error {
     display: grid;
-    gap: var(--e-4);
-    max-width: calc(48rem + 2 * var(--margen));
-    padding-block: var(--e-12) var(--e-8);
+    gap: var(--e-3);
+    padding-bottom: var(--e-6);
+  }
+  .error > * {
+    max-width: 44rem;
+  }
+  .codigo {
+    font: 700 var(--t-s) / 1 var(--fuente-rotulo-pila);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--banda-tinta-2);
   }
   h1 {
-    font-size: var(--t-3xl);
+    font-size: var(--t-4xl);
   }
-  p {
-    max-width: var(--ancho-texto);
+  .error p:not(.codigo) {
+    font-size: var(--t-l);
+    color: var(--banda-tinta-2);
+  }
+  .error a {
+    color: var(--banda-tinta);
+  }
+  .error :global(buscador-ubicacion) {
+    margin-top: var(--e-3);
+  }
+  .zonas {
+    display: grid;
+    gap: var(--e-3);
+    padding-top: var(--e-10);
+  }
+  h2 {
+    padding-bottom: var(--e-2);
+    border-bottom: 2px solid var(--tinta);
+    font-size: var(--t-2xl);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .zonas a {
+    font: 700 var(--t-l) / 1.2 var(--fuente-rotulo-pila);
+  }
+  .zonas a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .zonas a:hover {
+    color: var(--enlace);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .zonas .num {
+    color: var(--tinta-2);
+    font-size: var(--t-s);
   }
 </style>
