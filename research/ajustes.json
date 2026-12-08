@@ -1,0 +1,166 @@
+{
+  "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 8 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
+  "astun": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "candanchu": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "cerler": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "boi-taull": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "sierra-nevada": {
+    "campos": {
+      "estado_hoy": "abierta"
+    },
+    "forfait_ref": {
+      "precio": 55.1,
+      "concepto": "Adulto 1 día en taquilla, desde (precio dinámico de 55,10 a 68,40 €)"
+    }
+  },
+  "larra-belagua": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "lles-de-cerdanya": {
+    "campos": {
+      "estado_hoy": "abierta"
+    }
+  },
+  "alto-campoo": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "baqueira-beret": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "formigal-panticosa": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "fuentes-de-invierno": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "javalambre": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "la-molina": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "llanos-del-hospital": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "manzaneda": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "masella": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "port-del-comte": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "san-isidro": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "valdelinares": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "valdesqui": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "valdezcaray": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "valgrande-pajares": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "vall-de-nuria": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "leitariegos": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "vallter": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "navacerrada": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "la-covatilla": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "tuixent-la-vansa": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "viros-vallferrera": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "tavascan": {
+    "forfait_ref": null
+  },
+  "navafria": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "madrid-snowzone": {
+    "forfait_ref": {
+      "precio": 61.99,
+      "concepto": "Adulto día completo, fin de semana y festivos (incluye esquís, botas y casco)"
+    }
+  }
+}

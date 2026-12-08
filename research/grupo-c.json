@@ -1,0 +1,825 @@
+[
+  {
+    "id": "formigal-panticosa",
+    "nombre": "Formigal-Panticosa",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Apertura prevista el 4 de diciembre de 2026 aplazada por el empeoramiento meteorológico (comunicado de Aramón del 3 de diciembre de 2026). A 8 de diciembre de 2026 no hay nueva fecha y el parte oficial no muestra remontes abiertos.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Sallent de Gállego (Formigal) y Panticosa",
+    "coordenadas": { "lat": 42.77481, "lng": -0.37267 },
+    "altitud": { "min": 1145, "max": 2265 },
+    "km_esquiables": 182,
+    "pistas": { "total": 147, "verdes": 11, "azules": 40, "rojas": 50, "negras": 41, "otras": "5 itinerarios (incluidos en el total oficial de 147)" },
+    "remontes": 38,
+    "canones_nieve": 800,
+    "temporada": {
+      "inicio_previsto": "2026-12-04",
+      "fin_previsto": "2027-04-04",
+      "nota": "Inicio: fecha anunciada por Aramón en la presentación de temporada, aplazada el 3-dic-2026 sin nueva fecha. Las previsiones anteriores daban el 27-nov-2026. Cierre: no hay fecha oficial; el calendario de venta online de Aramón llega hasta el 4-abr-2027 (según La Maleta Inquieta) y Idealista/OnTheSnow dan también el 4-abr-2027."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": "L–J 09:00–14:30; V 09:00–17:00; fines de semana y festivos 08:30–17:30 (Sextas)",
+      "nota": "Horario general de la estación según la FAQ oficial; cada remonte tiene su horario en cartel. Taquillas en fines de semana y festivos: Sextas 08:30–17:30, Sarrios y Portalet 08:30–15:00, Anayet 08:30–16:00, Panticosa 08:30–17:00. De lunes a jueves, a partir de las 14:30 se compra en atención al cliente. 25 de diciembre: remontes 09:00–13:15."
+    },
+    "contacto": { "web": "https://www.aramon.com/formigal-panticosa", "telefono": "+34 974 498 888" },
+    "mapa_pistas": {
+      "pagina": "https://www.aramon.com/formigal-panticosa/conoce-la-estacion-formigal-panticosa.html",
+      "imagen": "https://aramon.com/estaticos/userfiles/image/formigal-panticosa-mapa-pistas-big.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 53.5, "nota": "Precio dinámico: varía según la fecha y la antelación. La Maleta Inquieta (oct.–dic. 2026) recoge un rango online de 54,80–65 € (61,10 € en el puente de diciembre; 65 € en Navidad). Adulto: nacidos entre 1962 y 2014." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 63, "nota": "Rango en taquilla 63–67 € según La Maleta Inquieta." },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 42.9, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 43,90–51,90 € según La Maleta Inquieta." },
+        { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 50, "nota": "" },
+        { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 10, "nota": "Chiquitín: nacidos en 2021 o después; Súper Veterano: nacidos en 1954 o antes. Mismo precio online y en taquilla." },
+        { "concepto": "Adulto 1 día solo sector Panticosa (online, desde)", "precio": 45, "nota": "La web oficial muestra 63 € 'desde' en taquilla también para el sector Panticosa; La Maleta Inquieta da 53–56 € en taquilla (posible errata en la web)." },
+        { "concepto": "Infantil / Veterano 1 día solo sector Panticosa (online, desde)", "precio": 36.1, "nota": "" },
+        { "concepto": "Medio día adulto sector Formigal (desde 13:00, desde)", "precio": 51.5, "nota": "Solo en taquilla; no acumulable a descuentos." },
+        { "concepto": "Medio día infantil / veterano sector Formigal (desde)", "precio": 41.5, "nota": "Solo en taquilla." },
+        { "concepto": "Medio día adulto sector Panticosa (desde)", "precio": 43.5, "nota": "Solo en taquilla." },
+        { "concepto": "Debutante adulto sector Formigal (1 día)", "precio": 35.5, "nota": "Acceso a zonas y remontes de iniciación." },
+        { "concepto": "Debutante infantil / veterano sector Formigal (1 día)", "precio": 28.5, "nota": "" },
+        { "concepto": "Debutante adulto sector Panticosa (1 día)", "precio": 32, "nota": "" },
+        { "concepto": "Debutante infantil / veterano sector Panticosa (1 día)", "precio": 25.5, "nota": "" },
+        { "concepto": "Forfait Días Libres Aramón adulto 5 días", "precio": 334, "nota": "Días no consecutivos, válidos en las temporadas 26-27 y 27-28." },
+        { "concepto": "Forfait Días Libres Aramón adulto 10 días", "precio": 598.5, "nota": "" },
+        { "concepto": "Forfait Días Libres Aramón adulto 20 días", "precio": 1093, "nota": "" },
+        { "concepto": "Forfait Días Libres Aramón infantil / veterano 5 días", "precio": 267, "nota": "10 días: 479 €; 20 días: 874,50 €." },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "Válido en Formigal-Panticosa, Cerler, Javalambre, Valdelinares, Astún y Candanchú. Precio anticipado hasta el 19-nov-2026: 1.059 €. Familia / familia numerosa: 1.215 €; infantil/veterano 1.023 €; chiquitín/súper veterano 112 €." },
+        { "concepto": "Abono de temporada Ski Pirineos días laborables (adulto)", "precio": 866, "nota": "De lunes a viernes, con fechas excluidas (7–8 dic, 28 dic–1 ene, 4–6 ene, 8–9 feb, 25–26 mar)." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día (online)", "precio": 21, "nota": "Alquiler propio de Aramón (Sextas, Anayet, Sarrios, Portalet, Panticosa). Precio 'desde' de la reserva online; incluye seguro ingood by Reale. Casco +5 €." },
+        { "concepto": "Equipo esquí gama alta adulto 1 día (online)", "precio": 31, "nota": "" },
+        { "concepto": "Equipo completo esquí infantil 1 día (online)", "precio": 15.5, "nota": "Nacidos en 2015 o después." },
+        { "concepto": "Equipo completo esquí de travesía 1 día (online)", "precio": 32.5, "nota": "" },
+        { "concepto": "Equipo completo snowboard adulto 1 día (online)", "precio": 23, "nota": "" },
+        { "concepto": "Equipo completo snowboard infantil 1 día (online)", "precio": 19, "nota": "" },
+        { "concepto": "Casco 1 día", "precio": 5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1 persona)", "precio": 65, "nota": "Escuela de Esquí de Formigal (formigalescuelaesqui.es), temporada 2026-27. 2 personas: 75 €/h; 3–4 personas: 100 €/h. En el sector Panticosa enseña la Escuela de Esquí de Panticosa (precios no consultados)." },
+        { "concepto": "Clase particular 2 h (1 persona)", "precio": 115, "nota": "2 personas: 135 €; 3–4 personas: 175 €." },
+        { "concepto": "Oferta clase particular 2 h por la tarde (1 persona)", "precio": 90, "nota": "Desde las 13:00, de domingo a viernes, temporada baja/promoción. 2 personas 115 €; 3–4 personas 140 €." },
+        { "concepto": "Particular día completo (1–4 personas, 09:30–16:30)", "precio": 395, "nota": "" },
+        { "concepto": "Cursillo colectivo de semana L–V (15 h)", "precio": 170, "nota": "Precio en promoción; temporada baja 195 €, media 205 €, alta 220 €. Esquí o snowboard." },
+        { "concepto": "Cursillo colectivo fin de semana (2 días)", "precio": 100, "nota": "Esquí o snowboard." }
+      ],
+      "otros": [
+        { "concepto": "Parking Anayet día (temporada alta)", "precio": 12, "nota": "Reserva online de plaza diaria en Anayet P1. Temporada baja: 7 €/día. Resto de parkings de acceso sin precio publicado." },
+        { "concepto": "Parking de temporada Sextas", "precio": 725, "nota": "Anayet: 545 €; Panticosa: 720 €." },
+        { "concepto": "Seguro de asistencia en pistas 1 día", "precio": 4.5, "nota": "No incluido en el forfait. 7 días: 28 €; 20 días: 65 €." },
+        { "concepto": "Ski-bus Formigal y bus Formigal–Panticosa", "precio": 0, "nota": "Gratuito, de 08:30 a 17:30." },
+        { "concepto": "Paseo en remontes sector Panticosa (adulto)", "precio": 23.5, "nota": "Infantil/veterano: 19 €. En el sector Formigal la web no publica precio de paseo." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Jardín de nieve", "Guardaesquís", "Parking", "Ski-bus gratuito", "Taller de reparación", "Restaurantes", "Après-ski (Marchica)", "Innivación artificial"],
+    "fuentes": [
+      "https://www.aramon.com/formigal-panticosa",
+      "https://www.aramon.com/formigal-panticosa/tarifas-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/conoce-la-estacion-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/alquiler-equipos-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/escuela-esqui-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/ayuda-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/alquiler-plaza-de-parking-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/jardin-de-nieve-formigal-panticosa.html",
+      "https://www.aramon.com/formigal-panticosa/partes/parteNieve",
+      "https://www.aramon.com/comprar-forfait-temporada-aramon.html",
+      "https://www.aramon.com/blog/formigal-pospone-apertura/",
+      "https://www.aramon.com/blog/grupo-aramon-temporada26-27/",
+      "https://www.formigalescuelaesqui.es/es/tarifas",
+      "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/",
+      "https://www.moncloa.com/2026/12/02/formigal-astun-apertura-3479149/",
+      "https://lamaletainquieta.com/estaciones-esqui-huesca/",
+      "https://es.wikipedia.org/wiki/Aramón_Formigal-Panticosa",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Una sola entrada para el dominio Formigal-Panticosa (mismo forfait). Bases: Formigal (Sextas, Anayet, Sarrios, Portalet; coordenadas = estación de remonte 'Formigal - Sextas' en OSM) y Panticosa (base de la telecabina en el pueblo, aprox. 42.72174, -0.28040, 1.150 m; OSM). Datos técnicos (182 km, 147 pistas, 38 remontes, 800 innivadores, cotas 1.145–2.265 m) de la ficha técnica oficial de Aramón; incluyen ambos sectores. Precios de forfait 'desde' de la web oficial; Aramón aplica precios dinámicos online, más baratos con antelación. Descuentos por días consecutivos: 5 días 3 %, 6 días 5 %, 7 días 8 % (no en Navidad). Familias numerosas: 15 %; discapacidad ≥33 %: 50 %. La sección 'Tarifas en Taquilla' de la web aparece vacía (se rellena dinámicamente). El plano oficial es una imagen JPG de ~10 MB; no se encontró PDF. No se consultaron precios de la Escuela de Esquí de Panticosa ni del jardín de nieve (la web no publica tarifas)."
+  },
+  {
+    "id": "cerler",
+    "nombre": "Cerler",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Abierta: el parte oficial del 8-dic-2026 muestra 7 remontes, 9 km y 6 pistas abiertas.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Benasque (Cerler)",
+    "coordenadas": { "lat": 42.58699, "lng": 0.54025 },
+    "altitud": { "min": 1500, "max": 2630 },
+    "km_esquiables": 81,
+    "pistas": { "total": 74, "verdes": 10, "azules": 20, "rojas": 29, "negras": 15, "otras": "1 itinerario (aparte del total oficial de 74)" },
+    "remontes": 19,
+    "canones_nieve": 545,
+    "temporada": {
+      "inicio_previsto": "2026-12-05",
+      "fin_previsto": "2027-04-04",
+      "nota": "Inicio previsto el sábado 5-dic-2026 según el calendario presentado por Aramón/Infonieve; algunas fichas de terceros (skiinfo, OnTheSnow) daban el 12-dic. El parte oficial del 8-dic confirma que está abierta. Cierre: sin fecha oficial; el calendario de venta online de Aramón llega al 4-abr-2027 (según La Maleta Inquieta)."
+    },
+    "horario": {
+      "remontes": "09:00–16:30",
+      "taquillas": "09:00–18:00 (Cerler 1.500); 09:00–16:45 (Ampriu 1.900)",
+      "nota": "Estación abierta de 09:00 a 17:00. Telesillas El Molino y Batisielles 09:00–16:30; Gallinero 09:30–16:00; Rincón del Cielo 09:30–16:15. El horario de taquillas corresponde al de Atención al Cliente de cada acceso (FAQ oficial). 25 de diciembre: 09:00–13:45."
+    },
+    "contacto": { "web": "https://www.aramon.com/cerler", "telefono": "+34 974 551 012" },
+    "mapa_pistas": {
+      "pagina": "https://www.aramon.com/cerler/conoce-la-estacion-cerler.html",
+      "imagen": "https://aramon.com/estaticos/userfiles/image/cerler-mapa-pistas-big.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 50.1, "nota": "Precio dinámico según fecha. La Maleta Inquieta recoge un rango online de 51,30–60,10 €." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 59, "nota": "Rango en taquilla 59–62 € según La Maleta Inquieta." },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 39.9, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961. Rango online infantil 40,90–48 € según La Maleta Inquieta." },
+        { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 47, "nota": "" },
+        { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 10, "nota": "" },
+        { "concepto": "Debutante adulto (desde)", "precio": 33.5, "nota": "Infantil/veterano: 27 €. Tarifas especiales solo en taquilla." },
+        { "concepto": "Medio día adulto (desde 13:00, desde)", "precio": 48.5, "nota": "Infantil/veterano: 38,50 €. Solo en taquilla." },
+        { "concepto": "Forfait 2.000 adulto (desde)", "precio": 49.5, "nota": "Infantil/veterano: 39,50 €. Solo en taquilla." },
+        { "concepto": "Paseo en telesilla (desde)", "precio": 19, "nota": "Mismo precio adulto e infantil/veterano. Telesilla El Molino (Cota 2.000) o Batisielles (Ampriu)." },
+        { "concepto": "Forfait Días Libres Aramón adulto 5 días", "precio": 334, "nota": "Válido 26-27 y 27-28. 10 días 598,50 €; 20 días 1.093 €. Infantil/veterano: 267 / 479 / 874,50 €." },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "6 estaciones (Aramón + Astún y Candanchú). Laborables: 866 €. Familia: 1.215 €. Infantil/veterano 1.023 €." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día (online)", "precio": 22.5, "nota": "Alquiler propio de Aramón en Cerler 1.500, Ampriu 1.900 y Aramón Cerler House (Benasque). Incluye seguro ingood by Reale. Casco +5 €." },
+        { "concepto": "Equipo esquí gama alta adulto 1 día (online)", "precio": 32.5, "nota": "" },
+        { "concepto": "Equipo completo esquí infantil 1 día (online)", "precio": 13, "nota": "Nacidos en 2015 o después." },
+        { "concepto": "Equipo completo esquí de travesía 1 día (online)", "precio": 32.5, "nota": "" },
+        { "concepto": "Equipo completo snowboard adulto 1 día (online)", "precio": 22.5, "nota": "" },
+        { "concepto": "Equipo completo snowboard infantil 1 día (online)", "precio": 13, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1 alumno, temporada alta)", "precio": 52, "nota": "Escuela Española de Esquí de Cerler, 2026-27. Temporada baja: 50 €. 2 alumnos: 62 € (alta) / 60 € (baja); 3–4 alumnos: 72 / 70 €. En Cerler operan 13 escuelas." },
+        { "concepto": "Clase particular 2 h (1 alumno, temporada alta)", "precio": 100, "nota": "Temporada baja: 99 €." },
+        { "concepto": "Cursillo colectivo Puente de la Constitución (4 días, 12 h)", "precio": 127, "nota": "5–8 dic 2026, esquí; snowboard 130 €. Grupos de 6 a 10 alumnos." },
+        { "concepto": "Cursillo colectivo Navidad (5 días, 15 h)", "precio": 160, "nota": "27–31 dic 2026, esquí; snowboard 165 €." },
+        { "concepto": "Cursillo colectivo Reyes (4 días, 12 h)", "precio": 130, "nota": "2–5 ene 2027, esquí; snowboard 135 €." }
+      ],
+      "otros": [
+        { "concepto": "Parking de temporada sector Ampriu", "precio": 380, "nota": "Con guardaesquís para 4 equipos: 855 €. No se publica tarifa diaria para los parkings de Cerler 1.500 y Ampriu 1.900." },
+        { "concepto": "Seguro de asistencia en pistas 1 día", "precio": 4.5, "nota": "No incluido en el forfait." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Jardín de nieve", "Guardaesquís", "Parking", "Taller de reparación", "Restaurantes", "Après-ski (Remáscaro)", "Ampriu Park (trineos, raquetas, motos de nieve)", "Aramón Cerler House en Benasque", "Innivación artificial"],
+    "fuentes": [
+      "https://www.aramon.com/cerler",
+      "https://www.aramon.com/cerler/tarifas-cerler.html",
+      "https://www.aramon.com/cerler/conoce-la-estacion-cerler.html",
+      "https://www.aramon.com/cerler/alquiler-equipos-cerler.html",
+      "https://www.aramon.com/cerler/escuela-esqui-cerler.html",
+      "https://www.aramon.com/cerler/ayuda-cerler.html",
+      "https://www.aramon.com/cerler/alquiler-plaza-parking-cerler.html",
+      "https://www.aramon.com/cerler/jardin-nieve-cerler.html",
+      "https://www.aramon.com/cerler/partes/parteNieve",
+      "https://www.aramon.com/comprar-forfait-temporada-aramon.html",
+      "https://www.escuelaesquicerler.com/es/content/11-clases-colectivas",
+      "https://www.escuelaesquicerler.com/es/content/14-clases-particulares",
+      "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/",
+      "https://lamaletainquieta.com/estaciones-esqui-huesca/",
+      "https://www.nevasport.com/noticias/art/71227/la-telecabina-de-benasque-abrira-para-la-temporada-de-esqui-y-subirse-costara-375-euros/",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: base de la telesilla El Molino en Cerler 1.500 (OSM). Accesos: Cerler 1.500 y Ampriu 1.900. Datos técnicos de la ficha oficial de Aramón. La telecabina municipal Benasque–Cerler estaba prevista para diciembre de 2026 (billete propuesto 3,75 €), pero una noticia de nevasport del 21-oct-2026 indica que la temporada empezaría sin ella; no se ha confirmado su apertura. Precios del jardín de nieve no publicados en la web."
+  },
+  {
+    "id": "astun",
+    "nombre": "Astún",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Abierta desde el 4 de diciembre de 2026 (43 km esquiables entre Astún y Candanchú el día de apertura).",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Jaca (Astún)",
+    "coordenadas": { "lat": 42.80995, "lng": -0.50553 },
+    "altitud": { "min": 1658, "max": 2265 },
+    "km_esquiables": 50,
+    "pistas": { "total": 53, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "Astún solo publica la ficha del dominio conjunto Astún-Candanchú: 14 verdes, 31 azules, 35 rojas y 30 negras (110 pistas). El total de 53 es una estimación (110 − 57 de Candanchú). Snowpark, estadio de competición, zona de trineos y circuito de fondo." },
+    "remontes": 18,
+    "canones_nieve": 150,
+    "temporada": {
+      "inicio_previsto": "2026-12-04",
+      "fin_previsto": null,
+      "nota": "Abrió el viernes 4-dic-2026 (noticia oficial). No hay fecha oficial de cierre; skiinfo.fr da el 11-abr-2027 (no oficial). Candanchú, con el que comparte forfait, prevé cerrar el 13-abr-2027."
+    },
+    "horario": {
+      "remontes": "09:00–16:30",
+      "taquillas": "08:45–17:00",
+      "nota": "Taquillas del Centro de información (Cota 1.658); taquillas Pastores 08:45–16:45. Atención al cliente 08:30–17:15."
+    },
+    "contacto": { "web": "https://astun.com/", "telefono": "+34 974 373 088" },
+    "mapa_pistas": {
+      "pagina": "https://astun.com/mapa-de-pistas/",
+      "imagen": "https://astun.com/wp-content/uploads/2026/11/plano-pistas-astun.jpg",
+      "pdf": "https://astun.com/wp-content/uploads/2026/11/plano_pistas_ASTUN-2026.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online)", "precio": 54.5, "nota": "Forfait conjunto Astún-Candanchú (no se vende por separado). Adulto: 12–64 años." },
+        { "concepto": "Adulto 1 día (taquilla)", "precio": 59.5, "nota": "" },
+        { "concepto": "Infantil / Senior 1 día (online)", "precio": 46.5, "nota": "Infantil: 6–11 años; Senior: 65 años o más." },
+        { "concepto": "Infantil / Senior 1 día (taquilla)", "precio": 50.5, "nota": "" },
+        { "concepto": "Baby 1 día (hasta 5 años)", "precio": 25.5, "nota": "Incluye seguro de asistencia y combo comida + refresco; obligatorio ir con un adulto con forfait y llevar casco." },
+        { "concepto": "Medio día adulto o infantil/senior (desde 13:00, taquilla)", "precio": 44.5, "nota": "Venta solo en taquillas a partir de las 12:45." },
+        { "concepto": "Día azul adulto (viernes no festivos, taquilla)", "precio": 54, "nota": "Infantil/senior: 44,50 €." },
+        { "concepto": "Debutante adulto (taquilla)", "precio": 49.5, "nota": "Infantil/senior: 40 €. Válido en los remontes de iniciación de Astún y Candanchú." },
+        { "concepto": "Adulto 2 días (online)", "precio": 107.5, "nota": "Taquilla: 115,50 €." },
+        { "concepto": "Adulto 3 días (online)", "precio": 159.5, "nota": "Taquilla: 171 €." },
+        { "concepto": "Adulto 5 días (online)", "precio": 237, "nota": "Taquilla: 259,50 €. Infantil/senior 5 días: 189,50 € online / 208 € taquilla." },
+        { "concepto": "Familia numerosa adulto 1 día (taquilla)", "precio": 53.5, "nota": "Infantil/senior: 45,50 €. Discapacitados: 53,50 €." },
+        { "concepto": "Combo todo incluido adulto (forfait debutante + alquiler + escuela, sábado o domingo)", "precio": 70, "nota": "Infantil: 61 €. Venta online." },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "Válido en Astún, Candanchú y las 4 estaciones de Aramón." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 28.5, "nota": "Alquiler 'Las Marmotas' (propio de la estación, a pie de pistas). La página no indica temporada. 5 días: 89 €." },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 23, "nota": "5 días: 73,50 €." },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 36, "nota": "" },
+        { "concepto": "Equipo completo snowboard infantil 1 día", "precio": 28.5, "nota": "" },
+        { "concepto": "Casco 1 día", "precio": 9.5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1–2 alumnos, 10:00–15:00)", "precio": 57, "nota": "Escuela Oficial de Esquí de Astún (EOEA), tarifas 26-27. A las 09:00 y 15:00: 52 €. 3–4 alumnos: 63–68,50 €; 5 alumnos: 68,50–74,50 €." },
+        { "concepto": "Clase particular 2 h (1–2 alumnos)", "precio": 111.5, "nota": "09:00–11:00 o 14:00–16:00: 100,50 €." },
+        { "concepto": "Clases colectivas fin de semana (5 h)", "precio": 70, "nota": "Sábado 12:00–15:00 y domingo 10:00–12:00; desde 6 años; mínimo 6 alumnos." },
+        { "concepto": "Cursillo Navidad / Reyes / Semana Santa (8 h)", "precio": 105, "nota": "" },
+        { "concepto": "Cursillo entre semana con forfait (10 h de clase + forfait)", "precio": 273, "nota": "De lunes a viernes, 12:00–14:00." }
+      ],
+      "otros": [
+        { "concepto": "Jardín de nieve 1 día (1–6 años)", "precio": 70, "nota": "Medio día 42,50 €; 1 hora 23,50 €; abre fines de semana y festivos." },
+        { "concepto": "Tarjeta recargable de forfait", "precio": 3, "nota": "No reembolsable." },
+        { "concepto": "Parking VIP (día, desde)", "precio": 5, "nota": "Según La Maleta Inquieta; la web oficial remite a la tienda online sin mostrar precio." },
+        { "concepto": "Bus lanzadera Astún–Candanchú", "precio": 0, "nota": "Gratuito." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Jardín de nieve", "Guardaesquís", "Parking VIP", "Snowpark", "Zona de trineos", "Circuito de fondo y raquetas", "Hotel a pie de pistas", "Restaurantes", "Centro médico", "Bus lanzadera a Candanchú", "Recarga de coche eléctrico", "Innivación artificial"],
+    "fuentes": [
+      "https://astun.com/",
+      "https://astun.com/forfaits/",
+      "https://astun.com/mapa-de-pistas/",
+      "https://astun.com/alquiler-de-esquis-en-astun/",
+      "https://astun.com/clases-de-esqui-en-astun/",
+      "https://astun.com/guarderia-en-astun/",
+      "https://astun.com/parking-en-astun/",
+      "https://astun.com/lanzadera-astun-candanchu/",
+      "https://astun.com/comienza-la-temporada-de-nieve-26-27-en-100k/",
+      "https://astun.com/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kilometros-esquiables/",
+      "https://astuncandanchu.com/horarios/",
+      "https://candanchu.com/es/la-estacion",
+      "https://es.wikipedia.org/wiki/Astún_(estación_de_esquí)",
+      "https://www.skiresort.com/en/ski-resort/astun/",
+      "https://www.skiinfo.fr/aragon/dates-fermeture-stations.html",
+      "https://lamaletainquieta.com/estaciones-esqui-huesca/",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Astún y Candanchú forman el dominio '100K' con forfait conjunto; la telecabina de unión aparece 'en construcción' en el plano 2026 y de momento se conectan con bus gratuito. Astún solo publica datos técnicos del conjunto (101 km, 110 pistas, 40 remontes, 20 km innivados). Datos propios de Astún: 50 km (Wikipedia, skiresort.com, iloveski); remontes 18 = 40 del conjunto − 22 de Candanchú (otras fuentes: 16–17 antes del nuevo telesilla de La Raca); pistas 53 estimadas por diferencia (Wikipedia: 56; skiinfo: 51; snowy.es: 66); cota mínima 1.658 m (cota de recepción en la web oficial); cota máxima 2.265 m según Wikipedia (skiresort.com: 2.272 m; otras fuentes 2.300–2.324 m); 150 cañones según Wikipedia (dato no fechado). Coordenadas: base del telesilla Truchas (OSM). Precios de alquiler sin temporada indicada en la web. Existe además un plano conjunto Astún-Candanchú 2026-27 en PDF: https://astun.com/wp-content/uploads/2026/10/PLANO-CONJUNTO-2026-2027-VF.pdf"
+  },
+  {
+    "id": "candanchu",
+    "nombre": "Candanchú",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Abierta desde el 4 de diciembre de 2026.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Aísa (Candanchú)",
+    "coordenadas": { "lat": 42.78646, "lng": -0.53016 },
+    "altitud": { "min": 1530, "max": 2400 },
+    "km_esquiables": 50.5,
+    "pistas": { "total": 57, "verdes": 12, "azules": 14, "rojas": 19, "negras": 12, "otras": "4 sectores: Pista Grande y Tobazo Bajo, Tobazo, Rinconada y Tuca Blanca; circuito de fondo y raquetas; zona de trineos" },
+    "remontes": 22,
+    "canones_nieve": 135,
+    "temporada": {
+      "inicio_previsto": "2026-12-04",
+      "fin_previsto": "2027-04-13",
+      "nota": "Apertura el 4-dic-2026 y cierre previsto el 13-abr-2027, según el calendario oficial de candanchu.com (depende de la nieve)."
+    },
+    "horario": {
+      "remontes": "09:00–16:45",
+      "taquillas": "08:30–16:00",
+      "nota": "Según candanchu.com (horarios orientativos de temporada). La página de horarios de astuncandanchu.com indica en cambio taquillas del Centro de información 08:45–17:00 y atención al cliente 09:00–17:00."
+    },
+    "contacto": { "web": "https://candanchu.com/es/", "telefono": "+34 974 373 194" },
+    "mapa_pistas": {
+      "pagina": "https://candanchu.com/es/plano-de-pistas",
+      "imagen": "https://candanchu.com/assets/img/plano-oficial-2600.jpg",
+      "pdf": "https://candanchu.com/assets/documentos/candanchu-plano-de-pistas-26-27.pdf?v=2"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online)", "precio": 54.5, "nota": "Forfait conjunto Astún-Candanchú; no se vende forfait solo de Candanchú. Adulto: 12–64 años." },
+        { "concepto": "Adulto 1 día (taquilla)", "precio": 59.5, "nota": "Tarifa de taquilla del forfait conjunto publicada en astun.com." },
+        { "concepto": "Infantil / Senior 1 día (online)", "precio": 46.5, "nota": "Infantil 6–11 años; senior 65 o más. Taquilla: 50,50 €." },
+        { "concepto": "Baby 1 día (hasta 5 años, taquilla)", "precio": 25.5, "nota": "La tienda online no tiene tarifa para menores de 6 años." },
+        { "concepto": "Medio día (desde 13:00, taquilla)", "precio": 44.5, "nota": "" },
+        { "concepto": "Adulto 2 días (online)", "precio": 107.5, "nota": "3 días 159,50 €; 4 días 199 €; 5 días 237 €." },
+        { "concepto": "Infantil / Senior 5 días (online)", "precio": 189.5, "nota": "" },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "Infantil/veterano 1.023 €; modalidad Familiar y Familia numerosa." }
+      ],
+      "alquiler": [],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1–2 alumnos, a las 9 o a las 15 h)", "precio": 52, "nota": "Escuela Oficial de Esquí de Candanchú, temporada 26/27. Entre las 10 y las 14 h: 57 €." },
+        { "concepto": "Clase particular 2 h (1–2 alumnos, desde)", "precio": 99, "nota": "Entre las 10 y las 14 h: 113 €." },
+        { "concepto": "Clase particular 3 h (1–2 alumnos, desde)", "precio": 146, "nota": "Empezando a las 9 h; de 10 a 14 h: 149 €." },
+        { "concepto": "Cursillo colectivo fin de semana (5 h, debutantes)", "precio": 96, "nota": "Sábado 12:00–15:00 y domingo 10:00–12:00." },
+        { "concepto": "Cursillo especial 4 días (8 h)", "precio": 119, "nota": "Constitución, Navidad, Reyes, San Valero, Carnaval y Semana Santa." }
+      ],
+      "otros": [
+        { "concepto": "Jardín de nieve Candanchulandia día completo (3–7 años)", "precio": 62, "nota": "Media jornada 43 €; 1 hora 22 €. Fines de semana y festivos, 09:00–16:30. Sin comida." },
+        { "concepto": "Parking", "precio": 0, "nota": "Gratuito en las zonas habilitadas, sin reserva." },
+        { "concepto": "Tarjeta recargable de forfait", "precio": 3, "nota": "" },
+        { "concepto": "Asistencia sanitaria en pista (opcional, por día)", "precio": 4, "nota": "" },
+        { "concepto": "Guarda-esquís (fianza de la llave)", "precio": 20, "nota": "Fianza, no tarifa; el precio del servicio no está publicado." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Jardín de nieve", "Guardaesquís", "Parking gratuito", "Bus interno", "Bus lanzadera a Astún", "Zona de trineos", "Circuito de fondo y raquetas", "Esquí adaptado", "Restaurantes", "Après-ski (Barambán)", "Centro médico", "Innivación artificial"],
+    "fuentes": [
+      "https://candanchu.com/es/",
+      "https://candanchu.com/es/la-estacion",
+      "https://candanchu.com/es/forfaits",
+      "https://candanchu.com/es/horarios",
+      "https://candanchu.com/es/plano-de-pistas",
+      "https://candanchu.com/es/alquiler",
+      "https://candanchu.com/es/clases-de-esqui",
+      "https://candanchu.com/es/jardin-de-nieve",
+      "https://candanchu.com/es/parking",
+      "https://skischoolcandanchu.com/es/clases-particulares",
+      "https://skischoolcandanchu.com/es/cursillos",
+      "https://skischoolcandanchu.com/es/jardin-de-nieve",
+      "https://astun.com/forfaits/",
+      "https://astuncandanchu.com/horarios/",
+      "https://astun.com/astun-y-candanchu-abren-la-temporada-de-esqui-este-viernes-4-de-diciembre-con-43-kilometros-esquiables/",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: base del telesilla Reina Sofía en Pista Grande (OSM); la web oficial da 42.7876 N / 0.5292 W. Datos técnicos de la web oficial (57 pistas, 50,5 km, 22 remontes, 135 cañones que cubren 8 km). Comparte forfait con Astún (dominio 100K, más de 100 km). Alquiler propio en la cafetería de Pista Grande (tel. 663 543 930), pero la web no publica precios; las tarifas se ven solo en la tienda online (contenido dinámico no accesible). El espacio nórdico de Le Somport, junto a Candanchú, se excluye por ser una estación francesa (gestionada desde Urdos)."
+  },
+  {
+    "id": "javalambre",
+    "nombre": "Javalambre",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "A 8-dic-2026 aún no ha abierto (el parte oficial no muestra remontes abiertos).",
+    "comunidad": "Aragón",
+    "provincia": "Teruel",
+    "cordillera": "Sistema Ibérico",
+    "localidad": "Camarena de la Sierra",
+    "coordenadas": { "lat": 40.11457, "lng": -1.01802 },
+    "altitud": { "min": 1630, "max": 2000 },
+    "km_esquiables": 15,
+    "pistas": { "total": 13, "verdes": 4, "azules": 8, "rojas": 1, "negras": 0, "otras": "3 itinerarios; NieveAventura Park (zona de ocio familiar en el sector Lapiaz)" },
+    "remontes": 9,
+    "canones_nieve": 175,
+    "temporada": {
+      "inicio_previsto": "2026-12-19",
+      "fin_previsto": null,
+      "nota": "Inicio previsto el 19-dic-2026 según el calendario de Infonieve recogido por Zaragoza Ldla e Idealista; skiinfo.fr indica el 26-dic. No hay fecha oficial de cierre (Idealista da como previsión el 21-mar-2027)."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario general de apertura de la estación según la FAQ oficial; cada remonte tiene su horario en cartel. Horario de taquillas no publicado. 25 de diciembre: 09:00–13:45."
+    },
+    "contacto": { "web": "https://www.aramon.com/javalambre", "telefono": "+34 978 786 400" },
+    "mapa_pistas": {
+      "pagina": "https://www.aramon.com/javalambre/conoce-la-estacion-javalambre.html",
+      "imagen": "https://aramon.com/estaticos/userfiles/image/javalambre-mapa-pistas-big.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 36.1, "nota": "Precio dinámico según fecha y antelación." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 42.5, "nota": "" },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 28.9, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961." },
+        { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 34, "nota": "" },
+        { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 10, "nota": "" },
+        { "concepto": "Medio día adulto (desde 13:00, desde)", "precio": 35, "nota": "Infantil/veterano: 28 €. Solo en taquilla." },
+        { "concepto": "Forfait Días Libres Javalambre adulto 5 días", "precio": 199, "nota": "10 días: 344,50 €. Infantil/veterano: 159 € (5 días) y 275,50 € (10 días). Válido 26-27 y 27-28." },
+        { "concepto": "Abono de temporada Javalambre-Valdelinares adulto", "precio": 479, "nota": "Infantil/veterano 383 €; chiquitín/súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa." },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 34, "nota": "Alquiler propio de Aramón a pie de pistas. Adulto: nacidos hasta 2014." },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 25.5, "nota": "Nacidos desde 2015." },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 34, "nota": "Infantil: 25,50 €." },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 44, "nota": "" },
+        { "concepto": "Equipo completo snowblade 1 día", "precio": 33.5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase colectiva 2 h", "precio": 25, "nota": "Escuela de Esquí & Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €." },
+        { "concepto": "Clase particular 1 h (1 persona)", "precio": 55, "nota": "2 personas 60 €; hasta 6 personas 80 €." },
+        { "concepto": "Clase particular 2 h (1 persona)", "precio": 95, "nota": "" },
+        { "concepto": "Programa de tecnificación (5 h + 1 h de videocorrección, máx. 2 personas)", "precio": 300, "nota": "" }
+      ],
+      "otros": [
+        { "concepto": "Seguro de asistencia en pistas 1 día", "precio": 4.5, "nota": "No incluido en el forfait." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Parking", "Taller de reparación", "Bus Loco", "NieveAventura Park", "Restaurantes", "Innivación artificial"],
+    "fuentes": [
+      "https://www.aramon.com/javalambre",
+      "https://www.aramon.com/javalambre/tarifas-javalambre.html",
+      "https://www.aramon.com/javalambre/conoce-la-estacion-javalambre.html",
+      "https://www.aramon.com/javalambre/alquiler-equipos-javalambre.html",
+      "https://www.aramon.com/javalambre/escuela-esqui-javalambre.html",
+      "https://www.aramon.com/javalambre/ayuda-javalambre.html",
+      "https://www.aramon.com/javalambre/partes/parteNieve",
+      "https://www.aramon.com/valdelinares/comprar-forfait-temporada-javalambre-valdelinares.html",
+      "https://www.aramon.com/blog/grupo-aramon-temporada26-27/",
+      "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/",
+      "https://www.skiinfo.fr/aragon/dates-ouverture-stations.html",
+      "https://es.wikipedia.org/wiki/Aramón_Javalambre",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: base de los remontes del Sector Sabina, junto al parking principal (OSM). Sectores Sabina y Lapiaz. Datos técnicos de la ficha oficial de Aramón (la web lista '3 Itinerario' dentro del bloque de remontes; se interpreta como itinerarios). Descuentos por días consecutivos: 2 días 5 %, 3 días 10 %, 4 días 15 %, 5–7 días 20 % (no en Navidad). Parking a pie de pistas sin precio publicado."
+  },
+  {
+    "id": "valdelinares",
+    "nombre": "Valdelinares",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Apertura prevista el 5-dic-2026, pero a 8-dic-2026 el parte oficial no muestra remontes ni kilómetros abiertos.",
+    "comunidad": "Aragón",
+    "provincia": "Teruel",
+    "cordillera": "Sistema Ibérico",
+    "localidad": "Valdelinares",
+    "coordenadas": { "lat": 40.3797, "lng": -0.63345 },
+    "altitud": { "min": 1700, "max": 2000 },
+    "km_esquiables": 17,
+    "pistas": { "total": 14, "verdes": 6, "azules": 4, "rojas": 4, "negras": 0, "otras": "Zona de trineos (Snowy Trineos)" },
+    "remontes": 10,
+    "canones_nieve": 261,
+    "temporada": {
+      "inicio_previsto": "2026-12-05",
+      "fin_previsto": null,
+      "nota": "Inicio previsto el 5-dic-2026 según el calendario de Infonieve, Idealista y OnTheSnow; no consta la apertura efectiva a 8-dic. Cierre sin fecha oficial: Idealista prevé el 28-mar-2027 y OnTheSnow/skiinfo el 4-abr-2027."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario general de la estación según la FAQ oficial; cada remonte tiene su horario en cartel. Parking abierto de 08:30 a 19:00. Horario de taquillas no publicado."
+    },
+    "contacto": { "web": "https://www.aramon.com/valdelinares", "telefono": "+34 978 802 500" },
+    "mapa_pistas": {
+      "pagina": "https://www.aramon.com/valdelinares/conoce-la-estacion-valdelinares.html",
+      "imagen": "https://aramon.com/estaticos/userfiles/image/valdelinares-mapa-pistas-big.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (online, desde)", "precio": 34.9, "nota": "Precio dinámico según fecha y antelación." },
+        { "concepto": "Adulto 1 día (taquilla, desde)", "precio": 41, "nota": "" },
+        { "concepto": "Infantil / Veterano 1 día (online, desde)", "precio": 28.1, "nota": "Infantil: nacidos en 2015–2020; Veterano: nacidos en 1955–1961." },
+        { "concepto": "Infantil / Veterano 1 día (taquilla, desde)", "precio": 33, "nota": "" },
+        { "concepto": "Chiquitín / Súper Veterano 1 día", "precio": 9, "nota": "" },
+        { "concepto": "Medio día adulto (desde 13:00, desde)", "precio": 33.5, "nota": "Infantil/veterano: 27 €. Solo en taquilla." },
+        { "concepto": "Forfait Días Libres Valdelinares adulto 5 días", "precio": 199, "nota": "Válido 26-27 y 27-28. La web muestra el resto de importes de este bono desordenados (154,50 €, 334 €, 267 €), por lo que no se recogen." },
+        { "concepto": "Abono de temporada Javalambre-Valdelinares adulto", "precio": 479, "nota": "Infantil/veterano 383 €; chiquitín/súper veterano 47 €; familia 455 €. Incluye 2 días en Cerler o Formigal-Panticosa." },
+        { "concepto": "Abono de temporada Ski Pirineos adulto", "precio": 1279, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 34, "nota": "Alquiler propio de Aramón a pie de pistas. Adulto: nacidos hasta 2014." },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 25.5, "nota": "Nacidos desde 2015." },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 34, "nota": "Infantil: 25,50 €." },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 44, "nota": "" },
+        { "concepto": "Equipo completo snowblade 1 día", "precio": 33.5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase colectiva 2 h", "precio": 25, "nota": "Escuela de Esquí & Snowboard Aramón. Grupos de 6 a 10 personas. Clase de 3 h: 35 €." },
+        { "concepto": "Clase particular 1 h (1 persona)", "precio": 55, "nota": "2 personas 60 €; hasta 6 personas 80 €." },
+        { "concepto": "Clase particular 2 h (1 persona)", "precio": 95, "nota": "" },
+        { "concepto": "Programa de tecnificación (5 h + 1 h de videocorrección, máx. 2 personas)", "precio": 300, "nota": "" }
+      ],
+      "otros": [
+        { "concepto": "Parking día (vehículo hasta 9 plazas)", "precio": 25, "nota": "Gratuito si se ha esquiado ese día con forfait, con abono de temporada, si se ha alquilado material o para la zona de trineos. Vehículos de más de 9 plazas sin reserva: 300 €." },
+        { "concepto": "Seguro de asistencia en pistas 1 día", "precio": 4.5, "nota": "No incluido en el forfait." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Parking", "Taller de reparación", "Bus Blanco", "Zona de trineos", "Restaurantes", "Innivación artificial"],
+    "fuentes": [
+      "https://www.aramon.com/valdelinares",
+      "https://www.aramon.com/valdelinares/tarifas-valdelinares.html",
+      "https://www.aramon.com/valdelinares/conoce-la-estacion-valdelinares.html",
+      "https://www.aramon.com/valdelinares/alquiler-equipos-valdelinares.html",
+      "https://www.aramon.com/valdelinares/escuela-esqui-valdelinares.html",
+      "https://www.aramon.com/valdelinares/ayuda-valdelinares.html",
+      "https://www.aramon.com/valdelinares/parking-valdelinares.html",
+      "https://www.aramon.com/valdelinares/partes/parteNieve",
+      "https://www.aramon.com/valdelinares/comprar-forfait-temporada-javalambre-valdelinares.html",
+      "https://zaragozala.com/aragon/aramon-temporada-esqui-2026-2027/",
+      "https://www.skiinfo.fr/aragon/dates-fermeture-stations.html",
+      "https://es.wikipedia.org/wiki/Aramón_Valdelinares",
+      "https://www.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: parking principal de la estación en la zona alta (Valdelinares 1.900), junto a las pistas de debutantes (OSM); Wikipedia sitúa la estación en 40.38867, -0.62416 (aparcamiento de autobuses, junto a la base del telesilla de acceso). Datos técnicos de la ficha oficial de Aramón. Descuentos por días consecutivos: 2 días 5 %, 3 días 10 %, 4 días 15 %, 5–7 días 20 % (no en Navidad). Confianza media por la incertidumbre sobre la apertura y por las incoherencias del bono de días libres en la web."
+  },
+  {
+    "id": "llanos-del-hospital",
+    "nombre": "Llanos del Hospital",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Último parte publicado (3-dic-2026): 0 km y 0 pistas abiertas; abre cuando hay nieve suficiente.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Benasque",
+    "coordenadas": { "lat": 42.68371, "lng": 0.61194 },
+    "altitud": { "min": 1750, "max": 2100 },
+    "km_esquiables": 30,
+    "pistas": { "total": 3, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "3 circuitos: Plan del Hospital (1.750 m, iniciación), Plan de Están (1.750–1.950 m, intermedio) y Plan de Besurta (1.950–2.100 m, intermedio); zona de trineos y paseos con trineos de perros" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "No hay fechas anunciadas; las pistas funcionan durante todo el invierno y parte de la primavera según la nieve."
+    },
+    "horario": {
+      "remontes": "09:30–17:00",
+      "taquillas": null,
+      "nota": "Horario de las pistas de esquí nórdico (no hay remontes). Pase de pistas obligatorio. A partir de las 17:00 trabajan las máquinas pisapistas."
+    },
+    "contacto": { "web": "https://www.llanosdelhospital.com/", "telefono": "+34 608 53 60 53" },
+    "mapa_pistas": {
+      "pagina": "https://www.llanosdelhospital.com/pistasesqui",
+      "imagen": null,
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "no indicada (tarifas vigentes en la web oficial a 2026-12-08)",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Pase de pistas adulto 1 día", "precio": 9.5, "nota": "Alojados en el hotel y grupos: 6,50 €." },
+        { "concepto": "Pase de pistas niño 1 día (hasta 12 años)", "precio": 6, "nota": "Alojados y grupos: 4,50 €." },
+        { "concepto": "Pase de temporada adulto", "precio": 90, "nota": "" },
+        { "concepto": "Pase de temporada niño (hasta 12 años)", "precio": 45, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo esquí de fondo clásico adulto 1 día", "precio": 13.5, "nota": "Alquiler propio de Llanos del Hospital. Alojados y grupos: 10,50 €." },
+        { "concepto": "Equipo esquí de fondo skating 1 día", "precio": 16.5, "nota": "Alojados y grupos: 14,50 €." },
+        { "concepto": "Equipo esquí de fondo niño 1 día (hasta 12 años)", "precio": 10.5, "nota": "Alojados y grupos: 9 €." },
+        { "concepto": "Raquetas adulto 1 día", "precio": 13.5, "nota": "Niño: 9 €." },
+        { "concepto": "Trineo 1 día", "precio": 4, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Parking Vado del Hospital", "precio": 0, "nota": "Público y gratuito, a 400 m del hotel. El parking del hotel es gratuito para alojados y reservas de restaurante." }
+      ]
+    },
+    "servicios": ["Alquiler de material", "Raquetas", "Trineos", "Trineos de perros", "Hotel", "Restaurante-cafetería", "Parking"],
+    "fuentes": [
+      "https://www.llanosdelhospital.com/",
+      "https://www.llanosdelhospital.com/alquiler",
+      "https://www.llanosdelhospital.com/pistasesqui",
+      "https://www.llanosdelhospital.com/horarios",
+      "https://www.llanosdelhospital.com/espacionordico",
+      "https://www.llanosdelhospital.com/contacto",
+      "https://www.benasque.com/en/all-benasque-valley/cross-country-skiing",
+      "https://summitpost.org/llanos-del-hospital-nordic-skiing-area/889041",
+      "https://www.spain.info/es/esquiar/estacion-esqui-llanos-hospital-fondo/",
+      "https://nominatim.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "km esquiables: la web oficial no da la cifra; benasque.com habla de 'más de 30 km' y SummitPost de casi 30 km. Altitudes de la web oficial (descripción de los circuitos). Coordenadas: elemento 'Estación de esquí de fondo Llanos del Hospital' en OSM, junto al hotel. Precios de la web oficial sin temporada indicada. La web no publica precios de clases ni un plano descargable."
+  },
+  {
+    "id": "linza",
+    "nombre": "Linza",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Espacio nórdico junto al Refugio de Linza (miembro de Espacios Nórdicos de Aragón). Sin parte ni fechas publicados para 2026-27.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Ansó",
+    "coordenadas": { "lat": 42.89826, "lng": -0.79949 },
+    "altitud": { "min": null, "max": null },
+    "km_esquiables": 7.5,
+    "pistas": { "total": 3, "verdes": 1, "azules": 1, "rojas": 0, "negras": 1, "otras": "Verde (debutantes) 1,2 km; azul (iniciados) 1,4 km; negra (expertos) 4,9 km; itinerarios de raquetas" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fechas publicadas; abre según la nieve."
+    },
+    "horario": {
+      "remontes": null,
+      "taquillas": "09:00–17:00",
+      "nota": "Horario de atención para el alquiler, según la web del refugio. No hay remontes."
+    },
+    "contacto": { "web": "https://www.refugiodelinza.com/", "telefono": "+34 974 34 82 89" },
+    "mapa_pistas": {
+      "pagina": "https://www.refugiodelinza.com/actividades/invierno/",
+      "imagen": null,
+      "pdf": null
+    },
+    "precios": {
+      "temporada": null,
+      "moneda": "EUR",
+      "forfait": [],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": ["Alquiler de esquís y raquetas", "Cursos con profesores titulados (reserva obligatoria)", "Refugio con alojamiento", "Bar-restaurante"],
+    "fuentes": [
+      "https://www.refugiodelinza.com/",
+      "https://www.refugiodelinza.com/actividades/invierno/",
+      "https://www.sportaragon.com/linza-escenario-del-campeonato-de-espana-de-esqui-de-fondo",
+      "https://nominatim.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "baja",
+    "notas": "Datos de pistas de la web del Refugio de Linza (3 pistas: 1,2 + 1,4 + 4,9 km = 7,5 km). No se encontraron precios de pase, alquiler ni clases: la web de Espacios Nórdicos de Aragón (espaciosnordicosdearagon.es), que según otras fichas publica las tarifas, devolvía error 503 el 8-dic-2026. Altitud no publicada en fuentes oficiales. Coordenadas: Refugio de Linza (OSM)."
+  },
+  {
+    "id": "larra-belagua",
+    "nombre": "Larra-Belagua",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Abierta: parte oficial del 7-8 dic 2026 con 4,1 km esquiables en La Contienda (El Ferial solo para uso turístico: trineos y raquetas).",
+    "comunidad": "Navarra",
+    "provincia": "Navarra",
+    "cordillera": "Pirineo",
+    "localidad": "Isaba",
+    "coordenadas": { "lat": 42.96849, "lng": -0.76772 },
+    "altitud": { "min": 1000, "max": 1700 },
+    "km_esquiables": 36.6,
+    "pistas": { "total": 15, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "4 sectores: Mata de Haya (1.000 m, 4 pistas, 10,9 km), El Ferial (1.600 m, 5 pistas, 10,9 km), Bortuzko-Eskilzarra (1.400–1.500 m, 4 pistas, 10,7 km) y La Contienda (1.700 m, 2 pistas, 5 km). Dificultad de 'muy fácil' a 'muy difícil'. Recorridos de raquetas." },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Ya abierta el 8-dic-2026 (fecha exacta de apertura no publicada). La campaña dura hasta abril (servicios de diciembre a abril). La temporada 2025-26 sumó 141 días seguidos de pistas abiertas."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": "09:00–17:00",
+      "nota": "No hay remontes: horario de la estación y de la taquilla/alquiler en El Ferial, todos los días de diciembre a abril."
+    },
+    "contacto": { "web": "https://www.esquilarrabelagua.com/", "telefono": "+34 948 394 062" },
+    "mapa_pistas": {
+      "pagina": "https://www.esquilarrabelagua.com/pistas/",
+      "imagen": null,
+      "pdf": "https://www.esquilarrabelagua.com/wp-content/uploads/2023/10/el-ferial.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Entrada de día adulto", "precio": 12, "nota": "Acceso a las pistas de esquí de fondo." },
+        { "concepto": "Entrada de día infantil (hasta 12 años)", "precio": 8, "nota": "" },
+        { "concepto": "Entrada de día senior (más de 65 años)", "precio": 7, "nota": "" },
+        { "concepto": "Media jornada adulto", "precio": 7, "nota": "Novedad 2026-27; solo en El Ferial. Infantil y senior: 5 €." },
+        { "concepto": "Abono de temporada adulto", "precio": 110, "nota": "Niños (menores de 13 años): 75 €; senior: 70 €. Incluye traslado en moto en caso de accidente. Solo venta presencial en El Ferial." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí de fondo 1 día (esquís + botas + bastones)", "precio": 15, "nota": "Suma de las tarifas sueltas publicadas: esquís 5 €, botas 5 €, bastones 5 €. Alquiler propio (gestión NICDO)." },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 14, "nota": "" },
+        { "concepto": "Trineo 1 día", "precio": 10, "nota": "" },
+        { "concepto": "Esquís de montaña 1 día", "precio": 20, "nota": "Botas de esquí de montaña: 25 €." }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Parking El Ferial", "precio": null, "nota": "250 plazas; precio no publicado." }
+      ]
+    },
+    "servicios": ["Alquiler de material", "Clases de esquí (profesionales externos)", "Raquetas", "Trineos", "Bar-restaurante", "Tienda", "Parking", "Skibus"],
+    "fuentes": [
+      "https://www.esquilarrabelagua.com/",
+      "https://www.esquilarrabelagua.com/pistas/",
+      "https://www.esquilarrabelagua.com/entrada-de-dia/",
+      "https://www.esquilarrabelagua.com/abono-de-temporada/",
+      "https://www.esquilarrabelagua.com/alquiler-de-material/",
+      "https://www.esquilarrabelagua.com/clases-de-esqui/",
+      "https://www.esquilarrabelagua.com/instalaciones/",
+      "https://www.esquilarrabelagua.com/larra-belagua-da-la-bienvenida-al-invierno-con-las-primeras-nevadas-de-la-temporada/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Centro de Esquí Nórdico gestionado por NICDO (Gobierno de Navarra). Coordenadas oficiales publicadas en la web (42.968487, -0.767716). Hay un plano PDF por sector: El Ferial, La Contienda (https://www.esquilarrabelagua.com/wp-content/uploads/2023/10/la-contienda.pdf), Eskilzarra (.../ezkilzarra.pdf) y Mata de Haya (.../mata-de-haya.pdf); son de 2023. Clases: Profesores Esquí Roncal y Nive Mediak, sin precios publicados. Desglose de pistas por colores no publicado en formato verde/azul/rojo/negro (la web usa niveles de dificultad). La altitud mínima de 1.000 m es la que la web asigna al sector Mata de Haya."
+  },
+  {
+    "id": "abodi",
+    "nombre": "Irati-Abodi",
+    "tipo": "nordica",
+    "estado": "incierta",
+    "estado_nota": "No se encontró información oficial de la temporada 2026-27. Un artículo de Deia (dic-2024) lo describe como centro de esquí nórdico activo, con esquí de fondo y raquetas.",
+    "comunidad": "Navarra",
+    "provincia": "Navarra",
+    "cordillera": "Pirineo",
+    "localidad": "Ochagavía/Otsagabia",
+    "coordenadas": { "lat": 42.95638, "lng": -1.01544 },
+    "altitud": { "min": null, "max": null },
+    "km_esquiables": null,
+    "pistas": { "total": null, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "Esquí de fondo y raquetas" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "Sin información." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "Sin información." },
+    "contacto": { "web": null, "telefono": null },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": null,
+      "moneda": "EUR",
+      "forfait": [],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": ["Centro de montaña con restaurante"],
+    "fuentes": [
+      "https://www.deia.eus/viajes/2024/12/14/mejores-estaciones-esqui-navarra-cerca-9050148.html",
+      "https://www.escapadarural.com/que-hacer/ochagavia-otsagabia/abodi-irati",
+      "https://www.ochagavia.com/conocenos/entorno/sierra-de-abodi/",
+      "https://nominatim.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "baja",
+    "notas": "Centro nórdico Irati-Abodi en el valle de Salazar, a 13,5 km de Ochagavía (Deia, dic-2024). No se encontró web oficial ni tarifas, km o fechas actuales; la última referencia a kilómetros (47 km entre Larra-Belagua e Irati-Abodi juntas) es de 2021. Coordenadas: edificio 'Irati-Abodi Mendi Gunea' (centro de montaña) en OSM. Conviene verificar con el Ayuntamiento de Ochagavía o el Valle de Salazar antes de publicarlo como operativo."
+  },
+  {
+    "id": "pineta",
+    "nombre": "Espacio Nórdico de Pineta",
+    "tipo": "nordica",
+    "estado": "incierta",
+    "estado_nota": "La web oficial dice 'estamos trabajando para abrir en las mejores condiciones', pero su último parte de nieve es del 17-feb-2025 (cerrado). Sin información de la temporada 2026-27.",
+    "comunidad": "Aragón",
+    "provincia": "Huesca",
+    "cordillera": "Pirineo",
+    "localidad": "Bielsa",
+    "coordenadas": { "lat": 42.65117, "lng": 0.14021 },
+    "altitud": { "min": null, "max": null },
+    "km_esquiables": 24,
+    "pistas": { "total": 4, "verdes": 1, "azules": null, "rojas": 1, "negras": null, "otras": "Circuitos Felquera (1 km, verde), Pradas (1,5–2 km, amarillo), Ronatiza (hasta 11 km, rojo) y Mañaneto (7,5 km); espacio de mushing; recorridos de raquetas" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "Sin fechas publicadas." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "Horario no publicado (solo el del espacio de mushing: 07:00–10:00 y 16:00–19:00)." },
+    "contacto": { "web": "https://espacionordicodepineta.org/", "telefono": "+34 603 266 313" },
+    "mapa_pistas": { "pagina": "https://espacionordicodepineta.org/la-estacion/", "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "no indicada (web sin actualizar desde 2025)",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Forfait adulto 1 día", "precio": 8, "nota": "" },
+        { "concepto": "Bono de 10 forfaits no consecutivos", "precio": 60, "nota": "" },
+        { "concepto": "Forfait de temporada", "precio": 90, "nota": "" },
+        { "concepto": "Forfait mushing 1 día", "precio": 10, "nota": "07:00–10:00 y 16:00–19:00." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo esquí de fondo (esquís + botas + bastones) 1 día", "precio": 10, "nota": "Gestión: Alpinismo y Algo Más." },
+        { "concepto": "Raquetas de nieve 1 día", "precio": 10, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": ["Alquiler de material", "Cursillos de iniciación", "Raquetas", "Mushing", "Bar"],
+    "fuentes": [
+      "https://espacionordicodepineta.org/",
+      "https://espacionordicodepineta.org/la-estacion/",
+      "https://espacionordicodepineta.org/forfait/",
+      "https://espacionordicodepineta.org/alquiler/",
+      "https://espacionordicodepineta.org/parte-de-nieve/",
+      "https://carrerasdemontana.com/2023/02/11/espacio-nordico-pineta-esqui-de-fondo-mayayo/",
+      "https://nominatim.openstreetmap.org/"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "baja",
+    "notas": "Espacio nórdico del valle de Pineta (miembro de Espacios Nórdicos de Aragón), junto al Parque Nacional de Ordesa y Monte Perdido. 24 km en condiciones óptimas, todos los circuitos de nivel fácil-iniciación según la web. Coordenadas aproximadas: Camping Pineta (OSM), junto a la caseta-refugio de salida de los circuitos; no se encontró la caseta en OSM. Precios de la web oficial sin temporada indicada. Altitud no publicada."
+  }
+]

@@ -1,0 +1,955 @@
+[
+  {
+    "id": "boi-taull",
+    "nombre": "Boí Taüll",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Gestionada por FGC Turisme i Muntanya (marca Pirineu365). Abierta desde el 4/12/2026 con dominio reducido.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "La Vall de Boí",
+    "coordenadas": { "lat": 42.47812, "lng": 0.86855 },
+    "altitud": { "min": 2040, "max": 2751 },
+    "km_esquiables": 45,
+    "pistas": { "total": 43, "verdes": 6, "azules": 6, "rojas": 15, "negras": 16, "otras": "1 snowpark, 4 itinerarios de esquí de montaña y zona freeride (Vall de Moró y Vall de Ginebrell, con Freeride Bus de regreso)" },
+    "remontes": 10,
+    "canones_nieve": 170,
+    "temporada": {
+      "inicio_previsto": "2026-12-04",
+      "fin_previsto": "2027-04-04",
+      "nota": "Abrió el viernes 4/12/2026, primera estación del Pirineo catalán en hacerlo, con unos 6 de 45 km y 4 remontes (Infonieve/catalunyainfo, 6-7/12/2026). El calendario oficial 2026-27 marca apertura del 4/12/2026 al 4/4/2027."
+    },
+    "horario": {
+      "remontes": "09:00–16:45",
+      "taquillas": "09:00–16:15",
+      "nota": "Pistas de 9:00 a 16:45 h (última subida); el 25/12 de 9:00 a 13:00 h. El horario de taquillas corresponde a las «oficinas centrales» que indica la web oficial; la leyenda del calendario dice «Abierto (09:00 a 17:00 h)», así que puede haber pequeñas variaciones."
+    },
+    "contacto": { "web": "https://pirineu365.cat/es/boitaull/", "telefono": "+34 973 297 085" },
+    "mapa_pistas": {
+      "pagina": "https://pirineu365.cat/es/boitaull/estacion/mapa-pistas-ficha-tecnica/",
+      "imagen": "https://pirineu365.cat/wp-content/uploads/2026/10/planol-hivern-boi-taull-2025_print_AAFF.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (25–64 años) 1 día", "precio": 49, "nota": "Precio online; en taquilla o quiosco +3 €" },
+        { "concepto": "Joven (12–24 años) 1 día", "precio": 41.5, "nota": "Precio online; en taquilla +3 €" },
+        { "concepto": "Infantil (7–11 años) 1 día", "precio": 36, "nota": "Precio online" },
+        { "concepto": "Veterano I (65–69 años) 1 día", "precio": 36, "nota": "Precio online; en taquilla +3 €" },
+        { "concepto": "Menor (hasta 6 años) o Veterano II (70+) 1 día", "precio": 7, "nota": "Veterano II solo en el punto de atención al cliente" },
+        { "concepto": "Adulto tarde (desde las 13:00)", "precio": 38.5, "nota": "" },
+        { "concepto": "Joven tarde (desde las 13:00)", "precio": 32.5, "nota": "" },
+        { "concepto": "Infantil tarde (desde las 13:00)", "precio": 28.5, "nota": "" },
+        { "concepto": "Adulto 2 días no consecutivos", "precio": 96, "nota": "" },
+        { "concepto": "Adulto 3 días no consecutivos", "precio": 142.5, "nota": "" },
+        { "concepto": "Adulto 4 días no consecutivos", "precio": 195, "nota": "" },
+        { "concepto": "Joven 2 días no consecutivos", "precio": 82, "nota": "" },
+        { "concepto": "Infantil o Veterano I 2 días no consecutivos", "precio": 71, "nota": "" },
+        { "concepto": "Adulto 1 día familia numerosa o monoparental", "precio": 44, "nota": "Joven 37 €, infantil 32 €" },
+        { "concepto": "Adulto 1 día debutante", "precio": 26, "nota": "Solo zona de debutantes; venta exclusiva en el punto de información" },
+        { "concepto": "Adulto 1 día snowpark", "precio": 28.75, "nota": "Venta exclusiva en el punto de información" },
+        { "concepto": "Temporada Boí Taüll adulto", "precio": 660, "nota": "530 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Boí Taüll joven", "precio": 560, "nota": "450 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Boí Taüll infantil o Veterano I", "precio": 445, "nota": "355 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pirineu365 adulto", "precio": 730, "nota": "Válido en La Molina, Vall de Núria, Vallter, Espot, Port Ainé y Boí Taüll" },
+        { "concepto": "Temporada Pirineu365 joven", "precio": 650, "nota": "" },
+        { "concepto": "Temporada Pirineu365 infantil o Veterano I", "precio": 580, "nota": "" },
+        { "concepto": "Temporada Pirineu365 menor (hasta 6) o Veterano II (70+)", "precio": 70, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 29, "nota": "Proveedor: alquiler propio de la estación (Pirineu365)" },
+        { "concepto": "Equipo completo esquí adulto 2 días", "precio": 52.5, "nota": "Proveedor: alquiler de la estación" },
+        { "concepto": "Equipo completo esquí adulto 4 días", "precio": 88, "nota": "Desde 5 días: 22 €/día" },
+        { "concepto": "Equipo completo esquí adulto gama alta 1 día", "precio": 38, "nota": "" },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 21.5, "nota": "Incluye casco" },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 33, "nota": "" },
+        { "concepto": "Equipo completo snowboard infantil 1 día", "precio": 28, "nota": "" },
+        { "concepto": "Casco 1 día", "precio": 6, "nota": "" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 14, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular esquí adulto 1 h (días laborables)", "precio": 56, "nota": "Proveedor: EscolaEsqui.com (Taüll), reserva online; existe una segunda tarifa de 62 € sin especificar (posiblemente para más alumnos)" },
+        { "concepto": "Clase particular esquí adulto 1 h (fines de semana y festivos)", "precio": 60, "nota": "EscolaEsqui.com; segunda tarifa 66 €" },
+        { "concepto": "Clase particular esquí adulto 1 h 30 min (días laborables)", "precio": 83, "nota": "EscolaEsqui.com; fines de semana y festivos 89 €" },
+        { "concepto": "Clase colectiva infantil (6–16 años) 1 sesión", "precio": 65, "nota": "EscolaEsqui.com; no se indica la duración de la sesión" },
+        { "concepto": "Clase colectiva infantil (6–16 años) 5 sesiones", "precio": 174, "nota": "EscolaEsqui.com" }
+      ],
+      "otros": [
+        { "concepto": "Parking", "precio": 0, "nota": "Gratuito (P1 Base de Estación y P2 Zona Alta)" },
+        { "concepto": "Seguro de accidentes 1 día", "precio": 4, "nota": "Seguro ACEM opcional; temporada individual 68 €" },
+        { "concepto": "Soporte físico RECARNET", "precio": 2, "nota": "" },
+        { "concepto": "Bus de la Nieve (desde Vilaller y pueblos de la Vall de Boí)", "precio": 1, "nota": "Fines de semana y festivos; calendario provisional" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Snowpark", "Jardín de nieve", "Parque lúdico", "Guardería/ludoteca", "Restaurantes", "Innivación artificial", "Esquí de montaña", "Freeride", "Parking gratuito", "Bus de la nieve"],
+    "fuentes": [
+      "https://pirineu365.cat/en/boitaull/resort/rates/",
+      "https://pirineu365.cat/es/boitaull/",
+      "https://pirineu365.cat/es/boitaull/estacion/mapa-pistas-ficha-tecnica/",
+      "https://pirineu365.cat/es/boitaull/estacion/informacion-practica/",
+      "https://pirineu365.cat/es/boitaull/servicios/equipate/",
+      "https://pirineu365.cat/es/boitaull/servicios/aprende-a-esquiar/",
+      "https://escolaesqui.store.lueira.com/en/school/private/ct24rcub34bs739o1n1g",
+      "https://escolaesqui.store.lueira.com/en/school/group-package/ct44e63qjmlc73fk6ad0.md",
+      "https://laciutat.cat/es/laciutatdelleida/boi-taull-abre-temporada-2026-27-con-primeros-esquiadores-ampliacion-progresiva-oferta-fgc_907045_102.html",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/way/738156377"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: zona base de Pla de Vaques (2.020 m aprox.), donde arrancan los telesillas Vaques, Junior, Mulleres y Resort Exprés (OpenStreetMap). Cañones: 170 según la ficha técnica oficial actual (166 según el dosier Ara Lleida 2025-26). Las clases de la Escola de la Vall de Boí figuran desde 49 €/h en CheckYeti (no verificado en fuente oficial). Los forfaits de varios días de Boí Taüll son para días no consecutivos, mientras que en Espot y Port Ainé son consecutivos."
+  },
+  {
+    "id": "espot-esqui",
+    "nombre": "Espot Esquí",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Gestionada por FGC Turisme i Muntanya (marca Pirineu365).",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Espot",
+    "coordenadas": { "lat": 42.56346, "lng": 1.09363 },
+    "altitud": { "min": 1500, "max": 2500 },
+    "km_esquiables": 25,
+    "pistas": { "total": 22, "verdes": 2, "azules": 10, "rojas": 6, "negras": 4, "otras": "Funpark/boardercross, 3 estadios de competición homologados FIS, salidas con raquetas y esquí de montaña" },
+    "remontes": 5,
+    "canones_nieve": 164,
+    "temporada": {
+      "inicio_previsto": "2026-12-05",
+      "fin_previsto": "2027-04-04",
+      "nota": "Calendario oficial 2026-27: del 5/12/2026 al 4/4/2027. A 6-7/12/2026 aún no había pistas de esquí abiertas por falta de nieve (solo actividades de naturaleza, aventura y gastronomía; telesilla La Roca y una cinta). Skiinfo da como cierre el 29/3/2027."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": "08:30–16:30",
+      "nota": "Última subida a las 16:30; el 25/12 de 9:00 a 13:00 h. El horario de taquillas corresponde al Punto de Atención al Cliente. Parque lúdico de 9:00 a 16:30 h."
+    },
+    "contacto": { "web": "https://pirineu365.cat/es/espotesqui/", "telefono": "+34 973 624 092" },
+    "mapa_pistas": {
+      "pagina": "https://pirineu365.cat/es/espotesqui/estacion/mapa-de-pistas/",
+      "imagen": null,
+      "pdf": "https://pirineu365.cat/wp-content/uploads/2025/10/Planol-Pistes-Espot-Esqui-24-25-3.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (25–64 años) 1 día", "precio": 39, "nota": "Precio online; en taquilla o quiosco +3 €" },
+        { "concepto": "Joven (12–24 años) 1 día", "precio": 32.5, "nota": "Precio online; en taquilla +3 €" },
+        { "concepto": "Infantil (7–11 años) o Veterano I (65–69) 1 día", "precio": 28.5, "nota": "Precio online" },
+        { "concepto": "Menor (hasta 6 años) 1 día", "precio": 7, "nota": "Veterano II (70+): solo en el punto de atención al cliente, precio no publicado" },
+        { "concepto": "Adulto tarde (desde las 13:00)", "precio": 30.5, "nota": "Joven 25,50 €; infantil y Veterano I 22 €" },
+        { "concepto": "Adulto 2 días consecutivos", "precio": 77, "nota": "Joven 64 €; infantil/Veterano I 57 €" },
+        { "concepto": "Adulto 3 días consecutivos", "precio": 114, "nota": "Joven 96 €; infantil/Veterano I 85,50 €" },
+        { "concepto": "Adulto 4 días consecutivos", "precio": 153, "nota": "Joven 129 €; infantil/Veterano I 115 €" },
+        { "concepto": "Adulto 1 día debutante", "precio": 26.5, "nota": "Joven 22 €; infantil/Veterano I 19 €" },
+        { "concepto": "Adulto 1 día familia numerosa o monoparental", "precio": 35, "nota": "Joven 29 €; infantil 25,50 €" },
+        { "concepto": "Temporada Pallars (Espot + Port Ainé) adulto", "precio": 545, "nota": "436 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars joven", "precio": 463, "nota": "370 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars infantil o Veterano I", "precio": 409, "nota": "327 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars laborables adulto", "precio": 327, "nota": "262 € en promoción; excluye puentes, Navidad y Semana Santa; fines de semana válidos desde el 1/3/2027" },
+        { "concepto": "Temporada Pirineu365 adulto", "precio": 730, "nota": "Válido en las 6 estaciones de FGC" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 24, "nota": "Proveedor: Skiset Roya (pie de pistas); temporada no indicada en su web" },
+        { "concepto": "Equipo completo esquí adulto 6 días", "precio": 119, "nota": "Proveedor: Skiset Roya" },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 15, "nota": "Proveedor: Skiset Roya" },
+        { "concepto": "Pack snow 1 día", "precio": 24, "nota": "Proveedor: Skiset Roya; no detalla el contenido" },
+        { "concepto": "Equipo completo esquí adulto con casco 1 día", "precio": 31, "nota": "Proveedor: Escola d'Esquí Base; temporada no indicada" },
+        { "concepto": "Equipo completo snowboard con casco 1 día", "precio": 34, "nota": "Proveedor: Escola d'Esquí Base" },
+        { "concepto": "Equipo completo esquí o snowboard infantil 1 día", "precio": 21, "nota": "Proveedor: Escola d'Esquí Base" },
+        { "concepto": "Raquetas 1 día", "precio": 12, "nota": "Proveedor: Escola d'Esquí Base" },
+        { "concepto": "Casco 1 día", "precio": 5, "nota": "Proveedor: Escola d'Esquí Base" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1 alumno)", "precio": 58, "nota": "Escola d'Esquí Base (Espot); esquí o snowboard; temporada no indicada" },
+        { "concepto": "Clase particular 1 h (2 alumnos)", "precio": 63, "nota": "Escola d'Esquí Base; 3 alumnos 68 €, 4 alumnos 71 €" },
+        { "concepto": "Clase particular 2 h (1 alumno)", "precio": 105, "nota": "Escola d'Esquí Base" },
+        { "concepto": "Clase colectiva 2 h (por alumno)", "precio": 35, "nota": "Escola d'Esquí Base; grupos de 5 a 12 alumnos (175 € el grupo de 5)" }
+      ],
+      "otros": [
+        { "concepto": "Parking", "precio": 0, "nota": "Gratuito (P1 La Roca, P2 Estanyets, P3 Berradè)" },
+        { "concepto": "Ski Bus ALSA desde Lleida (bus ida y vuelta + forfait 1 día)", "precio": 43.55, "nota": "Sábados, domingos y festivos; desde La Pobla de Segur 32,30 €" },
+        { "concepto": "Taxi de la Nieve Sort–Espot (trayecto)", "precio": 2, "nota": "Reserva el día anterior antes de las 19:00" },
+        { "concepto": "Temporada Pallars caminantes (peatón)", "precio": 100, "nota": "Tarifa única" },
+        { "concepto": "Seguro de accidentes 1 día", "precio": 4, "nota": "Seguro ACEM opcional" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Funpark", "Boardercross", "Jardín de nieve", "Parque lúdico", "Guardería/ludoteca", "Restaurantes", "Innivación artificial", "Estadios de competición FIS", "Esquí de montaña", "Hotel a pie de pistas", "Parking gratuito", "Ski bus"],
+    "fuentes": [
+      "https://pirineu365.cat/en/espotesqui/resort/rates/",
+      "https://pirineu365.cat/es/espotesqui/",
+      "https://pirineu365.cat/es/espotesqui/estacion/mapa-de-pistas/",
+      "https://pirineu365.cat/es/espotesqui/estacion/informacion-practica/",
+      "https://pirineu365.cat/es/espotesqui/servicios/equipate/",
+      "https://pirineu365.cat/es/espotesqui/servicios/aprende-a-esquiar/",
+      "https://www.skiroya.com/es/",
+      "https://www.escolaesquibase.com/es/nuestras-clases/",
+      "https://www.escolaesquibase.com/es/alquiler/",
+      "https://www.nevasport.com/noticias/art/71761/port-aine-se-suma-a-boi-taull-y-tambien-empieza-su-temporada-de-esqui/",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/node/1870593497"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: estación inferior del telesilla La Roca (base a 1.500 m, junto al parking P1), según OpenStreetMap. Forfaits 2026-27 oficiales (pirineu365.cat). Alquiler y escuela son de terceros (Skiset Roya, Escola d'Esquí Base) y sus webs no indican la temporada de los precios. Las dos tarifas de alquiler difieren bastante (24 € frente a 31 € adulto), probablemente porque una incluye casco. El botón «Ver mapa» de la web oficial enlaza por error a un plano de La Molina-Masella; el PDF indicado es el plano de Espot 2024-25 enlazado desde la portada. No hay imagen directa del plano."
+  },
+  {
+    "id": "port-aine",
+    "nombre": "Port Ainé",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Gestionada por FGC Turisme i Muntanya (marca Pirineu365).",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Rialp",
+    "coordenadas": { "lat": 42.42825, "lng": 1.21273 },
+    "altitud": { "min": 1650, "max": 2440 },
+    "km_esquiables": 26.7,
+    "pistas": { "total": 25, "verdes": 4, "azules": 6, "rojas": 11, "negras": 4, "otras": "Snowpark, zona de tubbing, estadio de competición homologado FIS, esquí de montaña y raquetas" },
+    "remontes": 8,
+    "canones_nieve": 137,
+    "temporada": {
+      "inicio_previsto": "2026-12-04",
+      "fin_previsto": "2027-04-04",
+      "nota": "Calendario oficial 2026-27: del 4/12/2026 al 4/4/2027. Apertura efectiva parcial el sábado 5/12/2026, solo con la zona de debutantes de La Font (cota 2.000) y el Parque Lúdico. Temporada alta: 26-30/12, 2-3/1 y fines de semana de febrero."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": "08:30–16:30",
+      "nota": "Última subida a las 16:30; el 25/12 de 9:00 a 13:00 h. El horario de taquillas corresponde al Punto de Atención al Cliente. Parque lúdico de 9:00 a 16:30 h."
+    },
+    "contacto": { "web": "https://pirineu365.cat/es/portaine/", "telefono": "+34 973 627 607" },
+    "mapa_pistas": {
+      "pagina": "https://pirineu365.cat/es/portaine/estacion/mapa-de-pistas/",
+      "imagen": null,
+      "pdf": "https://pirineu365.cat/wp-content/uploads/2025/10/planol_hivern_portaine2025_digital-2.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (25–64 años) 1 día", "precio": 44, "nota": "Precio online; en taquilla o quiosco +3 €" },
+        { "concepto": "Joven (12–24 años) 1 día", "precio": 37, "nota": "Precio online; en taquilla +3 €" },
+        { "concepto": "Infantil (7–11 años) o Veterano I (65–69) 1 día", "precio": 32.5, "nota": "Precio online" },
+        { "concepto": "Menor (hasta 6 años) o Veterano II (70+) 1 día", "precio": 7, "nota": "Veterano II solo en taquilla, con DNI" },
+        { "concepto": "Adulto tarde (desde las 13:00)", "precio": 34.5, "nota": "Joven 29 €; infantil y Veterano I 25,50 €" },
+        { "concepto": "Adulto 2 días consecutivos", "precio": 86, "nota": "Joven 73 €; infantil/Veterano I 64 €" },
+        { "concepto": "Adulto 3 días consecutivos", "precio": 127.5, "nota": "Joven 108 €; infantil/Veterano I 96 €" },
+        { "concepto": "Adulto 4 días consecutivos", "precio": 171, "nota": "Joven 145 €; infantil/Veterano I 129 €" },
+        { "concepto": "Adulto 1 día debutante", "precio": 30, "nota": "Joven 25 €; infantil/Veterano I 22 €" },
+        { "concepto": "Adulto 1 día familia numerosa, monoparental o pack familiar", "precio": 39.5, "nota": "Joven 33 €; infantil 29 €" },
+        { "concepto": "Temporada Pallars (Espot + Port Ainé) adulto", "precio": 545, "nota": "436 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars joven", "precio": 463, "nota": "370 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars infantil o Veterano I", "precio": 409, "nota": "327 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pallars laborables adulto", "precio": 327, "nota": "262 € en promoción hasta el 8/12/2026" },
+        { "concepto": "Temporada Pirineu365 adulto", "precio": 730, "nota": "Válido en las 6 estaciones de FGC" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto (12+) 1 día", "precio": 26.5, "nota": "Proveedor: alquiler de la estación (tel. 973 627 624); esquís, botas y bastones" },
+        { "concepto": "Equipo completo esquí adulto 2 días", "precio": 50, "nota": "Alquiler de la estación" },
+        { "concepto": "Equipo completo esquí infantil (hasta 11) 1 día", "precio": 17, "nota": "2 días: 32 €" },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 29.5, "nota": "Tabla y botas; 2 días: 56 €" },
+        { "concepto": "Equipo completo snowboard infantil 1 día", "precio": 23.5, "nota": "2 días: 45 €" },
+        { "concepto": "Casco 1 día", "precio": 6, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1 alumno)", "precio": 55, "nota": "Escola Cims del Pallars; el PDF «Preus 26-27» indica en su interior «Temporada 2025-2026»" },
+        { "concepto": "Clase particular 1 h (2 alumnos)", "precio": 60, "nota": "Escola Cims del Pallars; 3 alumnos 65 €, 4 alumnos 70 €" },
+        { "concepto": "Clase particular 2 h (1 alumno)", "precio": 100, "nota": "Escola Cims del Pallars; 3 h 140 €, 4 h 160 €" },
+        { "concepto": "Clase colectiva 3 h/día (por alumno)", "precio": 30, "nota": "Escola Cims del Pallars; oferta para fines de semana y festivos" }
+      ],
+      "otros": [
+        { "concepto": "Parking", "precio": 0, "nota": "Gratuito (cota 1650, Riu Sec, Rabasta, Roní, Jet Cim, La Font); lanzadera gratuita fines de semana y festivos" },
+        { "concepto": "Forfait peatón", "precio": 9.5, "nota": "Menor 7 €; sin descuento online" },
+        { "concepto": "Ski Bus ALSA desde Lleida o Balaguer (bus ida y vuelta + forfait 1 día)", "precio": 48.5, "nota": "Desde Tremp, La Pobla, Sort y Rialp: 43,50 €" },
+        { "concepto": "Taxi de la Nieve Sort–Port Ainé (trayecto)", "precio": 2, "nota": "Reserva el día anterior antes de las 19:00" },
+        { "concepto": "Seguro de accidentes 1 día", "precio": 4, "nota": "Seguro ACEM opcional" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Snowpark", "Tubbing", "Jardín de nieve", "Parque lúdico", "Guardería/ludoteca", "Restaurantes", "Innivación artificial", "Estadio de competición FIS", "Esquí de montaña", "Hotel a pie de pistas", "Parking gratuito", "Ski bus"],
+    "fuentes": [
+      "https://pirineu365.cat/en/portaine/station/rates/",
+      "https://pirineu365.cat/es/portaine/estacion/tarifas/",
+      "https://pirineu365.cat/es/portaine/",
+      "https://pirineu365.cat/es/portaine/estacion/mapa-de-pistas/",
+      "https://pirineu365.cat/es/portaine/estacion/informacion-practica/",
+      "https://pirineu365.cat/es/portaine/servicios/equipate/",
+      "https://pirineu365.cat/es/portaine/servicios/aprende-a-esquiar/",
+      "https://escolaportaine.com/wp-content/uploads/2026/10/Preus-escola-Particulars-26-27.pdf",
+      "https://www.nevasport.com/noticias/art/71761/port-aine-se-suma-a-boi-taull-y-tambien-empieza-su-temporada-de-esqui/",
+      "https://laciutat.cat/es/laciutatdelleida/boi-taull-abre-temporada-2026-27-con-primeros-esquiadores-ampliacion-progresiva-oferta-fgc_907045_102.html",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/node/2654220848"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: zona base de la cota 2.000 (Hotel Port Ainé 2000, salida de los telesillas Pic de l'Orri y Jet-Cim), según OpenStreetMap. Remontes: la ficha oficial dice «total 9», pero su desglose suma 8 (2 telesillas de pinza fija, 1 desembragable, 3 telesquís y 2 cintas), igual que el dosier Ara Lleida y OpenStreetMap; se usa 8. Colores: la ficha oficial da 4 verdes y 6 azules; el dosier 2025-26 da 6 verdes y 4 azules. La web menciona un calendario de temporada alta/baja, pero solo publica un precio por forfait de día; catalunyainfo.com cita 42/46 € (baja/alta), sin confirmar en la web oficial. No hay imagen directa del plano, solo el PDF."
+  },
+  {
+    "id": "port-del-comte",
+    "nombre": "Port del Comte",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Gestión privada. A 8/12/2026 sigue cerrada a la espera de nieve.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "La Coma i la Pedra",
+    "coordenadas": { "lat": 42.17216, "lng": 1.56124 },
+    "altitud": { "min": 1700, "max": 2400 },
+    "km_esquiables": 50,
+    "pistas": { "total": 32, "verdes": 7, "azules": 10, "rojas": 12, "negras": 3, "otras": "Zona de trineos (Tubbys), zona fuera de pista El Bosquet, itinerarios de raquetas y de esquí de montaña" },
+    "remontes": 13,
+    "canones_nieve": 283,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "La estación anunció que no abriría en el puente de la Purísima (6-8/12/2026) y que empezará la temporada en cuanto la nieve lo permita. Su calendario de tarifas define temporada alta hasta el 29/3/2027, pero no publica fecha de cierre."
+    },
+    "horario": {
+      "remontes": "09:00–16:30",
+      "taquillas": "08:45–16:00",
+      "nota": "Pistas de 9:00 a 17:00 h. Taquilla de la zona Hostal 8:45-16:00; taquilla de la zona Sucre 8:45-14:00 (solo fines de semana y festivos). Alquiler de 8:45 a 17:00 h. Forfait de tarde válido desde las 13:00 (a la venta desde las 12:45)."
+    },
+    "contacto": { "web": "https://portdelcomte.net/", "telefono": "+34 973 492 301" },
+    "mapa_pistas": {
+      "pagina": "https://portdelcomte.net/pistes/",
+      "imagen": "https://portdelcomte.net/wp-content/uploads/2026/11/Planol-pistes-2026-1536x1084.png",
+      "pdf": "https://portdelcomte.net/wp-content/uploads/2026/11/PLANO-PDC-2026.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día (temporada alta)", "precio": 45.5, "nota": "Temporada alta: fines de semana, 7-8/12, del 21/12 al 28/2 y del 22 al 29/3/2027" },
+        { "concepto": "Adulto 1 día (temporada baja)", "precio": 39, "nota": "" },
+        { "concepto": "Adulto medio día (temporada alta)", "precio": 37.5, "nota": "Temporada baja: 27 €" },
+        { "concepto": "Adulto 2 días (temporada alta)", "precio": 87, "nota": "Temporada baja: 75 €" },
+        { "concepto": "Infantil (7–11 años) 1 día (temporada alta)", "precio": 38.5, "nota": "Temporada baja: 31 €" },
+        { "concepto": "Infantil medio día (temporada alta)", "precio": 29.5, "nota": "Temporada baja: 26 €" },
+        { "concepto": "Infantil 2 días (temporada alta)", "precio": 74, "nota": "Temporada baja: 59,50 €" },
+        { "concepto": "Veterano (65–74 años) 1 día (temporada alta)", "precio": 31.5, "nota": "Temporada baja: 19 €; 2 días 60,50/36,50 €" },
+        { "concepto": "Debutante 1 día (temporada alta)", "precio": 35.5, "nota": "Temporada baja: 27 €; solo telesquís y cintas de la zona Hostal" },
+        { "concepto": "Petit (0–6 años) 1 día", "precio": 18, "nota": "Seguro incluido; 2 días 35 €" },
+        { "concepto": "Temporada adulto", "precio": 695, "nota": "catalunyainfo.com cita un precio de oferta de 595 € en venta desde el 1/11" },
+        { "concepto": "Temporada infantil", "precio": 565, "nota": "" },
+        { "concepto": "Temporada veterano", "precio": 360, "nota": "" },
+        { "concepto": "Temporada petit", "precio": 145, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí/snowblade adulto 1 día (temporada alta)", "precio": 26, "nota": "Proveedor: Botiga de Lloguer de Port del Comte (pie de pistas); temporada baja 23 €" },
+        { "concepto": "Equipo completo esquí/snowblade adulto 2 días (temporada alta)", "precio": 50, "nota": "Temporada baja: 44 €" },
+        { "concepto": "Equipo completo esquí junior con casco 1 día (temporada alta)", "precio": 23, "nota": "Temporada baja: 18 €" },
+        { "concepto": "Equipo completo snowboard adulto 1 día (temporada alta)", "precio": 36.5, "nota": "Temporada baja: 30 €" },
+        { "concepto": "Equipo completo snowboard junior con casco 1 día (temporada alta)", "precio": 31, "nota": "Temporada baja: 26 €" },
+        { "concepto": "Raquetas TSL (sin bastones) 1 día", "precio": 13, "nota": "Mismo precio en temporada alta y baja" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular esquí o snowboard (1-4 personas)", "precio": 55, "nota": "Escola d'Esquí Prepirineu (Esportec), precio «desde», temporada 2026-27; no detalla la duración" },
+        { "concepto": "Cursillo 3 h (6–14 años)", "precio": 55, "nota": "Escola d'Esquí Prepirineu (Esportec), precio «desde»; packs de 5, 10 o 15 cursillos con descuento" }
+      ],
+      "otros": [
+        { "concepto": "Parking", "precio": 0, "nota": "Gratuito a pie de pistas" },
+        { "concepto": "Área de autocaravanas (pernocta)", "precio": 0, "nota": "Gratuita, 20 plazas en Prat Donadó, sin servicios" },
+        { "concepto": "Seguro 1 día", "precio": 4, "nota": "Opcional; 2 días 8 €" },
+        { "concepto": "Forfait de paseo (TC Querol, subida y bajada)", "precio": null, "nota": "Existe, pero la web no publica el precio" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Jardín de nieve", "Tubbing/trineos", "Parque de aventura", "Restaurantes", "Innivación artificial", "Hotel a pie de pistas", "Parking gratuito", "Área de autocaravanas", "Punto de recarga eléctrica"],
+    "fuentes": [
+      "https://portdelcomte.net/",
+      "https://portdelcomte.net/tarifes-generals/",
+      "https://portdelcomte.net/forfets-temporada/",
+      "https://portdelcomte.net/pistes/",
+      "https://portdelcomte.net/lloguer-de-material/",
+      "https://portdelcomte.net/clubs-i-escoles/",
+      "https://portdelcomte.net/preguntes-frequents/",
+      "https://www.escolaesquiprepirineu.cat/",
+      "https://www.labofia.com/",
+      "https://www.infonieve.es/estacion-esqui/port-del-comte/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.openstreetmap.org/node/2651570419"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: zona base de Prat Donadó/El Hostal (estación inferior del telesilla El Querol), según OpenStreetMap; la estación abarca también el municipio de Odèn. La web oficial no publica km, altitudes ni cañones: km (50), cotas y cañones (283) son del dosier Ara Lleida 2025-26; Infonieve da 42,75 km y 256 cañones. Pistas y remontes son del listado oficial 2026 (7 verdes, 10 azules, 12 rojas, 3 negras; 3 telesillas, 6 telesquís y 4 cintas). El dosier 2025-26 da cifras mayores (38 pistas, 17 remontes), probablemente con el sector Estivella. La página de alquiler muestra dos juegos de precios distintos: se usan los del bloque «Temporada Alta/Baixa» (adulto 26/23 €); el otro bloque da 25/22 €. Escuelas: La Bòfia (623 182 387) y Escola d'Esquí Prepirineu; La Bòfia no publica precios."
+  },
+  {
+    "id": "tavascan",
+    "nombre": "Tavascan (Pleta del Prat)",
+    "tipo": "alpina",
+    "estado": "incierta",
+    "estado_nota": "El esquí alpino y el telesilla no abrieron en 2025-26. Para 2026-27 sigue pendiente el traspaso de la gestión del Ayuntamiento de Lladorre a FGC y no hay fecha de apertura del alpino; el área nórdica (red Tot Nòrdic) sí funcionó en 2025-26.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Lladorre (Tavascan)",
+    "coordenadas": { "lat": 42.67793, "lng": 1.21874 },
+    "altitud": { "min": 1750, "max": 2250 },
+    "km_esquiables": 5,
+    "pistas": { "total": 7, "verdes": 2, "azules": 1, "rojas": 2, "negras": 2, "otras": "Área nórdica: 7 circuitos (12,6 km según la web oficial; 14 km según Ara Lleida e Infonieve); snowpark; parque ARVA; itinerarios de esquí de montaña y de raquetas" },
+    "remontes": 3,
+    "canones_nieve": 2,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha anunciada a 8/12/2026. La prensa (Lugares de Nieve, 26/11/2026) descarta abrir el alpino a principios de diciembre y apunta a Navidad como posibilidad, sin garantías. En 2025-26 el área nórdica cerró el 5/4/2026."
+    },
+    "horario": {
+      "remontes": null,
+      "taquillas": null,
+      "nota": "Horario general de la estación según la web oficial: de lunes a viernes de 9:00 a 15:00 h y fines de semana de 9:00 a 16:30 h (Tot Nòrdic indica de 9 a 17 h). Sin horario de remontes, porque el alpino no opera."
+    },
+    "contacto": { "web": "https://www.tavascan365.com/", "telefono": "+34 665 670 193" },
+    "mapa_pistas": {
+      "pagina": "https://www.totnordic.com/estacio/tavascan/",
+      "imagen": null,
+      "pdf": "https://www.tavascan365.com/wp-content/uploads/2025/08/mapa-pistes-tavascan.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí nórdico adulto 1 día", "precio": 17.5, "nota": "Tarifa común Tot Nòrdic 2026-27; no hay precios de alpino publicados" },
+        { "concepto": "Esquí nórdico infantil (6–12) o mayores de 65 1 día", "precio": 9, "nota": "Tot Nòrdic" },
+        { "concepto": "Esquí nórdico adulto fin de semana", "precio": 30, "nota": "Tot Nòrdic; infantil/+65: 15 €" },
+        { "concepto": "Raquetas, esquí de montaña o caminantes 1 día", "precio": 7.5, "nota": "Tot Nòrdic" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto", "precio": 175, "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65", "precio": 90, "nota": "67,50 € en promoción" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí alpino 1 día", "precio": 17, "nota": "Proveedor: alquiler de la estación (tavascan365.com); temporada no indicada; sin distinción adulto/infantil" },
+        { "concepto": "Equipo completo esquí nórdico 1 día", "precio": 14, "nota": "Alquiler de la estación" },
+        { "concepto": "Equipo completo snowboard 1 día", "precio": 22, "nota": "Alquiler de la estación" },
+        { "concepto": "Raquetas 1 día", "precio": 14, "nota": "Alquiler de la estación" },
+        { "concepto": "Casco 1 día", "precio": 3, "nota": "" },
+        { "concepto": "Equipo completo esquí de montaña 1 día", "precio": 50, "nota": "Esquís, botas y pieles; reserva previa" },
+        { "concepto": "ARVA, pala y sonda 1 día", "precio": 20, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase 1 h (1-2 alumnos)", "precio": 50, "nota": "Escola d'esquí de l'Estació de Tavascan; alpino, snowboard, nórdico o telemark; temporada no indicada" },
+        { "concepto": "Clase 1 h (3 alumnos)", "precio": 55, "nota": "4 alumnos: 60 €" },
+        { "concepto": "Clase 1 h 30 min (1-2 alumnos)", "precio": 70, "nota": "" },
+        { "concepto": "Clase 2 h (1-2 alumnos)", "precio": 90, "nota": "3 alumnos 95 €, 4 alumnos 100 €" }
+      ],
+      "otros": []
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Esquí nórdico", "Snowpark", "Parque ARVA", "Refugio con alojamiento (Pleta del Prat)", "Restaurante/cafetería", "Esquí de montaña", "Parking", "Punto de recarga eléctrica"],
+    "fuentes": [
+      "https://www.tavascan365.com/",
+      "https://www.tavascan365.com/estacio-de-muntanya-de-tavascan/",
+      "https://www.tavascan365.com/estacio-de-muntanya-de-tavascan/butlleti-informatiu/",
+      "https://www.tavascan365.com/estacio-de-muntanya-de-tavascan/lloguer-de-material-desqui-i-raquetes-de-neu-a-lestacio-de-tavascan/",
+      "https://www.tavascan365.com/estacio-de-muntanya-de-tavascan/escola-desqui-de-lestacio-de-tavascan/",
+      "https://www.totnordic.com/estacio/tavascan/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/tavascan/ficha-tecnica/",
+      "https://en.wikipedia.org/wiki/Tavascan_Pleta_del_Prat",
+      "https://www.lugaresdenieve.com/?q=es%2Fnoticia%2Ftavascan-fgc-apertura-esqui-alpino-temporada-2026-2027",
+      "https://www.nevasport.com/noticias/art/71547/tavascan-sigue-sin-saber-si-abrira-su-esqui-alpino/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/node/4299695951"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "baja",
+    "notas": "Clasificada como alpina por tener pistas y telesilla, aunque en la práctica solo funcionó el área nórdica en 2025-26. Coordenadas: Refugi de la Pleta del Prat (1.722 m según OSM), donde se concentran los servicios. Alpino: 7 pistas y 5 km según la web oficial (Infonieve: 7 km; desglose por colores y 3 remontes, 1 telesilla, 1 telesquí y 1 cinta, según Infonieve). Wikipedia da cifras distintas (5 pistas, 2 remontes). Los forfaits son los comunes de Tot Nòrdic (área nórdica); no hay tarifas de alpino para 2026-27. Alquiler y clases sin temporada indicada. La antigua web tavascan.net tiene un certificado SSL inválido; la web actual es tavascan365.com. Plano alternativo: https://www.totnordic.com/wp-content/uploads/2026/05/Tavascan-hivern-AF-Horitzontal.pdf"
+  },
+  {
+    "id": "tuixent-la-vansa",
+    "nombre": "Tuixent-La Vansa",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Josa i Tuixent",
+    "coordenadas": { "lat": 42.21432, "lng": 1.52734 },
+    "altitud": { "min": 1830, "max": 2150 },
+    "km_esquiables": 30,
+    "pistas": { "total": 6, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "6 circuitos de esquí nórdico (sin desglose por colores); 7 itinerarios de raquetas (20 km según Infonieve); zona de trineos; esquí de montaña; mushing" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "A 6-8/12/2026 la estación estaba abierta (raquetas, trineos, alquiler y cafetería) con 10-15 cm de nieve nueva, pero los circuitos de esquí nórdico seguían cerrados. No hay fecha de cierre publicada."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación (no hay remontes). Alquiler de 9:00 a 16:30 h; cafetería de 8:00 a 17:00 h. Forfaits también online (tuixent.axess.shop)."
+    },
+    "contacto": { "web": "https://www.tuixent-lavansa.com/", "telefono": "+34 973 058 018" },
+    "mapa_pistas": {
+      "pagina": "https://www.totnordic.com/estacio/tuixent-la-vansa/",
+      "imagen": null,
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/Tuixent-hivern-AF-Horitzontal.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día", "precio": 17.5, "nota": "" },
+        { "concepto": "Adulto medio día (desde las 13:00)", "precio": 9, "nota": "" },
+        { "concepto": "Adulto 2 días", "precio": 30, "nota": "" },
+        { "concepto": "Infantil (6–12 años) 1 día", "precio": 9, "nota": "Socios del Club Super3: gratis con carné" },
+        { "concepto": "Infantil (6–12 años) 2 días", "precio": 15, "nota": "" },
+        { "concepto": "Mayores de 65 1 día", "precio": 9, "nota": "" },
+        { "concepto": "Raquetas y esquí de montaña 1 día", "precio": 7.5, "nota": "" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto", "precio": 175, "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil", "precio": 90, "nota": "67,50 € en promoción" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí nórdico clásico 1 día", "precio": 19, "nota": "Proveedor: alquiler de la estación; esquís, botas y bastones; sin distinción adulto/infantil" },
+        { "concepto": "Esquís clásicos 1 día", "precio": 12, "nota": "Botas 8 €; bastones 6 €" },
+        { "concepto": "Equipo completo skating 1 día", "precio": 25, "nota": "" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "" },
+        { "concepto": "Trineo de plástico", "precio": 4, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 h (1-2 personas)", "precio": 50, "nota": "Escola d'esquí Tuixent-La Vansa; precio total, no por persona; temporada no indicada" },
+        { "concepto": "Clase particular 1 h (3-4 personas)", "precio": 54, "nota": "Precio total" },
+        { "concepto": "Clase particular 2 h (1-2 personas)", "precio": 88, "nota": "3 h: 130 €" },
+        { "concepto": "Clase colectiva 1 h (5-10 personas)", "precio": 62, "nota": "Precio total del grupo; 2 h: 114 €" },
+        { "concepto": "Salida guiada con raquetas 4 h (1-2 personas)", "precio": 163, "nota": "Precio total" }
+      ],
+      "otros": [
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)", "precio": 85, "nota": "2 adultos + 2 niños: 105 €; niño adicional 23 €" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" },
+        { "concepto": "Acceso caminantes", "precio": 7, "nota": "" },
+        { "concepto": "Acceso zona de trineos", "precio": 5, "nota": "" },
+        { "concepto": "Seguro de rescate (por forfait)", "precio": 2, "nota": "Opcional" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Cafetería", "Restaurante", "Refugio con alojamiento (Refugi de l'Arp)", "Mushing (trineos de perros)", "Parking", "Área de autocaravanas", "Punto de recarga eléctrica"],
+    "fuentes": [
+      "https://www.tuixent-lavansa.com/",
+      "https://www.tuixent-lavansa.com/tarifes/",
+      "https://www.tuixent-lavansa.com/escola-esqui/",
+      "https://www.totnordic.com/estacio/tuixent-la-vansa/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/tuixent-la-vansa/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/way/674958088"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: edificio de la estación (punto de información y cafetería l'Arp), según OpenStreetMap. Km: «cerca de 30 km» según Tot Nòrdic e Infonieve (6 circuitos); el dosier Ara Lleida 2025-26 da 21 km de circuitos y 11,5 km de raquetas. Tot Nòrdic cita una altitud máxima de 2.379 m para la zona; se usan las cotas 1.830–2.150 m del dosier y de Infonieve. No hay desglose oficial de circuitos por color. Infonieve indica que tiene cañones de nieve, sin número."
+  },
+  {
+    "id": "lles-de-cerdanya",
+    "nombre": "Lles de Cerdanya",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic, en el Cap del Rec. Enlazada con Aransa por la parte alta.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Lles de Cerdanya",
+    "coordenadas": { "lat": 42.43118, "lng": 1.66701 },
+    "altitud": { "min": 1960, "max": 2350 },
+    "km_esquiables": 34.2,
+    "pistas": { "total": 18, "verdes": 6, "azules": 5, "rojas": 5, "negras": 2, "otras": "Clásico y skating; raquetas: 4 itinerarios (27 km según Infonieve; 25 km según Ara Lleida); zona de trineos; esquí de montaña; dominio enlazado con Aransa (unos 60 km entre ambas según Tot Nòrdic)" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": "2026-12-05",
+      "fin_previsto": null,
+      "nota": "Apertura parcial: la zona de iniciación del Cap del Rec abrió los fines de semana y festivos del puente de la Purísima (hasta el 8/12/2026); el resto de circuitos seguía cerrado. Fecha del 5/12 según Infonieve. Cierre sin fecha publicada."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación (no hay remontes). Cafetería, restaurante, alquiler de e-bikes y refugio funcionan de viernes a domingo y en puentes. Forfaits online en lles.axess.shop."
+    },
+    "contacto": { "web": "https://lles.net/", "telefono": "+34 973 293 100" },
+    "mapa_pistas": {
+      "pagina": "https://www.totnordic.com/estacio/lles-de-cerdanya/",
+      "imagen": null,
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/Lles-hivern-AF-Horitzontal.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí adulto 1 día", "precio": 17.5, "nota": "" },
+        { "concepto": "Esquí adulto 2 días", "precio": 30, "nota": "" },
+        { "concepto": "Esquí reducido (infantil 6–12 años y mayores de 65) 1 día", "precio": 9, "nota": "" },
+        { "concepto": "Esquí reducido 2 días", "precio": 15, "nota": "" },
+        { "concepto": "Acceso lúdico y raquetas 1 día", "precio": 7.5, "nota": "" },
+        { "concepto": "Temporada esquí adulto (Tot Nòrdic)", "precio": 175, "nota": "Según la web de Lles incluye «6 FF alpí» (días de esquí alpino en estaciones FGC); 131 € en promoción hasta el 15/11/2026" },
+        { "concepto": "Temporada esquí reducido (infantil y +65)", "precio": 90, "nota": "" },
+        { "concepto": "Temporada raquetas", "precio": 75, "nota": "" },
+        { "concepto": "Pack total esquí adulto", "precio": 38.5, "nota": "6-12 años y +65: 30 €; hasta 5 años: 21 €; equipo de gama alta +6 €. La web no detalla qué incluye" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo clásico 1 día", "precio": 19, "nota": "Proveedor: alquiler de la estación; 2 días 36 €; sin distinción adulto/infantil" },
+        { "concepto": "Equipo skating o clásico con pieles (skin) 1 día", "precio": 25, "nota": "2 días 46 €" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "" },
+        { "concepto": "Pulka nórdica 1 día", "precio": 35, "nota": "1 h 16 €; mañana 25 €; tarde 22 €" },
+        { "concepto": "Trineo 1 h + forfait lúdico", "precio": 8.5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase 1 h (1-2 personas)", "precio": 57, "nota": "Precio total, no por persona" },
+        { "concepto": "Clase 1 h (3-4 personas)", "precio": 69, "nota": "Precio total" },
+        { "concepto": "Clase 2 h (1-2 personas)", "precio": 93, "nota": "3-4 personas 110 €; 5-10 personas 150 €" },
+        { "concepto": "Clase 3 h (1-2 personas)", "precio": 135, "nota": "3-4 personas 150 €; 5-10 personas 190 €" }
+      ],
+      "otros": [
+        { "concepto": "Seguro de accidentes", "precio": 2.5, "nota": "" },
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + equipo clásico)", "precio": 85, "nota": "2 adultos + 2 niños: 105 €" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Refugio con alojamiento (Cap del Rec)", "Restaurante", "Cafetería", "Alquiler de e-bikes", "Circuito de orientación", "Parking", "Área de autocaravanas"],
+    "fuentes": [
+      "https://lles.net/",
+      "https://lles.net/tarifes/",
+      "https://www.totnordic.com/estacio/lles-de-cerdanya/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/lles-de-cerdanya/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/node/2004740613"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Coordenadas: Estació d'Esquí de Fons de Lles / Refugi del Cap del Rec (1.986 m), según OpenStreetMap. Km y desglose por colores de Infonieve (18 circuitos, 34,2 km); el dosier Ara Lleida 2025-26 da 25 km. Cota mínima 1.960 m según la web oficial; máxima 2.350 m según Infonieve (el dosier da 2.916 m, que corresponde a la cima de la Tossa Plana de Lles, no a los circuitos). Precios de forfait, alquiler y clases de la web oficial 2026-27."
+  },
+  {
+    "id": "sant-joan-de-lerm",
+    "nombre": "Sant Joan de l'Erm",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic, en el Parc Natural de l'Alt Pirineu (refugio de la Basseta).",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Montferrer i Castellbò",
+    "coordenadas": { "lat": 42.41772, "lng": 1.28729 },
+    "altitud": { "min": 1690, "max": 2150 },
+    "km_esquiables": 42,
+    "pistas": { "total": 13, "verdes": 2, "azules": 4, "rojas": 7, "negras": 0, "otras": "Raquetas: 18,5 km; zona de trineos" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha de apertura anunciada (catalunyainfo, 25/11/2026). La web propia no está actualizada: su último parte de nieve es del 23/3/2026."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación según Tot Nòrdic (no hay remontes). Forfaits online en santjoan.axess.shop."
+    },
+    "contacto": { "web": "https://santjoandelerm.org/", "telefono": "+34 973 298 015" },
+    "mapa_pistas": {
+      "pagina": "https://www.totnordic.com/estacio/sant-joan-de-lerm/",
+      "imagen": null,
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/StJoanErm-hivern-Horitzontal.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí adulto 1 día", "precio": 17.5, "nota": "Tarifa común Tot Nòrdic 2026-27" },
+        { "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día", "precio": 9, "nota": "Tot Nòrdic; hasta 5 años gratis" },
+        { "concepto": "Esquí adulto fin de semana", "precio": 30, "nota": "Infantil/+65: 15 €" },
+        { "concepto": "Raquetas, esquí de montaña o caminantes 1 día", "precio": 7.5, "nota": "" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto", "precio": 175, "nota": "131 € comprado entre el 16/10 y el 15/11/2026; válido en las 7 estaciones nórdicas catalanas" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65", "precio": 90, "nota": "67,50 € en promoción" },
+        { "concepto": "Temporada raquetas", "precio": 75, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí nórdico clásico 1 día", "precio": 19, "nota": "Tarifa común publicada por Tot Nòrdic; confirmar en la estación" },
+        { "concepto": "Esquís clásicos 1 día", "precio": 12, "nota": "Botas 8 €; bastones 6 €" },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 25, "nota": "" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)", "precio": 85, "nota": "Tot Nòrdic; 2 adultos + 2 niños: 105 €; niño adicional 23 €" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Refugio con alojamiento (La Basseta)", "Restaurante", "Cafetería", "Parking", "Área de autocaravanas"],
+    "fuentes": [
+      "https://www.totnordic.com/estacio/sant-joan-de-lerm/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://santjoandelerm.org/",
+      "https://santjoandelerm.org/butlleti-de-neu/",
+      "https://www.infonieve.es/estacion-esqui/sant-joan-de-lerm/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.openstreetmap.org/node/963809815"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: refugio de la Basseta (1.690 m), núcleo de la estación, según OpenStreetMap. Cota máxima 2.150 m según Ara Lleida (Infonieve: 2.080 m). Desglose de circuitos por color de Infonieve. Precios: no hay tarifa propia 2026-27 (la web enlaza tarifas de 2021-22); se aplican los precios comunes de Tot Nòrdic. No se encontraron precios de la escuela de esquí. Plano antiguo (2022): https://santjoandelerm.org/wp-content/uploads/2022/11/St-Joan-22-ok_compressed.pdf"
+  },
+  {
+    "id": "aransa",
+    "nombre": "Aransa",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic, enlazada con Lles por la parte alta.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Lles de Cerdanya (Aransa)",
+    "coordenadas": { "lat": 42.42248, "lng": 1.63615 },
+    "altitud": { "min": 1890, "max": 2100 },
+    "km_esquiables": 32,
+    "pistas": { "total": 5, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "5 circuitos de esquí nórdico (sin desglose por colores); raquetas: 3 itinerarios, 19 km; zona de trineos; dominio enlazado con Lles (unos 60 km entre ambas según Tot Nòrdic)" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha de apertura publicada a 8/12/2026."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación según Tot Nòrdic (no hay remontes). Servicios centralizados en el edificio Fornell, a pie de pistas. Forfaits y alquiler online en aransa.axess.shop."
+    },
+    "contacto": { "web": "https://www.aransaesqui.cat/", "telefono": "+34 973 293 051" },
+    "mapa_pistas": {
+      "pagina": "https://www.totnordic.com/estacio/aransa/",
+      "imagen": null,
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/Aransa-hivern-AF.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí adulto 1 día", "precio": 17.5, "nota": "Tarifa común Tot Nòrdic 2026-27" },
+        { "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día", "precio": 9, "nota": "Tot Nòrdic; hasta 5 años gratis" },
+        { "concepto": "Esquí adulto fin de semana", "precio": 30, "nota": "Infantil/+65: 15 €" },
+        { "concepto": "Raquetas, esquí de montaña o caminantes 1 día", "precio": 7.5, "nota": "" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas adulto", "precio": 175, "nota": "131 € comprado entre el 16/10 y el 15/11/2026" },
+        { "concepto": "Temporada Tot Nòrdic esquí + raquetas infantil o +65", "precio": 90, "nota": "67,50 € en promoción" },
+        { "concepto": "Temporada raquetas", "precio": 75, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí nórdico clásico 1 día", "precio": 19, "nota": "Tarifa común publicada por Tot Nòrdic; confirmar en la estación" },
+        { "concepto": "Esquís clásicos 1 día", "precio": 12, "nota": "Botas 8 €; bastones 6 €" },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 25, "nota": "" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)", "precio": 85, "nota": "Tot Nòrdic; 2 adultos + 2 niños: 105 €; niño adicional 23 €" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Restaurante", "Cafetería", "Alquiler de e-bikes", "Circuito de orientación", "Parking", "Área de autocaravanas"],
+    "fuentes": [
+      "https://www.aransaesqui.cat/",
+      "https://www.aransaesqui.cat/escola-desqui",
+      "https://www.totnordic.com/estacio/aransa/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/aransa/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/node/2004939747"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: Estació d'esquí nòrdic d'Aransa (edificio Fornell), según OpenStreetMap. Km (32) y cotas (1.890–2.100 m) de Infonieve; el dosier Ara Lleida 2025-26 da 31 km y cota máxima 2.335 m (posiblemente incluye los itinerarios de raquetas hacia los Estanys de la Pera). Teléfono del dosier Ara Lleida 2025-26; la escuela atiende en el +34 621 120 716. Precios de forfait y alquiler: tarifa común Tot Nòrdic (la web propia no publica tarifas). No se encontraron precios de la escuela de esquí."
+  },
+  {
+    "id": "viros-vallferrera",
+    "nombre": "Virós-Vallferrera",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic, junto al Refugi del Gall Fer.",
+    "comunidad": "Cataluña",
+    "provincia": "Lleida",
+    "cordillera": "Pirineo",
+    "localidad": "Alins",
+    "coordenadas": { "lat": 42.52116, "lng": 1.30694 },
+    "altitud": { "min": 1550, "max": 2200 },
+    "km_esquiables": 19.6,
+    "pistas": { "total": 3, "verdes": 1, "azules": 1, "rojas": 1, "negras": 0, "otras": "Circuitos fácil (4,8 km), medio (7,1 km) y difícil (7,7 km); raquetas: 3 circuitos (17,1 km); itinerario de esquí de montaña de 10,2 km; zona de trineos" },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "A 8/12/2026 la estación seguía cerrada a la espera de la meteorología; el refugio abre los fines de semana y festivos."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación según Tot Nòrdic (no hay remontes). Forfaits online en viros.axess.shop. La carretera de acceso tiene unos 6 km de pista de tierra."
+    },
+    "contacto": { "web": "https://www.virosvallferrera.cat/", "telefono": "+34 686 978 730" },
+    "mapa_pistas": {
+      "pagina": "https://www.virosvallferrera.cat/services/fitxa-tecnica/",
+      "imagen": "https://www.virosvallferrera.cat/wp-content/uploads/2022/11/Mapa_de_pistes.jpg",
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/Viros-hivern-AF-Horitzontal.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí adulto 1 día", "precio": 17.5, "nota": "" },
+        { "concepto": "Esquí adulto fin de semana", "precio": 30, "nota": "" },
+        { "concepto": "Esquí infantil o mayores de 65 1 día", "precio": 9, "nota": "La web no indica edades; en Tot Nòrdic, infantil 6–12 años" },
+        { "concepto": "Esquí infantil o mayores de 65 fin de semana", "precio": 15, "nota": "" },
+        { "concepto": "Raquetas, esquí de montaña o caminantes 1 día", "precio": 7.5, "nota": "" },
+        { "concepto": "Temporada esquí + raquetas adulto (Tot Nòrdic)", "precio": 175, "nota": "131 € en promoción del 16/10 al 15/11/2026" },
+        { "concepto": "Temporada esquí + raquetas infantil o +65", "precio": 90, "nota": "67,50 € en promoción" },
+        { "concepto": "Temporada raquetas adulto", "precio": 75, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo clásico 1 día", "precio": 19, "nota": "Proveedor: alquiler de la estación; sin distinción adulto/infantil" },
+        { "concepto": "Esquís clásicos 1 día", "precio": 12, "nota": "Botas 8 €; bastones 6 €" },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 25, "nota": "Esquís 14 €; botas 12 €" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + alquiler)", "precio": 85, "nota": "2 adultos + 2 niños: 105 €; niño adicional 23 € (máx. 5)" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" },
+        { "concepto": "Duplicado de forfait de temporada por pérdida o robo", "precio": 10, "nota": "" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Refugio con alojamiento (Gall Fer)", "Restaurante", "Cafetería", "Alquiler de e-bikes", "Exposición sobre la historia del esquí en el Pallars Sobirà", "Parking", "Área de autocaravanas"],
+    "fuentes": [
+      "https://www.virosvallferrera.cat/",
+      "https://www.virosvallferrera.cat/services/fitxa-tecnica/",
+      "https://www.virosvallferrera.cat/services/tarifes/",
+      "https://www.totnordic.com/estacio/viros-vallferrera/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/viros-vallferrera/ficha-tecnica/",
+      "https://www.aralleida.cat/wp-content/uploads/2025/11/Dossier_neu_25_26c.pdf",
+      "https://www.openstreetmap.org/way/339878528"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: Refugi del Gall Fer (1.690 m según OSM; la web dice 1.700 m). Km: suma de los 3 circuitos de la ficha oficial (4,8 + 7,1 + 7,7 = 19,6 km; Ara Lleida e Infonieve redondean a 20 km). Los colores son una equivalencia de Infonieve: la web los llama fácil, medio y difícil. «Bosc de Virós» no es una estación aparte: es el bosque que rodea la estación y una ruta de verano, por lo que no tiene entrada propia. La escuela (Azkan, 657 573 505, hola@azkan.cat; reserva con 48 h) no publica precios, y la página de la escuela en la web oficial da error 404."
+  },
+  {
+    "id": "guils-fontanera",
+    "nombre": "Guils Fontanera",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Estación de esquí nórdico de la red Tot Nòrdic, abierta todo el año.",
+    "comunidad": "Cataluña",
+    "provincia": "Girona",
+    "cordillera": "Pirineo",
+    "localidad": "Guils de Cerdanya",
+    "coordenadas": { "lat": 42.45869, "lng": 1.84503 },
+    "altitud": { "min": 1905, "max": 2000 },
+    "km_esquiables": 33,
+    "pistas": { "total": 20, "verdes": 8, "azules": 4, "rojas": 7, "negras": 1, "otras": "19 circuitos y una zona de iniciación de 1 km según la web oficial; raquetas: 4 circuitos (10,3 km); zona de trineos" },
+    "remontes": 0,
+    "canones_nieve": 0,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha publicada para 2026-27; el panel de estado de la web oficial no se actualizaba desde el 5/4/2026."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la estación (no hay remontes); la barrera de acceso por carretera funciona en el mismo horario. Bar-restaurante de 9:00 a 16:00 h según la web oficial. Forfaits online en guils.axess.shop."
+    },
+    "contacto": { "web": "https://www.guils.com/", "telefono": "+34 972 441 031" },
+    "mapa_pistas": {
+      "pagina": "https://www.guils.com/esqui-fons/",
+      "imagen": "https://www.guils.com/wp-content/uploads/2023/11/img-mapa.jpg",
+      "pdf": "https://www.totnordic.com/wp-content/uploads/2026/05/Guils-hivern-Horitzontal.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Esquí adulto 1 día", "precio": 17.5, "nota": "Tarifa común Tot Nòrdic 2026-27; la web de Guils aún muestra 17 € (probablemente tarifa 2025-26)" },
+        { "concepto": "Esquí infantil (6–12 años) o mayores de 65 1 día", "precio": 9, "nota": "" },
+        { "concepto": "Esquí adulto 2 días consecutivos", "precio": 30, "nota": "Infantil/+65: 15 €" },
+        { "concepto": "Raquetas, esquí de montaña o caminantes 1 día", "precio": 7.5, "nota": "Tot Nòrdic; la web de Guils indica 7 € y 16 € con alquiler de raquetas" },
+        { "concepto": "Temporada esquí + raquetas adulto", "precio": 175, "nota": "Con 25 % de descuento comprado antes del 15/11/2026" },
+        { "concepto": "Temporada esquí + raquetas infantil (6–12) o +65", "precio": 90, "nota": "" },
+        { "concepto": "Temporada raquetas adulto", "precio": 75, "nota": "Infantil y +65: 70 €" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí nórdico 1 día", "precio": 19, "nota": "Proveedor: alquiler de la estación; esquís, botas y bastones" },
+        { "concepto": "Esquís 1 día", "precio": 12, "nota": "Botas 8 €; bastones 6 €" },
+        { "concepto": "Equipo completo gama alta 1 día", "precio": 25, "nota": "" },
+        { "concepto": "Raquetas con bastones 1 día", "precio": 13, "nota": "Solo raquetas: 9 €" },
+        { "concepto": "Trineo de plástico infantil 1 día", "precio": 10, "nota": "Trineo + acceso familiar: 17 €" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Seguro 1 día (esquí nórdico o raquetas)", "precio": 2.5, "nota": "No incluido en el forfait" },
+        { "concepto": "Pack familiar 1 día (2 adultos + 1 niño, forfait + equipo)", "precio": 85, "nota": "Tot Nòrdic 2026-27 (la web de Guils muestra 82 €); 2 adultos + 2 niños: 105 €" },
+        { "concepto": "Pack familiar 2 días (2 adultos + 1 niño)", "precio": 155, "nota": "2 adultos + 2 niños: 175 €" }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Alquiler de raquetas", "Zona de trineos", "Restaurante", "Cafetería", "Parking", "Punto de recarga eléctrica", "Acceso adaptado"],
+    "fuentes": [
+      "https://www.guils.com/",
+      "https://www.guils.com/esqui-fons/",
+      "https://www.guils.com/forfets/",
+      "https://www.totnordic.com/estacio/guils-fontanera/",
+      "https://www.totnordic.com/venda-de-forfets-i-tarifes/",
+      "https://www.infonieve.es/estacion-esqui/guils-fontanera/ficha-tecnica/",
+      "https://www.catalunyainfo.com/en/guides/ski-resorts-catalonia/",
+      "https://www.openstreetmap.org/node/1668637864"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: Estació d'esquí de fons de Guils-Fontanera, según OpenStreetMap. Km: 33 km según el panel oficial e Infonieve (el texto de la web dice 34 km). Desglose de colores de Infonieve; la web oficial solo menciona 7 rojas y 1 negra en la vertiente del Puigpedrós. Cota máxima 2.000 m según la web oficial (Infonieve: 2.080 m). La página de forfaits de guils.com mezcla tarifas 2025-26 (día 17 €, temporada 170 €, packs 82/102 €) con las de temporada 2026-27 (175/90 €); se da prioridad a la tarifa común de Tot Nòrdic 2026-27. Personas con discapacidad: 50 % de descuento. No se encontraron precios de la escuela."
+  },
+  {
+    "id": "rasos-de-peguera",
+    "nombre": "Rasos de Peguera",
+    "tipo": "alpina",
+    "estado": "cerrada",
+    "estado_nota": "Cerrada como estación de esquí alpino desde 2004 (el cierre se anunció justo antes de la temporada 2004-05) por falta de nieve fiable y de inversión. Los remontes no funcionan; el refugio-bar sigue abierto y la zona se usa para trineos y raquetas cuando nieva.",
+    "comunidad": "Cataluña",
+    "provincia": "Barcelona",
+    "cordillera": "Pirineo",
+    "localidad": "Castellar del Riu",
+    "coordenadas": { "lat": 42.14193, "lng": 1.76436 },
+    "altitud": { "min": 1825, "max": 2035 },
+    "km_esquiables": null,
+    "pistas": { "total": null, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "Históricamente unos 5 km (3 km fáciles y 2 km intermedios) según skiresort.com" },
+    "remontes": null,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "Sin actividad de esquí alpino prevista para 2026-27." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "" },
+    "contacto": { "web": null, "telefono": null },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": null,
+      "moneda": "EUR",
+      "forfait": [],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": ["Refugio-bar (Xalet Refugi Rasos de Peguera)"],
+    "fuentes": [
+      "https://www.nevasport.com/noticias/art/71233/acusan-a-rasos-de-peguera-de-ser-una-estacion-de-esqui-abandonada-pero-ellos-dicen-que-no/",
+      "https://en.wikipedia.org/wiki/Rasos_de_Peguera",
+      "https://www.skiresort.com/en/ski-resort/rasos-de-peguera/",
+      "https://www.openstreetmap.org/node/2653927400"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Prepirineo (Berguedà). Coordenadas: nodo OSM «Estació d'esquí Rasos de Peguera (sense servei)», coherente con Wikipedia (42,14222, 1,76250). Abrió en 1975. Altitudes y pistas históricas de skiresort.com, que cita 6 remontes (todos fuera de servicio, por eso remontes = null). Según Nevasport (agosto de 2026), la propiedad (familia Pujals) niega que esté abandonada y afirma tener un proyecto en marcha; Mountain Wilderness la incluye en su inventario de instalaciones abandonadas. No forma parte de Tot Nòrdic. Algunas fuentes antiguas citan alquiler de esquí de fondo y raquetas desde 2010, sin confirmación actual."
+  }
+]

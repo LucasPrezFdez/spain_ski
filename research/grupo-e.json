@@ -1,0 +1,515 @@
+[
+  {
+    "id": "sierra-nevada",
+    "nombre": "Sierra Nevada",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Abierta en la temporada 2026-27. A 08/12/2026, según ATUDEM, había 6 pistas, unos 4 km y 7 remontes abiertos.",
+    "comunidad": "Andalucía",
+    "provincia": "Granada",
+    "cordillera": "Sierra Nevada",
+    "localidad": "Monachil (Pradollano)",
+    "coordenadas": { "lat": 37.09255, "lng": -3.39948 },
+    "altitud": { "min": 2100, "max": 3300 },
+    "km_esquiables": 114.77,
+    "pistas": { "total": 139, "verdes": 19, "azules": 55, "rojas": 54, "negras": 7, "otras": "4 snowparks; itinerarios y circuito de esquí de fondo" },
+    "remontes": 23,
+    "canones_nieve": 390,
+    "temporada": {
+      "inicio_previsto": "2026-11-28",
+      "fin_previsto": "2027-04-25",
+      "nota": "El 28/11/2026 hubo una apertura turística (telecabina y actividades para no esquiadores). Según Euro Weekly News, el primer telesilla para esquiadores (Emile Allais) empezó a funcionar el 02/12/2026; Infonieve da el 30/11/2026. Hay dos fechas de cierre: Hosteltur, que cita el calendario de la estación, da el 25/04/2027, e Infonieve y Movelia dan el 18/04/2027 «inicialmente»."
+    },
+    "horario": {
+      "remontes": "09:00–16:45",
+      "taquillas": "08:00–16:30",
+      "nota": "Taquillas generales de Pradollano (Plaza de Andalucía). La venta anticipada en Pradollano abre de viernes a domingo, de 17:00 a 21:45. La taquilla Virgen de las Nieves abre de 08:30 a 15:00 los fines de semana. El horario de remontes viene de la normativa oficial; puede variar. Esquí nocturno: en 2025-26 se hizo los sábados de 19:30 a 22:00 en la pista de El Río (unos 3,3 km entre Pradollano y Borreguiles), con taquilla nocturna de 19:00 a 21:30. A 08/12/2026 todavía no había empezado en 2026-27; la web oficial dice que regresará y suele arrancar semanas después de la apertura."
+    },
+    "contacto": { "web": "https://sierranevada.es", "telefono": "+34 958 70 80 90" },
+    "mapa_pistas": {
+      "pagina": "https://sierranevada.es/es/invierno/en-pistas/zonas-y-circuitos/plano-de-pistas/",
+      "imagen": "https://umb.sierranevada.es/media/kfuh5isp/plano-de-pistas-25112026.jpg",
+      "pdf": "https://umb.sierranevada.es/media/bwao41ub/plano-de-pistas-actualizado01122026.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más baja", "precio": 55.1, "nota": "Precio variable según el calendario de tarifas (bandas T1–T7 y S1–S3). En taquilla va de 55,10 € a 68,40 €. Online la tarifa es dinámica y puede ser más baja según la antelación; Hosteltur da «desde 56 €». Fuente: granadadirect (revisado el 25/11/2026)." },
+        { "concepto": "Adulto (16-64) 1 día, taquilla, tarifa más alta (Navidad y Nochevieja)", "precio": 68.4, "nota": "Infonieve también muestra 68,4 € como precio de día." },
+        { "concepto": "Adulto 1 día «Día del Esquiador» (miércoles seleccionados), desde", "precio": 53.5, "nota": "Días 2, 9, 16 y 23 de diciembre; 13 y 20 de enero; 3, 10, 17 y 31 de marzo; 7 y 14 de abril (Hosteltur)." },
+        { "concepto": "Infantil (menor de 16) 1 día, taquilla, desde", "precio": 41, "nota": "Rango de 41 € a 51 € según la fecha." },
+        { "concepto": "Infantil (menor de 16) 1 día, taquilla, máximo", "precio": 51, "nota": "" },
+        { "concepto": "Sénior (65+) 1 día, taquilla, desde", "precio": 44, "nota": "Rango de 44 € a 54 €. La tarifa sénior solo se compra en taquilla, presentando el DNI." },
+        { "concepto": "Sénior (65+) 1 día, taquilla, máximo", "precio": 54, "nota": "" },
+        { "concepto": "Adulto medio día (desde las 13:00), desde", "precio": 41, "nota": "Rango de 41 € a 54 € (granadadirect; LoveGranada da hasta 55 €)." },
+        { "concepto": "Infantil medio día, desde", "precio": 31, "nota": "Rango de 31 € a 41 €." },
+        { "concepto": "Sénior medio día, desde", "precio": 32, "nota": "Rango de 32 € a 44 € (LoveGranada da 33–42 €)." },
+        { "concepto": "Benjamín (0-5 años) y Sénior+ (70+) por día", "precio": 10, "nota": "Solo se paga el seguro obligatorio; requiere cuenta Sierra Nevada Club. Tiene la misma tarifa el niño de 6 a 12 años con discapacidad." },
+        { "concepto": "Fórmula Familiar (mínimo 3 personas), desde", "precio": 162.45, "nota": "Hosteltur." },
+        { "concepto": "Abono 10 días adulto", "precio": 610, "nota": "Infantil: 457 €; sénior: 488 €. Requiere la tarjeta Sierra Nevada Club." },
+        { "concepto": "Abono 15 días adulto", "precio": 870, "nota": "Infantil: 652 €; sénior: 696 €. Costaba 847 € la temporada anterior." },
+        { "concepto": "Abono 20 días adulto", "precio": 1160, "nota": "Infantil: 870 €; sénior: 928 €." },
+        { "concepto": "Forfait de temporada adulto", "precio": 1400, "nota": "Infantil: 1.050 €; sénior: 1.120 €. La preventa con un 20 % de descuento duró del 15/09 al 15/10/2026 y ya terminó. Los mayores de 70 pagan 100 €." },
+        { "concepto": "Forfait de temporada familiar, adulto", "precio": 1194, "nota": "Infantil: 860 €; sénior: 954 €." },
+        { "concepto": "Forfait de temporada lunes a viernes, adulto", "precio": 1053, "nota": "Infantil: 790 €; sénior: 842 €." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día, desde", "precio": 17, "nota": "Proveedor: tiendas privadas de Pradollano (LoveGranada, 2026-27). Por tienda: Adventure Ski 17 €, Blanca Nieve 19 €, Río Sport 23 €, Masim 23 €, Mulhacén Ski 26 €. Cetursa también alquila en Borreguiles y Pradollano, pero no publica precios en abierto (reserva online)." },
+        { "concepto": "Equipo completo esquí infantil 1 día, desde", "precio": 11, "nota": "Adventure Ski. Otras tiendas: Blanca Nieve 15 €, Masim 16 €, Río Sport 18 €, Mulhacén Ski 19 €." },
+        { "concepto": "Equipo completo snowboard adulto 1 día, desde", "precio": 17, "nota": "Adventure Ski. Otras tiendas: Blanca Nieve 22 €, Masim 25 €, Río Sport 30 €, Mulhacén Ski 30 €." },
+        { "concepto": "Equipo completo snowboard infantil 1 día, desde", "precio": 15, "nota": "Blanca Nieve. Otras tiendas: 16–20 €." }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 hora (1 persona), desde", "precio": 45, "nota": "Escuelas privadas (granadadirect, 2026-27): Güéjar Aventura 45 €, Sulayr 49 €, BigFootSki 50 €, Adventure & Ski 52 €, Ski and Do 56 €, Snowmotion 60 €. Por la tarde hay ofertas desde 30 €/h." },
+        { "concepto": "Clase particular 1 hora (4 personas), desde", "precio": 60, "nota": "Precio total por hora. Va de 60 € a 81 € según la escuela." },
+        { "concepto": "Clase colectiva 2 h/día, desde", "precio": 40, "nota": "Adventure & Ski (grupos reducidos)." },
+        { "concepto": "Cursillo colectivo fin de semana 4 h por persona", "precio": 65, "nota": "BigFootSki, mínimo 4 participantes; la opción de 6 h cuesta 98 €." }
+      ],
+      "otros": [
+        { "concepto": "Tique peatón telecabina subida y bajada adulto, desde", "precio": 23, "nota": "Tarifa oficial 2026-27 según el día: de 23 € a 32,50 €. Solo peatones, hasta Borreguiles." },
+        { "concepto": "Tique peatón telecabina subida y bajada infantil, desde", "precio": 17.5, "nota": "De 17,50 € a 24,50 € según el día." },
+        { "concepto": "Tique peatón telecabina temporada adulto", "precio": 345.5, "nota": "Infantil: 259 €." },
+        { "concepto": "Telesilla Parador, subida y bajada", "precio": 13, "nota": "Un solo trayecto: 9 €; libre uso: 152 €." },
+        { "concepto": "Esquí nocturno adulto", "precio": 26, "nota": "Tarifa de 2025-26 (infantil 19,50 €, sénior 20,50 €). En 2026-27 aún no se ha publicado ni ha empezado." },
+        { "concepto": "Guardería El Cole de la Nieve, jornada completa (09:00–16:45)", "precio": 75, "nota": "Para niños de 4 meses a 6 años; la gestiona una entidad externa. 1 hora: 15 €; media jornada de mañana: 55 €; de tarde: 50 €." },
+        { "concepto": "Abono temporada parking subterráneo", "precio": 840, "nota": "Las Sabinas: 450 € por temporada o 135 € al mes. El parking por día se paga en cajero y su precio depende del calendario (no se publica en estático). A principios de diciembre de 2026 el parking subterráneo era gratuito hasta que abriera el telesilla Parador." },
+        { "concepto": "Autobús urbano de Pradollano, billete sencillo", "precio": 2, "nota": "Bono de 5 viajes (lunes a viernes): 5 €." },
+        { "concepto": "Raquetas de nieve (actividad)", "precio": 40.5, "nota": "Bajo petición (Hosteltur). Trineo Mirlo desde 7,50 €; Mirlo Blanco desde 12 €." }
+      ]
+    },
+    "servicios": ["Escuelas de esquí y snowboard", "Alquiler de material", "Snowpark", "Guardería", "Jardín de nieve", "Restaurantes", "Innivación artificial", "Esquí nocturno", "Telecabina para peatones", "Esquí adaptado", "Esquí de fondo", "Aparcamiento", "Autobús urbano"],
+    "fuentes": [
+      "https://sierranevada.es/es/invierno/forfaits/tarifas-en-taquillas-y-cajeros/",
+      "https://sierranevada.es/es/invierno/en-pistas/zonas-y-circuitos/plano-de-pistas/",
+      "https://umb.sierranevada.es/media/bwao41ub/plano-de-pistas-actualizado01122026.pdf",
+      "https://sierranevada.es/es/invierno/actividades/actividades-para-esquiadores/esqui-nocturno/",
+      "https://sierranevada.es/es/invierno/la-estacion/parkings/tarifas-parking/",
+      "https://sierranevada.es/es/invierno/la-estacion/servicios/escuelas-y-guarderias/",
+      "https://sierranevada.es/es/invierno/la-estacion/servicios/alquiler-de-material/tiendas-de-alquiler-en-pistas/",
+      "https://sierranevada.es/es/invierno/la-estacion/",
+      "https://web.sierranevada.es/media/8523/normas-spa-dividido-092018.pdf",
+      "https://www.hosteltur.com/179385_primeras-nevadas-en-sierra-nevada-cuando-abre-y-los-precios-de-la-temporada.html",
+      "https://www.nevasport.com/noticias/art/71296/sierra-nevada-presenta-sus-novedades-esqui-2026-2027-con-descuentos-del-20-en-sus-forfaits/",
+      "https://euroweeklynews.com/2026/11/27/sierra-nevada-getting-whiter-snow-cannons-work-overtime-as-spanish-ski-resorts-prepare-to-open/",
+      "https://euroweeklynews.com/2026/12/02/sierra-nevadas-first-chair-lift-is-running-europes-southernmost-ski-resort-welcomes-skiers-back/",
+      "https://www.granadadirect.com/sierra-nevada/forfait/",
+      "https://www.granadadirect.com/sierra-nevada/escuelas-esqui/",
+      "https://www.lovegranada.com/sierra-nevada/ski-passes/",
+      "https://www.lovegranada.com/sierra-nevada/ski-rental",
+      "https://www.infonieve.es/estacion-esqui/sierra-nevada/16/",
+      "https://www.atudem.es/20150928/sierra-nevada.aspx",
+      "https://es.wikipedia.org/wiki/Estación_de_esquí_de_Sierra_Nevada",
+      "https://www.openstreetmap.org/way/140608490"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: base del telecabina Al-Ándalus en Pradollano (Plaza de Andalucía), según OpenStreetMap. Pistas, km y desglose por dificultad salen del plano oficial actualizado el 01/12/2026: 139 pistas balizadas (19 muy fáciles, 55 fáciles, 54 difíciles, 7 muy difíciles y 4 snowparks), 114,77 km, 391 ha y 152 ha innivadas. La web oficial dice «112,5 km en 134 pistas» y ATUDEM, 134 pistas y 112,5 km. Remontes: el plano oficial lista 23 (2 telecabinas, 14 telesillas, 3 telesquís y 4 alfombras); ATUDEM da 24. Cañones: el dato de 390 es de Wikipedia; la estación no publica el número (el plano indica 40 pistas con nieve producida). Precios: la tabla de taquilla 2026-27 de la web oficial se carga dinámicamente y no se pudo leer. Por eso los precios de forfait de día, medio día, larga duración y temporada vienen de granadadirect y LoveGranada, coherentes entre sí y con el 20 % de preventa (488/696/928 €). Los precios de telecabina para peatones, Parador, parking, guardería y esquí nocturno (este de 2025-26) son oficiales. Alquiler y escuelas: empresas privadas, precios de terceros. Desde 2026-27 la categoría infantil oficial es menor de 16 años; algunas webs de terceros siguen usando 6-15."
+  },
+  {
+    "id": "la-pinilla",
+    "nombre": "La Pinilla",
+    "tipo": "alpina",
+    "estado": "cerrada",
+    "estado_nota": "No abrirá en la temporada 2026-27. Está sin actividad desde marzo de 2026. La gestora, La Pinilla Management Corporation, S.L., está en concurso de acreedores (Juzgado de lo Mercantil nº 12 de Madrid, julio de 2026), y el telesilla Superexprés necesita una revisión extraordinaria de unos dos meses. Las instalaciones son del Ayuntamiento de Riaza (sociedad municipal La Pinilla S.A.). No hay fecha de reapertura.",
+    "comunidad": "Castilla y León",
+    "provincia": "Segovia",
+    "cordillera": "Sistema Central",
+    "localidad": "Cerezo de Arriba",
+    "coordenadas": { "lat": 41.20365, "lng": -3.47232 },
+    "altitud": { "min": 1500, "max": 2273 },
+    "km_esquiables": 15.62,
+    "pistas": { "total": 22, "verdes": 4, "azules": 6, "rojas": 13, "negras": 0, "otras": "Snowpark en la zona Testero; zona de debutantes en Gran Plató" },
+    "remontes": 13,
+    "canones_nieve": 189,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Temporada 2026-27 perdida según el Ayuntamiento de Riaza (Nevasport, 11/09 y 16/10/2026). OnTheSnow y SkiInfo muestran del 26/12/2026 al 28/03/2027, pero son previsiones genéricas anteriores a la crisis. En 2025-26 abrió de forma intermitente: fue una temporada corta y con poca nieve."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de la temporada 2025-26 (última subida a las 16:30). No se encontró el horario de taquillas."
+    },
+    "contacto": { "web": "https://www.lapinilla.es", "telefono": "+34 921 55 11 13" },
+    "mapa_pistas": {
+      "pagina": "https://www.skiresort.info/ski-resort/la-pinilla/trail-map",
+      "imagen": null,
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2025-26",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Forfait 1 día, desde", "precio": 24, "nota": "Precio «a partir de» en la tienda online oficial (productos de diciembre de 2025); varía según la fecha y la categoría." },
+        { "concepto": "Forfait medio día (desde las 13:00), desde", "precio": 19, "nota": "" },
+        { "concepto": "Forfait 5 días, desde", "precio": 99, "nota": "" },
+        { "concepto": "Forfait de temporada, desde", "precio": 249, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Esquís 1 día", "precio": 15, "nota": "Alquiler propio de la estación. Botas: 9 €; bastones: 5 € (equipo completo de esquí = 29 € sumando las piezas)." },
+        { "concepto": "Tabla de snowboard 1 día", "precio": 25, "nota": "Botas aparte: 9 €." },
+        { "concepto": "Botas de esquí o snowboard 1 día", "precio": 9, "nota": "" },
+        { "concepto": "Casco 1 día", "precio": 10, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Ticket telesilla (peatón)", "precio": 10, "nota": "" },
+        { "concepto": "Acceso a pista de juegos", "precio": 10, "nota": "" },
+        { "concepto": "Alquiler de trineo", "precio": 10, "nota": "" },
+        { "concepto": "Snowtrike «First Contact» (alquiler y monitor)", "precio": 35, "nota": "Lo ofrece un proveedor externo (Snowtrike)." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Snowpark", "Restaurantes", "Hostal", "Albergue", "Glamping", "Consignas", "Innivación artificial", "Bike Park (verano)"],
+    "fuentes": [
+      "https://www.lapinilla.es/esqui-park/",
+      "https://www.lapinilla.es/horarios-la-pinilla-y-calendario-general/",
+      "https://www.nevasport.com/noticias/art/71290/la-pinilla-no-podra-abrir-la-proxima-temporada-de-esqui-2026-2027/",
+      "https://www.nevasport.com/s/71430",
+      "https://es.wikipedia.org/wiki/Estación_de_esquí_de_La_Pinilla",
+      "https://www.skiresort.info/ski-resort/la-pinilla/trail-map",
+      "https://www.openstreetmap.org/way/60960182"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: base del telesilla Superexprés y del telecabina en La Pinilla (cota 1500), según OpenStreetMap; coinciden con Wikipedia. Remontes (13), pistas (22) y km (15,62) salen del widget de estado de la web oficial, que no se actualiza. Por colores, Wikipedia da 4 verdes, 6 azules y 13 rojas (23, no 22; su ficha dice 4/7/13), así que el desglose es aproximado. La antigua pista negra del pico del Lobo está cerrada. Altitud según la web oficial: base 1500 m, Gran Plató 1800 m, Portillo de Lobo 2273 m; Wikipedia da 2060 m de máxima. Cañones: 189 según Wikipedia. La web oficial está desactualizada (mezcla avisos de 2024, 2025 y 2026). Los precios son los «desde» de la tienda oficial de 2025-26. No se encontraron precios de escuela (solo dice que hay clases particulares desde los 4 años). La web oficial no tiene una URL directa al plano, así que el enlace es de skiresort.info."
+  },
+  {
+    "id": "valdesqui",
+    "nombre": "Valdesquí",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Operativa. A 08/12/2026 seguía cerrada a la espera de nieve; la apertura depende de la nieve natural porque no tiene producción de nieve.",
+    "comunidad": "Comunidad de Madrid",
+    "provincia": "Madrid",
+    "cordillera": "Sistema Central",
+    "localidad": "Rascafría",
+    "coordenadas": { "lat": 40.80378, "lng": -3.97097 },
+    "altitud": { "min": 1860, "max": 2278 },
+    "km_esquiables": 22.3,
+    "pistas": { "total": 29, "verdes": 7, "azules": 16, "rojas": 5, "negras": 0, "otras": "Snowpark «Park Center», pista de competición homologada por la FIS, circuito de esquí de montaña (skimo)" },
+    "remontes": 15,
+    "canones_nieve": 0,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha oficial de apertura; depende de la nieve. El calendario oficial de tarifas cubre de noviembre de 2026 a mayo de 2027. SkiInfo y OnTheSnow dan del 26/12/2026 al 02/05/2027, pero no es un anuncio oficial. En 2025-26 abrió el 27/12/2025."
+    },
+    "horario": {
+      "remontes": "09:00–16:15",
+      "taquillas": "08:30–15:00",
+      "nota": "Pistas de 09:00 a 16:30, con última subida a las 16:15; algunos remontes cierran a las 16:00. Snowpark de 10:00 a 15:00. Carretera y aparcamientos abren de 06:00 a 19:00. Hay horario de primavera desde finales de marzo (en 2026: apertura a las 08:30 y última subida a las 15:00)."
+    },
+    "contacto": { "web": "https://valdesqui.es", "telefono": "+34 918 523 952" },
+    "mapa_pistas": {
+      "pagina": "https://valdesqui.es/mapa-y-ficha-tecnica/",
+      "imagen": null,
+      "pdf": "https://media.valdesqui.es/plano-valdesqui-2020-21.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (13-64) 1 día, temporada alta", "precio": 47, "nota": "Taquilla. Temporada baja: 47 €. Día del Esquiador (miércoles): 41 €. Con menos de 11 km esquiables: 36 € (32 € el Día del Esquiador)." },
+        { "concepto": "Niño (3-12) 1 día, temporada alta", "precio": 41, "nota": "Temporada baja y Día del Esquiador: 35 €. Con menos de 11 km: 31 €." },
+        { "concepto": "Veterano (65+) 1 día", "precio": 41, "nota": "Precio único. Con menos de 11 km: 32 €. Las personas con discapacidad (33 % o más) pagan lo mismo." },
+        { "concepto": "Forfait de tarde (desde las 12:30), tarifa única", "precio": 28, "nota": "Con menos de 11 km: 23 €." },
+        { "concepto": "Forfait solo Pradera (zona de debutantes)", "precio": 26, "nota": "Tarifa única." },
+        { "concepto": "Promoción #Revaldesquízate (lunes, canjeando un forfait usado de fin de semana)", "precio": 36, "nota": "" },
+        { "concepto": "Forfait de temporada adulto", "precio": 580, "nota": "Niños, veteranos, familias numerosas y personas con discapacidad: 450 €. Con seguro incluido hay un suplemento de 65 €." },
+        { "concepto": "Forfait + equipo completo de esquí, adulto (temporada baja)", "precio": 72, "nota": "No disponible en temporada alta; Día del Esquiador: 66 €. Snowboard adulto: 76 € (Día del Esquiador: 70 €). Infantil (7-12): 62/56 €; peques (3-6): 49/43 €." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto, nivel principiante, 1 día", "precio": 25, "nota": "Alquiler propio de la estación (edificio Cerradillas). Avanzado: 31,50 €; experto: 43 €; freestyle: 33,50 €." },
+        { "concepto": "Equipo completo esquí infantil (7-12) 1 día", "precio": 21, "nota": "Incluye casco. Peques (3-6): 21 €." },
+        { "concepto": "Equipo completo snowboard adulto, nivel principiante, 1 día", "precio": 29, "nota": "Avanzado: 34 €." },
+        { "concepto": "Equipo completo snowboard infantil (7-12) 1 día", "precio": 21, "nota": "Incluye casco." }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 hora, 1 alumno", "precio": 52, "nota": "Escuela de la estación. Precio por persona y hora: 2 alumnos, 32 €; 3, 25,33 €; 4, 22 €; 5, 20 €." },
+        { "concepto": "Clase 2x1, 1 hora, 2 alumnos", "precio": 52, "nota": "Precio total, de 09:00 a 10:00 o de 15:00 a 16:00." },
+        { "concepto": "Clase familiar 1 hora, 4 personas", "precio": 141.5, "nota": "Precio total. 3 personas: 111 €; 5: 171,50 €; 6: 194 €." }
+      ],
+      "otros": [
+        { "concepto": "Seguro de esquiador por día", "precio": 4.5, "nota": "Opcional." },
+        { "concepto": "Reserva de plaza de parking", "precio": 0, "nota": "Gratuita al comprar un forfait de día completo online. No se publica tarifa para el parking." },
+        { "concepto": "Bus lanzadera Madrid–Valdesquí", "precio": 0, "nota": "Gratuito con un forfait de día completo comprado online, cuando está disponible." },
+        { "concepto": "Consigna central, por objeto", "precio": 1, "nota": "" },
+        { "concepto": "Rescate fuera de pistas, desde", "precio": 150, "nota": "" }
+      ]
+    },
+    "servicios": ["Escuela de esquí y snowboard", "Alquiler de material", "Snowpark", "Pista de competición FIS", "Taller de reparaciones", "Guardaesquís y consignas", "Cafeterías", "Servicio médico", "Esquí adaptado", "Minimotos de nieve", "Bus lanzadera desde Madrid", "Aparcamiento"],
+    "fuentes": [
+      "https://valdesqui.es/forfait-de-dia/",
+      "https://valdesqui.es/forfait-de-tarde/",
+      "https://valdesqui.es/forfait-de-temporada/",
+      "https://valdesqui.es/forfaits-de-dia/",
+      "https://valdesqui.es/alquiler/",
+      "https://valdesqui.es/servicio-alquiler/",
+      "https://valdesqui.es/escuela-de-esqui-y-snowboard/",
+      "https://valdesqui.es/mapa-y-ficha-tecnica/",
+      "https://valdesqui.es/informacion-y-atencion-al-cliente/",
+      "https://valdesqui.es/calendario/",
+      "https://valdesqui.es/preguntas-frecuentes/",
+      "https://valdesqui.es/noticias/",
+      "https://www.atudem.es/20150928/valdesqui.aspx",
+      "https://www.atudem.es/20150928/puerto-navacerrada.aspx",
+      "https://es.wikipedia.org/wiki/Valdesquí",
+      "https://www.skiinfo.fr/systeme-central/valdesqui/forfaits-de-ski-saison.html",
+      "https://www.nevasport.com/noticias/art/69868/valdesqui-abre-su-temporada-de-esqui-con-casi-8-km-de-pistas/",
+      "https://www.openstreetmap.org/way/48860070"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: base del telesilla Del Arroyo, junto a las taquillas y el edificio Cerradillas, según OpenStreetMap. La ficha técnica oficial da 29 pistas, 22,3 km, 15 remontes y cotas de 1860 a 2278 m. Por colores, la tabla oficial lista 28 pistas: 7 verdes, 16 azules y 5 rojas, deducido del color de cada fila. ATUDEM da 27 pistas y 22 km; Wikipedia, 9/14/3. Cañones: 0, porque ATUDEM indica que Puerto de Navacerrada es la única estación madrileña con producción de nieve; no se encontró confirmación explícita de Valdesquí. Precios: la web oficial los muestra junto al calendario «T. 2026/2027», por lo que se asumen de 2026-27. Hay una incoherencia en el Día del Esquiador: la página de promociones da 34 € (niños) y 39 € (adultos y veteranos) y la tabla de forfait de día, 35 € y 41 €. El plano oficial en PDF es de 2020-21. Opera Estación Alpina de Cotos, S.A."
+  },
+  {
+    "id": "puerto-de-navacerrada",
+    "nombre": "Puerto de Navacerrada",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "La estación reabrió tras el cierre de 2021-22: operó 93 días en 2024-25 y en 2025-26 del 02/01/2026 al 25/03/2026. Para 2026-27 vende forfaits de temporada desde el 03/11/2026 y busca personal, pero sin fecha de apertura. Hay un riesgo judicial: en marzo de 2026 el Tribunal Supremo dejó firme la sentencia que obliga a desmantelar las pistas Escaparate, Telégrafo y Bosque (lado segoviano, monte de Valsaín), que son las únicas con nieve producida.",
+    "comunidad": "Comunidad de Madrid",
+    "provincia": "Madrid",
+    "cordillera": "Sistema Central",
+    "localidad": "Cercedilla",
+    "coordenadas": { "lat": 40.78833, "lng": -4.00437 },
+    "altitud": { "min": 1760, "max": 2177 },
+    "km_esquiables": 4.96,
+    "pistas": { "total": 9, "verdes": 1, "azules": 3, "rojas": 5, "negras": 0, "otras": "Pluviómetro, en recuperación" },
+    "remontes": 7,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha oficial de apertura para 2026-27; depende de la nieve y de la situación judicial. La tarifa 2026-27 fija como temporada alta del 6 al 10 de diciembre, del 25 de diciembre al 7 de enero y del 23 al 31 de marzo (Semana Santa 2027), además de los fines de semana y festivos. En 2025-26 abrió el 02/01/2026 y cerró el 25/03/2026."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario general publicado en la web oficial. El forfait de medio día se vende a partir de las 13:00. No se publica el horario de taquillas."
+    },
+    "contacto": { "web": "https://puertonavacerrada.com", "telefono": "+34 902 882 328" },
+    "mapa_pistas": {
+      "pagina": "https://puertonavacerrada.com/temporada/pistas-y-remontes/",
+      "imagen": null,
+      "pdf": "https://puertonavacerrada.com/wp-content/uploads/2025/12/Plano_Pistas_Navacerrada.pdf"
+    },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día, temporada alta", "precio": 32, "nota": "Sábados, domingos, festivos y periodos de vacaciones. Incluye seguro obligatorio de viajeros, IVA y seguro de rescate en pistas." },
+        { "concepto": "Adulto 1 día, temporada baja (martes a viernes laborables)", "precio": 28, "nota": "" },
+        { "concepto": "Infantil (hasta 13 años) 1 día, temporada alta", "precio": 28, "nota": "Temporada baja: 22 €." },
+        { "concepto": "Adulto medio día (desde las 13:00), temporada alta", "precio": 24, "nota": "Temporada baja: 19 €. Infantil: 20 € en alta y 16 € en baja." },
+        { "concepto": "Familia numerosa adulto 1 día, temporada alta", "precio": 28, "nota": "Temporada baja: 24 €. Infantil: 24 € en alta y 20 € en baja. Medio día: 20/17 € en alta y 17/14 € en baja." },
+        { "concepto": "Carné Joven 1 día, temporada alta", "precio": 28, "nota": "Temporada baja: 24 €." },
+        { "concepto": "White Monday adulto 1 día", "precio": 20, "nota": "Infantil: 16 €." },
+        { "concepto": "Forfait de temporada adulto", "precio": 275, "nota": "Infantil: 200 €. Con la promoción de fidelización (quien compró el de la temporada anterior): 250 € adulto y 175 € infantil." }
+      ],
+      "alquiler": [
+        { "concepto": "Pack completo esquí 1 día (esquís, botas, bastones y casco si se pide)", "precio": 17, "nota": "Alquiler de la estación, en la base de la pista del Telégrafo; mismo precio en temporada alta y baja. Por separado: esquís 10 €, botas 8 €, bastones 8 €, casco 6 €. Las escuelas también derivan a la tienda de alquiler Verdesoto." }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 hora, 1 alumno", "precio": 40, "nota": "Escuela Española de Esquí de Navacerrada, tarifas de 2025-26. 2 alumnos: 45 €/h; de 3 a 5 alumnos: 50 €/h; de 6 a 10: 9 € por alumno y hora." },
+        { "concepto": "Clase familiar 1 hora (mínimo 2 horas)", "precio": 50, "nota": "Escuela Española de Esquí de Navacerrada." },
+        { "concepto": "Cursillo colectivo 1 día (incluye profesor, material y forfait)", "precio": 75, "nota": "Escuela Española de Esquí de Navacerrada: infantil de 10:00 a 14:00 (desde 6 años) y adultos de 11:00 a 14:00 (desde 16 años); grupos de 6 alumnos. Otras escuelas en la estación: Daktak (snowboard) y Ski Center Madrid." }
+      ],
+      "otros": []
+    },
+    "servicios": ["Escuelas de esquí y snowboard", "Alquiler de material", "Innivación artificial", "Cafeterías", "Acceso en tren (Cercanías) y autobús desde Madrid"],
+    "fuentes": [
+      "https://puertonavacerrada.com/esqui/tarifas/",
+      "https://puertonavacerrada.com/temporada/pistas-y-remontes/",
+      "https://puertonavacerrada.com/temporada/noticias-actualidad/",
+      "https://puertonavacerrada.com/tienes-todo-preparado-para-la-nueva-temporada/",
+      "https://puertonavacerrada.com/temporada-26-27-quieres-trabajar-con-nosotros/",
+      "https://puertonavacerrada.com/cierre-de-la-temporada-el-25-03-26/",
+      "https://puertonavacerrada.com/la-estacion/",
+      "https://puertonavacerrada.com/esqui/alquiler-de-material/",
+      "https://puertonavacerrada.com/esqui/escuelas-de-esqui-snowboard/",
+      "https://puertonavacerrada.com/la-estacion/acceso-y-transportes/",
+      "https://eeenavacerrada.es/clases-particulares-3/",
+      "https://eeenavacerrada.es/cursos/",
+      "https://www.atudem.es/20150928/puerto-navacerrada.aspx",
+      "https://www.nevasport.com/noticias/art/70567/el-supremo-sentencia-el-futuro-del-esqui-en-navacerrada/",
+      "https://www.nevasport.com/noticias/art/68949/navacerrada-cerro-una-de-sus-mejores-temporadas-de-esqui/",
+      "https://www.noticiasdenavarra.com/sociedad/2026/03/25/supremo-confirma-desmantelamiento-estacion-esqui-navacerrada-10867821.html",
+      "https://es.wikipedia.org/wiki/Puerto_de_Navacerrada",
+      "https://www.openstreetmap.org/way/259602605"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: cinta del alquiler, al pie de la pista del Telégrafo, junto al puerto (OpenStreetMap; Wikipedia sitúa el puerto en 40,78893 / -4,00360). La estación está a caballo entre Cercedilla (Madrid; zona alta de Guarramillas, Pala de Montañeros y Pluviómetro) y el Real Sitio de San Ildefonso (Segovia; zona baja de Bosque, Escaparate y Telégrafo). Pistas: la tabla oficial lista 9, que por dificultad ATUDEM serían 1 muy fácil (verde), 3 fáciles (azules) y 5 difíciles (rojas); ATUDEM cuenta 7 pistas, 4,955 km y 6 remontes. Los km (4,96) son de ATUDEM; la suma de las 9 pistas oficiales da 6,2 km. Remontes oficiales: telesillas Bosque, Telégrafo, Escaparate y Guarramillas, telesquí Pluviómetro y cintas Alquiler y Alto Telégrafo. Hay nieve producida solo en la zona baja; no se publica el número de cañones. Precios: la web no dice la temporada, pero la Semana Santa del 23 al 31 de marzo encaja con 2027 y el cartel del forfait de temporada es de 2026-2027. Además, la escuela daba 27 € como adulto en temporada baja en 2025-26 y ahora la web indica 28 €. Tampoco se publica precio específico de veterano (65+)."
+  },
+  {
+    "id": "la-covatilla",
+    "nombre": "Sierra de Béjar - La Covatilla",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "En 2024-25 y 2025-26 el telesilla principal (TSF4 La Covatilla) estuvo parado y solo funcionó la zona baja de debutantes. Volvió a moverse en octubre de 2026 y, según Nevasport (03/12/2026), ya puede ponerse en marcha para el público. A 08/12/2026 ATUDEM la daba como cerrada. La gestiona directamente el Ayuntamiento de Béjar.",
+    "comunidad": "Castilla y León",
+    "provincia": "Salamanca",
+    "cordillera": "Sistema Central",
+    "localidad": "La Hoya",
+    "coordenadas": { "lat": 40.35375, "lng": -5.68995 },
+    "altitud": { "min": 2000, "max": 2368 },
+    "km_esquiables": 17.66,
+    "pistas": { "total": 19, "verdes": 3, "azules": 8, "rojas": 8, "negras": 0, "otras": "Parque de nieve y snowpark" },
+    "remontes": 4,
+    "canones_nieve": 28,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fecha oficial de apertura para 2026-27. Según un resumen de búsqueda de un artículo de Nevasport de agosto de 2026 (no leído directamente), el objetivo era abrir el 05/12/2026, pero no consta que se abriera. OnTheSnow y SkiInfo estiman del 26/12/2026 al 04/04/2027 (no oficial)."
+    },
+    "horario": {
+      "remontes": "09:30–16:30",
+      "taquillas": "09:00–16:00",
+      "nota": "Horario publicado en la web oficial en marzo de 2026. Desde el 23/03/2026 se aplicó el horario de primavera (media hora antes), así que no está claro si la tabla es la de invierno o la de primavera; skiresort.info también da 09:30–16:30. Alquiler y taller: 09:00–17:00."
+    },
+    "contacto": { "web": "https://www.sierradebejar-lacovatilla.com", "telefono": "+34 923 74 80 00" },
+    "mapa_pistas": {
+      "pagina": "https://www.sierradebejar-lacovatilla.com/plano/",
+      "imagen": "https://www.sierradebejar-lacovatilla.com/wp-content/uploads/2023/03/PLANO-PISTAS-LA-COVATILLA-2022_web.jpg",
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "2025-26",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día, temporada alta", "precio": 29, "nota": "Temporada baja: 20 €. Con apertura parcial o promoción: 20 € en alta y 18 € en baja." },
+        { "concepto": "Infantil o persona con discapacidad 1 día, temporada alta", "precio": 20, "nota": "Temporada baja: 18 €. Con apertura parcial o promoción: 18/15 €." },
+        { "concepto": "Solo zona de debutantes 1 día", "precio": 15, "nota": "Igual para adultos y niños." },
+        { "concepto": "Adulto 2 días consecutivos (temporada alta)", "precio": 54, "nota": "Infantil: 36 €." },
+        { "concepto": "Forfait de temporada adulto, venta anticipada (hasta el 10 de diciembre)", "precio": 315, "nota": "Infantil o discapacidad: 225 €." },
+        { "concepto": "Forfait de temporada adulto, en temporada (columna «Temp. Alta»)", "precio": 345, "nota": "Columna «Temp. Baja»: 200 €. Infantil: 245 €, o 160 € en la columna «Temp. Baja». La web no aclara del todo el significado de esas columnas." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo completo esquí adulto 1 día", "precio": 19, "nota": "Alquiler de la estación. 2 días: 36 €; 5 días: 82 €. Esta página de tarifas no se actualiza desde diciembre de 2022." },
+        { "concepto": "Equipo completo esquí infantil 1 día", "precio": 17, "nota": "" },
+        { "concepto": "Equipo completo snowboard adulto 1 día", "precio": 23, "nota": "Infantil: 21 €." },
+        { "concepto": "Raquetas 1 día", "precio": 10, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase particular 1 hora, 1 alumno", "precio": 34, "nota": "Escuela Bejarana de Esquí (tarifas publicadas en 2025). 2 alumnos: 40 €/h; 3: 45 €/h; 4: 49 €/h. Edad mínima: 4 años." },
+        { "concepto": "Clase colectiva adultos 2 h (09:30–11:30 o 14:00–16:00)", "precio": 20, "nota": "Solo en temporada alta, con 4 a 10 alumnos." }
+      ],
+      "otros": [
+        { "concepto": "Acceso al parque de nieve", "precio": 6, "nota": "" },
+        { "concepto": "Guardaesquís 1 día", "precio": 6, "nota": "Consigna: 4 €/día." }
+      ]
+    },
+    "servicios": ["Escuela de esquí", "Alquiler de material", "Taller de reparaciones", "Parque de nieve", "Snowpark", "Cafetería-restaurante", "Tienda", "Centro asistencial", "Chiqui-park", "Guardaesquís y consignas", "Innivación artificial"],
+    "fuentes": [
+      "https://www.sierradebejar-lacovatilla.com/tarifas-forfait/",
+      "https://www.sierradebejar-lacovatilla.com/tarifas-alquiler/",
+      "https://www.sierradebejar-lacovatilla.com/horarios/",
+      "https://www.sierradebejar-lacovatilla.com/instalaciones/",
+      "https://www.sierradebejar-lacovatilla.com/plano/",
+      "https://www.sierradebejar-lacovatilla.com/clases-particulares/",
+      "https://www.sierradebejar-lacovatilla.com/clases-de-grupo-de-adultos/",
+      "https://www.atudem.es/20150928/sierra-bejar.aspx",
+      "https://www.nevasport.com/noticias/art/71363/y-dos-anos-despues-las-sillas-del-tf4-la-covatilla-viajan-hacia-la-temporada-de-esqui/",
+      "https://www.nevasport.com/noticias/art/70009/Puerto-de-Navacerrada-SA-deja-colgada-a-Sierra-de-Bejar-que-sigue-sin-telesilla/",
+      "https://www.nevasport.com/estaciones/Espana/Salamanca/Sierra-de-Bejar/",
+      "https://www.skiresort.com/en/ski-resort/la-covatilla-sierra-de-bejar/",
+      "https://www.escapadarural.com/blog/la-covatilla-la-curiosa-estacion-de-esqui-del-sur-de-salamanca/",
+      "https://es.wikipedia.org/wiki/Estación_de_esquí_de_La_Covatilla",
+      "https://www.openstreetmap.org/way/93745674"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Coordenadas: estación motriz del telesilla La Covatilla, en la base (cota 2000), según OpenStreetMap; coinciden con Wikipedia. Pistas, km y remontes son de ATUDEM: 19 pistas, 17,66 km y 4 remontes (TSF4 La Covatilla, telesquí Canchal Negro, telesquí Debutantes 1 y cinta de debutantes, que coinciden con OSM). El desglose 3/8/8 es de EscapadaRural (2014) y suma las 19 de ATUDEM. Wikipedia dice 31 pistas y 27 km (3/8/20), cifra que parece contar tramos. Skiresort.info da 1977–2368 m. Cañones: 28 según Wikipedia (24 de turbina y 4 de tipo jirafa). Los precios de forfait son de la web oficial actualizada en enero de 2026 (temporada 2025-26); a 08/12/2026 no se han publicado los de 2026-27. La gestión pasó al Ayuntamiento de Béjar en 2014, tras la empresa Gecobesa."
+  },
+  {
+    "id": "santa-ines",
+    "nombre": "Punto de Nieve Santa Inés",
+    "tipo": "alpina",
+    "estado": "operativa",
+    "estado_nota": "Pequeña área de iniciación que abre solo con nieve natural; todavía no tiene producción de nieve. En la temporada 2025-26 estrenó una cinta cubierta de debutantes (en marcha desde enero de 2026). La segunda fase (11 cañones y un embalse) está pendiente de trámites.",
+    "comunidad": "Castilla y León",
+    "provincia": "Soria",
+    "cordillera": "Sistema Ibérico",
+    "localidad": "Vinuesa",
+    "coordenadas": { "lat": 42.03821, "lng": -2.78451 },
+    "altitud": { "min": 1760, "max": 1900 },
+    "km_esquiables": 1.8,
+    "pistas": { "total": 1, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "Una pista principal, zona de debutantes, trazados entre árboles y snowpark; también circuito de esquí de fondo de unos 16 km" },
+    "remontes": 2,
+    "canones_nieve": 0,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fechas: abre cuando hay nieve natural suficiente, normalmente entre diciembre y marzo."
+    },
+    "horario": {
+      "remontes": "10:00–17:00",
+      "taquillas": null,
+      "nota": "Horario según iloveski.org; no se pudo confirmar en una fuente oficial."
+    },
+    "contacto": { "web": "https://puntodenievesantaines.com", "telefono": "+34 699 105 017" },
+    "mapa_pistas": {
+      "pagina": "https://www.nevasport.com/estaciones/Espana/Soria/Punto-de-Nieve-Santa-Ines/",
+      "imagen": null,
+      "pdf": null
+    },
+    "precios": {
+      "temporada": "desconocida",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto 1 día", "precio": 30, "nota": "Fuente: iloveski.org; no indica la temporada ni hay confirmación oficial." },
+        { "concepto": "Medio día", "precio": 25, "nota": "Fuente: iloveski.org; no indica la temporada." }
+      ],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": ["Alquiler de material (esquís, botas, bastones, raquetas y trineos)", "Escuela de esquí", "Snowpark", "Aparcamiento", "Esquí de fondo", "Raquetas de nieve"],
+    "fuentes": [
+      "https://www.turismocastillayleon.com/es/naturaleza/santa-ines",
+      "https://www.iloveski.org/en/ski-resorts/punto-de-nieve-santa-ines/",
+      "https://www.nevasport.com/estaciones/Espana/Soria/Punto-de-Nieve-Santa-Ines/",
+      "https://www.nevasport.com/noticias/art/69384/punto-de-nieve-santa-ines-completa-su-primera-fase-de-modernizacion/",
+      "https://www.nevasport.com/noticias/art/68941/comienza-la-colocacion-de-un-nuevo-remonte-en-punto-de-nieve-santa-ines/",
+      "https://www.openstreetmap.org/way/148769810"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "baja",
+    "notas": "Coordenadas: base del telesquí «Alpino» (OpenStreetMap); coinciden con Turismo de Castilla y León (42,03862 / -2,78429). Remontes: el telesquí y la nueva cinta cubierta de debutantes de 90 m, que sustituyó al telecuerda. Turismo de Castilla y León habla de «telesilla y telebaby», pero no hay telesilla en OSM ni en la prensa. Altitud: Turismo de Castilla y León da 1760–1900 m e iloveski 1753–1832 m. Nevasport la describe como «la estación de esquí más pequeña de España», con algo más de 1 km de pista. La propiedad es del Ayuntamiento de Soria y la Mancomunidad de los 150 Pueblos (50 % cada uno), con gestión en concesión desde 2003; la Diputación de Soria financia las mejoras. La web oficial no resolvía el 08/12/2026. No se encontraron precios oficiales de alquiler ni de escuela."
+  },
+  {
+    "id": "valcotos",
+    "nombre": "Valcotos (Puerto de Cotos)",
+    "tipo": "alpina",
+    "estado": "cerrada",
+    "estado_nota": "Cerrada desde 1998-1999. La Comunidad de Madrid la expropió en 1998 por motivos de conservación, y después se desmantelaron remontes y edificios y se restauró el terreno en el entorno de Peñalara. Hoy está dentro del Parque Nacional de la Sierra de Guadarrama. Fue el primer caso de desmantelamiento de una estación de esquí en España por motivos medioambientales.",
+    "comunidad": "Comunidad de Madrid",
+    "provincia": "Madrid",
+    "cordillera": "Sistema Central",
+    "localidad": "Rascafría",
+    "coordenadas": { "lat": 40.82327, "lng": -3.96243 },
+    "altitud": { "min": null, "max": null },
+    "km_esquiables": null,
+    "pistas": { "total": 6, "verdes": null, "azules": null, "rojas": null, "negras": null, "otras": "Histórico: 6 pistas en más de 24 ha" },
+    "remontes": 11,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "No opera." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "No opera." },
+    "contacto": { "web": null, "telefono": null },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": { "temporada": "no aplica", "moneda": "EUR", "forfait": [], "alquiler": [], "escuela": [], "otros": [] },
+    "servicios": [],
+    "fuentes": [
+      "https://www.adaptecca.es/en/dismantling-valcotos-alpine-ski-station",
+      "https://www.nevasport.com/noticias/art/37445/Ni-rastro-de-la-estacion-madrilena-de-Valcotos/",
+      "https://www.nevasport.com/reportajes/art/31615/Historia-de-la-estacion-de-esqui-de-Valcotos/",
+      "https://www.openstreetmap.org/search?query=Puerto%20de%20Cotos"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Ficha incluida solo como registro histórico. Construida en 1969; Adaptecca sitúa el cierre en 1999 y otras fuentes, la expropiación en 1998. Los datos históricos (6 pistas en más de 24 ha y 11 remontes con unos 6 km de líneas) son de Adaptecca. Coordenadas: Puerto de Cotos (OpenStreetMap), acceso a la antigua estación; las pistas estaban en las laderas de Peñalara, en el término de Rascafría."
+  }
+]

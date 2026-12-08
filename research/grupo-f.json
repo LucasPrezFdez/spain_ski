@@ -1,0 +1,345 @@
+[
+  {
+    "id": "puerto-de-la-ragua",
+    "nombre": "Puerto de la Ragua",
+    "tipo": "nordica",
+    "estado": "incierta",
+    "estado_nota": "Pistas de esquí de fondo sin servicio desde febrero de 2020. El Consorcio rehabilita el edificio principal (obras iniciadas el 20/04/2026, fin previsto en diciembre de 2026) para reabrir en la temporada 2026-27. A 8/12/2026 el parte de ATUDEM la da como cerrada (0 de 3 pistas).",
+    "comunidad": "Andalucía",
+    "provincia": "Granada",
+    "cordillera": "Sierra Nevada",
+    "localidad": "Ferreira (Puerto de la Ragua)",
+    "coordenadas": { "lat": 37.11409, "lng": -3.02962 },
+    "altitud": { "min": 2000, "max": 2200 },
+    "km_esquiables": 16.9,
+    "pistas": {
+      "total": 3,
+      "verdes": null,
+      "azules": null,
+      "rojas": null,
+      "negras": null,
+      "otras": "3 circuitos de esquí de fondo sin desglose oficial por colores: Bayárcal (unos 5,5 km), Ferreira (7,5 km) y Laroles (según la prensa); zona de trineos"
+    },
+    "remontes": 0,
+    "canones_nieve": 0,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "No hay fechas oficiales. La apertura depende de la nieve (no se puede fabricar nieve por estar en el Parque Nacional de Sierra Nevada) y del fin de las obras. La prensa (Andalucía Informa, 3/7/2026; Nevasport, 15/6/2026) sitúa la reapertura en el invierno 2026-27."
+    },
+    "horario": {
+      "remontes": null,
+      "taquillas": null,
+      "nota": "No hay remontes. No se encontró horario oficial accesible."
+    },
+    "contacto": { "web": "https://www.puertodelaragua.com", "telefono": "+34 958 760 223" },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "sin fecha (tarifas de la web oficial vigentes a junio de 2026)",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Pase a pista de esquí de fondo, 1 día", "precio": 3, "nota": "Por persona y día; según la prensa incluye seguro. Sin tarifa infantil distinta. Grupos organizados de más de 10 personas: 10 % de descuento." },
+        { "concepto": "Especial 1 día de lunes a viernes (pase de trineo + pase de pista + equipo de esquí + seguro)", "precio": 11, "nota": "Por persona y día, con aviso previo." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo de esquí de fondo (tablas, botas y bastones), 1 día", "precio": 13, "nota": "Alquiler del Consorcio." },
+        { "concepto": "Solo botas, 1 día", "precio": 7, "nota": "" },
+        { "concepto": "Solo tablas, 1 día", "precio": 7, "nota": "" },
+        { "concepto": "Solo bastones, 1 día", "precio": 4, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Pase de trineo (acceso, trineo y seguro), 1 día", "precio": 8, "nota": "" },
+        { "concepto": "Aparcamiento, 1 día", "precio": 2, "nota": "" }
+      ]
+    },
+    "servicios": ["Alquiler de material de esquí de fondo", "Zona de trineos y alquiler de trineos", "Aparcamiento de pago"],
+    "fuentes": [
+      "https://www.puertodelaragua.com/Servicios/cmsdipro/index.nsf/informacion.xsp?p=CerpRagua&documentId=68445209B75A835CC1257EC8003C8BFC",
+      "http://web.archive.org/web/20260606134535/https://www.puertodelaragua.com/Servicios/cmsdipro/index.nsf/informacion.xsp?p=CerpRagua&documentId=68445209B75A835CC1257EC8003C8BFC",
+      "https://www.atudem.es/revcms_render.aspx?l_n=estacion&b_p=block_estacion:ct_id:EC49C3A4-8A90-49D1-8B64-AF91B2DF84F8;",
+      "https://andaluciainforma.es/actualidad/almeria-recuperara-su-historica-estacion-de-esqui-este-invierno-tras-anos-abandonada/",
+      "https://www.nevasport.com/noticias/art/70971/almeria-recuperara-su-estacion-de-esqui-para-el-proximo-invierno/",
+      "https://www.almeriahoy.com/2024/12/tras-10-anos-de-cierre-el-albergue-de.html",
+      "https://www.nevasport.com/noticias/art/43583/La-estacion-andaluza-de-La-Ragua-abre-temporada-con-3-pistas/",
+      "https://www.nevasport.com/noticias/art/49881/Abre-la-estacion-andaluza-de-Puerto-de-la-Ragua-con-75-km-esquiables/",
+      "https://es.wikipedia.org/wiki/Puerto_de_la_Ragua",
+      "https://www.openstreetmap.org/way/1572030292"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "La web oficial muestra un captcha a los accesos automáticos; las tarifas se tomaron de la copia de la página de precios archivada en Internet Archive el 6/6/2026. Esas tarifas no indican temporada y el pase de 3 € y el trineo de 8 € ya figuraban en la prensa de 2014 y 2018. La estación se reparte entre Ferreira y Nevada (Granada) y Bayárcal (Almería), y la gestiona el Consorcio Estación Recreativa Puerto de La Ragua (diputaciones de Granada y Almería y los tres ayuntamientos). ATUDEM habla de 16,9 km; la prensa de 2014 citaba 16 km en los circuitos de Bayárcal, Ferreira y Laroles más una pista de trineos, y en 2018 mencionaba 4 pistas. El parte de ATUDEM muestra 3 pistas y '36,90 km', cifra que parece errónea. La altitud de 2.000–2.200 m procede de fuentes divulgativas, no oficiales; el puerto está a 2.041 m y el edificio de la estación a unos 2.045 m (OSM). No se encontró plano de circuitos: la web oficial tiene una sección 'Planos y Documentos' que no se pudo consultar. El albergue (cerrado desde 2012) y el restaurante (desde 2015) se están rehabilitando: hostal, albergue de unas 50 plazas, restaurante, refugio de emergencia, zona de alquiler y nave para máquinas pisapistas. Coordenadas: edificio de la estación (OSM). Sin escuela de esquí conocida."
+  },
+  {
+    "id": "madrid-snowzone",
+    "nombre": "Madrid SnowZone (Snozone Madrid)",
+    "tipo": "indoor",
+    "estado": "operativa",
+    "estado_nota": "Pista de nieve cubierta abierta todo el año en el centro comercial Madrid Xanadú. Su nombre comercial actual es Snozone Madrid (grupo Capital & Regional).",
+    "comunidad": "Comunidad de Madrid",
+    "provincia": "Madrid",
+    "cordillera": "Pista cubierta",
+    "localidad": "Arroyomolinos (CC Madrid Xanadú)",
+    "coordenadas": { "lat": 40.29779, "lng": -3.92534 },
+    "altitud": { "min": null, "max": null },
+    "km_esquiables": 0.35,
+    "pistas": {
+      "total": 2,
+      "verdes": null,
+      "azules": null,
+      "rojas": null,
+      "negras": null,
+      "otras": "Pista principal o de expertos (unos 250 × 55 m, pendiente superior al 25 %, exige nivel 3) y pista de iniciación (unos 100 × 40 m); snowpark permanente; 3 toboganes de hielo (tobogganing)"
+    },
+    "remontes": 4,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Abierta los 365 días del año."
+    },
+    "horario": {
+      "remontes": "L–V 09:30–22:00; sábados, domingos, festivos y Navidad (23/12/2026–08/01/2027) 09:00–21:30",
+      "taquillas": null,
+      "nota": "Horarios especiales: 24/12/2026 y 31/12/2026 de 10:00 a 17:00; 25/12/2026 y 01/01/2027 de 17:00 a 22:00; 06/01/2027 de 11:00 a 22:00. Según Madrid Deporte, las clases son de 11:00 a 20:00."
+    },
+    "contacto": { "web": "https://snozonemadrid.com/madrid/", "telefono": "+34 916 482 244" },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Adulto (+14 años) 1 hora, lunes a viernes", "precio": 28.99, "nota": "Todos los forfaits incluyen equipo duro (botas, esquís o tabla, bastones y casco), pero no ropa." },
+        { "concepto": "Adulto (+14 años) 1 hora, fin de semana y festivos", "precio": 33.99, "nota": "" },
+        { "concepto": "Adulto (+14 años) 2 horas, lunes a viernes", "precio": 34.99, "nota": "" },
+        { "concepto": "Adulto (+14 años) 2 horas, fin de semana y festivos", "precio": 39.99, "nota": "" },
+        { "concepto": "Adulto (+14 años) 3 horas, lunes a viernes", "precio": 40.99, "nota": "No hay forfait de medio día; el de 3 h es lo más parecido." },
+        { "concepto": "Adulto (+14 años) 3 horas, fin de semana y festivos", "precio": 46.99, "nota": "" },
+        { "concepto": "Adulto (+14 años) día completo, lunes a viernes", "precio": 56.99, "nota": "" },
+        { "concepto": "Adulto (+14 años) día completo, fin de semana y festivos", "precio": 61.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 1 hora, lunes a viernes", "precio": 23.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 1 hora, fin de semana y festivos", "precio": 28.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 2 horas, lunes a viernes", "precio": 30.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 2 horas, fin de semana y festivos", "precio": 34.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 3 horas, lunes a viernes", "precio": 35.99, "nota": "" },
+        { "concepto": "Junior (7–13 años) 3 horas, fin de semana y festivos", "precio": 40.99, "nota": "" },
+        { "concepto": "Junior día completo, lunes a viernes", "precio": 46.99, "nota": "El forfait de día completo junior de esquí indica 3–13 años." },
+        { "concepto": "Junior día completo, fin de semana y festivos", "precio": 52.99, "nota": "" },
+        { "concepto": "Cholloski: forfait 2 horas con chaqueta, pantalón y equipo duro, lunes a viernes", "precio": 34.99, "nota": "Esquí o snowboard." },
+        { "concepto": "Cholloski: forfait 2 horas con chaqueta, pantalón y equipo duro, fin de semana y festivos", "precio": 39.99, "nota": "" }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo duro (botas, esquís o tabla, bastones y casco)", "precio": 0, "nota": "Incluido en todos los forfaits y clases." },
+        { "concepto": "Ropa de nieve (chaqueta y pantalón)", "precio": 15.99, "nota": "Precio de la página principal; las preguntas frecuentes indican 14,99 €." },
+        { "concepto": "Cambio de equipación en el mismo día", "precio": 5, "nota": "" }
+      ],
+      "escuela": [
+        { "concepto": "Clase grupal esquí o snowboard nivel 1 (45 min), adulto, L–V", "precio": 34.99, "nota": "Fin de semana: 45,99 €. Junior (7–13): 29,99 € L–V y 39,99 € fin de semana. Infantil (5–6, solo esquí): 26,99 € y 36,99 €." },
+        { "concepto": "Clase grupal esquí o snowboard niveles 1-2 a 5-6 (1 h 40 min en pista), adulto, L–V", "precio": 64.99, "nota": "Fin de semana: 84,99 €. Junior: 54,99 € y 74,99 €. Infantil (esquí): 49,99 € y 69,99 €." },
+        { "concepto": "Clase de perfeccionamiento esquí (1 h 40 min), adulto, L–V", "precio": 64.99, "nota": "Fin de semana: 84,99 €. Junior: 49,99 € y 69,99 €. En snowboard, adulto 59,99 € y 79,99 €." },
+        { "concepto": "Clase privada esquí o snowboard 45 min en pista, L–V", "precio": 109.99, "nota": "Fin de semana: 129,99 €." },
+        { "concepto": "Clase privada esquí 90 min en pista, L–V", "precio": 149.99, "nota": "Fin de semana: 169,99 €." },
+        { "concepto": "Clase privada esquí o snowboard 1 h 40 min en pista, L–V", "precio": 159.99, "nota": "Fin de semana: 179,99 €." },
+        { "concepto": "Clase privada familiar 45 min en pista, L–V", "precio": 189.99, "nota": "Fin de semana: 229,99 €." },
+        { "concepto": "Clase privada de esquí o snowboard adaptado (45–50 min), L–V", "precio": 49.99, "nota": "Fin de semana: 59,99 €." },
+        { "concepto": "Curso intensivo en 1 día (6 h en pista), adulto, L–V", "precio": 179.99, "nota": "Fin de semana: 204,99 €. Junior: 149,99 € y 194,99 €. Niveles de iniciación o de cuña a paralelo, en esquí o snowboard." },
+        { "concepto": "Cursillo de 4 días (4 clases de 1 h 40 min), adulto", "precio": 279.99, "nota": "Junior o infantil: 254,99 €. Esquí (iniciación, intermedio o avanzado) o snowboard (iniciación)." },
+        { "concepto": "Snoacademy: curso trimestral infantil (9 clases grupales, 5–13 años)", "precio": 369.99, "nota": "Clases de 18:00 a 19:40, un día a la semana; incluye equipo completo y ropa." }
+      ],
+      "otros": [
+        { "concepto": "Tobogganing 30 min, L–V", "precio": 14.99, "nota": "Fin de semana: 16,99 €. Incluye equipo y ropa, sin guantes. Desde 3 años." },
+        { "concepto": "Tobogganing 60 min, L–V", "precio": 22.99, "nota": "Fin de semana: 25,99 €." },
+        { "concepto": "Tobogganing familiar (hasta 5 personas) 30 min, L–V", "precio": 66.99, "nota": "Fin de semana: 76,99 €. 60 min: 99,99 € L–V y 119,99 € fin de semana." },
+        { "concepto": "Guantes de nieve (compra)", "precio": 10, "nota": "Obligatorios en pista; también gorros y calcetines a 10 €. No se alquilan." },
+        { "concepto": "Seguro de accidentes", "precio": 2, "nota": "" }
+      ]
+    },
+    "servicios": ["Escuela de esquí y snowboard (Snoacademy, profesores RFEDI)", "Alquiler de material (incluido) y de ropa", "Snowpark", "Tobogganing", "Snowbikes", "Esquí adaptado", "Cumpleaños, colegios y eventos de empresa", "Taquillas", "Tienda", "Restaurantes del centro comercial"],
+    "fuentes": [
+      "https://snozonemadrid.com/madrid/",
+      "https://snozonemadrid.com/lift-pass",
+      "https://snozonemadrid.com/book",
+      "https://snozonemadrid.com/preguntas",
+      "https://snozonemadrid.com/tobogganing",
+      "https://snozonemadrid.com/snoacademymadrid.php",
+      "https://snozonemadrid.com/hazte_socio",
+      "https://www.spain.info/es/esquiar/estacion-esqui-indoor-madrid-snowzone/",
+      "https://www.madriddeporte.com/deporte-bajo-techo-madrid/",
+      "https://www.ifema.es/visita-madrid/turismo/estaciones-esqui-madrid",
+      "https://www.atudem.es/revcms_render.aspx?l_n=estacion&b_p=block_estacion:ct_id:FDE17DA0-4145-42EC-895E-07F3C9884EDE;",
+      "https://www.openstreetmap.org/way/28343264"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Precios leídos el 8/12/2026 del sistema de reservas de la web oficial (snozonemadrid.com), que distingue tarifa de lunes a viernes y de fin de semana; no se indica qué tarifa se aplica en el periodo de Navidad. La web anuncia un 10 % de descuento en compras online todo el año; no está claro si los precios mostrados ya lo incluyen. El dominio antiguo madridsnowzone.com bloquea los accesos automáticos. Medidas de las pistas según spain.info, IFEMA y Madrid Deporte. ATUDEM indica 2,2 km, cifra que no cuadra con esas medidas, así que km_esquiables (0,35) es la suma de las longitudes. Remontes (spain.info; ATUDEM: 4): telesilla cuatriplaza y telesquí en la pista principal, y telesquí y cinta en la de iniciación. La nieve se mantiene entre −2 y −6 °C. No hay altitud ni colores de pista oficiales. Socios: 50 % en forfaits, cuota no publicada (informan en el 916 482 244). Snowbikes sin precio online: la web dice que se reservan en la instalación a partir del 30/4/2027. No se publica plano de pistas ni del snowpark. Menores de 12 años deben ir acompañados de un adulto en pista libre; casco obligatorio para menores de 16."
+  },
+  {
+    "id": "navafria",
+    "nombre": "Espacio Nórdico Puerto de Navafría",
+    "tipo": "nordica",
+    "estado": "operativa",
+    "estado_nota": "Funciona como centro de esquí nórdico gestionado por Doble Huella, tras reabrir el 20/1/2023 con una nueva concesión (estuvo cerrado de noviembre de 2020 a enero de 2023). Según el parte del 27/11/2026, la instalación seguía cerrada por falta de nieve (0 de 6 pistas, 0 cm).",
+    "comunidad": "Castilla y León",
+    "provincia": "Segovia",
+    "cordillera": "Sistema Central",
+    "localidad": "Aldealengua de Pedraza (Puerto de Navafría)",
+    "coordenadas": { "lat": 40.98703, "lng": -3.81462 },
+    "altitud": { "min": 1690, "max": 2060 },
+    "km_esquiables": 24.7,
+    "pistas": {
+      "total": 6,
+      "verdes": null,
+      "azules": null,
+      "rojas": null,
+      "negras": null,
+      "otras": "6 circuitos sin desglose oficial por colores: Mirador (7 km), Gallinero (8 km), Colladillos (1,7 km), Navalcollado (2 km), Regajo Hondo (4 km) y Picardeñas (1,7 km); estilos clásico y skating; rutas guiadas con raquetas"
+    },
+    "remontes": 0,
+    "canones_nieve": null,
+    "temporada": {
+      "inicio_previsto": null,
+      "fin_previsto": null,
+      "nota": "Sin fechas fijas: abre cuando hay nieve suficiente. La primera nevada de la temporada (5 cm, 25/11/2026) fue insuficiente; parte del 27/11/2026: instalación cerrada, accesos abiertos."
+    },
+    "horario": {
+      "remontes": "09:00–17:00",
+      "taquillas": null,
+      "nota": "Horario de las pistas, de lunes a domingo, si la nieve lo permite (no hay remontes). Después de las 17:00 se preparan las pistas."
+    },
+    "contacto": { "web": "https://doblehuella.es/enpuertodenavafria/", "telefono": "+34 672 742 698" },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "2026-27",
+      "moneda": "EUR",
+      "forfait": [
+        { "concepto": "Pase de pistas adulto 1 día (tarifa general)", "precio": 8.5, "nota": "Dato de Turismo de Castilla y León, sin fecha. El operador vende el forfait de día solo en la taquilla y no publica el precio." },
+        { "concepto": "Pase de pistas 1 día (tarifa reducida)", "precio": 7, "nota": "Turismo de Castilla y León, sin fecha y sin detallar a quién se aplica." },
+        { "concepto": "Forfait de temporada", "precio": 140, "nota": "Tienda online de Doble Huella." },
+        { "concepto": "Forfait de temporada (promoción)", "precio": 120, "nota": "A la venta en noviembre de 2026; la imagen del producto aún pone '25-26'." }
+      ],
+      "alquiler": [
+        { "concepto": "Equipo de esquí de fondo clásico (esquís, botas y bastones)", "precio": 16, "nota": "Alquiler en el refugio a pie de pistas. El operador no indica la duración, pero se entiende que es por día; precios reducidos para menores de 14 y mayores de 65, a consultar." },
+        { "concepto": "Esquís de iniciación", "precio": 12, "nota": "" },
+        { "concepto": "Botas de iniciación", "precio": 7, "nota": "" },
+        { "concepto": "Equipo completo de skating", "precio": 20, "nota": "" },
+        { "concepto": "Esquís de skating", "precio": 15, "nota": "" },
+        { "concepto": "Botas de skating", "precio": 15, "nota": "" },
+        { "concepto": "Raquetas y bastones", "precio": 18, "nota": "" },
+        { "concepto": "Bastones (esquí o raquetas)", "precio": 5, "nota": "" }
+      ],
+      "escuela": [],
+      "otros": [
+        { "concepto": "Aparcamiento del Puerto de Navafría", "precio": 0, "nota": "Gratuito, unas 31 plazas, gestionado por el Parque Nacional (según OpenStreetMap)." }
+      ]
+    },
+    "servicios": ["Escuela de esquí de fondo (clásico y skating)", "Alquiler de material de esquí de fondo y raquetas", "Rutas guiadas con raquetas de nieve", "EsquiBus desde Lozoya", "Refugio a pie de pistas", "Preparación diaria de pistas"],
+    "fuentes": [
+      "https://doblehuella.es/enpuertodenavafria/",
+      "https://doblehuella.es/enpuertodenavafria/forfait/",
+      "https://doblehuella.es/enpuertodenavafria/alquiler/",
+      "https://doblehuella.es/enpuertodenavafria/escuela-esqui-de-fondo/",
+      "https://doblehuella.es/enpuertodenavafria/esquibus/",
+      "https://doblehuella.es/ultima_hora/espacio-nordico-navafria/",
+      "https://doblehuella.es/tienda/",
+      "https://doblehuella.es/contacto/",
+      "https://www.turismocastillayleon.com/es/rural-naturaleza/estaciones-invernales/navafria",
+      "https://es.wikipedia.org/wiki/Centro_de_esquí_nórdico_Navafría",
+      "https://www.openstreetmap.org/relation/19666571",
+      "https://www.openstreetmap.org/way/443867012"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "También se conoce como Centro de esquí nórdico Navafría. Los circuitos están en el Pinar de Navafría (Parque Nacional de la Sierra de Guadarrama), y el puerto está a 1.774 m. La altitud mínima y máxima es de Wikipedia. El operador habla de 24,7 km (hasta 25 km) en 6 circuitos, aunque la suma de los circuitos da 24,4 km. Turismo de Castilla y León publica un desglose antiguo: 1 verde (1,1 km), 2 azules (14,5 km), 2 rojas (6,2 km) y 2 negras (5,1 km), además de la antigua web navafriaesqui.com y los teléfonos 687 375 430 y 629 339 369. Wikipedia da otros recuentos de colores que no coinciden entre sí. Teléfonos de Doble Huella: 672 742 698 (información), 617 078 679 y 609 023 615. Los precios de las clases colectivas (pack de 3 h con alquiler y seguros, de 4 a 9 personas), las particulares, las rutas con raquetas y el EsquiBus solo se dan al reservar o a petición. La página de la escuela muestra además un curso de 3 h a 30 € (25 € sin alquiler), pero su texto describe un curso de marcha nórdica, así que no se ha incluido. No se encontró plano oficial de circuitos; OpenStreetMap los tiene cartografiados. Coordenadas: Refugio del Puerto de Navafría (OSM)."
+  },
+  {
+    "id": "el-morredero",
+    "nombre": "El Morredero",
+    "tipo": "alpina",
+    "estado": "cerrada",
+    "estado_nota": "Inactiva desde marzo de 2008, cuando se averió su telesquí principal y no se reparó. En 2019 Ponferrada decidió desmontar los remontes, y el incendio de agosto de 2025 arrasó lo que quedaba.",
+    "comunidad": "Castilla y León",
+    "provincia": "León",
+    "cordillera": "Macizo Galaico",
+    "localidad": "Ponferrada (Montes Aquilianos, cerca de Peñalba de Santiago)",
+    "coordenadas": { "lat": 42.40566, "lng": -6.52312 },
+    "altitud": { "min": 1700, "max": 2135 },
+    "km_esquiables": null,
+    "pistas": {
+      "total": null,
+      "verdes": null,
+      "azules": null,
+      "rojas": null,
+      "negras": null,
+      "otras": "Histórico: unos 3,5–5 km de pistas"
+    },
+    "remontes": 2,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "No opera." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "No opera." },
+    "contacto": { "web": null, "telefono": null },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "no aplica",
+      "moneda": "EUR",
+      "forfait": [],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": [],
+    "fuentes": [
+      "https://es.wikipedia.org/wiki/Estación_de_esquí_de_El_Morredero",
+      "https://www.nevasport.com/noticias/art/69220/el-fuego-arrasa-la-estacion-de-esqui-de-el-morredero-en-le/",
+      "https://www.diariodeleon.es/bierzo/190901/1282323/ponferrada-decide-desmantelar-todos-remontes-morredero.html",
+      "https://www.openstreetmap.org/way/88141668"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "alta",
+    "notas": "Ficha incluida solo como registro histórico. Pequeña estación municipal de Ponferrada en El Bierzo, junto a la carretera LE-5228. Datos históricos según Wikipedia: altitud de 1.700 a 2.135 m, 3,5 km y 2 telesquís. La ficha de Wikipedia indica 6 pistas (2 verdes, 2 azules y 2 rojas), pero el texto del artículo habla de dos pistas, y Nevasport de unos 5 km. Un proyecto de ampliación (17,2 km, 23 pistas) nunca se ejecutó. En 2019 el Ayuntamiento anunció que retiraría los remontes y mantendría los edificios para un posible refugio; Nevasport (31/8/2025) dice que el incendio de agosto de 2025 destruyó prácticamente todo. Coordenadas: centro del área de la antigua estación (OSM). En el esquema no hay una cordillera 'Montes Aquilianos'; se ha usado 'Macizo Galaico' (Macizo Galaico-Leonés)."
+  },
+  {
+    "id": "valle-del-sol",
+    "nombre": "Valle del Sol",
+    "tipo": "alpina",
+    "estado": "cerrada",
+    "estado_nota": "Sin actividad desde hacia 2005 (última apertura según Nevasport) por falta de nieve y escasa altitud; los remontes quedaron abandonados.",
+    "comunidad": "Castilla y León",
+    "provincia": "Burgos",
+    "cordillera": "Sistema Ibérico",
+    "localidad": "Pineda de la Sierra (Sierra de la Demanda)",
+    "coordenadas": { "lat": 42.19568, "lng": -3.30396 },
+    "altitud": { "min": 1500, "max": 1820 },
+    "km_esquiables": null,
+    "pistas": {
+      "total": 6,
+      "verdes": null,
+      "azules": null,
+      "rojas": null,
+      "negras": null,
+      "otras": "Histórico: 6 pistas servidas por 3 remontes (según un foro de Nevasport)"
+    },
+    "remontes": 3,
+    "canones_nieve": null,
+    "temporada": { "inicio_previsto": null, "fin_previsto": null, "nota": "No opera." },
+    "horario": { "remontes": null, "taquillas": null, "nota": "No opera." },
+    "contacto": { "web": null, "telefono": null },
+    "mapa_pistas": { "pagina": null, "imagen": null, "pdf": null },
+    "precios": {
+      "temporada": "no aplica",
+      "moneda": "EUR",
+      "forfait": [],
+      "alquiler": [],
+      "escuela": [],
+      "otros": []
+    },
+    "servicios": [],
+    "fuentes": [
+      "https://www.nevasport.com/phorum/read.php?3%2C1406887%2Cpage=1",
+      "https://www.turismocastillayleon.com/es/rural-naturaleza/estaciones-invernales/valle-sol",
+      "https://www.openstreetmap.org/node/1750171218"
+    ],
+    "fecha_consulta": "2026-12-08",
+    "confianza": "media",
+    "notas": "Ficha incluida solo como registro histórico. La fecha de cierre procede de un hilo de Nevasport de mayo de 2008, titulado 'Valle del Sol (Burgos). Un proyecto abandonado': un administrador muestra el telecuerda 'la última vez que se abrió' (2005) y otros usuarios describen remontes y casetas abandonados y pilonas caídas. No se encontraron noticias recientes sobre su desmantelamiento ni sobre su reapertura. Turismo de Castilla y León todavía la lista como 'área recreativa invernal' (1.500–1.820 m), sin servicios ni contacto. Coordenadas: albergue Valle del Sol (OSM), junto a las antiguas pistas."
+  }
+]
