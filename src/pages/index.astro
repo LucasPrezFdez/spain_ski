@@ -18,6 +18,11 @@ const fechaParte = parseD(estaciones.find((x) => x.e.estado_fecha)?.e.estado_fec
 ---
 
 <Base titulo="Estaciones de esquí de España">
+  <script is:inline slot="cabeza" define:vars={{ ids: estaciones.map((x) => x.e.id) }}>
+    // Los enlaces de la web anterior eran «/#<id>»: llevan a la ficha nueva de la estación
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (ids.includes(id)) location.replace('/estacion/' + id + '/');
+  </script>
   <section class="banda" aria-labelledby="titulo-portada">
     <div class="contenedor">
       <h1 id="titulo-portada">Estaciones de esquí de España</h1>

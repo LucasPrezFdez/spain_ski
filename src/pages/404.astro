@@ -1,0 +1,31 @@
+---
+// Página de error. Cloudflare Pages sirve 404.html para cualquier dirección que no existe.
+import BuscadorUbicacion from '../components/ui/BuscadorUbicacion.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Página no encontrada · Estaciones de esquí de España" indexar={false}>
+  <div class="contenedor error">
+    <h1>Esta página no existe</h1>
+    <p>
+      Puede que el enlace esté mal copiado o que la página haya cambiado de dirección. Todas las estaciones están en
+      <a href="/">la portada</a>, o búscalas por cercanía:
+    </p>
+    <BuscadorUbicacion id="ubic-404" />
+  </div>
+</Base>
+
+<style>
+  .error {
+    display: grid;
+    gap: var(--e-4);
+    max-width: calc(48rem + 2 * var(--margen));
+    padding-block: var(--e-12) var(--e-8);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+  }
+  p {
+    max-width: var(--ancho-texto);
+  }
+</style>

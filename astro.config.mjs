@@ -1,4 +1,5 @@
 // Configuración de Astro: sitio estático, una carpeta por página (/estacion/<id>/)
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // Fuentes autoalojadas desde los paquetes de Fontsource (sin red al compilar), solo el subconjunto latino:
@@ -15,6 +16,8 @@ export default defineConfig({
   // Provisional hasta tener dominio propio
   site: process.env.SITIO_URL ?? 'https://estaciones-esqui.pages.dev',
   output: 'static',
+  // El sistema de diseño es interno: fuera del mapa del sitio
+  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/sistema/') })],
   trailingSlash: 'always',
   build: { format: 'directory' },
   fonts: [

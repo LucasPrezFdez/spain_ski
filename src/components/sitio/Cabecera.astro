@@ -1,10 +1,15 @@
 ---
-// Cabecera del sitio: la banda azul con la marca, la navegación y el selector de tema
+// Cabecera del sitio: la banda azul con la marca, la navegación y el selector de tema.
+// En móvil la navegación pasa a una segunda fila (son tres enlaces: no hace falta un menú plegable).
 import Logo from './Logo.astro';
 import TemaToggle from './TemaToggle.astro';
 
 const ruta = Astro.url.pathname;
-const enlaces = [{ href: '/', texto: 'Estaciones', activo: ruta === '/' || ruta.startsWith('/estacion/') }];
+const enlaces = [
+  { href: '/', texto: 'Estaciones', activo: ruta === '/' || /^\/(estacion|zona)\//.test(ruta) },
+  { href: '/comparar/', texto: 'Comparar', activo: ruta.startsWith('/comparar/') },
+  { href: '/acerca/', texto: 'Acerca de', activo: ruta.startsWith('/acerca/') },
+];
 ---
 
 <header class="cabecera">
@@ -38,8 +43,9 @@ const enlaces = [{ href: '/', texto: 'Estaciones', activo: ruta === '/' || ruta.
   }
   .fila {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--e-4) var(--e-6);
+    gap: 0 var(--e-6);
     min-height: 4rem;
     padding-block: var(--e-2);
   }
@@ -90,16 +96,21 @@ const enlaces = [{ href: '/', texto: 'Estaciones', activo: ruta === '/' || ruta.
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
-  @media (max-width: 40rem) {
+  @media (max-width: 48rem) {
     .de {
       display: none;
     }
     .nombre {
       white-space: nowrap;
     }
-    /* Con un solo enlace (que repite el de la marca) no compensa ocupar sitio; la fase 2 trae el menú móvil */
-    nav:has(li:only-child) {
-      display: none;
+    /* Segunda fila: la navegación a todo lo ancho, debajo de la marca y el tema */
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-inline: calc(-1 * var(--e-3));
+    }
+    nav a {
+      min-height: 2.5rem;
     }
   }
 </style>
