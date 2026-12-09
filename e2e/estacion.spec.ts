@@ -36,10 +36,14 @@ test('ficha completa de una estación alpina con trazado', async ({ page }) => {
   await expect(mapa).toHaveAttribute('data-estado', 'listo');
   await expect(mapa.locator('path.leaflet-interactive').first()).toBeAttached();
 
-  // Lista de pistas plegable
+  // Lista de pistas plegable, con el desnivel y la pendiente medidos sobre el relieve
   const rojas = page.locator('#pistas details').filter({ hasText: 'Rojas' });
   await rojas.locator('summary').click();
-  await expect(rojas.locator('li').first()).toBeVisible();
+  const tabla = rojas.getByRole('table');
+  await expect(tabla.getByRole('columnheader', { name: 'Desnivel' })).toBeVisible();
+  await expect(tabla.getByRole('columnheader', { name: 'Pendiente' })).toBeVisible();
+  await expect(tabla.locator('tbody tr').first().locator('td').nth(2)).toHaveText(/^\d[\d.]* m$/);
+  await expect(page.locator('#fuentes')).toContainText('MDT05 del IGN');
 });
 
 test('estación nórdica: circuitos en vez de pistas y sin remontes', async ({ page }) => {

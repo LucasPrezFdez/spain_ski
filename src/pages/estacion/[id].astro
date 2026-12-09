@@ -21,7 +21,7 @@ import TarjetaEstacion from '../../components/ui/TarjetaEstacion.astro';
 import VisorPlano from '../../components/ui/VisorPlano.astro';
 import ciudades from '../../data/ciudades.json';
 import Base from '../../layouts/Base.astro';
-import { leerPistas } from '../../lib/datos-pistas.ts';
+import { leerAnalitica, leerPistas } from '../../lib/datos-pistas.ts';
 import type { Dificultad } from '../../lib/dificultad.ts';
 import { enlaceRuta } from '../../lib/distancia.ts';
 import type { Estacion } from '../../lib/esquema.ts';
@@ -84,6 +84,8 @@ const etiquetaHorario = nordica || cubierta ? 'Horario' : 'Remontes';
 
 // Pistas: las cifras oficiales (de la estación) y el trazado de OpenStreetMap
 const osm = leerPistas(e.id);
+const analitica = osm ? leerAnalitica(e.id) : null;
+const conPendiente = !!analitica?.pistas.some((p) => p.maxima != null);
 const dificultadesOsm = osm ? agruparPistas(osm.pistas).map((g) => g.dificultad) : [];
 const oficiales = (
   [
@@ -290,8 +292,11 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
             />
             <div class="en-mapa">
               <h3>Trazado en OpenStreetMap</h3>
-              <p class="origen">Tramos dibujados en el mapa; pueden no sumar lo mismo que las cifras oficiales.</p>
-              <ListaPistas datos={osm} />
+              <p class="origen">
+                Tramos dibujados en el mapa; pueden no sumar lo mismo que las cifras oficiales.
+                {conPendiente && ' La pendiente máxima es la del tramo de 100 m más empinado.'}
+              </p>
+              <ListaPistas datos={osm} analitica={analitica} />
             </div>
           </div>
         ) : (
@@ -467,6 +472,7 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
       <p>
         Revisados el {fmtDLargo(consultado)}. {TEXTO_CONFIANZA[e.confianza]}
         {osm && ' El trazado de pistas y remontes es de OpenStreetMap (© sus colaboradores, licencia ODbL).'}
+        {analitica && ' Cotas, desniveles y pendientes, medidos sobre el MDT05 del IGN (CC BY 4.0).'}
       </p>
       <details>
         <summary>{fmtN(fuentes.length)} páginas consultadas</summary>
@@ -682,12 +688,6 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
     display: grid;
     gap: var(--e-6) var(--e-8);
     margin-top: var(--e-4);
-  }
-  @media (min-width: 64rem) {
-    .mapa-y-lista {
-      grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
-      align-items: start;
-    }
   }
   .en-mapa {
     display: grid;

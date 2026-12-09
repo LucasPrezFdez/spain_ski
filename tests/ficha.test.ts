@@ -10,7 +10,7 @@ import {
   dominio,
   jsonldFicha,
 } from '../src/lib/ficha.ts';
-import { agruparPistas, listaRemontes, type DatosPistas } from '../src/lib/pistas.ts';
+import { agruparPistas, listaRemontes, type Analitica, type DatosPistas } from '../src/lib/pistas.ts';
 import { zonaDe, zonas } from '../src/lib/zonas.ts';
 
 const estaciones: Estacion[] = JSON.parse(readFileSync('data/estaciones.json', 'utf8'));
@@ -56,7 +56,60 @@ describe('listaRemontes', () => {
       { id: 2, n: 'Tuca Blanca', t: 'chair_lift', c: [], l: 900, cap: 1800, pl: 4 },
     ]);
     expect(l.map((r) => r.nombre)).toEqual(['Tuca Blanca', '']);
-    expect(l[0]).toMatchObject({ tipo: 'Telesilla', capacidad: 1800, plazas: 4 });
+    expect(l[0]).toMatchObject({ tipo: 'Telesilla', capacidad: 1800, plazas: 4, desnivel: null });
+  });
+});
+
+describe('analítica de pistas y remontes', () => {
+  const analitica = (id: string): Analitica => JSON.parse(readFileSync(`data/analitica/${id}.json`, 'utf8'));
+  it('cada pista con nombre recibe sus medidas por dificultad y nombre, sin distinguir tildes', () => {
+    const a: Analitica = {
+      cotas: { min: 1500, max: 2000 },
+      orientacion: null,
+      pistas: [
+        {
+          n: 'El Tubo',
+          d: 'roja',
+          ids: [2],
+          longitud: 820,
+          salida: 2000,
+          llegada: 1800,
+          desnivel: 200,
+          media: 25,
+          maxima: 41,
+        },
+      ],
+      remontes: [{ id: 9, base: 1500, cima: 1900, desnivel: 400, longitud: 1300, inclinacion: 32 }],
+    };
+    const g = agruparPistas(
+      [
+        { id: 1, n: 'el tubo', d: 'azul', a: 0, c: [], l: 100 },
+        { id: 2, n: 'El Túbo', d: 'roja', a: 0, c: [], l: 800 },
+      ],
+      a,
+    );
+    expect(g.find((x) => x.dificultad === 'azul')!.pistas[0]!.medidas).toBeUndefined();
+    expect(g.find((x) => x.dificultad === 'roja')!.pistas[0]!.medidas).toMatchObject({ desnivel: 200, media: 25 });
+    expect(listaRemontes([{ id: 9, n: 'A', t: 'chair_lift', c: [], l: 1200 }], a)[0]!.desnivel).toBe(400);
+  });
+  it('en Formigal-Panticosa casi todas las pistas con nombre tienen desnivel, y todos los remontes', () => {
+    const datos = pistas('formigal-panticosa');
+    const a = analitica('formigal-panticosa');
+    const conNombre = agruparPistas(datos.pistas, a).flatMap((g) => g.pistas);
+    const medidas = conNombre.filter((p) => p.medidas);
+    expect(medidas.length / conNombre.length).toBeGreaterThan(0.9);
+    expect(listaRemontes(datos.remontes, a).every((r) => r.desnivel != null && r.desnivel >= 0)).toBe(true);
+    // Las cotas medidas casan con las oficiales (1.145–2.265 m)
+    expect(Math.abs(a.cotas.min - 1145)).toBeLessThan(60);
+    expect(Math.abs(a.cotas.max - 2265)).toBeLessThan(60);
+  });
+  it('las bajadas van cuesta abajo y la pendiente máxima no es menor que la media', () => {
+    for (const id of ['formigal-panticosa', 'sierra-nevada', 'candanchu']) {
+      for (const p of analitica(id).pistas.filter((x) => x.desnivel != null)) {
+        expect(p.salida!).toBeGreaterThanOrEqual(p.llegada!);
+        expect(p.maxima!).toBeGreaterThanOrEqual(p.media!);
+      }
+    }
   });
 });
 

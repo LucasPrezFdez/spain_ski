@@ -1,16 +1,19 @@
 ---
-// Pistas (agrupadas por dificultad y nombre) y remontes según OpenStreetMap, en listas plegables
+// Pistas (agrupadas por dificultad y nombre) y remontes según OpenStreetMap, en listas plegables.
+// Con analítica (tools/3d/analitica.mjs), cada pista lleva su desnivel y su pendiente, y cada remonte su desnivel.
 import { DIFICULTADES, type Dificultad } from '../../lib/dificultad.ts';
 import { fmtKm, fmtN } from '../../lib/formato.ts';
-import { agruparPistas, listaRemontes, type DatosPistas } from '../../lib/pistas.ts';
+import { agruparPistas, listaRemontes, type Analitica, type DatosPistas } from '../../lib/pistas.ts';
 import IconoDificultad from '../ui/IconoDificultad.astro';
 
 interface Props {
   datos: DatosPistas;
+  analitica?: Analitica | null;
 }
-const { datos } = Astro.props;
-const grupos = agruparPistas(datos.pistas);
-const remontes = listaRemontes(datos.remontes);
+const { datos, analitica } = Astro.props;
+const grupos = agruparPistas(datos.pistas, analitica);
+const remontes = listaRemontes(datos.remontes, analitica);
+const conDesnivel = remontes.some((r) => r.desnivel != null);
 const n = (x: number, uno: string, varios: string) => `${fmtN(x)} ${x === 1 ? uno : varios}`;
 const NOMBRE: Partial<Record<Dificultad, [string, string]>> = {
   nordica: ['circuito', 'circuitos'],
@@ -18,11 +21,20 @@ const NOMBRE: Partial<Record<Dificultad, [string, string]>> = {
   snowpark: ['snowpark', 'snowparks'],
 };
 const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pistas'];
+const circuito = (d: Dificultad) => d === 'nordica' || d === 'trineo';
+const m = (x: number | undefined) => (x == null ? '–' : `${fmtN(x)} m`);
+const pc = (x: number | undefined) => (x == null ? '–' : `${fmtN(x)} %`);
+const mayuscula = (t: string) => t[0]!.toUpperCase() + t.slice(1);
+// En las tablas, siempre con un decimal para que la columna case («1,0 km», no «1 km»)
+const km1 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 1000)} km` : fmtKm(metros / 1000));
 ---
 
 <div class="listas">
   {grupos.map((g) => {
     const total = g.pistas.length + g.sinNombre;
+    const medidas = g.pistas.some((p) => p.medidas);
+    const [uno] = nombre(g.dificultad);
     return (
       <details>
         <summary>
@@ -33,17 +45,88 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
             {fmtKm(g.metros / 1000)}
           </span>
         </summary>
-        <ul>
-          {g.pistas.map((p) => (
-            <li>
-              <span>{p.nombre}</span>
-              <span class="num">{fmtKm(p.metros / 1000)}</span>
-            </li>
-          ))}
-          {g.sinNombre > 0 && g.pistas.length > 0 && (
-            <li class="sin-nombre">Y {n(g.sinNombre, 'tramo', 'tramos')} sin nombre en el mapa</li>
-          )}
-        </ul>
+        {medidas ? (
+          <div class="tabla">
+            <table>
+              <thead>
+                {circuito(g.dificultad) ? (
+                  <tr>
+                    <th scope="col">{mayuscula(uno)}</th>
+                    <th scope="col" class="der">
+                      Longitud
+                    </th>
+                    <th scope="col" class="der">
+                      Cotas
+                    </th>
+                    <th scope="col" class="der">
+                      Subida
+                    </th>
+                  </tr>
+                ) : (
+                  <>
+                    <tr>
+                      <th scope="col" rowspan="2">
+                        {mayuscula(uno)}
+                      </th>
+                      <th scope="col" rowspan="2" class="der">
+                        Longitud
+                      </th>
+                      <th scope="col" rowspan="2" class="der">
+                        Desnivel
+                      </th>
+                      <th scope="colgroup" colspan="2" class="centro">
+                        Pendiente
+                      </th>
+                    </tr>
+                    <tr>
+                      <th scope="col" class="der">
+                        Media
+                      </th>
+                      <th scope="col" class="der">
+                        Máx.
+                      </th>
+                    </tr>
+                  </>
+                )}
+              </thead>
+              <tbody>
+                {g.pistas.map((p) => (
+                  <tr>
+                    <td>{p.nombre}</td>
+                    <td class="der num">{kmTabla(p.metros)}</td>
+                    {circuito(g.dificultad) ? (
+                      <>
+                        <td class="der num">
+                          {p.medidas?.min != null ? `${fmtN(p.medidas.min)}–${fmtN(p.medidas.max)} m` : '–'}
+                        </td>
+                        <td class="der num">{m(p.medidas?.subida)}</td>
+                      </>
+                    ) : (
+                      <>
+                        <td class="der num">{m(p.medidas?.desnivel)}</td>
+                        <td class="der num">{pc(p.medidas?.media)}</td>
+                        <td class="der num">{pc(p.medidas?.maxima)}</td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {g.sinNombre > 0 && <p class="sin-nombre">Y {n(g.sinNombre, 'tramo', 'tramos')} sin nombre en el mapa</p>}
+          </div>
+        ) : (
+          <ul>
+            {g.pistas.map((p) => (
+              <li>
+                <span>{p.nombre}</span>
+                <span class="num">{fmtKm(p.metros / 1000)}</span>
+              </li>
+            ))}
+            {g.sinNombre > 0 && g.pistas.length > 0 && (
+              <li class="sin-nombre">Y {n(g.sinNombre, 'tramo', 'tramos')} sin nombre en el mapa</li>
+            )}
+          </ul>
+        )}
       </details>
     );
   })}
@@ -54,7 +137,7 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
         <span class="nombre">Remontes</span>
         <span class="resumen num">{fmtN(remontes.length)}</span>
       </summary>
-      <div class="tabla-remontes">
+      <div class="tabla">
         <table>
           <thead>
             <tr>
@@ -63,6 +146,11 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
               <th scope="col" class="der">
                 Longitud
               </th>
+              {conDesnivel && (
+                <th scope="col" class="der">
+                  Desnivel
+                </th>
+              )}
               <th scope="col" class="der">
                 Personas/hora
               </th>
@@ -77,6 +165,7 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
                   {r.plazas && r.plazas > 1 ? ` de ${r.plazas} plazas` : ''}
                 </td>
                 <td class="der num">{fmtN(r.metros)} m</td>
+                {conDesnivel && <td class="der num">{m(r.desnivel ?? undefined)}</td>}
                 <td class="der num">{r.capacidad ? fmtN(r.capacidad) : '–'}</td>
               </tr>
             ))}
@@ -152,16 +241,22 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
     color: var(--tinta-2);
     font-style: italic;
   }
+  p.sin-nombre {
+    margin: var(--e-2) 0 0;
+    padding: 0 var(--e-2);
+    font-size: var(--t-s);
+  }
   .remonte {
     width: 1em;
     border-top: 3px dotted var(--remonte);
   }
-  .tabla-remontes {
+  .tabla {
     overflow-x: auto;
     padding-bottom: var(--e-3);
   }
   table {
-    width: 100%;
+    /* Tan ancha como pidan las cifras: a todo el ancho, el nombre quedaría lejos de sus datos */
+    min-width: min(100%, 40rem);
     border-collapse: collapse;
     font-size: var(--t-s);
   }
@@ -173,7 +268,19 @@ const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pist
   }
   th,
   td {
-    padding: var(--e-1) var(--e-2);
+    padding: var(--e-1) 6px;
+  }
+  @media (min-width: 40rem) {
+    th,
+    td {
+      padding: var(--e-1) var(--e-2);
+    }
+  }
+  th[rowspan] {
+    vertical-align: bottom;
+  }
+  .centro {
+    text-align: center;
   }
   td {
     border-bottom: 1px solid var(--linea);

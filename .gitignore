@@ -10,3 +10,5 @@ dist/
 research/dem/
 test-results/
 playwright-report/
+# Pruebas sueltas de las herramientas 3D
+tools/3d/*.tmp.mjs

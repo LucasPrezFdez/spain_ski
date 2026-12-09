@@ -39,11 +39,55 @@ export interface DatosPistas {
   remontes: RemonteOsm[];
 }
 
+/** Medidas de una pista (o de los tramos que comparten nombre y dificultad) sobre el relieve del IGN. */
+export interface MedidasPista {
+  n: string;
+  d: string;
+  /** Tramos de OSM que la forman */
+  ids: number[];
+  /** Longitud real (siguiendo el terreno), en metros */
+  longitud: number;
+  // Bajadas: cotas de salida y llegada, desnivel y pendiente (%) media y del tramo de 100 m más empinado
+  salida?: number;
+  llegada?: number;
+  desnivel?: number;
+  media?: number;
+  maxima?: number;
+  // Circuitos nórdicos y de trineo: cotas extremas y subida acumulada
+  min?: number;
+  max?: number;
+  subida?: number;
+}
+export interface MedidasRemonte {
+  id: number;
+  base: number;
+  cima: number;
+  desnivel: number;
+  /** Longitud inclinada, en metros */
+  longitud: number;
+  /** Inclinación media, en % */
+  inclinacion: number;
+  /** Velocidad media en m/s, si OSM da la duración */
+  velocidad?: number;
+}
+/** data/analitica/<id>.json, de tools/3d/analitica.mjs */
+export interface Analitica {
+  cotas: { min: number; max: number };
+  /** Hacia dónde se baja, en grados desde el norte */
+  orientacion: { grados: number; rumbo: string } | null;
+  pistas: MedidasPista[];
+  remontes: MedidasRemonte[];
+}
+
+const claveMedidas = (dificultad: string, nombre: string) => `${dificultad}|${norm(nombre)}`;
+
 export interface PistaAgrupada {
   nombre: string;
   /** Metros, sumando los tramos que comparten nombre y dificultad */
   metros: number;
   tramos: number;
+  /** Desnivel y pendiente medidos sobre el relieve, si hay analítica */
+  medidas?: MedidasPista;
 }
 export interface GrupoDificultad {
   dificultad: Dificultad;
@@ -53,8 +97,12 @@ export interface GrupoDificultad {
   sinNombre: number;
 }
 
-/** Agrupa los tramos de OSM por dificultad y nombre, en el orden de las dificultades (verde → negra → …). */
-export function agruparPistas(pistas: readonly PistaOsm[]): GrupoDificultad[] {
+/**
+ * Agrupa los tramos de OSM por dificultad y nombre, en el orden de las dificultades (verde → negra → …).
+ * Con `analitica`, cada pista con nombre lleva sus medidas sobre el relieve.
+ */
+export function agruparPistas(pistas: readonly PistaOsm[], analitica?: Analitica | null): GrupoDificultad[] {
+  const medidas = new Map(analitica?.pistas.filter((m) => m.n).map((m) => [claveMedidas(m.d, m.n), m] as const));
   const grupos = new Map<Dificultad, GrupoDificultad>();
   for (const p of pistas) {
     const dificultad: Dificultad = esDificultad(p.d) ? p.d : 'sin-dato';
@@ -72,6 +120,11 @@ export function agruparPistas(pistas: readonly PistaOsm[]): GrupoDificultad[] {
       igual.tramos++;
     } else g.pistas.push({ nombre, metros: p.l, tramos: 1 });
   }
+  for (const g of grupos.values())
+    for (const p of g.pistas) {
+      const m = medidas.get(claveMedidas(g.dificultad, p.nombre));
+      if (m) p.medidas = m;
+    }
   for (const g of grupos.values()) g.pistas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
   return [...grupos.values()].sort((a, b) => DIFICULTADES[a.dificultad].orden - DIFICULTADES[b.dificultad].orden);
 }
@@ -82,10 +135,13 @@ export interface RemonteLista {
   metros: number;
   capacidad: number | null;
   plazas: number | null;
+  /** Desnivel medido sobre el relieve, si hay analítica */
+  desnivel: number | null;
 }
 
 /** Remontes por orden alfabético (los que no tienen nombre, al final y nombrados por su tipo). */
-export function listaRemontes(remontes: readonly RemonteOsm[]): RemonteLista[] {
+export function listaRemontes(remontes: readonly RemonteOsm[], analitica?: Analitica | null): RemonteLista[] {
+  const medidas = new Map(analitica?.remontes.map((m) => [m.id, m] as const));
   return remontes
     .map((r) => ({
       nombre: r.n.trim(),
@@ -93,6 +149,7 @@ export function listaRemontes(remontes: readonly RemonteOsm[]): RemonteLista[] {
       metros: r.l,
       capacidad: r.cap ?? null,
       plazas: r.pl ?? null,
+      desnivel: medidas.get(r.id)?.desnivel ?? null,
     }))
     .sort((a, b) =>
       !a.nombre !== !b.nombre ? (a.nombre ? -1 : 1) : a.nombre.localeCompare(b.nombre, 'es', { numeric: true }),
