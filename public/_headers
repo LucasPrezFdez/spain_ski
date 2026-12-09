@@ -2,6 +2,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Recursos 3D con hash en el nombre (el manifiesto, /3d/<estación>.json, no lleva hash y se revalida)
+/3d/:estacion/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

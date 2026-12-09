@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "navafria",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "navafria",
+   "nombre": null,
+   "origen": [
+    41.00143,
+    -3.83364
+   ],
+   "x0": -2398.7,
+   "y0": -2422.5,
+   "celda": 9.5,
+   "nx": 506,
+   "ny": 511,
+   "cotas": {
+    "min": 1349,
+    "max": 2210
+   },
+   "lamina": {
+    "ancho": 2020,
+    "alto": 2040
+   },
+   "vista": null,
+   "arboles": 13470,
+   "archivos": {
+    "relieve": "/3d/navafria/navafria-relieve.9ac596a1f3.bin",
+    "laminaPequena": "/3d/navafria/navafria-lamina-pequena.597998861e.webp",
+    "laminaGrande": "/3d/navafria/navafria-lamina-grande.02e8db90eb.webp",
+    "vectores": "/3d/navafria/navafria-vectores.735c729c32.json",
+    "arboles": "/3d/navafria/navafria-arboles.8ff2c2d6c5.bin"
+   },
+   "bytes": {
+    "relieve": 163440,
+    "laminaPequena": 104744,
+    "laminaGrande": 427350,
+    "vectores": 9023,
+    "arboles": 73492
+   }
+  }
+ ]
+}

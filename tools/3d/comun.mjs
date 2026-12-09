@@ -68,3 +68,5 @@ export function altura(r, x, y) {
 
 export const rutaMalla = (escena) => path.join(CACHE, 'rejillas', `${escena}.malla.f32`);
 export const rutaDetalle = (escena) => path.join(CACHE, 'rejillas', `${escena}.detalle.f32`);
+export const rutaLamina = (escena, lado) => path.join(CACHE, 'laminas', `${escena}-${lado}.webp`);
+export const rutaArboles = (escena) => path.join(CACHE, 'laminas', `${escena}.arboles.json`);

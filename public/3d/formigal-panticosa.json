@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "estacion": "formigal-panticosa",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "formigal",
+   "nombre": "Formigal",
+   "origen": [
+    42.775485,
+    -0.402095
+   ],
+   "x0": -4309.5,
+   "y0": -3961,
+   "celda": 17,
+   "nx": 508,
+   "ny": 467,
+   "cotas": {
+    "min": 1378,
+    "max": 2588
+   },
+   "lamina": {
+    "ancho": 2028,
+    "alto": 1864
+   },
+   "vista": 222,
+   "arboles": 13530,
+   "archivos": {
+    "relieve": "/3d/formigal-panticosa/formigal-relieve.212db8d33f.bin",
+    "laminaPequena": "/3d/formigal-panticosa/formigal-lamina-pequena.2062aa6253.webp",
+    "laminaGrande": "/3d/formigal-panticosa/formigal-lamina-grande.0fdf8a73af.webp",
+    "vectores": "/3d/formigal-panticosa/formigal-vectores.354e06be97.json",
+    "arboles": "/3d/formigal-panticosa/formigal-arboles.d7a07d9545.bin"
+   },
+   "bytes": {
+    "relieve": 217736,
+    "laminaPequena": 161780,
+    "laminaGrande": 288132,
+    "vectores": 95286,
+    "arboles": 73991
+   }
+  },
+  {
+   "id": "panticosa",
+   "nombre": "Panticosa",
+   "origen": [
+    42.705855,
+    -0.271035
+   ],
+   "x0": -1685.2,
+   "y0": -2567.2,
+   "celda": 10.5,
+   "nx": 322,
+   "ny": 490,
+   "cotas": {
+    "min": 1096,
+    "max": 2576
+   },
+   "lamina": {
+    "ancho": 1284,
+    "alto": 1956
+   },
+   "vista": 222,
+   "arboles": 13414,
+   "archivos": {
+    "relieve": "/3d/formigal-panticosa/panticosa-relieve.98b024ead9.bin",
+    "laminaPequena": "/3d/formigal-panticosa/panticosa-lamina-pequena.e05d2ef4c0.webp",
+    "laminaGrande": "/3d/formigal-panticosa/panticosa-lamina-grande.e8e411b42d.webp",
+    "vectores": "/3d/formigal-panticosa/panticosa-vectores.68cfcc9ece.json",
+    "arboles": "/3d/formigal-panticosa/panticosa-arboles.92be483a87.bin"
+   },
+   "bytes": {
+    "relieve": 127218,
+    "laminaPequena": 116156,
+    "laminaGrande": 246990,
+    "vectores": 62623,
+    "arboles": 73850
+   }
+  }
+ ]
+}

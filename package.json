@@ -20,7 +20,10 @@
     "datos": "node tools/build-estaciones.mjs && node tools/build-pistas.mjs research/osm/osm-pistas-espana.json data/estaciones.json",
     "verifica": "npm run lint && npm run check && npm test && npm run build && npm run espacios && npm run e2e",
     "espacios": "node tools/comprobar-espacios.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "3d:escenas": "node tools/3d/escenas.mjs",
+    "3d": "node tools/3d/todo.mjs",
+    "3d:check": "node tools/3d/check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

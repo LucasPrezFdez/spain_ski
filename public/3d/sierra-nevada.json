@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "sierra-nevada",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "sierra-nevada",
+   "nombre": null,
+   "origen": [
+    37.07551,
+    -3.388635
+   ],
+   "x0": -2968,
+   "y0": -4088,
+   "celda": 16,
+   "nx": 372,
+   "ny": 512,
+   "cotas": {
+    "min": 1707,
+    "max": 3391
+   },
+   "lamina": {
+    "ancho": 1484,
+    "alto": 2044
+   },
+   "vista": 137,
+   "arboles": 13451,
+   "archivos": {
+    "relieve": "/3d/sierra-nevada/sierra-nevada-relieve.0f2687cbf0.bin",
+    "laminaPequena": "/3d/sierra-nevada/sierra-nevada-lamina-pequena.eeb0a7a403.webp",
+    "laminaGrande": "/3d/sierra-nevada/sierra-nevada-lamina-grande.48656142cd.webp",
+    "vectores": "/3d/sierra-nevada/sierra-nevada-vectores.0c39e878ed.json",
+    "arboles": "/3d/sierra-nevada/sierra-nevada-arboles.caa93f147d.bin"
+   },
+   "bytes": {
+    "relieve": 160651,
+    "laminaPequena": 89530,
+    "laminaGrande": 163784,
+    "vectores": 94381,
+    "arboles": 72919
+   }
+  }
+ ]
+}
