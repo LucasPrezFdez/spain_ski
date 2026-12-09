@@ -29,6 +29,10 @@ export interface RemonteOsm {
   des?: number;
   bur?: number;
   cal?: number;
+  /** Desnivel declarado en OSM (aerialway:difference), en metros */
+  dif?: number;
+  /** Longitud declarada en OSM (aerialway:length), en metros */
+  lon?: number;
 }
 export interface DatosPistas {
   pistas: PistaOsm[];

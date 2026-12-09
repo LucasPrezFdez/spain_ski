@@ -3,6 +3,8 @@
 // Cada estación recibe sus pistas y remontes dibujables en Leaflet.
 import fs from 'node:fs';
 import path from 'node:path';
+import { dentro, dist, distSegmento, longitud, simplificar } from './lib/geo.mjs';
+import { anillos, fueraDeServicio } from './lib/osm.mjs';
 
 const [osmPath, estPath] = process.argv.slice(2);
 const osm = JSON.parse(fs.readFileSync(osmPath, 'utf8'));
@@ -48,71 +50,6 @@ const ZONAS = {
 };
 
 const ids = new Set(estaciones.map((e) => e.id));
-const R = 6371000,
-  rad = Math.PI / 180;
-const dist = (a, b) => {
-  const x = (b[1] - a[1]) * rad * Math.cos(((a[0] + b[0]) / 2) * rad);
-  const y = (b[0] - a[0]) * rad;
-  return Math.hypot(x, y) * R;
-};
-function segDist(p, a, b) {
-  // distancia aproximada punto-segmento en metros (proyección local)
-  const k = Math.cos(p[0] * rad);
-  const ax = (a[1] - p[1]) * k,
-    ay = a[0] - p[0],
-    bx = (b[1] - p[1]) * k,
-    by = b[0] - p[0];
-  const dx = bx - ax,
-    dy = by - ay,
-    l2 = dx * dx + dy * dy;
-  let t = l2 ? -(ax * dx + ay * dy) / l2 : 0;
-  t = Math.max(0, Math.min(1, t));
-  return Math.hypot(ax + t * dx, ay + t * dy) * rad * R;
-}
-function inside(p, ring) {
-  let c = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [yi, xi] = ring[i],
-      [yj, xj] = ring[j];
-    if (yi > p[0] !== yj > p[0] && p[1] < ((xj - xi) * (p[0] - yi)) / (yj - yi) + xi) c = !c;
-  }
-  return c;
-}
-// Une los tramos "outer" de una relación multipolígono en anillos cerrados
-function stitch(partes) {
-  const iguales = (a, b) => a[0] === b[0] && a[1] === b[1];
-  const libres = partes.map((p) => p.slice());
-  const anillos = [];
-  while (libres.length) {
-    let ring = libres.shift();
-    let crecio = true;
-    while (!iguales(ring[0], ring.at(-1)) && crecio) {
-      crecio = false;
-      for (let i = 0; i < libres.length; i++) {
-        const p = libres[i];
-        if (iguales(ring.at(-1), p[0])) ring = ring.concat(p.slice(1));
-        else if (iguales(ring.at(-1), p.at(-1))) ring = ring.concat(p.slice(0, -1).reverse());
-        else if (iguales(ring[0], p.at(-1))) ring = p.concat(ring.slice(1));
-        else if (iguales(ring[0], p[0])) ring = p.slice().reverse().concat(ring.slice(1));
-        else continue;
-        libres.splice(i, 1);
-        crecio = true;
-        break;
-      }
-    }
-    anillos.push(ring);
-  }
-  return anillos;
-}
-const ringsOf = (el) => {
-  if (el.type === 'way') return el.geometry ? [el.geometry.map((g) => [g.lat, g.lon])] : [];
-  return stitch(
-    (el.members || [])
-      .filter((m) => m.role !== 'inner' && m.geometry)
-      .map((m) => m.geometry.map((g) => [g.lat, g.lon])),
-  );
-};
-
 // Zonas: polígonos OSM conocidos + círculo alrededor de las coordenadas de la estación
 const zonas = [];
 for (const el of osm.elements) {
@@ -120,7 +57,7 @@ for (const el of osm.elements) {
   if (t.landuse !== 'winter_sports') continue;
   const id = ZONAS[t.name];
   if (!id || !ids.has(id)) continue;
-  const rings = ringsOf(el).filter((r) => r.length >= 4);
+  const rings = anillos(el).filter((r) => r.length >= 4);
   if (rings.length) zonas.push({ id, rings });
 }
 for (const e of estaciones) {
@@ -135,14 +72,14 @@ for (const e of estaciones) {
 }
 
 function zonaDe(p) {
-  for (const z of zonas) if (z.rings && z.rings.some((r) => inside(p, r))) return z.id;
+  for (const z of zonas) if (z.rings && z.rings.some((r) => dentro(p, r))) return z.id;
   let best = null,
     bd = Infinity;
   for (const z of zonas) {
     let d;
     if (z.rings) {
       d = Infinity;
-      for (const r of z.rings) for (let i = 1; i < r.length; i++) d = Math.min(d, segDist(p, r[i - 1], r[i]));
+      for (const r of z.rings) for (let i = 1; i < r.length; i++) d = Math.min(d, distSegmento(p, r[i - 1], r[i]));
       if (d > 400) continue;
     } else {
       d = dist(p, z.centro);
@@ -157,40 +94,7 @@ function zonaDe(p) {
   return best;
 }
 
-// Douglas-Peucker en grados (suficiente a esta escala)
-function simplify(pts, tol = 0.00002) {
-  if (pts.length < 3) return pts;
-  const keep = new Uint8Array(pts.length);
-  keep[0] = keep[pts.length - 1] = 1;
-  const stack = [[0, pts.length - 1]];
-  while (stack.length) {
-    const [s, e] = stack.pop();
-    let idx = -1,
-      md = 0;
-    const [ay, ax] = pts[s],
-      [by, bx] = pts[e];
-    for (let i = s + 1; i < e; i++) {
-      const [py, px] = pts[i];
-      const dx = bx - ax,
-        dy = by - ay,
-        l2 = dx * dx + dy * dy;
-      let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
-      t = Math.max(0, Math.min(1, t));
-      const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-      if (d > md) {
-        md = d;
-        idx = i;
-      }
-    }
-    if (md > tol) {
-      keep[idx] = 1;
-      stack.push([s, idx], [idx, e]);
-    }
-  }
-  return pts.filter((_, i) => keep[i]);
-}
 const round = (pts) => pts.map(([a, b]) => [+a.toFixed(5), +b.toFixed(5)]);
-const lengthM = (pts) => pts.reduce((s, p, i) => (i ? s + dist(pts[i - 1], p) : 0), 0);
 
 const DIF = {
   novice: 'verde',
@@ -202,26 +106,29 @@ const DIF = {
   freeride: 'itinerario',
 };
 
-// Pistas y remontes abandonados, en desuso, derribados o solo proyectados: no se dibujan
-const fueraDeServicio = (t) =>
-  ['abandoned', 'disused', 'razed', 'proposed', 'construction'].some((k) => t[k] === 'yes') ||
-  /abandonad/i.test(t.description || '');
 let descartados = 0;
 
 // Etiquetas de remontes (aerialway:*) normalizadas; undefined si no hay dato (no se escribe en el JSON)
 const entero = (v) => (/^\d+$/.test(String(v ?? '').trim()) ? Number(v) : undefined);
 const si = (v) => (v === 'yes' ? 1 : v === 'no' ? 0 : undefined);
-// aerialway:duration va en minutos: «5.3», «7», o un rango «8-10» (se toma la media); se guarda en segundos
+// aerialway:duration va en minutos: «5.3», «7», «5:30» (minutos y segundos) o un rango «8-10» (se toma la
+// media); se guarda en segundos
 function duracionSeg(v) {
-  const m = /^(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?$/.exec(
-    String(v ?? '')
-      .trim()
-      .replace(',', '.'),
-  );
+  const texto = String(v ?? '')
+    .trim()
+    .replace(',', '.');
+  const ms = /^(\d+):([0-5]\d)$/.exec(texto);
+  if (ms) return Number(ms[1]) * 60 + Number(ms[2]);
+  const m = /^(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?$/.exec(texto);
   if (!m) return undefined;
   const min = m[2] ? (Number(m[1]) + Number(m[2])) / 2 : Number(m[1]);
   return Math.round(min * 60);
 }
+// Metros declarados en OSM: «651» o «651 m»
+const metros = (v) => {
+  const m = /^(\d+(?:\.\d+)?)\s*m?$/.exec(String(v ?? '').trim());
+  return m ? Math.round(Number(m[1])) : undefined;
+};
 const out = Object.fromEntries([...ids].map((id) => [id, { pistas: [], remontes: [] }]));
 
 for (const el of osm.elements) {
@@ -236,20 +143,23 @@ for (const el of osm.elements) {
   const mid = pts[Math.floor(pts.length / 2)];
   const id = zonaDe(mid);
   if (!id) continue;
-  const c = round(simplify(pts));
+  const c = round(simplificar(pts));
   if (t.aerialway) {
     out[id].remontes.push({
       id: el.id,
       n: t.name || t.ref || '',
       t: t.aerialway,
       c,
-      l: Math.round(lengthM(pts)),
+      l: Math.round(longitud(pts)),
       cap: entero(t['aerialway:capacity']),
       pl: entero(t['aerialway:occupancy']),
       dur: duracionSeg(t['aerialway:duration']),
       des: si(t['aerialway:detachable']),
       bur: si(t['aerialway:bubble']),
       cal: si(t['aerialway:heating']),
+      // Desnivel y longitud que declara OSM (para contrastar con nuestro relieve en tools/3d/check.mjs)
+      dif: metros(t['aerialway:difference']),
+      lon: metros(t['aerialway:length'] ?? t.length),
     });
   } else {
     const tipo = t['piste:type'];
@@ -269,7 +179,7 @@ for (const el of osm.elements) {
               : DIF[t['piste:difficulty']] || 'sin-dato',
       a: area ? 1 : 0,
       c,
-      l: Math.round(lengthM(pts)),
+      l: Math.round(longitud(pts)),
     });
   }
 }
