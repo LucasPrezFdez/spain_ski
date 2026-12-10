@@ -1,6 +1,6 @@
-// Genera data/pistas/<id>.js a partir de un volcado de OpenStreetMap (Overpass)
+// Genera data/pistas/<id>.json a partir de un volcado de OpenStreetMap (Overpass)
 // Uso: node tools/build-pistas.mjs <osm.json> data/estaciones.json
-// Cada estación recibe sus pistas y remontes dibujables en Leaflet.
+// Cada estación recibe sus pistas y remontes, listos para el mapa 2D, la lista de la ficha y el visor 3D.
 import fs from 'node:fs';
 import path from 'node:path';
 import { dentro, dist, distSegmento, longitud, simplificar } from './lib/geo.mjs';
@@ -184,15 +184,11 @@ for (const el of osm.elements) {
   }
 }
 
-// Salida: <id>.json (web nueva) y <id>.js (web antigua, hasta la fase 6). Mismo contenido.
+// Salida: data/pistas/<id>.json
 const resumen = [];
 for (const [id, d] of Object.entries(out)) {
   const json = JSON.stringify(d);
   fs.writeFileSync(path.join(outDir, `${id}.json`), json + '\n');
-  fs.writeFileSync(
-    path.join(outDir, `${id}.js`),
-    `window.PISTAS=window.PISTAS||{};window.PISTAS[${JSON.stringify(id)}]=${json};\n`,
-  );
   const km = d.pistas.filter((p) => !p.a).reduce((s, p) => s + p.l, 0) / 1000;
   resumen.push({
     id,
@@ -205,6 +201,5 @@ for (const [id, d] of Object.entries(out)) {
 // Índice ligero: qué estaciones tienen trazado
 const indice = Object.fromEntries(resumen.map((r) => [r.id, { pistas: r.pistas, remontes: r.remontes, km: r.km }]));
 fs.writeFileSync(path.join(outDir, 'indice.json'), JSON.stringify(indice, null, 1) + '\n');
-fs.writeFileSync(path.join(outDir, 'indice.js'), `window.PISTAS_INDICE=${JSON.stringify(indice)};\n`);
 console.table(resumen);
 console.log(`Descartados por estar fuera de servicio: ${descartados}`);

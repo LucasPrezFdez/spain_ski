@@ -1,9 +1,4 @@
-# Web antigua (se elimina en la fase 6), datos generados y dependencias
-index.html
-js/
-css/
-vendor/
-maqueta/
+# Datos generados, recursos 3D y dependencias
 data/
 research/
 dist/

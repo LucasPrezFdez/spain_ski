@@ -58,6 +58,15 @@ const migas = [
           empinado. Si el trazado de OpenStreetMap ataja por donde la pista hace curvas, la pendiente sale algo mayor
           que la real.
         </dd>
+        <dt>Mapa 3D de cada estación</dt>
+        <dd>
+          Está hecho para esta web: el relieve es el MDT05 del IGN, con una malla de entre 5 y 28 metros según el tamaño
+          de la estación, y la lámina que lo cubre se pinta a partir de él (sombreado con luz del noroeste, como en los
+          mapas, y roca en las pendientes de más de 38°) y de los bosques, ríos, carreteras y edificios de
+          OpenStreetMap. Cada árbol y cada edificio sale de esos mismos datos; las torres de los remontes, de
+          OpenStreetMap cuando están dibujadas y, si no, cada 160 metros como mucho, con el cable siempre por encima del
+          suelo. La nieve es la de un día de invierno cualquiera, no la del parte.
+        </dd>
         <dt>Precio para comparar</dt>
         <dd>
           El forfait de adulto de un día con tarifa general de la temporada 2026-27; si hay varios (taquilla, internet,
@@ -96,8 +105,9 @@ const migas = [
         </li>
         <li>Planos oficiales de pistas: de cada estación, que conserva sus derechos.</li>
         <li>
-          Hecha con <a href="https://astro.build">Astro</a> (MIT) y <a href="https://leafletjs.com">Leaflet</a> (BSD).
-          Letras Barlow y Barlow Condensed, de Jeremy Tribby (SIL Open Font License).
+          Hecha con <a href="https://astro.build">Astro</a> (MIT), <a href="https://leafletjs.com">Leaflet</a> (BSD) y
+          <a href="https://threejs.org">three.js</a> (MIT). Letras Barlow y Barlow Condensed, de Jeremy Tribby (SIL Open
+          Font License).
         </li>
       </ul>
     </section>
@@ -116,7 +126,7 @@ const migas = [
       <ul>
         <li>la ubicación que elijas, durante 30 días;</li>
         <li>los filtros y el orden de la portada;</li>
-        <li>el tema claro u oscuro y la capa elegida en los mapas.</li>
+        <li>el tema claro u oscuro, la capa elegida en los mapas y las capas del mapa 3D.</li>
       </ul>
       <p>
         Para borrarlo, pulsa «Olvidar mi ubicación» en la portada o borra los datos de este sitio en tu navegador. La

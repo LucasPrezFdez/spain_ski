@@ -281,26 +281,45 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     m.datos.lamina.close();
   }
 
+  /** Cede el hilo entre pasos pesados: la página sigue respondiendo mientras se monta la escena. */
+  const ceder = () => new Promise<void>((r) => setTimeout(r, 0));
+
   async function montar(id: string) {
     const esc = op.manifiesto.escenas.find((e) => e.id === id) ?? op.manifiesto.escenas[0]!;
     carga?.abort();
-    carga = new AbortController();
-    raiz.dataset.estado = 'cargando';
+    const mia = (carga = new AbortController());
+    // La primera vez, el póster con «Cargando»; al cambiar de zona, la anterior sigue a la vista mientras tanto
+    if (actual) raiz.setAttribute('aria-busy', 'true');
+    else raiz.dataset.estado = 'cargando';
     cerrarFicha();
-    const datos = await cargarEscena(esc, carga.signal);
-    if (destruido) return;
-    if (actual) liberar(actual);
-    actual = null;
+    let datos: DatosEscena;
+    try {
+      datos = await cargarEscena(esc, mia.signal);
+    } catch (e) {
+      // Otra escena pedida mientras tanto: no es un error
+      if (mia.signal.aborted) return;
+      raiz.removeAttribute('aria-busy');
+      throw e;
+    }
+    const vigente = () => !destruido && carga === mia;
+    if (!vigente()) return datos.lamina.close();
     const r = datos.relieve;
     const lamina = textura(datos.lamina);
     const terreno = crearTerreno(r, lamina, op.ajustes.paso);
-    const base = zocalo(r, esc.cotas.min);
+    const objetos: Object3D[] = [terreno, crearZocalo(r, zocalo(r, esc.cotas.min), op.ajustes.paso)];
+    await ceder();
     const pistas = crearPistas(r, datos.vectores.pistas, anchoLinea);
     const remontes = crearRemontes(r, datos.vectores.remontes, anchoLinea);
+    await ceder();
     const arboles = crearArboles(r, datos.arboles, op.ajustes.maxArboles);
+    await ceder();
     const edificios = crearEdificios(r, datos.vectores.edificios);
-    const objetos: Object3D[] = [terreno, crearZocalo(r, base, op.ajustes.paso), arboles, pistas.grupo, remontes.grupo];
+    objetos.push(arboles, pistas.grupo, remontes.grupo);
     if (edificios) objetos.push(edificios);
+    if (!vigente()) return lamina.dispose();
+    // Fuera la escena anterior y dentro la nueva, con los sombreadores compilados sin bloquear la página
+    if (actual) liberar(actual);
+    actual = null;
     escena.add(...objetos);
     const etiquetas = crearEtiquetas(capaEtiquetas, r, datos.vectores, pistas.dibujadas, remontes.dibujados);
     for (const c of ocultas) aplicarCapa(c, false, { pistas, remontes, etiquetas, objetos });
@@ -309,8 +328,11 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     controles.maxDistance = Math.max(r.nx, r.ny) * r.celda * 2.2;
     controles.minDistance = 150;
     colocar(inicial);
+    await renderer.compileAsync(escena, camara).catch(() => undefined);
+    if (!vigente()) return;
     raiz.dataset.escena = esc.id;
     raiz.dataset.estado = 'listo';
+    raiz.removeAttribute('aria-busy');
     for (const b of raiz.querySelectorAll<HTMLButtonElement>('[data-escena]'))
       b.setAttribute('aria-pressed', String(b.dataset.escena === esc.id));
     if (op.depuracion) informeDepuracion();

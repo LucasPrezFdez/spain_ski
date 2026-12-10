@@ -18,12 +18,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "datos": "node tools/build-estaciones.mjs && node tools/build-pistas.mjs research/osm/osm-pistas-espana.json data/estaciones.json",
-    "verifica": "npm run lint && npm run format:check && npm run check && npm test && npm run build && npm run espacios && npm run e2e",
+    "verifica": "npm run lint && npm run format:check && npm run check && npm test && npm run build && npm run espacios && npm run presupuestos && npm run e2e",
     "espacios": "node tools/comprobar-espacios.mjs",
     "e2e": "playwright test",
     "3d:escenas": "node tools/3d/escenas.mjs",
     "3d": "node tools/3d/todo.mjs",
-    "3d:check": "node tools/3d/check.mjs"
+    "3d:check": "node tools/3d/check.mjs",
+    "presupuestos": "node tools/presupuestos.mjs",
+    "3d:posteres": "node tools/3d/posteres.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

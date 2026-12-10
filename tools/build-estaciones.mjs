@@ -1,4 +1,4 @@
-// Une research/grupo-*.json en data/estaciones.json y data/estaciones.js
+// Une research/grupo-*.json en data/estaciones.json
 // Uso: node tools/build-estaciones.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -116,10 +116,6 @@ for (const e of todas) {
 
 const lista = [...vistas.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 fs.writeFileSync(path.join(dirData, 'estaciones.json'), JSON.stringify(lista, null, 1));
-fs.writeFileSync(
-  path.join(dirData, 'estaciones.js'),
-  `// Generado por tools/build-estaciones.mjs: no editar a mano\nwindow.ESTACIONES=${JSON.stringify(lista)};\n`,
-);
 
 console.table(
   lista.map((e) => ({

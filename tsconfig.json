@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src/**/*", "tools/**/*", "tests/**/*", "e2e/**/*", "*.config.*"],
-  "exclude": ["dist", "node_modules", "vendor", "js", "css", "maqueta", "data", "research"],
+  "exclude": ["dist", "node_modules", "data", "research"],
   "compilerOptions": {
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
