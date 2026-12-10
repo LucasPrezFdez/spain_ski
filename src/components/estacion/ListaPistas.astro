@@ -9,8 +9,10 @@ import IconoDificultad from '../ui/IconoDificultad.astro';
 interface Props {
   datos: DatosPistas;
   analitica?: Analitica | null;
+  /** Hay mapa 3D: cada nombre lleva a su pista o remonte en el visor */
+  con3d?: boolean;
 }
-const { datos, analitica } = Astro.props;
+const { datos, analitica, con3d = false } = Astro.props;
 const grupos = agruparPistas(datos.pistas, analitica);
 const remontes = listaRemontes(datos.remontes, analitica);
 const conDesnivel = remontes.some((r) => r.desnivel != null);
@@ -30,7 +32,7 @@ const km1 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 1, maximumFr
 const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 1000)} km` : fmtKm(metros / 1000));
 ---
 
-<div class="listas">
+<div class="listas" data-listas>
   {grupos.map((g) => {
     const total = g.pistas.length + g.sinNombre;
     const medidas = g.pistas.some((p) => p.medidas);
@@ -91,8 +93,16 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
               </thead>
               <tbody>
                 {g.pistas.map((p) => (
-                  <tr>
-                    <td>{p.nombre}</td>
+                  <tr data-fila="pista" data-nombre={p.nombre} data-dificultad={g.dificultad}>
+                    <td>
+                      {con3d ? (
+                        <button type="button" class="ver-3d" data-ver-3d>
+                          {p.nombre}
+                        </button>
+                      ) : (
+                        p.nombre
+                      )}
+                    </td>
                     <td class="der num">{kmTabla(p.metros)}</td>
                     {circuito(g.dificultad) ? (
                       <>
@@ -117,8 +127,14 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
         ) : (
           <ul>
             {g.pistas.map((p) => (
-              <li>
-                <span>{p.nombre}</span>
+              <li data-fila="pista" data-nombre={p.nombre} data-dificultad={g.dificultad}>
+                {con3d ? (
+                  <button type="button" class="ver-3d" data-ver-3d>
+                    {p.nombre}
+                  </button>
+                ) : (
+                  <span>{p.nombre}</span>
+                )}
                 <span class="num">{fmtKm(p.metros / 1000)}</span>
               </li>
             ))}
@@ -158,8 +174,20 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
           </thead>
           <tbody>
             {remontes.map((r) => (
-              <tr>
-                <td>{r.nombre || <span class="sin-nombre">Sin nombre</span>}</td>
+              <tr data-fila="remonte" data-nombre={r.nombre}>
+                <td>
+                  {r.nombre ? (
+                    con3d ? (
+                      <button type="button" class="ver-3d" data-ver-3d>
+                        {r.nombre}
+                      </button>
+                    ) : (
+                      r.nombre
+                    )
+                  ) : (
+                    <span class="sin-nombre">Sin nombre</span>
+                  )}
+                </td>
                 <td>
                   {r.tipo}
                   {r.plazas && r.plazas > 1 ? ` de ${r.plazas} plazas` : ''}
@@ -175,6 +203,38 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
     </details>
   )}
 </div>
+
+<script>
+  // Con mapa 3D: el nombre de cada pista o remonte la elige en el visor, y lo que se elige en el visor se marca aquí
+  import { norm } from '../../lib/texto.ts';
+
+  interface Visor3D extends HTMLElement {
+    seleccionar(nombre: string, tipo: 'pista' | 'remonte', dificultad?: string): Promise<boolean>;
+  }
+  const listas = document.querySelector<HTMLElement>('[data-listas]');
+  const visor = document.querySelector<Visor3D>('visor-3d');
+  if (listas && visor) {
+    listas.addEventListener('click', (e) => {
+      const boton = (e.target as Element).closest<HTMLButtonElement>('[data-ver-3d]');
+      const fila = boton?.closest<HTMLElement>('[data-fila]');
+      if (!fila || typeof visor.seleccionar !== 'function') return;
+      const tipo = fila.dataset.fila === 'remonte' ? 'remonte' : 'pista';
+      void visor.seleccionar(fila.dataset.nombre!, tipo, fila.dataset.dificultad);
+    });
+    document.addEventListener('visor:seleccion', (e) => {
+      const d = (e as CustomEvent<{ tipo: string; nombre: string; dificultad?: string } | null>).detail;
+      for (const f of listas.querySelectorAll<HTMLElement>('[data-fila]')) {
+        const es =
+          !!d &&
+          f.dataset.fila === d.tipo &&
+          norm(f.dataset.nombre ?? '') === norm(d.nombre.trim()) &&
+          (!d.dificultad || f.dataset.dificultad === d.dificultad);
+        f.classList.toggle('elegida', es);
+        if (es) f.closest('details')?.setAttribute('open', '');
+      }
+    });
+  }
+</script>
 
 <style>
   .listas {
@@ -245,6 +305,29 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
     margin: var(--e-2) 0 0;
     padding: 0 var(--e-2);
     font-size: var(--t-s);
+  }
+  /* El nombre lleva al mapa 3D: parece texto hasta que se pasa por encima */
+  .ver-3d {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline dotted var(--tinta-3);
+    text-underline-offset: 0.2em;
+  }
+  .ver-3d:hover {
+    color: var(--enlace);
+    text-decoration-style: solid;
+  }
+  .ver-3d:focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+  .elegida {
+    background: var(--seleccion);
   }
   .remonte {
     width: 1em;

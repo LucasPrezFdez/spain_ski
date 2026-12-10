@@ -1,7 +1,9 @@
 ---
 // Ficha de una estación: cabecera con lo esencial (estado, cifras, forfait, temporada y botones), temporada y
 // horario, pistas y remontes (con mapa), precios, el tiempo, plano oficial, cómo llegar, servicios, fuentes y
-// estaciones cercanas. El visor 3D se añade en la fase 4.
+// estaciones cercanas. Debajo de la cabecera, el mapa 3D (src/3d/) en las estaciones que lo tienen.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import BarraDificultad from '../../components/estacion/BarraDificultad.astro';
@@ -11,6 +13,7 @@ import MapaPistas from '../../components/estacion/MapaPistas.astro';
 import NavSecciones from '../../components/estacion/NavSecciones.astro';
 import PrevisionTiempo from '../../components/estacion/PrevisionTiempo.astro';
 import TablaPrecios from '../../components/estacion/TablaPrecios.astro';
+import Visor3D from '../../components/estacion/Visor3D.astro';
 import Aviso from '../../components/ui/Aviso.astro';
 import Cifras from '../../components/ui/Cifras.astro';
 import EstadoVivo from '../../components/ui/EstadoVivo.astro';
@@ -29,6 +32,7 @@ import { estadoDe } from '../../lib/estado.ts';
 import { TEXTO_CONFIANZA, cercanasEnRadio, ciudadesCercanas, descripcionFicha, jsonldFicha } from '../../lib/ficha.ts';
 import { fmtD, fmtDLargo, fmtE, fmtHoras, fmtKm, fmtKmPistas, fmtN, fmtTelefono, parseD } from '../../lib/formato.ts';
 import { agruparPistas } from '../../lib/pistas.ts';
+import { posterDe } from '../../lib/posteres.ts';
 import { comparable } from '../../lib/precios.ts';
 import { deZona, zonaDe } from '../../lib/zonas.ts';
 
@@ -60,6 +64,9 @@ const cifras = [
   e.altitud.max != null && !cubierta && { etiqueta: 'Cota máxima', valor: fmtN(e.altitud.max), unidad: 'm' },
   desnivel != null && desnivel > 0 && { etiqueta: 'Desnivel', valor: fmtN(desnivel), unidad: 'm' },
 ].filter((c): c is { etiqueta: string; valor: string; unidad?: string } => !!c);
+
+// Mapa 3D (tools/3d/salida.mjs deja el manifiesto en public/3d/)
+const con3d = existsSync(join(process.cwd(), 'public', '3d', `${e.id}.json`));
 
 // Temporada
 const inicio = parseD(e.temporada.inicio_previsto);
@@ -174,7 +181,12 @@ const jsonld = jsonldFicha(
 const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta · ' : '';
 ---
 
-<Base titulo={`${e.nombre} · Estaciones de esquí de España`} descripcion={descripcionFicha(e)} jsonld={jsonld}>
+<Base
+  titulo={`${e.nombre} · Estaciones de esquí de España`}
+  descripcion={descripcionFicha(e)}
+  jsonld={jsonld}
+  imagen={posterDe(e.id)?.og}
+>
   <div class="contenedor cabeza">
     <Migas pasos={migas} />
     <div class="cabeza-rejilla">
@@ -232,6 +244,12 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
       )}
     </div>
   </div>
+
+  {con3d && (
+    <div class="contenedor visor">
+      <Visor3D id={e.id} nombre={e.nombre} />
+    </div>
+  )}
 
   <NavSecciones secciones={secciones} />
 
@@ -296,7 +314,7 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
                 Tramos dibujados en el mapa; pueden no sumar lo mismo que las cifras oficiales.
                 {conPendiente && ' La pendiente máxima es la del tramo de 100 m más empinado.'}
               </p>
-              <ListaPistas datos={osm} analitica={analitica} />
+              <ListaPistas datos={osm} analitica={analitica} con3d={con3d} />
             </div>
           </div>
         ) : (
@@ -610,6 +628,10 @@ const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta �
   }
   .acciones .primario {
     grid-column: 1 / -1;
+  }
+
+  .visor {
+    padding-bottom: var(--e-8);
   }
 
   .cuerpo {

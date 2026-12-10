@@ -14,6 +14,8 @@ export default defineConfig({
     locale: 'es-ES',
     timezoneId: 'Europe/Madrid',
     trace: 'retain-on-failure',
+    // WebGL2 por software (SwiftShader) para el visor 3D: igual en local y en CI, sin GPU
+    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
   },
   webServer: {
     command: `npx astro preview --port ${PUERTO}`,

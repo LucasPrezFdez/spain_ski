@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { decodificarArboles, decodificarRelieve, type Manifiesto } from '../src/lib/relieve.ts';
 
 const manifiestos = readdirSync('public/3d')
-  .filter((f) => f.endsWith('.json'))
+  .filter((f) => f.endsWith('.json') && f !== 'posteres.json')
   .map((f) => JSON.parse(readFileSync(`public/3d/${f}`, 'utf8')) as Manifiesto);
 const leer = (url: string) => readFileSync(`public${url}`);
 
