@@ -82,7 +82,9 @@ try {
         return `/3d/posteres/${archivo}`;
       };
       indice[id] = { og: guardar('og', 'jpg', og), reserva: guardar('800', 'webp', reserva) };
-      console.log(`${id}: ${Math.round(og.length / 1024)} + ${Math.round(reserva.length / 1024)} KB (${Date.now() - t0} ms)`);
+      console.log(
+        `${id}: ${Math.round(og.length / 1024)} + ${Math.round(reserva.length / 1024)} KB (${Date.now() - t0} ms)`,
+      );
     } catch (e) {
       fallos.push(id);
       console.error(`${id}: ${e.message.split('\n')[0]}`);

@@ -134,7 +134,9 @@ test.describe('móvil', () => {
     await expect(visor(page)).toHaveAttribute('data-estado', 'listo', { timeout: 60_000 });
     await expect(visor(page)).toHaveAttribute('data-pantalla', '1');
     await expect(visor(page)).toHaveAttribute('data-gama', 'baja');
-    await visor(page).getByRole('button', { name: /Salir de pantalla completa|Pantalla completa/ }).click();
+    await visor(page)
+      .getByRole('button', { name: /Salir de pantalla completa|Pantalla completa/ })
+      .click();
     await expect(visor(page)).not.toHaveAttribute('data-pantalla', '1');
     await expect(explorar).toBeVisible();
   });
