@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "rasos-de-peguera",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "rasos-de-peguera",
+   "nombre": null,
+   "origen": [
+    42.14148,
+    1.766155
+   ],
+   "x0": -1331,
+   "y0": -1215.5,
+   "celda": 5.5,
+   "nx": 485,
+   "ny": 443,
+   "cotas": {
+    "min": 1467,
+    "max": 2080
+   },
+   "lamina": {
+    "ancho": 1936,
+    "alto": 1768
+   },
+   "vista": 148,
+   "arboles": 13514,
+   "archivos": {
+    "relieve": "/3d/rasos-de-peguera/rasos-de-peguera-relieve.9e6d3cbc36.bin",
+    "laminaPequena": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-pequena.28ed2261aa.webp",
+    "laminaGrande": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-grande.3a13aac262.webp",
+    "vectores": "/3d/rasos-de-peguera/rasos-de-peguera-vectores.f938e47b13.json",
+    "arboles": "/3d/rasos-de-peguera/rasos-de-peguera-arboles.0590156e69.bin"
+   },
+   "bytes": {
+    "relieve": 114452,
+    "laminaPequena": 168694,
+    "laminaGrande": 398498,
+    "vectores": 6080,
+    "arboles": 73931
+   }
+  }
+ ]
+}

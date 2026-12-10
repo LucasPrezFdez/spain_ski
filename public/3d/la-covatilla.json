@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "la-covatilla",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "la-covatilla",
+   "nombre": null,
+   "origen": [
+    40.346325,
+    -5.6894
+   ],
+   "x0": -1676.5,
+   "y0": -1739.5,
+   "celda": 7,
+   "nx": 480,
+   "ny": 498,
+   "cotas": {
+    "min": 1524,
+    "max": 2372
+   },
+   "lamina": {
+    "ancho": 1916,
+    "alto": 1988
+   },
+   "vista": 171,
+   "arboles": 0,
+   "archivos": {
+    "relieve": "/3d/la-covatilla/la-covatilla-relieve.4d8ba61200.bin",
+    "laminaPequena": "/3d/la-covatilla/la-covatilla-lamina-pequena.314e4e9589.webp",
+    "laminaGrande": "/3d/la-covatilla/la-covatilla-lamina-grande.6f566103df.webp",
+    "vectores": "/3d/la-covatilla/la-covatilla-vectores.075fdfcc05.json",
+    "arboles": "/3d/la-covatilla/la-covatilla-arboles.b171e283c6.bin"
+   },
+   "bytes": {
+    "relieve": 138852,
+    "laminaPequena": 47532,
+    "laminaGrande": 76798,
+    "vectores": 8950,
+    "arboles": 8
+   }
+  }
+ ]
+}

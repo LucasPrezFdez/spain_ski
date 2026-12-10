@@ -20,7 +20,7 @@ export default defineConfig({
   // y el texto siguiente («13de esquí»). tools/comprobar-espacios.mjs lo vigila tras compilar.
   compressHTML: true,
   // El sistema de diseño es interno: fuera del mapa del sitio
-  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/sistema/') })],
+  integrations: [sitemap({ filter: (pagina) => !new URL(pagina).pathname.startsWith('/sistema/') })],
   trailingSlash: 'always',
   build: { format: 'directory' },
   fonts: [

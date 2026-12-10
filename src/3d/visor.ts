@@ -213,7 +213,8 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     renderer.render(escena, camara);
     if (depuracion) {
       const i = renderer.info.render;
-      depuracion.textContent = `llamadas ${i.calls} · triángulos ${i.triangles} · ${Math.round(fps)} fps`;
+      const d = Math.round(camara.position.distanceTo(controles.target));
+      depuracion.textContent = `llamadas ${i.calls} · triángulos ${i.triangles} · ${Math.round(fps)} fps · a ${d} m`;
     }
   }
 
@@ -308,12 +309,14 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     const terreno = crearTerreno(r, lamina, op.ajustes.paso);
     const objetos: Object3D[] = [terreno, crearZocalo(r, zocalo(r, esc.cotas.min), op.ajustes.paso)];
     await ceder();
-    const pistas = crearPistas(r, datos.vectores.pistas, anchoLinea);
-    const remontes = crearRemontes(r, datos.vectores.remontes, anchoLinea);
+    // Todo se apoya en la malla tal y como se dibuja, también en gama baja
+    const suelo = (x: number, y: number) => alturaMalla(r, op.ajustes.paso, x, y);
+    const pistas = crearPistas(r, datos.vectores.pistas, anchoLinea, suelo);
+    const remontes = crearRemontes(r, datos.vectores.remontes, anchoLinea, suelo);
     await ceder();
-    const arboles = crearArboles(r, datos.arboles, op.ajustes.maxArboles);
+    const arboles = crearArboles(r, datos.arboles, op.ajustes.maxArboles, suelo);
     await ceder();
-    const edificios = crearEdificios(r, datos.vectores.edificios);
+    const edificios = crearEdificios(r, datos.vectores.edificios, suelo);
     objetos.push(arboles, pistas.grupo, remontes.grupo);
     if (edificios) objetos.push(edificios);
     if (!vigente()) return lamina.dispose();

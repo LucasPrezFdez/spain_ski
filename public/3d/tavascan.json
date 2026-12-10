@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "tavascan",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "tavascan",
+   "nombre": null,
+   "origen": [
+    42.671995,
+    1.21395
+   ],
+   "x0": -1368,
+   "y0": -1452,
+   "celda": 6,
+   "nx": 457,
+   "ny": 485,
+   "cotas": {
+    "min": 1414,
+    "max": 2560
+   },
+   "lamina": {
+    "ancho": 1824,
+    "alto": 1936
+   },
+   "vista": 219,
+   "arboles": 13485,
+   "archivos": {
+    "relieve": "/3d/tavascan/tavascan-relieve.600d293345.bin",
+    "laminaPequena": "/3d/tavascan/tavascan-lamina-pequena.cef4971d89.webp",
+    "laminaGrande": "/3d/tavascan/tavascan-lamina-grande.fad6ffd68c.webp",
+    "vectores": "/3d/tavascan/tavascan-vectores.dedded6279.json",
+    "arboles": "/3d/tavascan/tavascan-arboles.28ed4e4f68.bin"
+   },
+   "bytes": {
+    "relieve": 137748,
+    "laminaPequena": 130242,
+    "laminaGrande": 248960,
+    "vectores": 5370,
+    "arboles": 74734
+   }
+  }
+ ]
+}

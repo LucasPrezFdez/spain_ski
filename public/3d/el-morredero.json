@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "el-morredero",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "el-morredero",
+   "nombre": null,
+   "origen": [
+    42.405695,
+    -6.523265
+   ],
+   "x0": -1260,
+   "y0": -1117.5,
+   "celda": 5,
+   "nx": 505,
+   "ny": 448,
+   "cotas": {
+    "min": 1418,
+    "max": 2074
+   },
+   "lamina": {
+    "ancho": 2016,
+    "alto": 1788
+   },
+   "vista": 227,
+   "arboles": 0,
+   "archivos": {
+    "relieve": "/3d/el-morredero/el-morredero-relieve.43b0ab8880.bin",
+    "laminaPequena": "/3d/el-morredero/el-morredero-lamina-pequena.b85371451e.webp",
+    "laminaGrande": "/3d/el-morredero/el-morredero-lamina-grande.5be0f27077.webp",
+    "vectores": "/3d/el-morredero/el-morredero-vectores.68d6b91a5b.json",
+    "arboles": "/3d/el-morredero/el-morredero-arboles.b171e283c6.bin"
+   },
+   "bytes": {
+    "relieve": 109560,
+    "laminaPequena": 40464,
+    "laminaGrande": 65072,
+    "vectores": 2663,
+    "arboles": 8
+   }
+  }
+ ]
+}

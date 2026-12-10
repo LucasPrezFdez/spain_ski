@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "alto-campoo",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "alto-campoo",
+   "nombre": null,
+   "origen": [
+    43.036775,
+    -4.388375
+   ],
+   "x0": -1972,
+   "y0": -1724,
+   "celda": 8,
+   "nx": 494,
+   "ny": 432,
+   "cotas": {
+    "min": 1452,
+    "max": 2171
+   },
+   "lamina": {
+    "ancho": 1972,
+    "alto": 1724
+   },
+   "vista": 253,
+   "arboles": 1196,
+   "archivos": {
+    "relieve": "/3d/alto-campoo/alto-campoo-relieve.597f6d1dcc.bin",
+    "laminaPequena": "/3d/alto-campoo/alto-campoo-lamina-pequena.94fd95013a.webp",
+    "laminaGrande": "/3d/alto-campoo/alto-campoo-lamina-grande.a7dbab7394.webp",
+    "vectores": "/3d/alto-campoo/alto-campoo-vectores.d5affafa7d.json",
+    "arboles": "/3d/alto-campoo/alto-campoo-arboles.7a092949b6.bin"
+   },
+   "bytes": {
+    "relieve": 148207,
+    "laminaPequena": 76506,
+    "laminaGrande": 123890,
+    "vectores": 15381,
+    "arboles": 6238
+   }
+  }
+ ]
+}

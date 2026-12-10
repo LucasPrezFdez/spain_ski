@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "vall-de-nuria",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "vall-de-nuria",
+   "nombre": null,
+   "origen": [
+    42.3962,
+    2.155715
+   ],
+   "x0": -1428,
+   "y0": -1263,
+   "celda": 6,
+   "nx": 477,
+   "ny": 422,
+   "cotas": {
+    "min": 1786,
+    "max": 2609
+   },
+   "lamina": {
+    "ancho": 1904,
+    "alto": 1684
+   },
+   "vista": 110,
+   "arboles": 13542,
+   "archivos": {
+    "relieve": "/3d/vall-de-nuria/vall-de-nuria-relieve.3942a51689.bin",
+    "laminaPequena": "/3d/vall-de-nuria/vall-de-nuria-lamina-pequena.3125261e55.webp",
+    "laminaGrande": "/3d/vall-de-nuria/vall-de-nuria-lamina-grande.4e6c602025.webp",
+    "vectores": "/3d/vall-de-nuria/vall-de-nuria-vectores.3ec07733f0.json",
+    "arboles": "/3d/vall-de-nuria/vall-de-nuria-arboles.a6f48dd75b.bin"
+   },
+   "bytes": {
+    "relieve": 117676,
+    "laminaPequena": 86436,
+    "laminaGrande": 158850,
+    "vectores": 8685,
+    "arboles": 74216
+   }
+  }
+ ]
+}

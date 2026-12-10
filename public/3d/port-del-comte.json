@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "port-del-comte",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "port-del-comte",
+   "nombre": null,
+   "origen": [
+    42.16872,
+    1.548105
+   ],
+   "x0": -2082.5,
+   "y0": -1814.7,
+   "celda": 8.5,
+   "nx": 491,
+   "ny": 428,
+   "cotas": {
+    "min": 1134,
+    "max": 2354
+   },
+   "lamina": {
+    "ancho": 1960,
+    "alto": 1708
+   },
+   "vista": 195,
+   "arboles": 13455,
+   "archivos": {
+    "relieve": "/3d/port-del-comte/port-del-comte-relieve.bd4024831d.bin",
+    "laminaPequena": "/3d/port-del-comte/port-del-comte-lamina-pequena.907cdf47d5.webp",
+    "laminaGrande": "/3d/port-del-comte/port-del-comte-lamina-grande.6aed9e9812.webp",
+    "vectores": "/3d/port-del-comte/port-del-comte-vectores.d0ae313fc9.json",
+    "arboles": "/3d/port-del-comte/port-del-comte-arboles.93d10a79df.bin"
+   },
+   "bytes": {
+    "relieve": 134830,
+    "laminaPequena": 125376,
+    "laminaGrande": 314348,
+    "vectores": 20838,
+    "arboles": 73660
+   }
+  }
+ ]
+}

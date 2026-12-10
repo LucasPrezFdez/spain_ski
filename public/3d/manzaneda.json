@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "manzaneda",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "manzaneda",
+   "nombre": null,
+   "origen": [
+    42.26574,
+    -7.297645
+   ],
+   "x0": -1200.5,
+   "y0": -1687,
+   "celda": 7,
+   "nx": 344,
+   "ny": 483,
+   "cotas": {
+    "min": 1295,
+    "max": 1778
+   },
+   "lamina": {
+    "ancho": 1372,
+    "alto": 1928
+   },
+   "vista": 213,
+   "arboles": 13421,
+   "archivos": {
+    "relieve": "/3d/manzaneda/manzaneda-relieve.321f87ea8b.bin",
+    "laminaPequena": "/3d/manzaneda/manzaneda-lamina-pequena.b3e019cf51.webp",
+    "laminaGrande": "/3d/manzaneda/manzaneda-lamina-grande.1104131668.webp",
+    "vectores": "/3d/manzaneda/manzaneda-vectores.a0f634bad9.json",
+    "arboles": "/3d/manzaneda/manzaneda-arboles.22818afc59.bin"
+   },
+   "bytes": {
+    "relieve": 90010,
+    "laminaPequena": 88656,
+    "laminaGrande": 243300,
+    "vectores": 12926,
+    "arboles": 73198
+   }
+  }
+ ]
+}

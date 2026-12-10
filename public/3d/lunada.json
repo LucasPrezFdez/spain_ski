@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "lunada",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "lunada",
+   "nombre": null,
+   "origen": [
+    43.164725,
+    -3.657415
+   ],
+   "x0": -1342,
+   "y0": -1185.2,
+   "celda": 5.5,
+   "nx": 489,
+   "ny": 432,
+   "cotas": {
+    "min": 906,
+    "max": 1566
+   },
+   "lamina": {
+    "ancho": 1952,
+    "alto": 1724
+   },
+   "vista": 255,
+   "arboles": 11169,
+   "archivos": {
+    "relieve": "/3d/lunada/lunada-relieve.663dea9274.bin",
+    "laminaPequena": "/3d/lunada/lunada-lamina-pequena.69808cb915.webp",
+    "laminaGrande": "/3d/lunada/lunada-lamina-grande.be37b11ecd.webp",
+    "vectores": "/3d/lunada/lunada-vectores.9dae89771b.json",
+    "arboles": "/3d/lunada/lunada-arboles.f1b62cc834.bin"
+   },
+   "bytes": {
+    "relieve": 121221,
+    "laminaPequena": 74550,
+    "laminaGrande": 126152,
+    "vectores": 7388,
+    "arboles": 60783
+   }
+  }
+ ]
+}

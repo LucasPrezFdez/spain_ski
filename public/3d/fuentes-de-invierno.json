@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "fuentes-de-invierno",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "fuentes-de-invierno",
+   "nombre": null,
+   "origen": [
+    43.05622,
+    -5.396995
+   ],
+   "x0": -1589.2,
+   "y0": -1608.7,
+   "celda": 6.5,
+   "nx": 490,
+   "ny": 496,
+   "cotas": {
+    "min": 1319,
+    "max": 2090
+   },
+   "lamina": {
+    "ancho": 1956,
+    "alto": 1980
+   },
+   "vista": 217,
+   "arboles": 13472,
+   "archivos": {
+    "relieve": "/3d/fuentes-de-invierno/fuentes-de-invierno-relieve.c556872800.bin",
+    "laminaPequena": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-pequena.201a0f8a3c.webp",
+    "laminaGrande": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-grande.360ee6e1e7.webp",
+    "vectores": "/3d/fuentes-de-invierno/fuentes-de-invierno-vectores.873e398801.json",
+    "arboles": "/3d/fuentes-de-invierno/fuentes-de-invierno-arboles.53d9062ca7.bin"
+   },
+   "bytes": {
+    "relieve": 148200,
+    "laminaPequena": 88508,
+    "laminaGrande": 151672,
+    "vectores": 16370,
+    "arboles": 72681
+   }
+  }
+ ]
+}

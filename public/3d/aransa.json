@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "aransa",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "aransa",
+   "nombre": null,
+   "origen": [
+    42.420015,
+    1.626835
+   ],
+   "x0": -1036.7,
+   "y0": -1369.5,
+   "celda": 5.5,
+   "nx": 378,
+   "ny": 499,
+   "cotas": {
+    "min": 1675,
+    "max": 2181
+   },
+   "lamina": {
+    "ancho": 1508,
+    "alto": 1992
+   },
+   "vista": null,
+   "arboles": 13461,
+   "archivos": {
+    "relieve": "/3d/aransa/aransa-relieve.ea8a0e84a4.bin",
+    "laminaPequena": "/3d/aransa/aransa-lamina-pequena.a62e47f6d5.webp",
+    "laminaGrande": "/3d/aransa/aransa-lamina-grande.ed540207d3.webp",
+    "vectores": "/3d/aransa/aransa-vectores.ad09d4f6fc.json",
+    "arboles": "/3d/aransa/aransa-arboles.517ea0a50a.bin"
+   },
+   "bytes": {
+    "relieve": 93988,
+    "laminaPequena": 151012,
+    "laminaGrande": 380154,
+    "vectores": 2229,
+    "arboles": 73525
+   }
+  }
+ ]
+}

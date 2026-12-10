@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "sant-joan-de-lerm",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "sant-joan-de-lerm",
+   "nombre": null,
+   "origen": [
+    42.418525,
+    1.268045
+   ],
+   "x0": -2585.2,
+   "y0": -3429,
+   "celda": 13.5,
+   "nx": 384,
+   "ny": 509,
+   "cotas": {
+    "min": 1175,
+    "max": 2189
+   },
+   "lamina": {
+    "ancho": 1532,
+    "alto": 2032
+   },
+   "vista": null,
+   "arboles": 13405,
+   "archivos": {
+    "relieve": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-relieve.db7b0ba776.bin",
+    "laminaPequena": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-pequena.dc8e740ae5.webp",
+    "laminaGrande": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-grande.ac309992b2.webp",
+    "vectores": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-vectores.8d3c88664a.json",
+    "arboles": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-arboles.3a59e05716.bin"
+   },
+   "bytes": {
+    "relieve": 145378,
+    "laminaPequena": 100926,
+    "laminaGrande": 416318,
+    "vectores": 12807,
+    "arboles": 73273
+   }
+  }
+ ]
+}

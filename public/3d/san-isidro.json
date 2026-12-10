@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "san-isidro",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "san-isidro",
+   "nombre": null,
+   "origen": [
+    43.04879,
+    -5.388175
+   ],
+   "x0": -2614.5,
+   "y0": -2630.2,
+   "celda": 10.5,
+   "nx": 499,
+   "ny": 502,
+   "cotas": {
+    "min": 1312,
+    "max": 2142
+   },
+   "lamina": {
+    "ancho": 1992,
+    "alto": 2004
+   },
+   "vista": 225,
+   "arboles": 13558,
+   "archivos": {
+    "relieve": "/3d/san-isidro/san-isidro-relieve.e74410f2c1.bin",
+    "laminaPequena": "/3d/san-isidro/san-isidro-lamina-pequena.d2c9111ef9.webp",
+    "laminaGrande": "/3d/san-isidro/san-isidro-lamina-grande.1764e72806.webp",
+    "vectores": "/3d/san-isidro/san-isidro-vectores.1177e99f3f.json",
+    "arboles": "/3d/san-isidro/san-isidro-arboles.9345c1852f.bin"
+   },
+   "bytes": {
+    "relieve": 187977,
+    "laminaPequena": 121896,
+    "laminaGrande": 232424,
+    "vectores": 36041,
+    "arboles": 74872
+   }
+  }
+ ]
+}

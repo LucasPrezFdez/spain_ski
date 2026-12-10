@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "valgrande-pajares",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "valgrande-pajares",
+   "nombre": null,
+   "origen": [
+    42.978235,
+    -5.77311
+   ],
+   "x0": -2086.7,
+   "y0": -2040,
+   "celda": 8.5,
+   "nx": 492,
+   "ny": 481,
+   "cotas": {
+    "min": 834,
+    "max": 1863
+   },
+   "lamina": {
+    "ancho": 1964,
+    "alto": 1920
+   },
+   "vista": 218,
+   "arboles": 13461,
+   "archivos": {
+    "relieve": "/3d/valgrande-pajares/valgrande-pajares-relieve.9c251b2cea.bin",
+    "laminaPequena": "/3d/valgrande-pajares/valgrande-pajares-lamina-pequena.a8b6bc10ee.webp",
+    "laminaGrande": "/3d/valgrande-pajares/valgrande-pajares-lamina-grande.3910274a88.webp",
+    "vectores": "/3d/valgrande-pajares/valgrande-pajares-vectores.01bd37c85b.json",
+    "arboles": "/3d/valgrande-pajares/valgrande-pajares-arboles.73ea6c7a07.bin"
+   },
+   "bytes": {
+    "relieve": 167528,
+    "laminaPequena": 108268,
+    "laminaGrande": 207282,
+    "vectores": 20815,
+    "arboles": 73589
+   }
+  }
+ ]
+}

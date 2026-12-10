@@ -18,7 +18,8 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { drapear } from './pistas.ts';
-import type { Relieve, RemonteVector } from './tipos.ts';
+import { altura } from './relieve.ts';
+import type { Relieve, RemonteVector, Suelo } from './tipos.ts';
 
 const FLECHA = 0.02;
 const COLOR_CABLE = 0x1b2433;
@@ -69,7 +70,12 @@ function linea(seg: number[], ancho: number, color: number, borde = false) {
   return { linea: new LineSegments2(geo, mat), mat };
 }
 
-export function crearRemontes(r: Relieve, remontes: RemonteVector[], anchoBase = 1): CapaRemontes {
+export function crearRemontes(
+  r: Relieve,
+  remontes: RemonteVector[],
+  anchoBase = 1,
+  suelo: Suelo = (x, y) => altura(r, x, y),
+): CapaRemontes {
   const grupo = new Group();
   grupo.name = 'remontes';
   const dibujados: RemonteDibujado[] = [];
@@ -95,7 +101,7 @@ export function crearRemontes(r: Relieve, remontes: RemonteVector[], anchoBase =
         casetas.push({ x, y, z, rumbo: Math.atan2(vy - y, vx - x), grande });
       }
     } else {
-      const puntos = drapear(r, rem.c, 1);
+      const puntos = drapear(r, rem.c, 1, false, suelo);
       dibujados.push({ remonte: rem, puntos });
       segRas.push(...segmentos(puntos));
     }

@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "astun",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "astun",
+   "nombre": null,
+   "origen": [
+    42.804305,
+    -0.498385
+   ],
+   "x0": -2035.7,
+   "y0": -2112.2,
+   "celda": 8.5,
+   "nx": 480,
+   "ny": 498,
+   "cotas": {
+    "min": 1475,
+    "max": 2298
+   },
+   "lamina": {
+    "ancho": 1916,
+    "alto": 1988
+   },
+   "vista": 146,
+   "arboles": 13532,
+   "archivos": {
+    "relieve": "/3d/astun/astun-relieve.ea9a59a2e4.bin",
+    "laminaPequena": "/3d/astun/astun-lamina-pequena.49728e6185.webp",
+    "laminaGrande": "/3d/astun/astun-lamina-grande.c1cbc35bdc.webp",
+    "vectores": "/3d/astun/astun-vectores.cfea99e5d2.json",
+    "arboles": "/3d/astun/astun-arboles.0e696a8e5b.bin"
+   },
+   "bytes": {
+    "relieve": 176205,
+    "laminaPequena": 116580,
+    "laminaGrande": 194440,
+    "vectores": 30814,
+    "arboles": 73097
+   }
+  }
+ ]
+}

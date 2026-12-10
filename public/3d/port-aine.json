@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "port-aine",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "port-aine",
+   "nombre": null,
+   "origen": [
+    42.42211,
+    1.211785
+   ],
+   "x0": -1764,
+   "y0": -2223,
+   "celda": 9,
+   "nx": 393,
+   "ny": 495,
+   "cotas": {
+    "min": 1318,
+    "max": 2438
+   },
+   "lamina": {
+    "ancho": 1568,
+    "alto": 1976
+   },
+   "vista": 181,
+   "arboles": 13396,
+   "archivos": {
+    "relieve": "/3d/port-aine/port-aine-relieve.59e28e520f.bin",
+    "laminaPequena": "/3d/port-aine/port-aine-lamina-pequena.a58a1a3b4a.webp",
+    "laminaGrande": "/3d/port-aine/port-aine-lamina-grande.facb20f015.webp",
+    "vectores": "/3d/port-aine/port-aine-vectores.3b27747237.json",
+    "arboles": "/3d/port-aine/port-aine-arboles.b7ccd987b2.bin"
+   },
+   "bytes": {
+    "relieve": 127282,
+    "laminaPequena": 86058,
+    "laminaGrande": 295396,
+    "vectores": 17661,
+    "arboles": 73296
+   }
+  }
+ ]
+}

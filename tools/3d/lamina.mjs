@@ -257,6 +257,12 @@ async function lamina(esc) {
   for (let k = 0; k < bosqueBruto.length; k++)
     bosqueBruto[k] = Math.max(mCon.m[k], mFro.m[k], mMix.m[k]) * (1 - mClaro.m[k]);
   const densidad = gauss(bosqueBruto, W, H, 8 / texel);
+  // La especie se decide con las máscaras suavizadas igual que la densidad: fuera del polígono, donde el borde
+  // difuminado deja árboles sueltos, manda el bosque más cercano (con las máscaras tal cual, todo hayedo salía
+  // ribeteado de pinos). En el bosque mixto, manchas de una y otra especie de unos 60 m
+  const [sCon, sFro, sMix] = [mCon, mFro, mMix].map((m) => gauss(m.m, W, H, 8 / texel));
+  const esMixto = (p) => sMix[p] > Math.max(sCon[p], sFro[p]);
+  const esHayaEn = (p, x, y) => (esMixto(p) ? fbm(x, y, 60, 2, semilla + 90) < 0.5 : sFro[p] > sCon[p]);
   const densidadEn = (x, y) => {
     const i = Math.round((x - g.x0) / texel),
       fila = H - 1 - Math.round((y - g.y0) / texel);
@@ -342,8 +348,8 @@ async function lamina(esc) {
       // sol y por la ladera, para que el relieve se siga leyendo dentro del bosque
       const dens = densidad[p];
       if (dens > 0.005) {
-        const esHaya = mFro.m[p] > mCon.m[p] && mFro.m[p] >= mMix.m[p];
-        const mixto = mMix.m[p] > Math.max(mCon.m[p], mFro.m[p]);
+        const mixto = esMixto(p);
+        const esHaya = !mixto && sFro[p] > sCon[p];
         // Bajo el pinar cerrado apenas se ve la nieve: el suelo se oscurece hacia la sombra de las coníferas.
         // En el hayedo sin hoja, mucho menos
         const oscuro = mezcla([col[0] * 0.5, col[1] * 0.54, col[2] * 0.62], C.coniferaSombra, 0.35);
@@ -356,8 +362,7 @@ async function lamina(esc) {
           for (let sx = 0; sx < sub; sx++) {
             const xs = x + ((sx + 0.5) / sub - 0.5) * texel,
               ys = y + ((sy + 0.5) / sub - 0.5) * texel;
-            // En el bosque mixto, manchas de una y otra especie de unos 60 m
-            const haya = mixto ? fbm(xs, ys, 60, 2, semilla + 90) < 0.5 : esHaya;
+            const haya = mixto ? esHayaEn(p, xs, ys) : esHaya;
             const celda = celdaCopa(haya),
               sem = semilla + (haya ? 300 : 200);
             const [cubre, luz] = copa(xs, ys, celda, sem);
@@ -425,9 +430,13 @@ async function lamina(esc) {
         ay = y + (aleatorio() - 0.5) * paso * 0.9;
       const i = Math.round(ax / texel),
         fila = H - 1 - Math.round(ay / texel);
+      // Fuera de la lámina (el desplazamiento puede sacarlo por el borde este o el norte, y por el este el índice
+      // saltaba a la fila siguiente y dejaba árboles fuera del recuadro)
+      if (i < 0 || i >= W || fila < 0 || fila >= H) continue;
       const p = fila * W + i;
       if (!(bosqueFinal[p] > 0.5) || aleatorio() > 0.9) continue;
-      const haya = mFro.m[p] > mCon.m[p] && (mMix.m[p] < mFro.m[p] || aleatorio() < 0.5);
+      // La misma especie que la lámina en ese punto, también en el bosque mixto
+      const haya = esHayaEn(p, g.x0 + ax, g.y0 + ay);
       arboles.push([
         +(g.x0 + ax).toFixed(1),
         +(g.y0 + ay).toFixed(1),

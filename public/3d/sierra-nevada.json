@@ -27,14 +27,14 @@
    "arboles": 13451,
    "archivos": {
     "relieve": "/3d/sierra-nevada/sierra-nevada-relieve.0f2687cbf0.bin",
-    "laminaPequena": "/3d/sierra-nevada/sierra-nevada-lamina-pequena.eeb0a7a403.webp",
+    "laminaPequena": "/3d/sierra-nevada/sierra-nevada-lamina-pequena.98bcad96aa.webp",
     "laminaGrande": "/3d/sierra-nevada/sierra-nevada-lamina-grande.48656142cd.webp",
     "vectores": "/3d/sierra-nevada/sierra-nevada-vectores.0c39e878ed.json",
     "arboles": "/3d/sierra-nevada/sierra-nevada-arboles.caa93f147d.bin"
    },
    "bytes": {
     "relieve": 160651,
-    "laminaPequena": 89530,
+    "laminaPequena": 89540,
     "laminaGrande": 163784,
     "vectores": 94381,
     "arboles": 72919

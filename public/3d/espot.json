@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "espot",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "espot",
+   "nombre": null,
+   "origen": [
+    42.550445,
+    1.08081
+   ],
+   "x0": -1876.5,
+   "y0": -2268,
+   "celda": 9,
+   "nx": 418,
+   "ny": 505,
+   "cotas": {
+    "min": 1266,
+    "max": 2725
+   },
+   "lamina": {
+    "ancho": 1668,
+    "alto": 2016
+   },
+   "vista": 212,
+   "arboles": 13517,
+   "archivos": {
+    "relieve": "/3d/espot/espot-relieve.fabdd9678e.bin",
+    "laminaPequena": "/3d/espot/espot-lamina-pequena.659a2f939a.webp",
+    "laminaGrande": "/3d/espot/espot-lamina-grande.988a0cb20c.webp",
+    "vectores": "/3d/espot/espot-vectores.c4af1ad7ec.json",
+    "arboles": "/3d/espot/espot-arboles.3fef8cb1a4.bin"
+   },
+   "bytes": {
+    "relieve": 148671,
+    "laminaPequena": 114854,
+    "laminaGrande": 345662,
+    "vectores": 13431,
+    "arboles": 73864
+   }
+  }
+ ]
+}

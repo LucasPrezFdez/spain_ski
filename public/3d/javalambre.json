@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "javalambre",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "javalambre",
+   "nombre": null,
+   "origen": [
+    40.108915,
+    -1.025735
+   ],
+   "x0": -1543.7,
+   "y0": -1462.5,
+   "celda": 6.5,
+   "nx": 476,
+   "ny": 451,
+   "cotas": {
+    "min": 1368,
+    "max": 2017
+   },
+   "lamina": {
+    "ancho": 1900,
+    "alto": 1800
+   },
+   "vista": 156,
+   "arboles": 13547,
+   "archivos": {
+    "relieve": "/3d/javalambre/javalambre-relieve.3bfeb681b9.bin",
+    "laminaPequena": "/3d/javalambre/javalambre-lamina-pequena.c506727c83.webp",
+    "laminaGrande": "/3d/javalambre/javalambre-lamina-grande.f2aca80bd4.webp",
+    "vectores": "/3d/javalambre/javalambre-vectores.7ed86bda44.json",
+    "arboles": "/3d/javalambre/javalambre-arboles.05be3a0c3b.bin"
+   },
+   "bytes": {
+    "relieve": 118021,
+    "laminaPequena": 78020,
+    "laminaGrande": 171306,
+    "vectores": 8675,
+    "arboles": 73869
+   }
+  }
+ ]
+}

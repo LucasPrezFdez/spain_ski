@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "la-molina",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "la-molina",
+   "nombre": null,
+   "origen": [
+    42.323035,
+    1.9316
+   ],
+   "x0": -3570,
+   "y0": -2534,
+   "celda": 14,
+   "nx": 511,
+   "ny": 363,
+   "cotas": {
+    "min": 1407,
+    "max": 2535
+   },
+   "lamina": {
+    "ancho": 2040,
+    "alto": 1448
+   },
+   "vista": 198,
+   "arboles": 13417,
+   "archivos": {
+    "relieve": "/3d/la-molina/la-molina-relieve.86bd802a23.bin",
+    "laminaPequena": "/3d/la-molina/la-molina-lamina-pequena.895f946b5c.webp",
+    "laminaGrande": "/3d/la-molina/la-molina-lamina-grande.e2d1ca3f26.webp",
+    "vectores": "/3d/la-molina/la-molina-vectores.e203e4d0e6.json",
+    "arboles": "/3d/la-molina/la-molina-arboles.a538d3f761.bin"
+   },
+   "bytes": {
+    "relieve": 146451,
+    "laminaPequena": 104524,
+    "laminaGrande": 240552,
+    "vectores": 64692,
+    "arboles": 73162
+   }
+  }
+ ]
+}

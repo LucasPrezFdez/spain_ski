@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "masella",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "masella",
+   "nombre": null,
+   "origen": [
+    42.333755,
+    1.91105
+   ],
+   "x0": -2772,
+   "y0": -2695,
+   "celda": 11,
+   "nx": 505,
+   "ny": 491,
+   "cotas": {
+    "min": 1228,
+    "max": 2535
+   },
+   "lamina": {
+    "ancho": 2016,
+    "alto": 1960
+   },
+   "vista": 183,
+   "arboles": 13477,
+   "archivos": {
+    "relieve": "/3d/masella/masella-relieve.d772ea6ccb.bin",
+    "laminaPequena": "/3d/masella/masella-lamina-pequena.dd82e4ff7e.webp",
+    "laminaGrande": "/3d/masella/masella-lamina-grande.11dd658ce7.webp",
+    "vectores": "/3d/masella/masella-vectores.2c1c30ef1b.json",
+    "arboles": "/3d/masella/masella-arboles.f63e3c174a.bin"
+   },
+   "bytes": {
+    "relieve": 189004,
+    "laminaPequena": 154630,
+    "laminaGrande": 399804,
+    "vectores": 67173,
+    "arboles": 73540
+   }
+  }
+ ]
+}

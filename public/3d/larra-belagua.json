@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "estacion": "larra-belagua",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "el-ferial",
+   "nombre": "El Ferial",
+   "origen": [
+    42.95494,
+    -0.80025
+   ],
+   "x0": -1117.5,
+   "y0": -1217.5,
+   "celda": 5,
+   "nx": 448,
+   "ny": 488,
+   "cotas": {
+    "min": 1303,
+    "max": 1777
+   },
+   "lamina": {
+    "ancho": 1788,
+    "alto": 1948
+   },
+   "vista": null,
+   "arboles": 13387,
+   "archivos": {
+    "relieve": "/3d/larra-belagua/el-ferial-relieve.d7d02ae29c.bin",
+    "laminaPequena": "/3d/larra-belagua/el-ferial-lamina-pequena.83b228a796.webp",
+    "laminaGrande": "/3d/larra-belagua/el-ferial-lamina-grande.b8d6bf041d.webp",
+    "vectores": "/3d/larra-belagua/el-ferial-vectores.53482bfdfd.json",
+    "arboles": "/3d/larra-belagua/el-ferial-arboles.1d8b2f82b6.bin"
+   },
+   "bytes": {
+    "relieve": 122678,
+    "laminaPequena": 147644,
+    "laminaGrande": 314320,
+    "vectores": 6832,
+    "arboles": 74594
+   }
+  },
+  {
+   "id": "la-contienda",
+   "nombre": "La Contienda",
+   "origen": [
+    42.9642,
+    -0.76527
+   ],
+   "x0": -1317.2,
+   "y0": -907.5,
+   "celda": 5.5,
+   "nx": 480,
+   "ny": 331,
+   "cotas": {
+    "min": 1499,
+    "max": 2042
+   },
+   "lamina": {
+    "ancho": 1916,
+    "alto": 1320
+   },
+   "vista": null,
+   "arboles": 13482,
+   "archivos": {
+    "relieve": "/3d/larra-belagua/la-contienda-relieve.ec0ae410bb.bin",
+    "laminaPequena": "/3d/larra-belagua/la-contienda-lamina-pequena.1e66c11b90.webp",
+    "laminaGrande": "/3d/larra-belagua/la-contienda-lamina-grande.48a55e3e9e.webp",
+    "vectores": "/3d/larra-belagua/la-contienda-vectores.e58c34d626.json",
+    "arboles": "/3d/larra-belagua/la-contienda-arboles.eaa5ad06ce.bin"
+   },
+   "bytes": {
+    "relieve": 94001,
+    "laminaPequena": 74228,
+    "laminaGrande": 137144,
+    "vectores": 4336,
+    "arboles": 74031
+   }
+  }
+ ]
+}

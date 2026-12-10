@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "leitariegos",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "leitariegos",
+   "nombre": null,
+   "origen": [
+    42.98943,
+    -6.416525
+   ],
+   "x0": -1190.7,
+   "y0": -1287,
+   "celda": 5.5,
+   "nx": 434,
+   "ny": 469,
+   "cotas": {
+    "min": 1344,
+    "max": 1977
+   },
+   "lamina": {
+    "ancho": 1732,
+    "alto": 1872
+   },
+   "vista": 249,
+   "arboles": 3690,
+   "archivos": {
+    "relieve": "/3d/leitariegos/leitariegos-relieve.43f96a215e.bin",
+    "laminaPequena": "/3d/leitariegos/leitariegos-lamina-pequena.9b8e45dee3.webp",
+    "laminaGrande": "/3d/leitariegos/leitariegos-lamina-grande.d2db8d1908.webp",
+    "vectores": "/3d/leitariegos/leitariegos-vectores.dfad410a79.json",
+    "arboles": "/3d/leitariegos/leitariegos-arboles.1b18f38084.bin"
+   },
+   "bytes": {
+    "relieve": 106487,
+    "laminaPequena": 45506,
+    "laminaGrande": 73426,
+    "vectores": 7355,
+    "arboles": 20069
+   }
+  }
+ ]
+}

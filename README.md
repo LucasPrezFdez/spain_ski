@@ -74,6 +74,8 @@ npm run build && npm run 3d:posteres  # pósteres (captura del propio visor) →
 - **Comprobaciones** (`npm run 3d:check`): cumbres, cotas y longitudes de los remontes frente a OSM, holgura de los
   cables y pistas cuesta abajo.
 - **Pósteres**: Chromium con SwiftShader, así que salen iguales en cualquier equipo y Cloudflare no necesita GPU.
+- **Revisión**: la hoja de contactos con todos los pósteres está en `/sistema/vistas/` (interna, sin indexar) y el
+  último informe de validación, en `tools/3d/VALIDACION.md`.
 
 En el navegador, `?depuracion=1` muestra llamadas de dibujo, triángulos y fotogramas, y mide cuántos puntos de pista
 quedan bajo la malla; `?gama=baja` fuerza la gama baja; `?captura=1` es el modo de los pósteres.

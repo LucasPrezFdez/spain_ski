@@ -59,6 +59,9 @@ export interface Vectores {
 }
 
 /** Rejilla de alturas en metros: `nx`×`ny` nodos, filas de sur a norte. */
+/** Altura del suelo dibujado en (x, y): la malla del terreno con el paso de la gama elegida. */
+export type Suelo = (x: number, y: number) => number;
+
 export interface Relieve {
   x0: number;
   y0: number;

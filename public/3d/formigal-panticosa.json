@@ -27,17 +27,17 @@
    "arboles": 13530,
    "archivos": {
     "relieve": "/3d/formigal-panticosa/formigal-relieve.212db8d33f.bin",
-    "laminaPequena": "/3d/formigal-panticosa/formigal-lamina-pequena.2062aa6253.webp",
-    "laminaGrande": "/3d/formigal-panticosa/formigal-lamina-grande.0fdf8a73af.webp",
+    "laminaPequena": "/3d/formigal-panticosa/formigal-lamina-pequena.0c835a9bc0.webp",
+    "laminaGrande": "/3d/formigal-panticosa/formigal-lamina-grande.57cc0b6bca.webp",
     "vectores": "/3d/formigal-panticosa/formigal-vectores.354e06be97.json",
-    "arboles": "/3d/formigal-panticosa/formigal-arboles.d7a07d9545.bin"
+    "arboles": "/3d/formigal-panticosa/formigal-arboles.687fe27fc1.bin"
    },
    "bytes": {
     "relieve": 217736,
-    "laminaPequena": 161780,
-    "laminaGrande": 288132,
+    "laminaPequena": 161618,
+    "laminaGrande": 287126,
     "vectores": 95286,
-    "arboles": 73991
+    "arboles": 73992
    }
   },
   {
@@ -61,20 +61,20 @@
     "alto": 1956
    },
    "vista": 222,
-   "arboles": 13414,
+   "arboles": 13420,
    "archivos": {
     "relieve": "/3d/formigal-panticosa/panticosa-relieve.98b024ead9.bin",
-    "laminaPequena": "/3d/formigal-panticosa/panticosa-lamina-pequena.e05d2ef4c0.webp",
-    "laminaGrande": "/3d/formigal-panticosa/panticosa-lamina-grande.e8e411b42d.webp",
+    "laminaPequena": "/3d/formigal-panticosa/panticosa-lamina-pequena.f0b115bf2d.webp",
+    "laminaGrande": "/3d/formigal-panticosa/panticosa-lamina-grande.c40e1a3b1b.webp",
     "vectores": "/3d/formigal-panticosa/panticosa-vectores.68cfcc9ece.json",
-    "arboles": "/3d/formigal-panticosa/panticosa-arboles.92be483a87.bin"
+    "arboles": "/3d/formigal-panticosa/panticosa-arboles.423fae39d1.bin"
    },
    "bytes": {
     "relieve": 127218,
-    "laminaPequena": 116156,
-    "laminaGrande": 246990,
+    "laminaPequena": 115580,
+    "laminaGrande": 240508,
     "vectores": 62623,
-    "arboles": 73850
+    "arboles": 74581
    }
   }
  ]

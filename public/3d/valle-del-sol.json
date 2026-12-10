@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "valle-del-sol",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "valle-del-sol",
+   "nombre": null,
+   "origen": [
+    42.19046,
+    -3.306685
+   ],
+   "x0": -997.5,
+   "y0": -1200,
+   "celda": 5,
+   "nx": 400,
+   "ny": 481,
+   "cotas": {
+    "min": 1313,
+    "max": 1931
+   },
+   "lamina": {
+    "ancho": 1596,
+    "alto": 1920
+   },
+   "vista": 204,
+   "arboles": 13473,
+   "archivos": {
+    "relieve": "/3d/valle-del-sol/valle-del-sol-relieve.ae632d6645.bin",
+    "laminaPequena": "/3d/valle-del-sol/valle-del-sol-lamina-pequena.d8e1cb2db9.webp",
+    "laminaGrande": "/3d/valle-del-sol/valle-del-sol-lamina-grande.b035a48722.webp",
+    "vectores": "/3d/valle-del-sol/valle-del-sol-vectores.6d8456ef6c.json",
+    "arboles": "/3d/valle-del-sol/valle-del-sol-arboles.029ca9a151.bin"
+   },
+   "bytes": {
+    "relieve": 89232,
+    "laminaPequena": 95946,
+    "laminaGrande": 187038,
+    "vectores": 1125,
+    "arboles": 74019
+   }
+  }
+ ]
+}

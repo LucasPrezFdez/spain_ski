@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "baqueira-beret",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "baqueira-beret",
+   "nombre": null,
+   "origen": [
+    42.693615,
+    0.96909
+   ],
+   "x0": -4867.5,
+   "y0": -6985,
+   "celda": 27.5,
+   "nx": 355,
+   "ny": 509,
+   "cotas": {
+    "min": 1263,
+    "max": 2671
+   },
+   "lamina": {
+    "ancho": 1416,
+    "alto": 2032
+   },
+   "vista": 95,
+   "arboles": 13495,
+   "archivos": {
+    "relieve": "/3d/baqueira-beret/baqueira-beret-relieve.4118ad4f6e.bin",
+    "laminaPequena": "/3d/baqueira-beret/baqueira-beret-lamina-pequena.0719391b79.webp",
+    "laminaGrande": "/3d/baqueira-beret/baqueira-beret-lamina-grande.88edc5d430.webp",
+    "vectores": "/3d/baqueira-beret/baqueira-beret-vectores.315cdaeea0.json",
+    "arboles": "/3d/baqueira-beret/baqueira-beret-arboles.ed82f29e29.bin"
+   },
+   "bytes": {
+    "relieve": 181268,
+    "laminaPequena": 149712,
+    "laminaGrande": 325646,
+    "vectores": 139855,
+    "arboles": 73922
+   }
+  }
+ ]
+}

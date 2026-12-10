@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "boi-taull",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "boi-taull",
+   "nombre": null,
+   "origen": [
+    42.47299,
+    0.876545
+   ],
+   "x0": -2160,
+   "y0": -2290.5,
+   "celda": 9,
+   "nx": 481,
+   "ny": 510,
+   "cotas": {
+    "min": 1777,
+    "max": 2753
+   },
+   "lamina": {
+    "ancho": 1920,
+    "alto": 2036
+   },
+   "vista": 142,
+   "arboles": 3983,
+   "archivos": {
+    "relieve": "/3d/boi-taull/boi-taull-relieve.bed1821f07.bin",
+    "laminaPequena": "/3d/boi-taull/boi-taull-lamina-pequena.ab96845f54.webp",
+    "laminaGrande": "/3d/boi-taull/boi-taull-lamina-grande.bc7716e2d0.webp",
+    "vectores": "/3d/boi-taull/boi-taull-vectores.ee3481e167.json",
+    "arboles": "/3d/boi-taull/boi-taull-arboles.a936131ce0.bin"
+   },
+   "bytes": {
+    "relieve": 177290,
+    "laminaPequena": 101144,
+    "laminaGrande": 165004,
+    "vectores": 24402,
+    "arboles": 21250
+   }
+  }
+ ]
+}

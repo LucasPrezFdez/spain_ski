@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "la-pinilla",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "la-pinilla",
+   "nombre": null,
+   "origen": [
+    41.195195,
+    -3.476625
+   ],
+   "x0": -1173.7,
+   "y0": -1905,
+   "celda": 7.5,
+   "nx": 314,
+   "ny": 509,
+   "cotas": {
+    "min": 1348,
+    "max": 2270
+   },
+   "lamina": {
+    "ancho": 1252,
+    "alto": 2032
+   },
+   "vista": 188,
+   "arboles": 13420,
+   "archivos": {
+    "relieve": "/3d/la-pinilla/la-pinilla-relieve.8bb3ea4c52.bin",
+    "laminaPequena": "/3d/la-pinilla/la-pinilla-lamina-pequena.939122dc77.webp",
+    "laminaGrande": "/3d/la-pinilla/la-pinilla-lamina-grande.698ad7c330.webp",
+    "vectores": "/3d/la-pinilla/la-pinilla-vectores.84f00bc547.json",
+    "arboles": "/3d/la-pinilla/la-pinilla-arboles.c5b4ddaeaf.bin"
+   },
+   "bytes": {
+    "relieve": 95488,
+    "laminaPequena": 67926,
+    "laminaGrande": 151736,
+    "vectores": 15034,
+    "arboles": 74227
+   }
+  }
+ ]
+}

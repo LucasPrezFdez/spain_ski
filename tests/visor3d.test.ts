@@ -93,6 +93,15 @@ describe('líneas', () => {
     for (let i = 0; i < p.length; i += 3) expect(p[i + 2]).toBeCloseTo(altura(r, p[i]!, p[i + 1]!) + ALZADO);
     expect(drapear(r, [0, 0, 10, 0, 10, 10], 0, true).slice(-3)).toEqual([0, 0, 1000]);
   });
+  it('en gama baja apoya la pista en la malla a medio detalle, que pasa por debajo de la cresta', () => {
+    // Cresta de 30 m en y = 10: la malla con paso 2 solo tiene las filas y = 0, 20 y 40
+    const r = rejilla();
+    for (let i = 0; i < r.nx; i++) r.datos[r.nx + i]! += 30;
+    const malla = (x: number, y: number) => alturaMalla(r, 2, x, y);
+    expect(altura(r, 20, 10) - malla(20, 10)).toBeCloseTo(30);
+    const p = drapear(r, [20, 0, 20, 40], ALZADO, false, malla);
+    for (let i = 0; i < p.length; i += 3) expect(p[i + 2]).toBeCloseTo(malla(p[i]!, p[i + 1]!) + ALZADO);
+  });
   it('el cable sale y llega a lo alto de los apoyos y cuelga en medio', () => {
     const c = cable([
       [0, 0, 1000, 6],

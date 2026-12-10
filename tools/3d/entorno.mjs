@@ -3,6 +3,7 @@
 // queda en la caché (research/dem/osm/) y el resultado, recortado al recuadro y simplificado, en
 // research/osm/entorno/<escena>.json, que sí va en git para poder rehacer las láminas sin red.
 // Uso: node tools/3d/entorno.mjs [estación o escena…] [--forzar]
+import fs from 'node:fs';
 import path from 'node:path';
 import { dist, simplificar } from '../lib/geo.mjs';
 import { anillos, overpass } from '../lib/osm.mjs';
@@ -117,14 +118,23 @@ function clasificar(osm, caja) {
     estacionesRemonte: [],
     pueblos: [],
   };
+  // De una relación grande (un río que sigue valle abajo) Overpass solo da los miembros que tocan el recuadro: los
+  // tramos no llegan a cerrar el anillo, y cerrarlo con una recta pintaría medio recuadro. Esos anillos se descartan
+  const anillosCerrados = (el, rol) => {
+    const todos = anillos(el, rol);
+    const cerrados = todos.filter((a) => a.length > 3 && dist(a[0], a.at(-1)) < 0.5);
+    if (cerrados.length < todos.length)
+      console.log(`  ${el.type} ${el.id} ${el.tags?.name ?? ''}: ${todos.length - cerrados.length} tramos sin cerrar`);
+    return cerrados;
+  };
   const poligono = (el) => {
-    const fuera = anillos(el, 'outer')
+    const fuera = anillosCerrados(el, 'outer')
       .map((a) => recortarAnillo(a, caja))
       .filter(Boolean)
       .map(limpia)
       .filter((a) => a.length >= 3);
     if (!fuera.length) return null;
-    const huecos = anillos(el, 'inner')
+    const huecos = anillosCerrados(el, 'inner')
       .map((a) => recortarAnillo(a, caja))
       .filter(Boolean)
       .map(limpia)
@@ -147,6 +157,9 @@ function clasificar(osm, caja) {
     const t = el.tags || {};
     const punto = el.type === 'node' ? r5([el.lat, el.lon]) : null;
     const linea = el.type === 'way' && el.geometry ? el.geometry.map((g) => [g.lat, g.lon]) : null;
+    // Lo que va bajo tierra no se pinta (el túnel de Somport cruzaba Candanchú en línea recta). Las alcantarillas
+    // sí, para que los arroyos no se corten al pasar bajo cada pista
+    const subterraneo = t.tunnel && !['no', 'culvert'].includes(t.tunnel);
 
     if (t.natural === 'wood' || t.landuse === 'forest') {
       if (!cerrada(el)) continue;
@@ -166,13 +179,14 @@ function clasificar(osm, caja) {
     } else if (t.natural === 'wetland') {
       meter(sal.humedal, el);
     } else if (t.waterway && linea) {
+      if (subterraneo) continue;
       for (const c of recortarLinea(linea, caja)) sal.rios.push({ tipo: t.waterway, c: limpia(c) });
     } else if (t.natural === 'cliff' && linea) {
       for (const c of recortarLinea(linea, caja)) sal.cortados.push(limpia(c));
     } else if ((t.natural === 'ridge' || t.natural === 'arete') && linea) {
       for (const c of recortarLinea(linea, caja)) sal.crestas.push({ nombre: t.name || undefined, c: limpia(c) });
     } else if (t.highway && linea) {
-      if (t.area === 'yes') continue;
+      if (t.area === 'yes' || subterraneo) continue;
       for (const c of recortarLinea(linea, caja))
         sal.carreteras.push({ tipo: t.highway, nombre: t.name || t.ref || undefined, c: limpia(c) });
     } else if (t.building && el.type !== 'node') {
@@ -213,14 +227,14 @@ const ids = argumentos().filter((a) => !a.startsWith('--'));
 const resumen = [];
 for (const esc of escenas(ids)) {
   console.log(`Entorno de ${esc.id}…`);
-  const crudo = await overpass(consulta(esc.bbox), path.join(CACHE, 'osm', `${esc.id}.json`), {
-    forzar,
-    vacioValido: true,
-  });
+  const archivoCrudo = path.join(CACHE, 'osm', `${esc.id}.json`);
+  const crudo = await overpass(consulta(esc.bbox), archivoCrudo, { forzar, vacioValido: true });
   const [s, w, n, e] = esc.bbox;
   const entorno = clasificar(crudo, [s - MARGEN, w - MARGEN, n + MARGEN, e + MARGEN]);
   const archivo = ruta('research', 'osm', 'entorno', `${esc.id}.json`);
-  escribirJSON(archivo, { escena: esc.id, consulta: new Date().toISOString().slice(0, 10), ...entorno });
+  // Fecha de la descarga (la de la copia guardada, si se rehace sin red), no la de hoy
+  const fecha = fs.statSync(archivoCrudo).mtime.toISOString().slice(0, 10);
+  escribirJSON(archivo, { escena: esc.id, consulta: fecha, ...entorno });
   resumen.push({
     escena: esc.id,
     ...Object.fromEntries(Object.entries(entorno).map(([k, v]) => [k, v.length])),

@@ -2,13 +2,17 @@
 // tejado de pizarra. Todos en una sola malla.
 import { BufferAttribute, BufferGeometry, Color, Mesh, MeshLambertMaterial, ShapeUtils, Vector2 } from 'three';
 import { altura } from './relieve.ts';
-import type { Relieve, Vectores } from './tipos.ts';
+import type { Relieve, Suelo, Vectores } from './tipos.ts';
 
 const PARED = new Color('#ddd3c6');
 const TEJADO = new Color('#4f5866');
 const ALTO_DEFECTO = 7;
 
-export function crearEdificios(r: Relieve, edificios: Vectores['edificios']): Mesh | null {
+export function crearEdificios(
+  r: Relieve,
+  edificios: Vectores['edificios'],
+  suelo: Suelo = (x, y) => altura(r, x, y),
+): Mesh | null {
   const pos: number[] = [],
     nor: number[] = [],
     col: number[] = [];
@@ -30,7 +34,7 @@ export function crearEdificios(r: Relieve, edificios: Vectores['edificios']): Me
     }, 0);
     if (Math.abs(area) < 4) continue;
     if (area < 0) pts.reverse();
-    const suelos = pts.map(([x, y]) => altura(r, x, y));
+    const suelos = pts.map(([x, y]) => suelo(x, y));
     const bajo = Math.min(...suelos) - 2,
       alto = Math.max(...suelos) + Math.min(e.h ?? ALTO_DEFECTO, 60);
     for (let i = 0; i < pts.length; i++) {

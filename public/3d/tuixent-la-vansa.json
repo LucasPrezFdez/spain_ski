@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "tuixent-la-vansa",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "tuixent-la-vansa",
+   "nombre": null,
+   "origen": [
+    42.20445,
+    1.52557
+   ],
+   "x0": -2040,
+   "y0": -1904,
+   "celda": 8,
+   "nx": 511,
+   "ny": 477,
+   "cotas": {
+    "min": 1148,
+    "max": 2377
+   },
+   "lamina": {
+    "ancho": 2040,
+    "alto": 1904
+   },
+   "vista": null,
+   "arboles": 13386,
+   "archivos": {
+    "relieve": "/3d/tuixent-la-vansa/tuixent-la-vansa-relieve.d3d2044da5.bin",
+    "laminaPequena": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-pequena.87e03aabeb.webp",
+    "laminaGrande": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-grande.6dca0082fc.webp",
+    "vectores": "/3d/tuixent-la-vansa/tuixent-la-vansa-vectores.e97eec06b3.json",
+    "arboles": "/3d/tuixent-la-vansa/tuixent-la-vansa-arboles.6d00fc23cf.bin"
+   },
+   "bytes": {
+    "relieve": 156432,
+    "laminaPequena": 176672,
+    "laminaGrande": 624076,
+    "vectores": 9024,
+    "arboles": 73137
+   }
+  }
+ ]
+}

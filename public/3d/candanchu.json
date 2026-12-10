@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "candanchu",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "candanchu",
+   "nombre": null,
+   "origen": [
+    42.78151,
+    -0.541865
+   ],
+   "x0": -1993.5,
+   "y0": -2245.5,
+   "celda": 9,
+   "nx": 444,
+   "ny": 500,
+   "cotas": {
+    "min": 1255,
+    "max": 2638
+   },
+   "lamina": {
+    "ancho": 1772,
+    "alto": 1996
+   },
+   "vista": 204,
+   "arboles": 13433,
+   "archivos": {
+    "relieve": "/3d/candanchu/candanchu-relieve.68c315ef88.bin",
+    "laminaPequena": "/3d/candanchu/candanchu-lamina-pequena.8b5f04c604.webp",
+    "laminaGrande": "/3d/candanchu/candanchu-lamina-grande.f63e458d54.webp",
+    "vectores": "/3d/candanchu/candanchu-vectores.01ed8b74f4.json",
+    "arboles": "/3d/candanchu/candanchu-arboles.880a67cad3.bin"
+   },
+   "bytes": {
+    "relieve": 170124,
+    "laminaPequena": 123002,
+    "laminaGrande": 242470,
+    "vectores": 40501,
+    "arboles": 73362
+   }
+  }
+ ]
+}

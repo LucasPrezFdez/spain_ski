@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "santa-ines",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "santa-ines",
+   "nombre": null,
+   "origen": [
+    42.038015,
+    -2.78249
+   ],
+   "x0": -1095,
+   "y0": -877.5,
+   "celda": 5,
+   "nx": 439,
+   "ny": 352,
+   "cotas": {
+    "min": 1485,
+    "max": 1954
+   },
+   "lamina": {
+    "ancho": 1752,
+    "alto": 1404
+   },
+   "vista": 102,
+   "arboles": 13469,
+   "archivos": {
+    "relieve": "/3d/santa-ines/santa-ines-relieve.3123a56aeb.bin",
+    "laminaPequena": "/3d/santa-ines/santa-ines-lamina-pequena.943f9053f0.webp",
+    "laminaGrande": "/3d/santa-ines/santa-ines-lamina-grande.0d968fe783.webp",
+    "vectores": "/3d/santa-ines/santa-ines-vectores.5dd3062876.json",
+    "arboles": "/3d/santa-ines/santa-ines-arboles.254c75d276.bin"
+   },
+   "bytes": {
+    "relieve": 72903,
+    "laminaPequena": 127666,
+    "laminaGrande": 310806,
+    "vectores": 1471,
+    "arboles": 74264
+   }
+  }
+ ]
+}

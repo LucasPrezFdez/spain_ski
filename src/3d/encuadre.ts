@@ -35,11 +35,14 @@ function caben(camara: PerspectiveCamera, e: Encuadre, puntos: Vector3[]): boole
   return true;
 }
 
-/** Distancia mínima (búsqueda binaria en escala logarítmica) a la que caben los puntos. */
-function distanciaPara(camara: PerspectiveCamera, e: Encuadre, puntos: Vector3[], max: number): number {
-  let lo = 250,
+/**
+ * Distancia mínima (búsqueda binaria en escala logarítmica) a la que caben los puntos, sin bajar de `min`.
+ */
+function distanciaPara(camara: PerspectiveCamera, e: Encuadre, puntos: Vector3[], max: number, min: number): number {
+  let lo = min,
     hi = max;
   if (!caben(camara, { ...e, distancia: hi }, puntos)) return hi;
+  if (caben(camara, { ...e, distancia: lo }, puntos)) return lo;
   for (let i = 0; i < 24; i++) {
     const medio = Math.sqrt(lo * hi);
     if (caben(camara, { ...e, distancia: medio }, puntos)) hi = medio;
@@ -72,6 +75,9 @@ function fraccionVisible(r: Relieve, e: Encuadre, puntos: Vector3[]): number {
   return puntos.length ? n / puntos.length : 1;
 }
 
+/** Metros desde los que se mira, como poco, al abrir una escena. */
+export const DISTANCIA_MINIMA = 2000;
+
 export function encuadreInicial(
   camara: PerspectiveCamera,
   r: Relieve,
@@ -82,6 +88,8 @@ export function encuadreInicial(
   const prueba = camara.clone();
   prueba.updateProjectionMatrix();
   const maxDist = Math.max(r.nx, r.ny) * r.celda * 2;
+  // Las estaciones pequeñas no se miran de cerca: con el valle y las cumbres alrededor se entiende dónde están
+  const minDist = Math.min(DISTANCIA_MINIMA, maxDist);
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
@@ -101,7 +109,7 @@ export function encuadreInicial(
   const objetivo = new Vector3(cx, cy, altura(r, cx, cy));
   const con = (rumbo: number): Encuadre => {
     let e: Encuadre = { objetivo, distancia: maxDist, rumbo, inclinacion };
-    e = { ...e, distancia: distanciaPara(prueba, e, puntos, maxDist) };
+    e = { ...e, distancia: distanciaPara(prueba, e, puntos, maxDist, minDist) };
     // Centrado en vertical: se adelanta o se retrasa el objetivo hasta que el dominio queda en medio de la pantalla
     for (let i = 0; i < 3; i++) {
       const medio = centroVertical(prueba, e, puntos);
@@ -111,7 +119,7 @@ export function encuadreInicial(
       const x = e.objetivo.x + Math.sin(ang) * medio * fondo,
         y = e.objetivo.y + Math.cos(ang) * medio * fondo;
       e = { ...e, objetivo: new Vector3(x, y, altura(r, x, y)) };
-      e = { ...e, distancia: distanciaPara(prueba, e, puntos, maxDist) };
+      e = { ...e, distancia: distanciaPara(prueba, e, puntos, maxDist, minDist) };
     }
     return e;
   };

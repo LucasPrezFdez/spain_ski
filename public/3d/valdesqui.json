@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "valdesqui",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "valdesqui",
+   "nombre": null,
+   "origen": [
+    40.796625,
+    -3.971125
+   ],
+   "x0": -1480.5,
+   "y0": -1718.5,
+   "celda": 7,
+   "nx": 424,
+   "ny": 492,
+   "cotas": {
+    "min": 1591,
+    "max": 2279
+   },
+   "lamina": {
+    "ancho": 1692,
+    "alto": 1964
+   },
+   "vista": 168,
+   "arboles": 13384,
+   "archivos": {
+    "relieve": "/3d/valdesqui/valdesqui-relieve.c2b29c11a5.bin",
+    "laminaPequena": "/3d/valdesqui/valdesqui-lamina-pequena.5ede57d6ed.webp",
+    "laminaGrande": "/3d/valdesqui/valdesqui-lamina-grande.5e427eb7d8.webp",
+    "vectores": "/3d/valdesqui/valdesqui-vectores.e261fe658f.json",
+    "arboles": "/3d/valdesqui/valdesqui-arboles.d0480805e0.bin"
+   },
+   "bytes": {
+    "relieve": 118115,
+    "laminaPequena": 51020,
+    "laminaGrande": 117772,
+    "vectores": 23238,
+    "arboles": 72998
+   }
+  }
+ ]
+}

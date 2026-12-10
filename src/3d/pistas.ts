@@ -6,13 +6,22 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { DIFICULTADES, esDificultad } from '../lib/dificultad.ts';
 import { altura } from './relieve.ts';
-import type { PistaVector, Relieve } from './tipos.ts';
+import type { PistaVector, Relieve, Suelo } from './tipos.ts';
 
 /** Metros sobre el suelo: con el desplazamiento de polígono del terreno basta para que no se hundan. */
 export const ALZADO = 1.5;
 
-/** Puntos (x, y, z) de una polilínea pegada al terreno, con un vértice cada media celda como mucho. */
-export function drapear(r: Relieve, c: number[], alzado = ALZADO, cerrar = false): number[] {
+/**
+ * Puntos (x, y, z) de una polilínea pegada al terreno, con un vértice cada media celda como mucho. `suelo` es la
+ * malla que se dibuja: en gama baja va a medio detalle y recorta las lomas, así que el relieve completo no vale.
+ */
+export function drapear(
+  r: Relieve,
+  c: number[],
+  alzado = ALZADO,
+  cerrar = false,
+  suelo: Suelo = (x, y) => altura(r, x, y),
+): number[] {
   const paso = r.celda / 2;
   const sal: number[] = [];
   const n = c.length / 2;
@@ -27,7 +36,7 @@ export function drapear(r: Relieve, c: number[], alzado = ALZADO, cerrar = false
       const t = s / trozos;
       const x = ax + (bx - ax) * t,
         y = ay + (by - ay) * t;
-      sal.push(x, y, altura(r, x, y) + alzado);
+      sal.push(x, y, suelo(x, y) + alzado);
     }
   }
   return sal;
@@ -85,7 +94,12 @@ function capa(
   return { linea, mat };
 }
 
-export function crearPistas(r: Relieve, pistas: PistaVector[], anchoBase = 1): CapaPistas {
+export function crearPistas(
+  r: Relieve,
+  pistas: PistaVector[],
+  anchoBase = 1,
+  suelo: Suelo = (x, y) => altura(r, x, y),
+): CapaPistas {
   const grupo = new Group();
   grupo.name = 'pistas';
   const materiales: LineMaterial[] = [];
@@ -98,7 +112,7 @@ export function crearPistas(r: Relieve, pistas: PistaVector[], anchoBase = 1): C
   const ordenDe = (p: PistaVector) => DIFICULTADES[esDificultad(p.d) ? p.d : 'sin-dato'].orden;
   const orden = [...pistas].sort((a, b) => (b.a ? 1 : 0) - (a.a ? 1 : 0) || ordenDe(a) - ordenDe(b));
   for (const p of orden) {
-    const puntos = drapear(r, p.c, ALZADO, !!p.a);
+    const puntos = drapear(r, p.c, ALZADO, !!p.a, suelo);
     if (puntos.length < 6) continue;
     dibujadas.push({ pista: p, puntos });
     const info = DIFICULTADES[esDificultad(p.d) ? p.d : 'sin-dato'];

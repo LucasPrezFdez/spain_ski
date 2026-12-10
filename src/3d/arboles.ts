@@ -13,7 +13,7 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { altura } from './relieve.ts';
-import type { Arbol, Relieve } from './tipos.ts';
+import type { Arbol, Relieve, Suelo } from './tipos.ts';
 
 /** Conífera: dos conos apilados, con la base en z = 0 y 1 m de alto. */
 function geometriaConifera() {
@@ -27,7 +27,12 @@ function geometriaFrondosa() {
 }
 
 /** Árboles de la escena; `maximo` limita cuántos se dibujan (gama baja), repartidos por igual. */
-export function crearArboles(r: Relieve, a: Arbol[], maximo = Infinity): Group {
+export function crearArboles(
+  r: Relieve,
+  a: Arbol[],
+  maximo = Infinity,
+  suelo: Suelo = (x, y) => altura(r, x, y),
+): Group {
   const grupo = new Group();
   grupo.name = 'arboles';
   const n = a.length;
@@ -54,7 +59,7 @@ export function crearArboles(r: Relieve, a: Arbol[], maximo = Infinity): Group {
       // Giro y tono algo distintos en cada árbol, con la posición como semilla
       const semilla = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
       m.compose(
-        new Vector3(x, y, altura(r, x, y) - 0.6),
+        new Vector3(x, y, suelo(x, y) - 0.6),
         q.setFromAxisAngle(eje, semilla * Math.PI * 2),
         new Vector3(e.ancho * esc, e.ancho * esc, e.alto * esc),
       );

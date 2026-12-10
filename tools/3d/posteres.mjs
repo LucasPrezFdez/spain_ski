@@ -5,7 +5,7 @@
 // y el índice public/3d/posteres.json. Se generan en local y van al repositorio: Cloudflare compila sin GPU ni red.
 // Necesita la web compilada (npm run build); levanta su propio `astro preview` salvo que se le pase --url.
 // Uso: node tools/3d/posteres.mjs [estación…] [--url http://localhost:4330]
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,7 +92,15 @@ try {
   }
 } finally {
   await nav.close();
-  servidor?.kill();
+  if (servidor) {
+    // En Windows, kill() cierra el cmd.exe intermedio pero no el Node de Astro: se para por su propia orden
+    servidor.kill();
+    spawnSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['astro', 'preview', 'stop'], {
+      cwd: ruta(),
+      stdio: 'ignore',
+      shell: process.platform === 'win32',
+    });
+  }
   const ordenado = Object.fromEntries(Object.entries(indice).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(archivoIndice, JSON.stringify(ordenado, null, 1) + '\n');
 }

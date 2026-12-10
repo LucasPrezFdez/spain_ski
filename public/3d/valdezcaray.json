@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "valdezcaray",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "valdezcaray",
+   "nombre": null,
+   "origen": [
+    42.250575,
+    -2.969535
+   ],
+   "x0": -1647.7,
+   "y0": -1566.5,
+   "celda": 6.5,
+   "nx": 508,
+   "ny": 483,
+   "cotas": {
+    "min": 1233,
+    "max": 2269
+   },
+   "lamina": {
+    "ancho": 2028,
+    "alto": 1928
+   },
+   "vista": 156,
+   "arboles": 13467,
+   "archivos": {
+    "relieve": "/3d/valdezcaray/valdezcaray-relieve.f4d3b4f549.bin",
+    "laminaPequena": "/3d/valdezcaray/valdezcaray-lamina-pequena.0ccd1719b2.webp",
+    "laminaGrande": "/3d/valdezcaray/valdezcaray-lamina-grande.00138a4161.webp",
+    "vectores": "/3d/valdezcaray/valdezcaray-vectores.56cf0ae13d.json",
+    "arboles": "/3d/valdezcaray/valdezcaray-arboles.43e056d3d7.bin"
+   },
+   "bytes": {
+    "relieve": 139592,
+    "laminaPequena": 92054,
+    "laminaGrande": 169524,
+    "vectores": 15102,
+    "arboles": 73588
+   }
+  }
+ ]
+}

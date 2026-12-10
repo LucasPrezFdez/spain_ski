@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "vallter",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "vallter",
+   "nombre": null,
+   "origen": [
+    42.425955,
+    2.255295
+   ],
+   "x0": -1757,
+   "y0": -1596,
+   "celda": 7,
+   "nx": 503,
+   "ny": 457,
+   "cotas": {
+    "min": 1781,
+    "max": 2870
+   },
+   "lamina": {
+    "ancho": 2008,
+    "alto": 1824
+   },
+   "vista": 275,
+   "arboles": 13401,
+   "archivos": {
+    "relieve": "/3d/vallter/vallter-relieve.37e68972f6.bin",
+    "laminaPequena": "/3d/vallter/vallter-lamina-pequena.4655304c4d.webp",
+    "laminaGrande": "/3d/vallter/vallter-lamina-grande.4a3804ce30.webp",
+    "vectores": "/3d/vallter/vallter-vectores.1538647142.json",
+    "arboles": "/3d/vallter/vallter-arboles.80d85444d4.bin"
+   },
+   "bytes": {
+    "relieve": 150607,
+    "laminaPequena": 113318,
+    "laminaGrande": 218158,
+    "vectores": 14604,
+    "arboles": 74454
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "estacion": "navacerrada",
+ "atribucion": "Relieve: MDT05 © IGN (CC BY 4.0) y Terrain Tiles · Pistas, remontes y bosques © colaboradores de OpenStreetMap (ODbL)",
+ "escenas": [
+  {
+   "id": "navacerrada",
+   "nombre": null,
+   "origen": [
+    40.788065,
+    -4.003015
+   ],
+   "x0": -1901.2,
+   "y0": -1102.5,
+   "celda": 7.5,
+   "nx": 508,
+   "ny": 295,
+   "cotas": {
+    "min": 1558,
+    "max": 2255
+   },
+   "lamina": {
+    "ancho": 2028,
+    "alto": 1176
+   },
+   "vista": 123,
+   "arboles": 13365,
+   "archivos": {
+    "relieve": "/3d/navacerrada/navacerrada-relieve.b6098caf95.bin",
+    "laminaPequena": "/3d/navacerrada/navacerrada-lamina-pequena.bfcdacf3a1.webp",
+    "laminaGrande": "/3d/navacerrada/navacerrada-lamina-grande.f19a6c4de6.webp",
+    "vectores": "/3d/navacerrada/navacerrada-vectores.8cf3f13bd8.json",
+    "arboles": "/3d/navacerrada/navacerrada-arboles.d8cdbf1823.bin"
+   },
+   "bytes": {
+    "relieve": 89502,
+    "laminaPequena": 82832,
+    "laminaGrande": 246926,
+    "vectores": 11765,
+    "arboles": 73016
+   }
+  }
+ ]
+}
