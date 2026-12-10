@@ -1,9 +1,9 @@
 // Nombres sobre el mapa en HTML: cumbres, pueblos, remontes y pistas. Se colocan por prioridad sin solaparse y
 // se ocultan los que tapa el relieve.
 import { Vector3, type PerspectiveCamera } from 'three';
-import { DIFICULTADES, esDificultad } from '../lib/dificultad.ts';
+import { DIFICULTADES, type Dificultad } from '../lib/dificultad.ts';
 import { fmtN } from '../lib/formato.ts';
-import type { PistaDibujada } from './pistas.ts';
+import { dificultadDe, type PistaDibujada } from './pistas.ts';
 import { altura, visible } from './relieve.ts';
 import type { RemonteDibujado } from './remontes.ts';
 import type { Relieve, Vectores } from './tipos.ts';
@@ -19,6 +19,8 @@ interface Candidata {
   w: number;
   h: number;
   puesta: boolean;
+  /** Solo en las pistas: se oculta con su dificultad */
+  dificultad?: Dificultad;
 }
 
 const MAXIMO = 48;
@@ -27,6 +29,8 @@ const HOLGURA = 4;
 export interface Etiquetas {
   actualizar(camara: PerspectiveCamera, ancho: number, alto: number): void;
   mostrar(clase: ClaseEtiqueta, si: boolean): void;
+  /** Oculta los nombres de las pistas de esas dificultades */
+  filtrarPistas(ocultas: ReadonlySet<Dificultad>): void;
   destruir(): void;
 }
 
@@ -66,6 +70,7 @@ export function crearEtiquetas(
 ): Etiquetas {
   const lista: Candidata[] = [];
   const ocultas = new Set<ClaseEtiqueta>();
+  let difOcultas: ReadonlySet<Dificultad> = new Set();
   const nueva = (
     clase: ClaseEtiqueta,
     x: number,
@@ -107,8 +112,9 @@ export function crearEtiquetas(
   }
   for (const d of [...porGrupo.values()].sort((a, b) => largo(b.puntos) - largo(a.puntos))) {
     const [x, y, z] = enRecorrido(d.puntos, 0.45);
-    const dif = esDificultad(d.pista.d) ? d.pista.d : 'sin-dato';
+    const dif = dificultadDe(d.pista);
     nueva('pista', x, y, z + 2, d.pista.n, undefined, DIFICULTADES[dif].colorTexto);
+    lista.at(-1)!.dificultad = dif;
   }
   for (const p of v.refugios) nueva('refugio', p.p[0], p.p[1], altura(r, p.p[0], p.p[1]) + 3, p.n);
 
@@ -141,7 +147,7 @@ export function crearEtiquetas(
       let n = 0;
       for (const c of lista) {
         let poner = false;
-        if (n < MAXIMO && !ocultas.has(c.clase)) {
+        if (n < MAXIMO && !ocultas.has(c.clase) && !(c.dificultad && difOcultas.has(c.dificultad))) {
           v3.set(c.x, c.y, c.z).project(camara);
           if (v3.z < 1 && Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1) {
             const px = ((v3.x + 1) / 2) * ancho,
@@ -174,6 +180,9 @@ export function crearEtiquetas(
     mostrar(clase, si) {
       if (si) ocultas.delete(clase);
       else ocultas.add(clase);
+    },
+    filtrarPistas(o) {
+      difOcultas = new Set(o);
     },
     destruir() {
       for (const c of lista) c.el.remove();

@@ -3,7 +3,14 @@
 // Con analítica (tools/3d/analitica.mjs), cada pista lleva su desnivel y su pendiente, y cada remonte su desnivel.
 import { DIFICULTADES, type Dificultad } from '../../lib/dificultad.ts';
 import { fmtKm, fmtN } from '../../lib/formato.ts';
-import { agruparPistas, listaRemontes, type Analitica, type DatosPistas } from '../../lib/pistas.ts';
+import {
+  agruparPistas,
+  listaRemontes,
+  resumenGrupo,
+  sustantivoPista,
+  type Analitica,
+  type DatosPistas,
+} from '../../lib/pistas.ts';
 import IconoDificultad from '../ui/IconoDificultad.astro';
 
 interface Props {
@@ -17,12 +24,6 @@ const grupos = agruparPistas(datos.pistas, analitica);
 const remontes = listaRemontes(datos.remontes, analitica);
 const conDesnivel = remontes.some((r) => r.desnivel != null);
 const n = (x: number, uno: string, varios: string) => `${fmtN(x)} ${x === 1 ? uno : varios}`;
-const NOMBRE: Partial<Record<Dificultad, [string, string]>> = {
-  nordica: ['circuito', 'circuitos'],
-  itinerario: ['itinerario', 'itinerarios'],
-  snowpark: ['snowpark', 'snowparks'],
-};
-const nombre = (d: Dificultad): [string, string] => NOMBRE[d] ?? ['pista', 'pistas'];
 const circuito = (d: Dificultad) => d === 'nordica' || d === 'trineo';
 const m = (x: number | undefined) => (x == null ? '–' : `${fmtN(x)} m`);
 const pc = (x: number | undefined) => (x == null ? '–' : `${fmtN(x)} %`);
@@ -34,18 +35,14 @@ const kmTabla = (metros: number) => (metros < 10000 ? `${km1.format(metros / 100
 
 <div class="listas" data-listas>
   {grupos.map((g) => {
-    const total = g.pistas.length + g.sinNombre;
     const medidas = g.pistas.some((p) => p.medidas);
-    const [uno] = nombre(g.dificultad);
+    const [uno] = sustantivoPista(g.dificultad);
     return (
       <details>
         <summary>
           <IconoDificultad dificultad={g.dificultad} />
           <span class="nombre">{DIFICULTADES[g.dificultad].plural}</span>
-          <span class="resumen num">
-            {g.pistas.length ? n(g.pistas.length, ...nombre(g.dificultad)) : n(total, 'tramo', 'tramos')} ·{' '}
-            {fmtKm(g.metros / 1000)}
-          </span>
+          <span class="resumen num">{resumenGrupo(g)}</span>
         </summary>
         {medidas ? (
           <div class="tabla">

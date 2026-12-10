@@ -4,6 +4,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Manifiesto } from '../../3d/tipos.ts';
+import { leerPistas } from '../../lib/datos-pistas.ts';
+import { DIFICULTADES } from '../../lib/dificultad.ts';
+import { fmtN } from '../../lib/formato.ts';
+import { agruparPistas, resumenGrupo } from '../../lib/pistas.ts';
 import { posterDe } from '../../lib/posteres.ts';
 
 interface Props {
@@ -17,12 +21,25 @@ const escenas = manifiesto.escenas;
 const primera = escenas[0]!;
 const conPoster = !!posterDe(id);
 const poster = posterDe(id)?.reserva ?? primera.archivos.laminaPequena;
+// Pistas y remontes se muestran y se ocultan desde la leyenda
 const capas = [
-  { id: 'pistas', texto: 'Pistas' },
-  { id: 'remontes', texto: 'Remontes' },
   { id: 'arboles', texto: 'Árboles y edificios' },
   { id: 'nombres', texto: 'Nombres' },
 ];
+// Leyenda de cada escena: las pistas de OSM que caen en ella, agrupadas y contadas como en la lista de la ficha
+const osm = leerPistas(id);
+const leyendas = escenas.map((e) => {
+  const v = JSON.parse(readFileSync(join(publico, e.archivos.vectores), 'utf8')) as {
+    pistas: { id: number }[];
+    remontes: unknown[];
+  };
+  const ids = new Set(v.pistas.map((p) => p.id));
+  return {
+    escena: e,
+    grupos: agruparPistas((osm?.pistas ?? []).filter((p) => ids.has(p.id))),
+    remontes: v.remontes.length,
+  };
+});
 const ayudaId = `v3-ayuda-${id}`;
 ---
 
@@ -49,6 +66,49 @@ const ayudaId = `v3-ayuda-${id}`;
         ))}
       </div>
     )}
+
+    <details class:list={['v3-leyenda', { 'v3-bajo-escenas': escenas.length > 1 }]} open data-leyenda>
+      <summary>Leyenda</summary>
+      {leyendas.map((l, i) => (
+        <fieldset data-leyenda-escena={l.escena.id} hidden={i > 0}>
+          <legend class="vh">
+            {escenas.length > 1 ? `Qué se ve en el mapa de ${l.escena.nombre ?? l.escena.id}` : 'Qué se ve en el mapa'}
+          </legend>
+          {l.grupos.map((g) => {
+            const d = DIFICULTADES[g.dificultad];
+            return (
+              <label>
+                <input type="checkbox" data-dificultad={g.dificultad} checked />
+                <svg class="v3-trazo" viewBox="0 0 26 8" aria-hidden="true">
+                  <path
+                    d="M3 4h20"
+                    stroke={d.color}
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-dasharray={d.discontinua ? '5 4' : undefined}
+                  />
+                </svg>
+                <span class="v3-ley-nombre">{d.plural}</span>
+                <span class="v3-ley-cifra num">{resumenGrupo(g)}</span>
+              </label>
+            );
+          })}
+          {l.remontes > 0 && (
+            <label>
+              <input type="checkbox" data-capa="remontes" checked />
+              <svg class="v3-trazo" viewBox="0 0 26 8" aria-hidden="true">
+                <path d="M3 4h20" stroke="#1b2433" stroke-width="1.6" />
+                <circle cx="5" cy="4" r="2" fill="#1b2433" />
+                <circle cx="13" cy="4" r="2" fill="#1b2433" />
+                <circle cx="21" cy="4" r="2" fill="#1b2433" />
+              </svg>
+              <span class="v3-ley-nombre">Remontes</span>
+              <span class="v3-ley-cifra num">{fmtN(l.remontes)}</span>
+            </label>
+          )}
+        </fieldset>
+      ))}
+    </details>
 
     <div class="v3-controles">
       <button type="button" data-restablecer title="Volver a la vista inicial (Inicio)">
@@ -399,6 +459,94 @@ const ayudaId = `v3-ayuda-${id}`;
     color: #fff;
   }
 
+  /* Leyenda: qué es cada línea, cuántas hay y una casilla para quitarlas del mapa */
+  .v3-leyenda {
+    position: absolute;
+    top: var(--e-3);
+    left: var(--e-3);
+    max-width: min(21rem, calc(100% - 4.5rem));
+    border: 1px solid #b9c4d2;
+    border-radius: var(--r-s);
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(10 30 60 / 0.12);
+    font-size: var(--t-s);
+  }
+  .v3-leyenda.v3-bajo-escenas {
+    top: calc(var(--e-3) + 2.5rem + var(--e-2));
+  }
+  .v3-leyenda > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+    min-height: 2.25rem;
+    padding: 0 var(--e-3);
+    list-style: none;
+    cursor: pointer;
+    font: 700 var(--t-xs) / 1 var(--fuente-rotulo-pila);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+  }
+  .v3-leyenda > summary::-webkit-details-marker {
+    display: none;
+  }
+  .v3-leyenda > summary::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.1rem;
+  }
+  .v3-leyenda[open] > summary::after {
+    rotate: 225deg;
+    translate: 0 0.1rem;
+  }
+  .v3-leyenda > summary:hover {
+    background: #eef3f9;
+  }
+  .v3-leyenda > summary:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+  .v3-leyenda fieldset {
+    display: grid;
+    margin: 0;
+    padding: var(--e-1) var(--e-3) var(--e-2);
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+  }
+  .v3-leyenda fieldset[hidden] {
+    display: none;
+  }
+  .v3-leyenda label {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 1.75rem;
+    cursor: pointer;
+  }
+  .v3-trazo {
+    flex: none;
+    width: 1.625rem;
+    height: 0.5rem;
+  }
+  .v3-ley-nombre {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .v3-ley-cifra {
+    margin-left: var(--e-3);
+    white-space: nowrap;
+    font-size: var(--t-xs);
+    color: #475569;
+  }
+  .v3-leyenda input:not(:checked) ~ * {
+    opacity: 0.45;
+  }
+
   /* Ficha de la pista o el remonte elegido */
   .v3-ficha {
     position: absolute;
@@ -577,8 +725,8 @@ const ayudaId = `v3-ayuda-${id}`;
   }
 
   /* Sin visor (sin JS, sin WebGL, esperando o en táctil fuera de pantalla completa): fuera los controles */
-  visor-3d:not([data-estado='listo']) :is(.v3-controles, .v3-escenas, .v3-ficha, .v3-ayuda),
-  visor-3d[data-tactil]:not([data-pantalla]) :is(.v3-controles, .v3-ficha, .v3-ayuda) {
+  visor-3d:not([data-estado='listo']) :is(.v3-controles, .v3-escenas, .v3-leyenda, .v3-ficha, .v3-ayuda),
+  visor-3d[data-tactil]:not([data-pantalla]) :is(.v3-controles, .v3-leyenda, .v3-ficha, .v3-ayuda) {
     display: none;
   }
   visor-3d[data-tactil]:not([data-pantalla]) .v3-escenas {
@@ -618,7 +766,8 @@ const ayudaId = `v3-ayuda-${id}`;
     border: 0;
     border-radius: 0;
   }
-  visor-3d[data-captura] :is(.v3-controles, .v3-escenas, .v3-ficha, .v3-ayuda, .v3-aviso, .v3-estado, .v3-escala) {
+  visor-3d[data-captura]
+    :is(.v3-controles, .v3-escenas, .v3-leyenda, .v3-ficha, .v3-ayuda, .v3-aviso, .v3-estado, .v3-escala) {
     display: none !important;
   }
 

@@ -68,6 +68,9 @@ test.describe('escritorio', () => {
     await expect(visor(page)).toHaveAttribute('data-escena', 'panticosa', { timeout: 30_000 });
     await expect(visor(page).locator('[data-ficha]')).toContainText('Petrosos');
     await expect(visor(page).getByRole('button', { name: 'Panticosa' })).toHaveAttribute('aria-pressed', 'true');
+    // La leyenda es la de la zona que se ve
+    await expect(visor(page).locator('[data-leyenda-escena="panticosa"]')).toBeVisible();
+    await expect(visor(page).locator('[data-leyenda-escena="formigal"]')).toBeHidden();
     await visor(page).getByRole('button', { name: 'Formigal' }).click();
     await expect(visor(page)).toHaveAttribute('data-escena', 'formigal', { timeout: 30_000 });
   });
@@ -96,8 +99,15 @@ test.describe('escritorio', () => {
     const caja = (await visor(page).boundingBox())!;
     await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
     const y = await page.evaluate(() => scrollY);
+    // El aviso dura 1,6 s: con varios navegadores dibujando a la vez, se apunta que ha salido en vez de mirarlo a tiempo
+    await page.evaluate(() => {
+      const aviso = document.querySelector<HTMLElement>('visor-3d [data-aviso]')!;
+      new MutationObserver(() => {
+        if (!aviso.hidden) aviso.dataset.visto = '1';
+      }).observe(aviso, { attributes: true, attributeFilter: ['hidden'] });
+    });
     await page.mouse.wheel(0, 200);
-    await expect(visor(page).locator('[data-aviso]')).toBeVisible();
+    await expect(visor(page).locator('[data-aviso]')).toHaveAttribute('data-visto', '1');
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(y);
   });
 
@@ -108,6 +118,34 @@ test.describe('escritorio', () => {
     await visor(page).locator('[data-lienzo]').focus();
     await page.keyboard.press('-');
     await expect(visor(page).locator('.et:not([hidden])')).toHaveCount(0);
+  });
+
+  test('leyenda: las cifras de la lista y una casilla por dificultad', async ({ page }) => {
+    await cargar(page, '/estacion/sierra-nevada/');
+    const leyenda = visor(page).locator('[data-leyenda-escena]:not([hidden])');
+    const rojas = leyenda.locator('label', { hasText: 'Rojas' });
+    // Las mismas cifras que la lista de la ficha
+    const enLista = await page.locator('[data-listas] summary', { hasText: 'Rojas' }).locator('.resumen').innerText();
+    await expect(rojas.locator('.v3-ley-cifra')).toHaveText(enLista);
+    const colorRoja = (
+      await visor(page)
+        .locator('.et-pista')
+        .evaluateAll((es) => es.map((e) => (e as HTMLElement).style.getPropertyValue('--c')))
+    ).includes('#c62a22');
+    expect(colorRoja).toBe(true);
+    // Sin las rojas no queda ningún nombre de pista roja
+    await rojas.getByRole('checkbox').uncheck();
+    await visor(page).locator('[data-lienzo]').focus();
+    await page.keyboard.press('-');
+    await expect
+      .poll(() =>
+        visor(page)
+          .locator('.et-pista:not([hidden])')
+          .evaluateAll((es) => es.map((e) => (e as HTMLElement).style.getPropertyValue('--c'))),
+      )
+      .not.toContain('#c62a22');
+    await rojas.getByRole('checkbox').check();
+    await expect(rojas.getByRole('checkbox')).toBeChecked();
   });
 
   test('sin errores de accesibilidad con el visor cargado', async ({ page }) => {

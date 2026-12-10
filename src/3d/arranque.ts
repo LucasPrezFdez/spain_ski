@@ -3,6 +3,7 @@
 // - En táctil: con «Explorar en 3D», a pantalla completa (para no secuestrar el desplazamiento de la página).
 // - Sin WebGL2: se queda el póster con un enlace al mapa 2D.
 // - ?captura=1 (pósteres): enseguida, sin interfaz, y marca data-listo cuando está dibujado.
+import type { Dificultad } from '../lib/dificultad.ts';
 import { cuandoVisible } from '../scripts/cuando-visible.ts';
 import { ajustesDe, elegirGama, hayWebGL2 } from './calidad.ts';
 import type { Manifiesto } from './tipos.ts';
@@ -84,9 +85,14 @@ class Visor3D extends HTMLElement {
     } catch {
       /* sin almacenamiento */
     }
+    // Cada zona tiene su leyenda: la misma casilla puede estar varias veces y todas cambian a la vez
+    const iguales = (atributo: string, valor: string, si: boolean) => {
+      for (const o of this.querySelectorAll<HTMLInputElement>(`[${atributo}="${valor}"]`)) o.checked = si;
+    };
     for (const c of this.querySelectorAll<HTMLInputElement>('[data-capa]')) {
       if (guardadas[c.dataset.capa!] === false) c.checked = false;
       c.addEventListener('change', () => {
+        iguales('data-capa', c.dataset.capa!, c.checked);
         this.visor?.capa(c.dataset.capa!, c.checked);
         guardadas[c.dataset.capa!] = c.checked;
         try {
@@ -96,6 +102,21 @@ class Visor3D extends HTMLElement {
         }
       });
     }
+    // Dificultades de la leyenda: no se guardan, cada estación empieza con todas
+    for (const c of this.querySelectorAll<HTMLInputElement>('[data-dificultad]'))
+      c.addEventListener('change', () => {
+        iguales('data-dificultad', c.dataset.dificultad!, c.checked);
+        this.visor?.dificultad(c.dataset.dificultad as Dificultad, c.checked);
+      });
+    // La leyenda de la zona que se ve
+    this.addEventListener('visor:escena', (e) => {
+      const id = (e as CustomEvent<string>).detail;
+      for (const f of this.querySelectorAll<HTMLElement>('[data-leyenda-escena]'))
+        f.hidden = f.dataset.leyendaEscena !== id;
+    });
+    // En pantallas pequeñas, la leyenda empieza plegada para dejar ver el mapa
+    const leyenda = this.querySelector<HTMLDetailsElement>('[data-leyenda]');
+    if (leyenda && (this.tactil || matchMedia('(max-width: 40rem)').matches)) leyenda.open = false;
     document.addEventListener('fullscreenchange', this.alCambiarPantalla);
     this.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && this.dataset.pantalla === '1' && !document.fullscreenElement)
@@ -195,6 +216,8 @@ class Visor3D extends HTMLElement {
       });
       for (const c of this.querySelectorAll<HTMLInputElement>('[data-capa]'))
         if (!c.checked) this.visor.capa(c.dataset.capa!, false);
+      for (const c of this.querySelectorAll<HTMLInputElement>('[data-dificultad]'))
+        if (!c.checked) this.visor.dificultad(c.dataset.dificultad as Dificultad, false);
     } catch (e) {
       console.error('[visor 3D]', e);
       this.dataset.estado = 'error';

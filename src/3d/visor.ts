@@ -19,6 +19,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
+import type { Dificultad } from '../lib/dificultad.ts';
 import { norm } from '../lib/texto.ts';
 import { crearArboles } from './arboles.ts';
 import type { Ajustes } from './calidad.ts';
@@ -27,7 +28,7 @@ import { cargarEscena, cargarImagen, type DatosEscena } from './carga.ts';
 import { crearEdificios } from './edificios.ts';
 import { encuadreInicial, muestrear } from './encuadre.ts';
 import { crearEtiquetas, type ClaseEtiqueta, type Etiquetas } from './etiquetas.ts';
-import { crearPistas, type CapaPistas } from './pistas.ts';
+import { crearPistas, dificultadDe, type CapaPistas } from './pistas.ts';
 import { altura, dentro } from './relieve.ts';
 import { crearRemontes, type CapaRemontes } from './remontes.ts';
 import { alturaMalla, crearTerreno, crearZocalo, zocalo } from './terreno.ts';
@@ -51,6 +52,8 @@ export interface Visor {
   restablecer(): void;
   mirarAlNorte(): void;
   capa(nombre: string, visible: boolean): void;
+  /** Muestra u oculta las pistas de una dificultad, con sus nombres */
+  dificultad(d: Dificultad, visible: boolean): void;
   ajustarInteraccion(): void;
   /** Elige la pista (con su dificultad, si se da) o el remonte con ese nombre; false si no está en la escena */
   seleccionarPorNombre(nombre: string, tipo: 'pista' | 'remonte', dificultad?: string): boolean;
@@ -325,6 +328,10 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     actual = null;
     escena.add(...objetos);
     const etiquetas = crearEtiquetas(capaEtiquetas, r, datos.vectores, pistas.dibujadas, remontes.dibujados);
+    if (difOcultas.size) {
+      pistas.filtrar(difOcultas);
+      etiquetas.filtrarPistas(difOcultas);
+    }
     for (const c of ocultas) aplicarCapa(c, false, { pistas, remontes, etiquetas, objetos });
     const inicial = calcularInicial({ esc, datos, pistas, remontes });
     actual = { esc, datos, objetos, pistas, remontes, etiquetas, lamina, terreno, inicial, grande: 'no' };
@@ -335,6 +342,7 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     if (!vigente()) return;
     raiz.dataset.escena = esc.id;
     raiz.dataset.estado = 'listo';
+    raiz.dispatchEvent(new CustomEvent('visor:escena', { detail: esc.id }));
     raiz.removeAttribute('aria-busy');
     for (const b of raiz.querySelectorAll<HTMLButtonElement>('[data-escena]'))
       b.setAttribute('aria-pressed', String(b.dataset.escena === esc.id));
@@ -360,8 +368,9 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
     console.info(`[visor] ${actual.esc.id}: ${bajo} de ${total} puntos de pista bajo la malla (${pc.toFixed(2)} %)`);
   }
 
-  // ——— Capas ———
+  // ——— Capas y dificultades ———
   const ocultas = new Set<string>();
+  const difOcultas = new Set<Dificultad>();
   function aplicarCapa(
     nombre: string,
     visible: boolean,
@@ -467,7 +476,8 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
         previo = s;
       }
     };
-    if (actual.pistas.grupo.visible) for (const d of actual.pistas.dibujadas) probar(d.puntos, d.pista, true);
+    if (actual.pistas.grupo.visible)
+      for (const d of actual.pistas.dibujadas) if (actual.pistas.seVe(d.pista)) probar(d.puntos, d.pista, true);
     if (actual.remontes.grupo.visible) for (const d of actual.remontes.dibujados) probar(d.puntos, d.remonte, false);
     const m = mejor as Candidata | null;
     if (m && visibleDesdeCamara(m.x, m.y, m.z)) {
@@ -611,6 +621,16 @@ export async function crearVisor(raiz: HTMLElement, op: OpcionesVisor): Promise<
       if (actual) aplicarCapa(nombre, visible, actual);
       if (!visible && nombre === 'pistas' && elegido && 'd' in elegido) cerrarFicha();
       if (!visible && nombre === 'remontes' && elegido && 't' in elegido) cerrarFicha();
+      pedir();
+    },
+    dificultad(d, visible) {
+      if (visible) difOcultas.delete(d);
+      else difOcultas.add(d);
+      if (actual) {
+        actual.pistas.filtrar(difOcultas);
+        actual.etiquetas.filtrarPistas(difOcultas);
+      }
+      if (!visible && elegido && 'd' in elegido && dificultadDe(elegido) === d) cerrarFicha();
       pedir();
     },
     ajustarInteraccion() {

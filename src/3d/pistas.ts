@@ -4,7 +4,7 @@ import { Color, Group } from 'three';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
-import { DIFICULTADES, esDificultad } from '../lib/dificultad.ts';
+import { DIFICULTADES, esDificultad, type Dificultad } from '../lib/dificultad.ts';
 import { altura } from './relieve.ts';
 import type { PistaVector, Relieve, Suelo } from './tipos.ts';
 
@@ -58,8 +58,15 @@ export interface CapaPistas {
   dibujadas: PistaDibujada[];
   /** Resalta una pista (o ninguna) */
   resaltar(p: PistaVector | null): void;
+  /** Quita del mapa las pistas de esas dificultades (la resaltada se sigue viendo) */
+  filtrar(ocultas: ReadonlySet<Dificultad>): void;
+  /** Si la pista está en el mapa: su dificultad no está oculta */
+  seVe(p: PistaVector): boolean;
   materiales: LineMaterial[];
 }
+
+/** Dificultad de una pista, con las desconocidas como «sin clasificar». */
+export const dificultadDe = (p: PistaVector): Dificultad => (esDificultad(p.d) ? p.d : 'sin-dato');
 
 const colorDe = (d: string) => new Color(DIFICULTADES[esDificultad(d) ? d : 'sin-dato'].color);
 
@@ -104,35 +111,53 @@ export function crearPistas(
   grupo.name = 'pistas';
   const materiales: LineMaterial[] = [];
   const dibujadas: PistaDibujada[] = [];
-  const conjuntos = {
-    continua: { seg: [] as number[], col: [] as number[] },
-    discontinua: { seg: [] as number[], col: [] as number[] },
-  };
   // Primero las áreas y después las líneas, de fácil a difícil: donde se cruzan, la más difícil queda encima
-  const ordenDe = (p: PistaVector) => DIFICULTADES[esDificultad(p.d) ? p.d : 'sin-dato'].orden;
+  const ordenDe = (p: PistaVector) => DIFICULTADES[dificultadDe(p)].orden;
   const orden = [...pistas].sort((a, b) => (b.a ? 1 : 0) - (a.a ? 1 : 0) || ordenDe(a) - ordenDe(b));
   for (const p of orden) {
     const puntos = drapear(r, p.c, ALZADO, !!p.a, suelo);
     if (puntos.length < 6) continue;
     dibujadas.push({ pista: p, puntos });
-    const info = DIFICULTADES[esDificultad(p.d) ? p.d : 'sin-dato'];
-    const destino = info.discontinua ? conjuntos.discontinua : conjuntos.continua;
-    const antes = destino.seg.length;
-    aSegmentos(puntos, destino.seg);
-    const c = colorDe(p.d);
-    for (let i = antes; i < destino.seg.length; i += 3) destino.col.push(c.r, c.g, c.b);
   }
-  for (const [clave, { seg, col }] of Object.entries(conjuntos)) {
-    if (!seg.length) continue;
-    const discontinua = clave === 'discontinua';
-    // Borde blanco continuo debajo y color encima
-    const borde = capa(seg, { ancho: 5.5 * anchoBase, borde: true });
-    borde.linea.renderOrder = 1;
-    const color = capa(seg, { colores: col, ancho: 3.5 * anchoBase, discontinua });
-    color.linea.renderOrder = 2;
-    grupo.add(borde.linea, color.linea);
-    materiales.push(borde.mat, color.mat);
-  }
+
+  // Las líneas de todas las pistas visibles, en dos juegos (continuas y discontinuas). Se rehacen al filtrar
+  let ocultas: ReadonlySet<Dificultad> = new Set();
+  let base: LineSegments2[] = [];
+  const construir = () => {
+    for (const l of base) {
+      grupo.remove(l);
+      l.geometry.dispose();
+      (l.material as LineMaterial).dispose();
+    }
+    base = [];
+    materiales.length = 0;
+    const conjuntos = {
+      continua: { seg: [] as number[], col: [] as number[] },
+      discontinua: { seg: [] as number[], col: [] as number[] },
+    };
+    for (const { pista: p, puntos } of dibujadas) {
+      const dif = dificultadDe(p);
+      if (ocultas.has(dif)) continue;
+      const destino = DIFICULTADES[dif].discontinua ? conjuntos.discontinua : conjuntos.continua;
+      const antes = destino.seg.length;
+      aSegmentos(puntos, destino.seg);
+      const c = colorDe(p.d);
+      for (let i = antes; i < destino.seg.length; i += 3) destino.col.push(c.r, c.g, c.b);
+    }
+    for (const [clave, { seg, col }] of Object.entries(conjuntos)) {
+      if (!seg.length) continue;
+      const discontinua = clave === 'discontinua';
+      // Borde blanco continuo debajo y color encima
+      const borde = capa(seg, { ancho: 5.5 * anchoBase, borde: true });
+      borde.linea.renderOrder = 1;
+      const color = capa(seg, { colores: col, ancho: 3.5 * anchoBase, discontinua });
+      color.linea.renderOrder = 2;
+      base.push(borde.linea, color.linea);
+      grupo.add(borde.linea, color.linea);
+      materiales.push(borde.mat, color.mat);
+    }
+  };
+  construir();
 
   // Resaltado: la pista elegida, más ancha y con borde oscuro, por encima de todo
   let resalte: LineSegments2[] = [];
@@ -155,5 +180,15 @@ export function crearPistas(
     resalte = [borde.linea, color.linea];
     grupo.add(...resalte);
   };
-  return { grupo, dibujadas, resaltar, materiales };
+  return {
+    grupo,
+    dibujadas,
+    resaltar,
+    materiales,
+    filtrar(o) {
+      ocultas = new Set(o);
+      construir();
+    },
+    seVe: (p) => !ocultas.has(dificultadDe(p)),
+  };
 }

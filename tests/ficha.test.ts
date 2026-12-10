@@ -10,7 +10,7 @@ import {
   dominio,
   jsonldFicha,
 } from '../src/lib/ficha.ts';
-import { agruparPistas, listaRemontes, type Analitica, type DatosPistas } from '../src/lib/pistas.ts';
+import { agruparPistas, listaRemontes, resumenGrupo, type Analitica, type DatosPistas } from '../src/lib/pistas.ts';
 import { zonaDe, zonas } from '../src/lib/zonas.ts';
 
 const estaciones: Estacion[] = JSON.parse(readFileSync('data/estaciones.json', 'utf8'));
@@ -46,6 +46,17 @@ describe('agruparPistas', () => {
       pistas: [{ nombre: 'Tubo', metros: 250, tramos: 2 }],
     });
     expect(g[1]!.dificultad).toBe('sin-dato');
+  });
+  it('resume cada grupo con sus pistas, o sus tramos si no hay nombres, y los kilómetros', () => {
+    const [azul, roja, nordica] = agruparPistas([
+      { id: 1, n: 'Tubo', d: 'azul', a: 0, c: [], l: 1200 },
+      { id: 2, n: 'Sarrios', d: 'azul', a: 0, c: [], l: 900 },
+      { id: 3, n: 'Bosque', d: 'nordica', a: 0, c: [], l: 5000 },
+      { id: 4, n: '', d: 'roja', a: 0, c: [], l: 400 },
+    ]);
+    expect(resumenGrupo(azul!)).toBe('2 pistas · 2,1 km');
+    expect(resumenGrupo(nordica!)).toBe('1 circuito · 5 km');
+    expect(resumenGrupo(roja!)).toBe('1 tramo · 0,4 km');
   });
 });
 

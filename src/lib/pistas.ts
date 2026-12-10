@@ -1,5 +1,6 @@
 // Pistas y remontes de OpenStreetMap de una estación (data/pistas/<id>.json, de tools/build-pistas.mjs)
 import { DIFICULTADES, esDificultad, nombreRemonte, type Dificultad } from './dificultad.ts';
+import { fmtKm, fmtN } from './formato.ts';
 import { norm } from './texto.ts';
 
 export interface PistaOsm {
@@ -127,6 +128,27 @@ export function agruparPistas(pistas: readonly PistaOsm[], analitica?: Analitica
     }
   for (const g of grupos.values()) g.pistas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
   return [...grupos.values()].sort((a, b) => DIFICULTADES[a.dificultad].orden - DIFICULTADES[b.dificultad].orden);
+}
+
+const SUSTANTIVO: Partial<Record<Dificultad, [string, string]>> = {
+  nordica: ['circuito', 'circuitos'],
+  itinerario: ['itinerario', 'itinerarios'],
+  snowpark: ['snowpark', 'snowparks'],
+};
+
+/** Cómo se llama cada pista de una dificultad, en singular y plural («circuito», «circuitos»). */
+export const sustantivoPista = (d: Dificultad): [string, string] => SUSTANTIVO[d] ?? ['pista', 'pistas'];
+
+/**
+ * Resumen de un grupo: cuántas pistas con nombre y cuántos kilómetros («14 pistas · 23 km»). Si ninguna tiene
+ * nombre en OSM, cuenta los tramos.
+ */
+export function resumenGrupo(g: GrupoDificultad): string {
+  const cuenta = (x: number, [uno, varios]: [string, string]) => `${fmtN(x)} ${x === 1 ? uno : varios}`;
+  const cuantas = g.pistas.length
+    ? cuenta(g.pistas.length, sustantivoPista(g.dificultad))
+    : cuenta(g.sinNombre, ['tramo', 'tramos']);
+  return `${cuantas} · ${fmtKm(g.metros / 1000)}`;
 }
 
 export interface RemonteLista {
