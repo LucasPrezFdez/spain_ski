@@ -7,7 +7,7 @@ import ts from 'typescript-eslint';
 export default defineConfig(
   {
     // Los datos generados y lo que no es código fuente
-    ignores: ['dist/', '.astro/', 'node_modules/', 'data/', 'research/', 'public/'],
+    ignores: ['dist/', '.astro/', 'node_modules/', 'data/', 'research/', 'public/', 'tools/3d/*.tmp.mjs'],
   },
   js.configs.recommended,
   ts.configs.recommended,

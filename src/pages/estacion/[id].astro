@@ -177,6 +177,7 @@ const jsonld = jsonldFicha(
   e,
   url,
   migas.map((m) => ({ nombre: m.texto, url: new URL(m.href ?? Astro.url.pathname, Astro.site) })),
+  posterDe(e.id) ? new URL(posterDe(e.id)!.og, Astro.site) : undefined,
 );
 const tipoTexto = nordica ? 'Esquí nórdico · ' : cubierta ? 'Pista cubierta · ' : '';
 ---

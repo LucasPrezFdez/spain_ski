@@ -9,3 +9,6 @@ package-lock.json
 *.md
 test-results/
 playwright-report/
+
+# Guiones de prueba sin versionar
+tools/3d/*.tmp.mjs

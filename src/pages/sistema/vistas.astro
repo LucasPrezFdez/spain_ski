@@ -1,0 +1,152 @@
+---
+// Hoja de contactos del mapa 3D: el póster de cada estación (la vista de partida del visor), su peso y las estaciones
+// que no tienen 3D. Página interna para revisar el lote; no se indexa ni entra en el mapa del sitio.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getCollection } from 'astro:content';
+import type { Manifiesto } from '../../3d/tipos.ts';
+import Base from '../../layouts/Base.astro';
+import { leerPistas } from '../../lib/datos-pistas.ts';
+import { fmtN } from '../../lib/formato.ts';
+import { posterDe } from '../../lib/posteres.ts';
+
+const estaciones = (await getCollection('estaciones'))
+  .map((x) => x.data)
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const publico = join(process.cwd(), 'public');
+const conEscena = new Set(
+  (JSON.parse(readFileSync(join(process.cwd(), 'data', 'escenas.json'), 'utf8')) as { estacion: string }[]).map(
+    (x) => x.estacion,
+  ),
+);
+const kb = (archivo: string) => readFileSync(join(publico, archivo)).length / 1024;
+
+const con3d = estaciones.flatMap((e) => {
+  const archivo = join(publico, '3d', `${e.id}.json`);
+  if (!existsSync(archivo)) return [];
+  const m = JSON.parse(readFileSync(archivo, 'utf8')) as Manifiesto;
+  return [
+    {
+      e,
+      poster: posterDe(e.id),
+      escenas: m.escenas.map((s) => ({
+        nombre: s.nombre,
+        celda: s.celda,
+        arboles: s.arboles,
+        // Relieve, lámina pequeña, vectores (sin comprimir: el servidor los manda con gzip) y árboles
+        inicial:
+          kb(s.archivos.relieve) + kb(s.archivos.laminaPequena) + kb(s.archivos.vectores) / 4 + kb(s.archivos.arboles),
+      })),
+    },
+  ];
+});
+const sin3d = estaciones
+  .filter((e) => !con3d.some((c) => c.e.id === e.id))
+  .map((e) => ({
+    e,
+    motivo:
+      e.tipo === 'indoor'
+        ? 'pista cubierta'
+        : conEscena.has(e.id)
+          ? 'tiene escena, falta generarla (npm run 3d)'
+          : leerPistas(e.id)
+            ? 'trazado demasiado pequeño o suelto'
+            : 'sin trazado en OpenStreetMap',
+  }));
+---
+
+<Base titulo="Vistas 3D · Estaciones de esquí de España" indexar={false}>
+  <div class="contenedor">
+    <h1>Vistas 3D</h1>
+    <p class="intro">
+      {fmtN(con3d.length)} estaciones con mapa 3D. Cada imagen es el póster de la estación, la vista de partida del
+      visor. El peso es la carga inicial aproximada de cada escena.
+    </p>
+    <ul class="hoja">
+      {con3d.map(({ e, poster, escenas }) => (
+        <li>
+          <a href={`/estacion/${e.id}/`}>
+            {poster ? (
+              <img src={poster.reserva} alt="" width="800" height="420" loading="lazy" decoding="async" />
+            ) : (
+              <span class="falta">Sin póster</span>
+            )}
+            <span class="nombre">{e.nombre}</span>
+          </a>
+          <p class="num">
+            {escenas
+              .map(
+                (s) =>
+                  `${s.nombre ? `${s.nombre}: ` : ''}${fmtN(Math.round(s.inicial))} KB · celda ${fmtN(s.celda)} m · ${fmtN(s.arboles)} árboles`,
+              )
+              .join(' — ')}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <h2>Sin mapa 3D</h2>
+    <ul class="sin">
+      {sin3d.map(({ e, motivo }) => (
+        <li>
+          <a href={`/estacion/${e.id}/`}>{e.nombre}</a>: {motivo}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .contenedor {
+    padding-block: var(--e-8);
+    display: grid;
+    gap: var(--e-6);
+  }
+  .intro {
+    max-width: var(--ancho-texto);
+    color: var(--tinta-2);
+  }
+  .hoja {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--e-6) var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hoja a {
+    display: grid;
+    gap: var(--e-1);
+    color: inherit;
+    text-decoration: none;
+  }
+  .hoja img,
+  .falta {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 800 / 420;
+    border: 1px solid var(--linea);
+    border-radius: var(--r-s);
+    background: var(--superficie-2);
+  }
+  .falta {
+    display: grid;
+    place-content: center;
+    color: var(--tinta-2);
+  }
+  .nombre {
+    font: 700 var(--t-l) / 1.1 var(--fuente-rotulo-pila);
+  }
+  .hoja a:hover .nombre {
+    color: var(--enlace);
+  }
+  .hoja p {
+    margin: 0;
+    font-size: var(--t-xs);
+    color: var(--tinta-2);
+  }
+  .sin {
+    columns: 18rem;
+    margin: 0;
+    padding-left: var(--e-5);
+  }
+</style>

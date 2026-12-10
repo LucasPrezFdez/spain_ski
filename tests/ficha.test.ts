@@ -147,6 +147,14 @@ describe('ficha', () => {
     ]);
     expect(estacion).toMatchObject({ '@type': 'SkiResort', name: 'Candanchú', telephone: '+34 974 373 194' });
     expect(migas).toMatchObject({ '@type': 'BreadcrumbList' });
+    expect(estacion).not.toHaveProperty('image');
+    const [conPoster] = jsonldFicha(
+      porId('candanchu'),
+      url,
+      [],
+      new URL('https://ejemplo.es/3d/posteres/candanchu-og.1.jpg'),
+    );
+    expect(conPoster).toMatchObject({ image: 'https://ejemplo.es/3d/posteres/candanchu-og.1.jpg' });
   });
   it('dominio quita el www', () => {
     expect(dominio('https://www.baqueira.es/es/forfaits')).toBe('baqueira.es');

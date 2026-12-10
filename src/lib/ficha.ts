@@ -43,7 +43,13 @@ export function descripcionFicha(e: Estacion): string {
 }
 
 /** Datos estructurados schema.org de la estación y de sus migas */
-export function jsonldFicha(e: Estacion, url: URL, migas: { nombre: string; url: URL }[]): Record<string, unknown>[] {
+export function jsonldFicha(
+  e: Estacion,
+  url: URL,
+  migas: { nombre: string; url: URL }[],
+  /** Póster del mapa 3D, si lo hay */
+  imagen?: URL,
+): Record<string, unknown>[] {
   const estacion: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'SkiResort',
@@ -60,6 +66,7 @@ export function jsonldFicha(e: Estacion, url: URL, migas: { nombre: string; url:
   if (e.contacto.web) estacion.sameAs = [e.contacto.web];
   if (e.contacto.telefono) estacion.telephone = e.contacto.telefono;
   if (comparable(e)) estacion.priceRange = fmtE(e.forfait_ref!.precio);
+  if (imagen) estacion.image = imagen.href;
   return [estacion, jsonldMigas(migas)];
 }
 
