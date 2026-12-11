@@ -24,20 +24,20 @@
     "alto": 2016
    },
    "vista": 212,
-   "arboles": 13517,
+   "arboles": 13366,
    "archivos": {
     "relieve": "/3d/espot/espot-relieve.fabdd9678e.bin",
-    "laminaPequena": "/3d/espot/espot-lamina-pequena.659a2f939a.webp",
-    "laminaGrande": "/3d/espot/espot-lamina-grande.988a0cb20c.webp",
+    "laminaPequena": "/3d/espot/espot-lamina-pequena.94c8ded7ea.webp",
+    "laminaGrande": "/3d/espot/espot-lamina-grande.d6c7279e50.webp",
     "vectores": "/3d/espot/espot-vectores.c4af1ad7ec.json",
-    "arboles": "/3d/espot/espot-arboles.3fef8cb1a4.bin"
+    "arboles": "/3d/espot/espot-arboles.37789a9336.bin"
    },
    "bytes": {
     "relieve": 148671,
-    "laminaPequena": 114854,
-    "laminaGrande": 345662,
+    "laminaPequena": 215192,
+    "laminaGrande": 639798,
     "vectores": 13431,
-    "arboles": 73864
+    "arboles": 72959
    }
   }
  ]

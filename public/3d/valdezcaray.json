@@ -24,20 +24,20 @@
     "alto": 1928
    },
    "vista": 156,
-   "arboles": 13467,
+   "arboles": 7495,
    "archivos": {
     "relieve": "/3d/valdezcaray/valdezcaray-relieve.f4d3b4f549.bin",
-    "laminaPequena": "/3d/valdezcaray/valdezcaray-lamina-pequena.0ccd1719b2.webp",
-    "laminaGrande": "/3d/valdezcaray/valdezcaray-lamina-grande.00138a4161.webp",
+    "laminaPequena": "/3d/valdezcaray/valdezcaray-lamina-pequena.b7f6122041.webp",
+    "laminaGrande": "/3d/valdezcaray/valdezcaray-lamina-grande.31044b1d86.webp",
     "vectores": "/3d/valdezcaray/valdezcaray-vectores.56cf0ae13d.json",
-    "arboles": "/3d/valdezcaray/valdezcaray-arboles.43e056d3d7.bin"
+    "arboles": "/3d/valdezcaray/valdezcaray-arboles.1bc1115492.bin"
    },
    "bytes": {
     "relieve": 139592,
-    "laminaPequena": 92054,
-    "laminaGrande": 169524,
+    "laminaPequena": 89212,
+    "laminaGrande": 160372,
     "vectores": 15102,
-    "arboles": 73588
+    "arboles": 40983
    }
   }
  ]

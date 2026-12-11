@@ -24,20 +24,20 @@
     "alto": 2044
    },
    "vista": 137,
-   "arboles": 13451,
+   "arboles": 13541,
    "archivos": {
     "relieve": "/3d/sierra-nevada/sierra-nevada-relieve.0f2687cbf0.bin",
-    "laminaPequena": "/3d/sierra-nevada/sierra-nevada-lamina-pequena.98bcad96aa.webp",
-    "laminaGrande": "/3d/sierra-nevada/sierra-nevada-lamina-grande.48656142cd.webp",
+    "laminaPequena": "/3d/sierra-nevada/sierra-nevada-lamina-pequena.b506deefff.webp",
+    "laminaGrande": "/3d/sierra-nevada/sierra-nevada-lamina-grande.bb0af15371.webp",
     "vectores": "/3d/sierra-nevada/sierra-nevada-vectores.0c39e878ed.json",
-    "arboles": "/3d/sierra-nevada/sierra-nevada-arboles.caa93f147d.bin"
+    "arboles": "/3d/sierra-nevada/sierra-nevada-arboles.67f3e36b5f.bin"
    },
    "bytes": {
     "relieve": 160651,
-    "laminaPequena": 89540,
-    "laminaGrande": 163784,
+    "laminaPequena": 93906,
+    "laminaGrande": 178114,
     "vectores": 94381,
-    "arboles": 72919
+    "arboles": 73428
    }
   }
  ]

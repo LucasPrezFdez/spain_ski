@@ -24,20 +24,20 @@
     "alto": 1768
    },
    "vista": 148,
-   "arboles": 13514,
+   "arboles": 13489,
    "archivos": {
     "relieve": "/3d/rasos-de-peguera/rasos-de-peguera-relieve.9e6d3cbc36.bin",
-    "laminaPequena": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-pequena.28ed2261aa.webp",
-    "laminaGrande": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-grande.3a13aac262.webp",
+    "laminaPequena": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-pequena.edd744a9d0.webp",
+    "laminaGrande": "/3d/rasos-de-peguera/rasos-de-peguera-lamina-grande.1289db75f3.webp",
     "vectores": "/3d/rasos-de-peguera/rasos-de-peguera-vectores.f938e47b13.json",
-    "arboles": "/3d/rasos-de-peguera/rasos-de-peguera-arboles.0590156e69.bin"
+    "arboles": "/3d/rasos-de-peguera/rasos-de-peguera-arboles.23e2d658e6.bin"
    },
    "bytes": {
     "relieve": 114452,
-    "laminaPequena": 168694,
-    "laminaGrande": 398498,
+    "laminaPequena": 290766,
+    "laminaGrande": 805240,
     "vectores": 6080,
-    "arboles": 73931
+    "arboles": 73756
    }
   }
  ]

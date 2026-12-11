@@ -24,20 +24,20 @@
     "alto": 1980
    },
    "vista": 217,
-   "arboles": 13472,
+   "arboles": 7365,
    "archivos": {
     "relieve": "/3d/fuentes-de-invierno/fuentes-de-invierno-relieve.c556872800.bin",
-    "laminaPequena": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-pequena.201a0f8a3c.webp",
-    "laminaGrande": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-grande.360ee6e1e7.webp",
+    "laminaPequena": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-pequena.b14f8e4a30.webp",
+    "laminaGrande": "/3d/fuentes-de-invierno/fuentes-de-invierno-lamina-grande.53cc04d71e.webp",
     "vectores": "/3d/fuentes-de-invierno/fuentes-de-invierno-vectores.873e398801.json",
-    "arboles": "/3d/fuentes-de-invierno/fuentes-de-invierno-arboles.53d9062ca7.bin"
+    "arboles": "/3d/fuentes-de-invierno/fuentes-de-invierno-arboles.f6b917fba1.bin"
    },
    "bytes": {
     "relieve": 148200,
-    "laminaPequena": 88508,
-    "laminaGrande": 151672,
+    "laminaPequena": 86974,
+    "laminaGrande": 145118,
     "vectores": 16370,
-    "arboles": 72681
+    "arboles": 39763
    }
   }
  ]

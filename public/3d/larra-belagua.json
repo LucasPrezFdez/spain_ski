@@ -24,20 +24,20 @@
     "alto": 1948
    },
    "vista": null,
-   "arboles": 13387,
+   "arboles": 10935,
    "archivos": {
     "relieve": "/3d/larra-belagua/el-ferial-relieve.d7d02ae29c.bin",
-    "laminaPequena": "/3d/larra-belagua/el-ferial-lamina-pequena.83b228a796.webp",
-    "laminaGrande": "/3d/larra-belagua/el-ferial-lamina-grande.b8d6bf041d.webp",
+    "laminaPequena": "/3d/larra-belagua/el-ferial-lamina-pequena.d2f38c109d.webp",
+    "laminaGrande": "/3d/larra-belagua/el-ferial-lamina-grande.10573cc6b3.webp",
     "vectores": "/3d/larra-belagua/el-ferial-vectores.53482bfdfd.json",
-    "arboles": "/3d/larra-belagua/el-ferial-arboles.1d8b2f82b6.bin"
+    "arboles": "/3d/larra-belagua/el-ferial-arboles.4cd626dd78.bin"
    },
    "bytes": {
     "relieve": 122678,
-    "laminaPequena": 147644,
-    "laminaGrande": 314320,
+    "laminaPequena": 207344,
+    "laminaGrande": 474024,
     "vectores": 6832,
-    "arboles": 74594
+    "arboles": 60664
    }
   },
   {
@@ -61,20 +61,20 @@
     "alto": 1320
    },
    "vista": null,
-   "arboles": 13482,
+   "arboles": 11834,
    "archivos": {
     "relieve": "/3d/larra-belagua/la-contienda-relieve.ec0ae410bb.bin",
-    "laminaPequena": "/3d/larra-belagua/la-contienda-lamina-pequena.1e66c11b90.webp",
-    "laminaGrande": "/3d/larra-belagua/la-contienda-lamina-grande.48a55e3e9e.webp",
+    "laminaPequena": "/3d/larra-belagua/la-contienda-lamina-pequena.fbf98f225f.webp",
+    "laminaGrande": "/3d/larra-belagua/la-contienda-lamina-grande.f68547deab.webp",
     "vectores": "/3d/larra-belagua/la-contienda-vectores.e58c34d626.json",
-    "arboles": "/3d/larra-belagua/la-contienda-arboles.eaa5ad06ce.bin"
+    "arboles": "/3d/larra-belagua/la-contienda-arboles.de66c21262.bin"
    },
    "bytes": {
     "relieve": 94001,
-    "laminaPequena": 74228,
-    "laminaGrande": 137144,
+    "laminaPequena": 84344,
+    "laminaGrande": 168952,
     "vectores": 4336,
-    "arboles": 74031
+    "arboles": 64698
    }
   }
  ]

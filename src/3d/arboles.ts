@@ -1,14 +1,15 @@
-// Árboles instanciados: abetos y pinos (conos) y hayas sin hoja (copa gris parda). La lámina ya pinta el bosque
-// visto desde arriba; los árboles le dan volumen al acercarse.
+// Árboles instanciados: abetos y pinos (conos) y hayas sin hoja (tronco y copa gris clara, para no tapar la nieve).
+// La lámina ya pinta el bosque visto desde arriba; los árboles le dan volumen al acercarse.
 import {
   Color,
   ConeGeometry,
+  CylinderGeometry,
   Group,
-  IcosahedronGeometry,
   InstancedMesh,
   Matrix4,
   MeshLambertMaterial,
   Quaternion,
+  SphereGeometry,
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -21,9 +22,14 @@ function geometriaConifera() {
   const alto = new ConeGeometry(0.24, 0.55, 7, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.72);
   return mergeGeometries([bajo, alto])!;
 }
-/** Frondosa en invierno: copa ovalada sobre el suelo. */
+/**
+ * Frondosa en invierno: tronco y copa redondeada, más pequeña que la real porque sin hoja se ve a través de ella
+ * (una copa maciza en el suelo parecía una piedra). Base en z = 0 y 1 m de alto.
+ */
 function geometriaFrondosa() {
-  return new IcosahedronGeometry(0.5, 0).scale(0.7, 0.7, 0.9).translate(0, 0, 0.55);
+  const tronco = new CylinderGeometry(0.035, 0.05, 0.42, 4, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.21);
+  const copa = new SphereGeometry(0.5, 6, 4).scale(0.8, 0.8, 0.62).translate(0, 0, 0.62);
+  return mergeGeometries([tronco, copa])!;
 }
 
 /** Árboles de la escena; `maximo` limita cuántos se dibujan (gama baja), repartidos por igual. */
@@ -41,8 +47,8 @@ export function crearArboles(
   for (let k = 0; k < n; k += salto) elegidos.push(Math.floor(k));
   const porEspecie = [elegidos.filter((i) => a[i]!.especie === 0), elegidos.filter((i) => a[i]!.especie !== 0)];
   const especies = [
-    { geo: geometriaConifera(), color: '#2c4a3b', alto: 15, ancho: 7 },
-    { geo: geometriaFrondosa(), color: '#8b7d70', alto: 13, ancho: 8 },
+    { geo: geometriaConifera(), color: '#325442', alto: 15, ancho: 7 },
+    { geo: geometriaFrondosa(), color: '#a3958f', alto: 13, ancho: 8 },
   ];
   const m = new Matrix4(),
     q = new Quaternion(),

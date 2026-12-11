@@ -24,20 +24,20 @@
     "alto": 1708
    },
    "vista": 195,
-   "arboles": 13455,
+   "arboles": 13196,
    "archivos": {
     "relieve": "/3d/port-del-comte/port-del-comte-relieve.bd4024831d.bin",
-    "laminaPequena": "/3d/port-del-comte/port-del-comte-lamina-pequena.907cdf47d5.webp",
-    "laminaGrande": "/3d/port-del-comte/port-del-comte-lamina-grande.6aed9e9812.webp",
+    "laminaPequena": "/3d/port-del-comte/port-del-comte-lamina-pequena.9a34514e12.webp",
+    "laminaGrande": "/3d/port-del-comte/port-del-comte-lamina-grande.b949138d96.webp",
     "vectores": "/3d/port-del-comte/port-del-comte-vectores.d0ae313fc9.json",
-    "arboles": "/3d/port-del-comte/port-del-comte-arboles.93d10a79df.bin"
+    "arboles": "/3d/port-del-comte/port-del-comte-arboles.8c511d64b7.bin"
    },
    "bytes": {
     "relieve": 134830,
-    "laminaPequena": 125376,
-    "laminaGrande": 314348,
+    "laminaPequena": 190340,
+    "laminaGrande": 522914,
     "vectores": 20838,
-    "arboles": 73660
+    "arboles": 72178
    }
   }
  ]

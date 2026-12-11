@@ -24,20 +24,20 @@
     "alto": 1920
    },
    "vista": 218,
-   "arboles": 13461,
+   "arboles": 7613,
    "archivos": {
     "relieve": "/3d/valgrande-pajares/valgrande-pajares-relieve.9c251b2cea.bin",
-    "laminaPequena": "/3d/valgrande-pajares/valgrande-pajares-lamina-pequena.a8b6bc10ee.webp",
-    "laminaGrande": "/3d/valgrande-pajares/valgrande-pajares-lamina-grande.3910274a88.webp",
+    "laminaPequena": "/3d/valgrande-pajares/valgrande-pajares-lamina-pequena.c45492d07a.webp",
+    "laminaGrande": "/3d/valgrande-pajares/valgrande-pajares-lamina-grande.241eaa9328.webp",
     "vectores": "/3d/valgrande-pajares/valgrande-pajares-vectores.01bd37c85b.json",
-    "arboles": "/3d/valgrande-pajares/valgrande-pajares-arboles.73ea6c7a07.bin"
+    "arboles": "/3d/valgrande-pajares/valgrande-pajares-arboles.652f841cb7.bin"
    },
    "bytes": {
     "relieve": 167528,
-    "laminaPequena": 108268,
-    "laminaGrande": 207282,
+    "laminaPequena": 100404,
+    "laminaGrande": 182562,
     "vectores": 20815,
-    "arboles": 73589
+    "arboles": 41704
    }
   }
  ]

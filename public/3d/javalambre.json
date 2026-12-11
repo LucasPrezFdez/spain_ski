@@ -24,20 +24,20 @@
     "alto": 1800
    },
    "vista": 156,
-   "arboles": 13547,
+   "arboles": 13521,
    "archivos": {
     "relieve": "/3d/javalambre/javalambre-relieve.3bfeb681b9.bin",
-    "laminaPequena": "/3d/javalambre/javalambre-lamina-pequena.c506727c83.webp",
-    "laminaGrande": "/3d/javalambre/javalambre-lamina-grande.f2aca80bd4.webp",
+    "laminaPequena": "/3d/javalambre/javalambre-lamina-pequena.ba8b7b8034.webp",
+    "laminaGrande": "/3d/javalambre/javalambre-lamina-grande.f25533c7a5.webp",
     "vectores": "/3d/javalambre/javalambre-vectores.7ed86bda44.json",
-    "arboles": "/3d/javalambre/javalambre-arboles.05be3a0c3b.bin"
+    "arboles": "/3d/javalambre/javalambre-arboles.5ebff38715.bin"
    },
    "bytes": {
     "relieve": 118021,
-    "laminaPequena": 78020,
-    "laminaGrande": 171306,
+    "laminaPequena": 119686,
+    "laminaGrande": 321510,
     "vectores": 8675,
-    "arboles": 73869
+    "arboles": 73718
    }
   }
  ]

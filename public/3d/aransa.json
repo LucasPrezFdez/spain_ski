@@ -24,20 +24,20 @@
     "alto": 1992
    },
    "vista": null,
-   "arboles": 13461,
+   "arboles": 13468,
    "archivos": {
     "relieve": "/3d/aransa/aransa-relieve.ea8a0e84a4.bin",
-    "laminaPequena": "/3d/aransa/aransa-lamina-pequena.a62e47f6d5.webp",
-    "laminaGrande": "/3d/aransa/aransa-lamina-grande.ed540207d3.webp",
+    "laminaPequena": "/3d/aransa/aransa-lamina-pequena.f6c69d0f7b.webp",
+    "laminaGrande": "/3d/aransa/aransa-lamina-grande.84c7c254ea.webp",
     "vectores": "/3d/aransa/aransa-vectores.ad09d4f6fc.json",
-    "arboles": "/3d/aransa/aransa-arboles.517ea0a50a.bin"
+    "arboles": "/3d/aransa/aransa-arboles.d79cfcc4eb.bin"
    },
    "bytes": {
     "relieve": 93988,
-    "laminaPequena": 151012,
-    "laminaGrande": 380154,
+    "laminaPequena": 281444,
+    "laminaGrande": 822434,
     "vectores": 2229,
-    "arboles": 73525
+    "arboles": 73505
    }
   }
  ]

@@ -24,20 +24,20 @@
     "alto": 1964
    },
    "vista": 168,
-   "arboles": 13384,
+   "arboles": 13388,
    "archivos": {
     "relieve": "/3d/valdesqui/valdesqui-relieve.c2b29c11a5.bin",
-    "laminaPequena": "/3d/valdesqui/valdesqui-lamina-pequena.5ede57d6ed.webp",
-    "laminaGrande": "/3d/valdesqui/valdesqui-lamina-grande.5e427eb7d8.webp",
+    "laminaPequena": "/3d/valdesqui/valdesqui-lamina-pequena.f8e049261d.webp",
+    "laminaGrande": "/3d/valdesqui/valdesqui-lamina-grande.ad80dddad5.webp",
     "vectores": "/3d/valdesqui/valdesqui-vectores.e261fe658f.json",
-    "arboles": "/3d/valdesqui/valdesqui-arboles.d0480805e0.bin"
+    "arboles": "/3d/valdesqui/valdesqui-arboles.2b3aae6f6e.bin"
    },
    "bytes": {
     "relieve": 118115,
-    "laminaPequena": 51020,
-    "laminaGrande": 117772,
+    "laminaPequena": 77926,
+    "laminaGrande": 201104,
     "vectores": 23238,
-    "arboles": 72998
+    "arboles": 73030
    }
   }
  ]

@@ -24,20 +24,20 @@
     "alto": 1872
    },
    "vista": 249,
-   "arboles": 3690,
+   "arboles": 2030,
    "archivos": {
     "relieve": "/3d/leitariegos/leitariegos-relieve.43f96a215e.bin",
-    "laminaPequena": "/3d/leitariegos/leitariegos-lamina-pequena.9b8e45dee3.webp",
-    "laminaGrande": "/3d/leitariegos/leitariegos-lamina-grande.d2db8d1908.webp",
+    "laminaPequena": "/3d/leitariegos/leitariegos-lamina-pequena.169abcf391.webp",
+    "laminaGrande": "/3d/leitariegos/leitariegos-lamina-grande.c3723608e0.webp",
     "vectores": "/3d/leitariegos/leitariegos-vectores.dfad410a79.json",
-    "arboles": "/3d/leitariegos/leitariegos-arboles.1b18f38084.bin"
+    "arboles": "/3d/leitariegos/leitariegos-arboles.77f64c43fd.bin"
    },
    "bytes": {
     "relieve": 106487,
-    "laminaPequena": 45506,
-    "laminaGrande": 73426,
+    "laminaPequena": 45274,
+    "laminaGrande": 73062,
     "vectores": 7355,
-    "arboles": 20069
+    "arboles": 11039
    }
   }
  ]

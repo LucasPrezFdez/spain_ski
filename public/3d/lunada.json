@@ -24,20 +24,20 @@
     "alto": 1724
    },
    "vista": 255,
-   "arboles": 11169,
+   "arboles": 6216,
    "archivos": {
     "relieve": "/3d/lunada/lunada-relieve.663dea9274.bin",
-    "laminaPequena": "/3d/lunada/lunada-lamina-pequena.69808cb915.webp",
-    "laminaGrande": "/3d/lunada/lunada-lamina-grande.be37b11ecd.webp",
+    "laminaPequena": "/3d/lunada/lunada-lamina-pequena.ddd9fc80a2.webp",
+    "laminaGrande": "/3d/lunada/lunada-lamina-grande.91297bca25.webp",
     "vectores": "/3d/lunada/lunada-vectores.9dae89771b.json",
-    "arboles": "/3d/lunada/lunada-arboles.f1b62cc834.bin"
+    "arboles": "/3d/lunada/lunada-arboles.fe00a21f9a.bin"
    },
    "bytes": {
     "relieve": 121221,
-    "laminaPequena": 74550,
-    "laminaGrande": 126152,
+    "laminaPequena": 71714,
+    "laminaGrande": 115860,
     "vectores": 7388,
-    "arboles": 60783
+    "arboles": 33865
    }
   }
  ]

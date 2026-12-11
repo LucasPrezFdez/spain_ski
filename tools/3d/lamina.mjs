@@ -1,7 +1,7 @@
 // Lámina pintada de cada escena: la textura que se hornea sobre el relieve del visor 3D.
-// Nieve con sombras azuladas y oclusión, roca en las pendientes fuertes, bosque con copas sombreadas (coníferas o
-// hayas sin hoja), claros bajo pistas y remontes, pistas pisadas, prado invernal por debajo de la cota base, agua,
-// carreteras, aparcamientos y edificios. Deja en la caché la lámina (WebP de 4 píxeles por celda y de la mitad) y
+// Nieve con sombras azuladas y oclusión, roca en las pendientes fuertes, bosque (copas sombreadas de coníferas y
+// velo de ramas de las hayas sin hoja), claros bajo pistas y remontes, pistas pisadas, prado invernal por debajo de
+// la cota base, agua, carreteras, aparcamientos y edificios. Deja en la caché la lámina (WebP de 4 píxeles por celda y de la mitad) y
 // la lista de árboles para el visor.
 // Uso: node tools/3d/lamina.mjs [estación o escena…]
 import fs from 'node:fs';
@@ -23,7 +23,7 @@ import {
   rutaLamina,
 } from './comun.mjs';
 import { gauss } from './rejilla.mjs';
-import { azar, fbm, generador, semillaDe } from './ruido.mjs';
+import { azar, fbm, generador, ruido, semillaDe } from './ruido.mjs';
 
 /** Colores (RGB 0-255) en luz y en sombra. */
 const C = {
@@ -33,11 +33,11 @@ const C = {
   rocaSombra: [76, 74, 92],
   pradoLuz: [198, 190, 146],
   pradoSombra: [112, 114, 92],
-  coniferaLuz: [84, 118, 88],
-  coniferaSombra: [24, 48, 46],
-  // Hayedo en invierno: ramas desnudas, gris violáceo, y la nieve se ve entre ellas
-  hayaLuz: [172, 158, 158],
-  hayaSombra: [98, 86, 98],
+  coniferaLuz: [104, 138, 96],
+  coniferaSombra: [26, 52, 52],
+  // Hayedo en invierno: ramas desnudas, gris pardo, y la nieve se ve entre ellas
+  hayaLuz: [138, 118, 108],
+  hayaSombra: [80, 68, 76],
   hielo: [212, 226, 236],
   agua: [92, 136, 168],
   carretera: [86, 88, 96],
@@ -259,46 +259,108 @@ async function lamina(esc) {
   const densidad = gauss(bosqueBruto, W, H, 8 / texel);
   // La especie se decide con las máscaras suavizadas igual que la densidad: fuera del polígono, donde el borde
   // difuminado deja árboles sueltos, manda el bosque más cercano (con las máscaras tal cual, todo hayedo salía
-  // ribeteado de pinos). En el bosque mixto, manchas de una y otra especie de unos 60 m
+  // ribeteado de pinos).
   const [sCon, sFro, sMix] = [mCon, mFro, mMix].map((m) => gauss(m.m, W, H, 8 / texel));
-  const esMixto = (p) => sMix[p] > Math.max(sCon[p], sFro[p]);
-  const esHayaEn = (p, x, y) => (esMixto(p) ? fbm(x, y, 60, 2, semilla + 90) < 0.5 : sFro[p] > sCon[p]);
-  const densidadEn = (x, y) => {
+  /**
+   * Proporción de hayas (0 pinar, 1 hayedo) en el punto (x, y), que cae en el píxel p. En el bosque mixto, la
+   * proporción va y viene en rodales de unos 120 m. Cada árbol elige especie al azar con esta proporción, así que
+   * donde cambia el bosque las dos especies se mezclan árbol a árbol y no hay frontera dibujada.
+   */
+  const pesoHaya = (p, x, y) => {
+    const total = sCon[p] + sFro[p] + sMix[p];
+    if (!(total > 1e-6)) return 0;
+    const rodal = sMix[p] > 1e-4 ? suave(0.2, 0.8, fbm(x, y, 120, 2, semilla + 90)) : 0;
+    return (sFro[p] + sMix[p] * rodal) / total;
+  };
+  // Dónde puede haber coníferas a menos de una celda y media (las máscaras suavizadas llegan a unos 24 m del
+  // polígono; esta, a unos 48): fuera, no hace falta buscarlas
+  const cercaCon = gauss(
+    Float32Array.from(mCon.m, (v, k) => Math.max(v, mMix.m[k])),
+    W,
+    H,
+    16 / texel,
+  );
+  const indiceEn = (x, y) => {
     const i = Math.round((x - g.x0) / texel),
       fila = H - 1 - Math.round((y - g.y0) / texel);
-    return i < 0 || fila < 0 || i >= W || fila >= H ? 0 : densidad[fila * W + i];
+    return i < 0 || fila < 0 || i >= W || fila >= H ? -1 : fila * W + i;
   };
-  // Separación de las copas: unos 7 m (9 en hayedo), pero al menos tres píxeles para que se lean como árboles
-  const celdaCopa = (haya) => Math.max(haya ? 9 : 7, texel * 3.2);
+  /** Ruido de unos 35 m que mueve el borde del bosque: avanza y retrocede, y quedan árboles sueltos fuera. */
+  const bordeEn = (x, y, sem) => (fbm(x, y, 35, 2, sem + 11) - 0.5) * 0.9;
+  // Coníferas: copas de unos 7 m (al menos tres píxeles, para que se lean como árboles) que dejan ver la nieve
+  const CELDA_CONIFERA = Math.max(7, texel * 3.2);
+  const SEM_CONIFERA = semilla + 200;
 
-  // Copas de árbol (ruido celular). Cada árbol existe o no según la densidad del bosque en su centro, así el borde
-  // del bosque se deshace árbol a árbol. Devuelve [cobertura 0-1, iluminación de la copa 0-1]
-  const copa = (x, y, celda, sem) => {
+  // Copas de las coníferas (ruido celular). Cada árbol existe o no según la densidad del bosque en su centro, así
+  // el borde se deshace árbol a árbol, y es conífera o haya según `pesoHaya` en ese mismo centro: en el bosque
+  // mixto quedan coníferas sueltas sobre el velo de las hayas. Devuelve [cobertura 0-1, iluminación 0-1, azar
+  // propio del árbol 0-1]
+  const copa = (x, y, p) => {
+    if (!(cercaCon[p] > 1e-5)) return [0, 0, 0];
+    const celda = CELDA_CONIFERA,
+      sem = SEM_CONIFERA;
     const cx = Math.floor(x / celda),
       cy = Math.floor(y / celda);
     let mejor = 2,
-      luz = 0;
+      cubre = 0,
+      luz = 0,
+      propio = 0;
     for (let dy = -1; dy <= 1; dy++)
       for (let dx = -1; dx <= 1; dx++) {
         const i = cx + dx,
           j = cy + dy;
         const px = (i + 0.15 + 0.7 * azar(i, j, sem)) * celda,
           py = (j + 0.15 + 0.7 * azar(i, j, sem + 1)) * celda;
-        // Ruido de unos 35 m: el borde avanza y retrocede, y quedan árboles sueltos fuera del polígono
-        const borde = (fbm(px, py, 35, 2, sem + 11) - 0.5) * 0.9;
-        if (densidadEn(px, py) + borde < 0.3 + 0.35 * azar(i, j, sem + 7)) continue;
-        const r = celda * (0.62 + 0.16 * azar(i, j, sem + 2));
-        const d = Math.hypot(x - px, y - py) / r;
+        const q = indiceEn(px, py);
+        if (q < 0 || densidad[q] < 0.01) continue;
+        if (densidad[q] + bordeEn(px, py, sem) < 0.3 + 0.35 * azar(i, j, sem + 7)) continue;
+        if (azar(i, j, sem + 5) < pesoHaya(q, px, py)) continue;
+        const r = celda * (0.56 + 0.16 * azar(i, j, sem + 2));
+        // Copa algo lobulada, para que el bosque no parezca hecho de círculos
+        const d = (Math.hypot(x - px, y - py) / r) * (0.85 + 0.3 * ruido(x, y, celda * 0.4, sem + 9));
         if (d < 1 && d < mejor) {
           mejor = d;
           const nx = (x - px) / r,
             ny = (y - py) / r,
             nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+          cubre = Math.min(1, (1 - d) * 4);
           luz = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
+          propio = azar(i, j, sem + 3);
         }
       }
-    return mejor < 1 ? [Math.min(1, (1 - mejor) * 4), luz] : [0, 0];
+    return [cubre, luz, propio];
   };
+  /**
+   * Hayas sin hoja: un velo pardo de ramas sobre la nieve, con las copas como manchas difusas algo más tupidas y
+   * ramas finas por encima. El velo no baja de un mínimo dentro del bosque: con las copas sueltas sobre la nieve
+   * salía un mosaico de guijarros. Copas cada 9 m (al menos tres píxeles); el borde se deshace con el mismo ruido
+   * que el de las coníferas y con las propias copas.
+   */
+  const CELDA_HAYA = Math.max(9, texel * 3.2);
+  const SEM_HAYA = semilla + 300;
+  const veloHaya = (x, y, p, wHaya) => {
+    if (!(wHaya > 0.001)) return 0;
+    const celda = CELDA_HAYA,
+      sem = SEM_HAYA;
+    const cx = Math.floor(x / celda),
+      cy = Math.floor(y / celda);
+    let copas = 0;
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        const i = cx + dx,
+          j = cy + dy;
+        const px = (i + 0.15 + 0.7 * azar(i, j, sem)) * celda,
+          py = (j + 0.15 + 0.7 * azar(i, j, sem + 1)) * celda;
+        const r = celda * (0.6 + 0.25 * azar(i, j, sem + 2));
+        const d = (Math.hypot(x - px, y - py) / r) * (0.85 + 0.3 * ruido(x, y, celda * 0.4, sem + 9));
+        if (d < 1) copas = Math.max(copas, (1 - d * d) * (0.6 + 0.4 * azar(i, j, sem + 3)));
+      }
+    const presencia = suave(0.2, 0.7, densidad[p] + bordeEn(x, y, sem) + 0.35 * (copas - 0.5));
+    if (!(presencia > 0)) return 0;
+    const ramas = ruido(x, y, Math.max(1.6, texel * 1.2), sem + 4);
+    return wHaya * presencia * (0.18 + 0.42 * copas + 0.15 * ramas);
+  };
+  const desfaseSombra = CELDA_CONIFERA * 0.45;
 
   // ——— Pintura ———
   const img = Buffer.alloc(W * H * 3);
@@ -348,13 +410,15 @@ async function lamina(esc) {
       // sol y por la ladera, para que el relieve se siga leyendo dentro del bosque
       const dens = densidad[p];
       if (dens > 0.005) {
-        const mixto = esMixto(p);
-        const esHaya = !mixto && sFro[p] > sCon[p];
-        // Bajo el pinar cerrado apenas se ve la nieve: el suelo se oscurece hacia la sombra de las coníferas.
-        // En el hayedo sin hoja, mucho menos
-        const oscuro = mezcla([col[0] * 0.5, col[1] * 0.54, col[2] * 0.62], C.coniferaSombra, 0.35);
-        const sotobosque = mezcla(col, oscuro, suave(0.2, 0.85, dens) * (esHaya ? 0.35 : mixto ? 0.7 : 1));
-        const luzLadera = (0.3 + 0.95 * lambert) * ao;
+        const wHaya = pesoHaya(p, x, y);
+        // La nieve bajo el bosque, en sombra azulada: más bajo el pinar cerrado que bajo el hayedo sin hoja. Sigue
+        // llevando el sombreado de la ladera, que es lo que deja leer el relieve dentro del bosque
+        const sotobosque = mezcla(
+          col,
+          [col[0] * 0.6, col[1] * 0.66, col[2] * 0.8],
+          suave(0.2, 0.9, dens) * (0.6 - 0.45 * wHaya),
+        );
+        const luzLadera = (0.12 + 1.1 * lambert) * ao;
         let r = 0,
           gg = 0,
           b = 0;
@@ -362,17 +426,24 @@ async function lamina(esc) {
           for (let sx = 0; sx < sub; sx++) {
             const xs = x + ((sx + 0.5) / sub - 0.5) * texel,
               ys = y + ((sy + 0.5) / sub - 0.5) * texel;
-            const haya = mixto ? esHayaEn(p, xs, ys) : esHaya;
-            const celda = celdaCopa(haya),
-              sem = semilla + (haya ? 300 : 200);
-            const [cubre, luz] = copa(xs, ys, celda, sem);
+            const [cubre, luz, propio] = copa(xs, ys, p);
             // Sombra arrojada de las copas sobre la nieve, hacia el lado contrario al sol
-            const [sombra] = copa(xs + L[0] * celda * 0.45, ys + L[1] * celda * 0.45, celda, sem);
-            const fondo = mezcla(sotobosque, [sotobosque[0] * 0.78, sotobosque[1] * 0.8, sotobosque[2] * 0.88], sombra);
-            const t = (0.2 + 0.8 * luz) * luzLadera;
-            const copaCol = haya ? tono(C.hayaSombra, C.hayaLuz, t) : tono(C.coniferaSombra, C.coniferaLuz, t);
-            // Las copas no invaden el claro de pistas y remontes
-            const c = mezcla(fondo, copaCol, cubre * (haya ? 0.6 : 1) * (1 - mClaro.m[p]));
+            const [sombra] = copa(xs + L[0] * desfaseSombra, ys + L[1] * desfaseSombra, p);
+            let c = mezcla(sotobosque, [sotobosque[0] * 0.78, sotobosque[1] * 0.8, sotobosque[2] * 0.88], sombra);
+            // Hayas: el velo de ramas, teñido por la luz de la ladera
+            const velo = veloHaya(xs, ys, p, wHaya);
+            if (velo > 0)
+              c = mezcla(c, tono(C.hayaSombra, C.hayaLuz, 0.1 + 0.85 * luzLadera), velo * (1 - mClaro.m[p]));
+            // Coníferas encima, con nieve en las ramas de la cara al sol, más en unos árboles que en otros
+            if (cubre > 0) {
+              const copaCol = mezcla(
+                tono(C.coniferaSombra, C.coniferaLuz, (0.2 + 0.8 * luz) * luzLadera),
+                C.nieveLuz,
+                (0.08 + 0.22 * propio) * suave(0.55, 0.95, luz) * Math.min(luzLadera, 1),
+              );
+              // Las copas no invaden el claro de pistas y remontes
+              c = mezcla(c, copaCol, cubre * (1 - mClaro.m[p]));
+            }
             r += c[0];
             gg += c[1];
             b += c[2];
@@ -435,8 +506,10 @@ async function lamina(esc) {
       if (i < 0 || i >= W || fila < 0 || fila >= H) continue;
       const p = fila * W + i;
       if (!(bosqueFinal[p] > 0.5) || aleatorio() > 0.9) continue;
-      // La misma especie que la lámina en ese punto, también en el bosque mixto
-      const haya = esHayaEn(p, g.x0 + ax, g.y0 + ay);
+      // La misma proporción de especies que la lámina en ese punto, también en el bosque mixto
+      const haya = aleatorio() < pesoHaya(p, g.x0 + ax, g.y0 + ay);
+      // Las hayas en 3D son copas macizas: con menos, el velo de ramas de la lámina y la nieve se siguen viendo
+      if (haya && aleatorio() < 0.45) continue;
       arboles.push([
         +(g.x0 + ax).toFixed(1),
         +(g.y0 + ay).toFixed(1),

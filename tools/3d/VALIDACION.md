@@ -6,18 +6,19 @@ trazado en OpenStreetMap o es una pista cubierta. La hoja de contactos con todos
 
 ## Cómo se ha comprobado
 
-| Comprobación                                    | Cómo                                                      | Resultado                                     |
-| ----------------------------------------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Carga inicial de cada escena ≤ 550 KB           | `npm run presupuestos`                                    | De 148 KB (El Morredero) a 482 KB (Cerler)    |
-| Pista bajo el relieve < 1 %                     | `?depuracion=1` en las 40 escenas, gama alta y gama baja  | 0 % en todas                                  |
-| Llamadas de dibujo ≤ 14                         | El mismo recorrido                                        | Entre 5 y 14                                  |
-| Triángulos                                      | El mismo recorrido                                        | Gama alta 0,47–0,95 M; gama baja 0,13–0,42 M  |
-| Datos frente a OSM y cifras oficiales           | `npm run 3d:check`                                        | 21 avisos, ninguno de la canalización (abajo) |
-| Costuras del relieve IGN/Terrain Tiles          | Detector sobre las 40 rejillas y revisión de las láminas  | Ninguna; el IGN cubre también el lado francés |
-| Póster de cada estación                         | `npm run 3d:posteres`                                     | 38 de 38                                      |
+| Comprobación                           | Cómo                                                     | Resultado                                            |
+| -------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
+| Carga inicial de cada escena ≤ 550 KB  | `npm run presupuestos`                                   | De 147 KB (El Morredero) a 517 KB (Tuixent-la Vansa) |
+| Pista bajo el relieve < 1 %            | `?depuracion=1` en las 40 escenas, gama alta y gama baja | 0 % en todas                                         |
+| Llamadas de dibujo ≤ 14                | El mismo recorrido                                       | Entre 5 y 14                                         |
+| Triángulos                             | El mismo recorrido                                       | Gama alta 0,47–0,98 M; gama baja 0,13–0,46 M         |
+| Datos frente a OSM y cifras oficiales  | `npm run 3d:check`                                       | 21 avisos, ninguno de la canalización (abajo)        |
+| Costuras del relieve IGN/Terrain Tiles | Detector sobre las 40 rejillas y revisión de las láminas | Ninguna; el IGN cubre también el lado francés        |
+| Póster de cada estación                | `npm run 3d:posteres`                                    | 38 de 38                                             |
 
-Recursos en `public/3d/`: 24 MB, más 6,4 MB de pósteres. La fluidez (60 fps en escritorio, 30 en móvil) no se ha
-medido en equipos reales: las capturas usan WebGL por software y no sirven para eso.
+Recursos en `public/3d/`: 29 MB, más 7 MB de pósteres (22 y 6 MB antes de rehacer el bosque: la lámina grande pesa
+más). La fluidez (60 fps en escritorio, 30 en móvil) no se ha medido en equipos reales: las capturas usan WebGL por
+software y no sirven para eso.
 
 ## Arreglos de este lote
 
@@ -25,8 +26,15 @@ medido en equipos reales: las capturas usan WebGL por software y no sirven para 
   una recta pintaba 15,5 km² de hielo sobre Candanchú y Astún. Esos anillos se descartan. Tampoco se pintan carreteras
   ni cauces en túnel (el de Somport cruzaba Candanchú en línea recta).
 - **Lámina**: los árboles que caían fuera por el borde este se descartan (hacían fallar Aransa y Larra-Belagua). La
-  especie del borde del bosque se decide con las máscaras suavizadas, y los árboles 3D del bosque mixto siguen las
-  mismas manchas que la lámina.
+  especie del borde del bosque se decide con las máscaras suavizadas.
+- **Bosque** (11 de diciembre, tras la revisión del aspecto):
+  - cada árbol elige especie al azar según la proporción de hayas del sitio, también los árboles 3D. Donde cambia el
+    bosque, las dos especies se mezclan árbol a árbol; en el bosque mixto la proporción varía en rodales de unos
+    120 m. Antes, un umbral fijo partía el bosque en manchas de camuflaje de bordes duros;
+  - el pinar es más claro, deja ver la nieve entre las copas y lleva algo de nieve en las ramas al sol. La nieve bajo
+    los árboles conserva el sombreado de la ladera, con lo que el relieve se lee dentro del bosque;
+  - el hayedo es un velo pardo de ramas sobre la nieve, no copas macizas. En 3D, las hayas tienen tronco y copa
+    redondeada, de color más claro, y hay un 45 % menos que antes.
 - **Visor**: pistas, remontes, árboles y edificios se apoyan en la malla tal como se dibuja. En gama baja la malla va a
   medio detalle y recorta las lomas: antes quedaba bajo el relieve hasta el 13 % de la pista en Baqueira.
 - **Encuadre**: la vista inicial no se acerca a menos de 2 km. En las estaciones pequeñas (El Ferial, Santa Inés,
@@ -58,8 +66,3 @@ con las mismas cifras copiadas). En los arrastres cortos, 5 m ya son más del 10
 
 - Datos: la cota base de Larra-Belagua, el reparto de los remontes de la Tosa entre La Molina y Masella, y si los
   remontes de acceso (la telecabina de Benasque) entran en la escena de Cerler, que por ella mide 9,4 km de lado.
-- Aspecto:
-  - el bosque mixto sale en manchas de bordes duros (El Ferial, sureste de Vallter y de Valle del Sol);
-  - los hayedos grandes son una superficie gris uniforme donde el relieve apenas se lee (Valle del Sol, Lunada,
-    Tavascan);
-  - las escenas casi enteras bajo pinar (Aransa, Port Ainé, Manzaneda, Navacerrada) quedan oscuras.

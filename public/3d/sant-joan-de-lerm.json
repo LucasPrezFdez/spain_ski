@@ -24,20 +24,20 @@
     "alto": 2032
    },
    "vista": null,
-   "arboles": 13405,
+   "arboles": 13447,
    "archivos": {
     "relieve": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-relieve.db7b0ba776.bin",
-    "laminaPequena": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-pequena.dc8e740ae5.webp",
-    "laminaGrande": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-grande.ac309992b2.webp",
+    "laminaPequena": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-pequena.9210afc00f.webp",
+    "laminaGrande": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-lamina-grande.e44f401685.webp",
     "vectores": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-vectores.8d3c88664a.json",
-    "arboles": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-arboles.3a59e05716.bin"
+    "arboles": "/3d/sant-joan-de-lerm/sant-joan-de-lerm-arboles.70fff8a9d1.bin"
    },
    "bytes": {
     "relieve": 145378,
-    "laminaPequena": 100926,
-    "laminaGrande": 416318,
+    "laminaPequena": 251620,
+    "laminaGrande": 868598,
     "vectores": 12807,
-    "arboles": 73273
+    "arboles": 73462
    }
   }
  ]

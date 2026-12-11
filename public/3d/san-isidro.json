@@ -24,20 +24,20 @@
     "alto": 2004
    },
    "vista": 225,
-   "arboles": 13558,
+   "arboles": 9326,
    "archivos": {
     "relieve": "/3d/san-isidro/san-isidro-relieve.e74410f2c1.bin",
-    "laminaPequena": "/3d/san-isidro/san-isidro-lamina-pequena.d2c9111ef9.webp",
-    "laminaGrande": "/3d/san-isidro/san-isidro-lamina-grande.1764e72806.webp",
+    "laminaPequena": "/3d/san-isidro/san-isidro-lamina-pequena.388765a9fc.webp",
+    "laminaGrande": "/3d/san-isidro/san-isidro-lamina-grande.620df962c9.webp",
     "vectores": "/3d/san-isidro/san-isidro-vectores.1177e99f3f.json",
-    "arboles": "/3d/san-isidro/san-isidro-arboles.9345c1852f.bin"
+    "arboles": "/3d/san-isidro/san-isidro-arboles.84ed525f3b.bin"
    },
    "bytes": {
     "relieve": 187977,
-    "laminaPequena": 121896,
-    "laminaGrande": 232424,
+    "laminaPequena": 140460,
+    "laminaGrande": 271966,
     "vectores": 36041,
-    "arboles": 74872
+    "arboles": 51641
    }
   }
  ]

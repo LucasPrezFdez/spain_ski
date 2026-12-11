@@ -24,20 +24,20 @@
     "alto": 1928
    },
    "vista": 213,
-   "arboles": 13421,
+   "arboles": 13477,
    "archivos": {
     "relieve": "/3d/manzaneda/manzaneda-relieve.321f87ea8b.bin",
-    "laminaPequena": "/3d/manzaneda/manzaneda-lamina-pequena.b3e019cf51.webp",
-    "laminaGrande": "/3d/manzaneda/manzaneda-lamina-grande.1104131668.webp",
+    "laminaPequena": "/3d/manzaneda/manzaneda-lamina-pequena.725835e8ec.webp",
+    "laminaGrande": "/3d/manzaneda/manzaneda-lamina-grande.97cbb0838d.webp",
     "vectores": "/3d/manzaneda/manzaneda-vectores.a0f634bad9.json",
-    "arboles": "/3d/manzaneda/manzaneda-arboles.22818afc59.bin"
+    "arboles": "/3d/manzaneda/manzaneda-arboles.5a94a35eb5.bin"
    },
    "bytes": {
     "relieve": 90010,
-    "laminaPequena": 88656,
-    "laminaGrande": 243300,
+    "laminaPequena": 156348,
+    "laminaGrande": 487630,
     "vectores": 12926,
-    "arboles": 73198
+    "arboles": 73499
    }
   }
  ]

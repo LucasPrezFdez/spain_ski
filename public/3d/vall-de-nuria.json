@@ -24,20 +24,20 @@
     "alto": 1684
    },
    "vista": 110,
-   "arboles": 13542,
+   "arboles": 11706,
    "archivos": {
     "relieve": "/3d/vall-de-nuria/vall-de-nuria-relieve.3942a51689.bin",
-    "laminaPequena": "/3d/vall-de-nuria/vall-de-nuria-lamina-pequena.3125261e55.webp",
-    "laminaGrande": "/3d/vall-de-nuria/vall-de-nuria-lamina-grande.4e6c602025.webp",
+    "laminaPequena": "/3d/vall-de-nuria/vall-de-nuria-lamina-pequena.a6f8e5d4ed.webp",
+    "laminaGrande": "/3d/vall-de-nuria/vall-de-nuria-lamina-grande.55793f970a.webp",
     "vectores": "/3d/vall-de-nuria/vall-de-nuria-vectores.3ec07733f0.json",
-    "arboles": "/3d/vall-de-nuria/vall-de-nuria-arboles.a6f48dd75b.bin"
+    "arboles": "/3d/vall-de-nuria/vall-de-nuria-arboles.8d398cae69.bin"
    },
    "bytes": {
     "relieve": 117676,
-    "laminaPequena": 86436,
-    "laminaGrande": 158850,
+    "laminaPequena": 103044,
+    "laminaGrande": 207034,
     "vectores": 8685,
-    "arboles": 74216
+    "arboles": 63865
    }
   }
  ]

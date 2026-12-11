@@ -24,20 +24,20 @@
     "alto": 1936
    },
    "vista": 197,
-   "arboles": 13457,
+   "arboles": 13453,
    "archivos": {
     "relieve": "/3d/valdelinares/valdelinares-relieve.5b99c7529f.bin",
-    "laminaPequena": "/3d/valdelinares/valdelinares-lamina-pequena.71b3551442.webp",
-    "laminaGrande": "/3d/valdelinares/valdelinares-lamina-grande.1bc812137d.webp",
+    "laminaPequena": "/3d/valdelinares/valdelinares-lamina-pequena.3cb6614ef2.webp",
+    "laminaGrande": "/3d/valdelinares/valdelinares-lamina-grande.1a0fad6fcc.webp",
     "vectores": "/3d/valdelinares/valdelinares-vectores.3956dbd1a3.json",
-    "arboles": "/3d/valdelinares/valdelinares-arboles.ea8250765a.bin"
+    "arboles": "/3d/valdelinares/valdelinares-arboles.5738e8763a.bin"
    },
    "bytes": {
     "relieve": 111374,
-    "laminaPequena": 138454,
-    "laminaGrande": 339352,
+    "laminaPequena": 240628,
+    "laminaGrande": 666664,
     "vectores": 11813,
-    "arboles": 73273
+    "arboles": 73226
    }
   }
  ]

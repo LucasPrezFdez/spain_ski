@@ -24,20 +24,20 @@
     "alto": 1904
    },
    "vista": null,
-   "arboles": 13386,
+   "arboles": 13442,
    "archivos": {
     "relieve": "/3d/tuixent-la-vansa/tuixent-la-vansa-relieve.d3d2044da5.bin",
-    "laminaPequena": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-pequena.87e03aabeb.webp",
-    "laminaGrande": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-grande.6dca0082fc.webp",
+    "laminaPequena": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-pequena.3faf588a54.webp",
+    "laminaGrande": "/3d/tuixent-la-vansa/tuixent-la-vansa-lamina-grande.6d35e904af.webp",
     "vectores": "/3d/tuixent-la-vansa/tuixent-la-vansa-vectores.e97eec06b3.json",
-    "arboles": "/3d/tuixent-la-vansa/tuixent-la-vansa-arboles.6d00fc23cf.bin"
+    "arboles": "/3d/tuixent-la-vansa/tuixent-la-vansa-arboles.88dc64546e.bin"
    },
    "bytes": {
     "relieve": 156432,
-    "laminaPequena": 176672,
-    "laminaGrande": 624076,
+    "laminaPequena": 295842,
+    "laminaGrande": 1071516,
     "vectores": 9024,
-    "arboles": 73137
+    "arboles": 73431
    }
   }
  ]
