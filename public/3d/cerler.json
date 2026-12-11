@@ -7,37 +7,37 @@
    "id": "cerler",
    "nombre": null,
    "origen": [
-    42.572935,
-    0.56626
+    42.565035,
+    0.56914
    ],
-   "x0": -4634.2,
-   "y0": -4680.5,
-   "celda": 18.5,
-   "nx": 502,
-   "ny": 507,
+   "x0": -4292.5,
+   "y0": -3689,
+   "celda": 17,
+   "nx": 506,
+   "ny": 435,
    "cotas": {
-    "min": 1099,
-    "max": 2855
+    "min": 1114,
+    "max": 2857
    },
    "lamina": {
-    "ancho": 2004,
-    "alto": 2024
+    "ancho": 2020,
+    "alto": 1736
    },
    "vista": 192,
-   "arboles": 12378,
+   "arboles": 12176,
    "archivos": {
-    "relieve": "/3d/cerler/cerler-relieve.0d55366ad4.bin",
-    "laminaPequena": "/3d/cerler/cerler-lamina-pequena.875c646aea.webp",
-    "laminaGrande": "/3d/cerler/cerler-lamina-grande.a805e5c598.webp",
-    "vectores": "/3d/cerler/cerler-vectores.301e5b1b5a.json",
-    "arboles": "/3d/cerler/cerler-arboles.8a4113ba21.bin"
+    "relieve": "/3d/cerler/cerler-relieve.30e1c692af.bin",
+    "laminaPequena": "/3d/cerler/cerler-lamina-pequena.a88bead76b.webp",
+    "laminaGrande": "/3d/cerler/cerler-lamina-grande.27e619cbd3.webp",
+    "vectores": "/3d/cerler/cerler-vectores.1655c2a9ee.json",
+    "arboles": "/3d/cerler/cerler-arboles.fd90e8b901.bin"
    },
    "bytes": {
-    "relieve": 227033,
-    "laminaPequena": 185820,
-    "laminaGrande": 398288,
-    "vectores": 117758,
-    "arboles": 68198
+    "relieve": 192655,
+    "laminaPequena": 150296,
+    "laminaGrande": 303950,
+    "vectores": 74929,
+    "arboles": 66970
    }
   }
  ]

@@ -7,37 +7,37 @@
    "id": "masella",
    "nombre": null,
    "origen": [
-    42.333755,
-    1.91105
+    42.336,
+    1.904395
    ],
-   "x0": -2772,
-   "y0": -2695,
-   "celda": 11,
-   "nx": 505,
-   "ny": 491,
+   "x0": -2225,
+   "y0": -2445,
+   "celda": 10,
+   "nx": 446,
+   "ny": 490,
    "cotas": {
     "min": 1228,
     "max": 2535
    },
    "lamina": {
-    "ancho": 2016,
-    "alto": 1960
+    "ancho": 1780,
+    "alto": 1956
    },
-   "vista": 183,
-   "arboles": 13364,
+   "vista": 171,
+   "arboles": 13399,
    "archivos": {
-    "relieve": "/3d/masella/masella-relieve.d772ea6ccb.bin",
-    "laminaPequena": "/3d/masella/masella-lamina-pequena.0119820bb6.webp",
-    "laminaGrande": "/3d/masella/masella-lamina-grande.2c43aaea45.webp",
-    "vectores": "/3d/masella/masella-vectores.2c1c30ef1b.json",
-    "arboles": "/3d/masella/masella-arboles.460f2ed57a.bin"
+    "relieve": "/3d/masella/masella-relieve.8b52da49b7.bin",
+    "laminaPequena": "/3d/masella/masella-lamina-pequena.de2221f954.webp",
+    "laminaGrande": "/3d/masella/masella-lamina-grande.a46b8c9730.webp",
+    "vectores": "/3d/masella/masella-vectores.573bab7d19.json",
+    "arboles": "/3d/masella/masella-arboles.ab783c5d67.bin"
    },
    "bytes": {
-    "relieve": 189004,
-    "laminaPequena": 240040,
-    "laminaGrande": 651046,
-    "vectores": 67173,
-    "arboles": 72872
+    "relieve": 161551,
+    "laminaPequena": 219772,
+    "laminaGrande": 628010,
+    "vectores": 42820,
+    "arboles": 73130
    }
   }
  ]

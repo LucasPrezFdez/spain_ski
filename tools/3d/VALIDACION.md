@@ -12,7 +12,7 @@ trazado en OpenStreetMap o es una pista cubierta. La hoja de contactos con todos
 | Pista bajo el relieve < 1 %            | `?depuracion=1` en las 40 escenas, gama alta y gama baja | 0 % en todas                                         |
 | Llamadas de dibujo ≤ 14                | El mismo recorrido                                       | Entre 5 y 14                                         |
 | Triángulos                             | El mismo recorrido                                       | Gama alta 0,47–0,98 M; gama baja 0,13–0,46 M         |
-| Datos frente a OSM y cifras oficiales  | `npm run 3d:check`                                       | 21 avisos, ninguno de la canalización (abajo)        |
+| Datos frente a OSM y cifras oficiales  | `npm run 3d:check`                                       | 18 avisos, ninguno de la canalización (abajo)        |
 | Costuras del relieve IGN/Terrain Tiles | Detector sobre las 40 rejillas y revisión de las láminas | Ninguna; el IGN cubre también el lado francés        |
 | Póster de cada estación                | `npm run 3d:posteres`                                    | 38 de 38                                             |
 
@@ -40,7 +40,7 @@ software y no sirven para eso.
 - **Encuadre**: la vista inicial no se acerca a menos de 2 km. En las estaciones pequeñas (El Ferial, Santa Inés,
   Aransa) se abría a 600–1000 m, sin cumbres ni pueblo que situaran la estación.
 
-## Avisos de `check.mjs` (21)
+## Avisos de `check.mjs` (18)
 
 Ninguno es un fallo de la canalización: el relieve y nuestras medidas cuadran con la línea dibujada en OSM.
 
@@ -49,10 +49,7 @@ Aransa (1951 frente a 2100), Candanchú (2240 / 2400), Espot (2290 / 2500), Port
 (2019 / 2100), Sant Joan de l'Erm (2025 / 2150), La Pinilla (cumbre del Pico del Lobo) y Santa Inés (Alto de las Tres
 Cruces). En El Morredero no hay remontes en OSM y la cifra oficial queda fuera de la escena.
 
-**Cotas base**: Cerler (la telecabina Benasque–Cerler baja a 1128 m), Larra-Belagua (1000 m en nuestros datos; los
-circuitos están entre 1588 y 1734 m) y Tuixent-la Vansa (los circuitos no bajan de 1933 m).
-
-**La Molina** (2271 frente a 2537): los remontes de la Tosa están repartidos a Masella en `data/pistas`.
+**Cota base**: Tuixent-la Vansa (los circuitos no bajan de 1933 m).
 
 **Remontes con más del 10 % de diferencia** frente a las etiquetas de OSM: Candanchú, Valdesquí, Lunada, Valdezcaray,
 Valgrande-Pajares y Leitariegos. Son etiquetas incoherentes (Brañillín con más desnivel que longitud; Gobia y La Braña
@@ -62,7 +59,15 @@ con las mismas cifras copiadas). En los arrastres cortos, 5 m ya son más del 10
 
 **Pista sin desnivel**: el Terrain Park de Cerler está dibujado como un anillo cerrado sin `area=yes`.
 
-## Pendiente de decidir
+## Decidido el 11 de diciembre
 
-- Datos: la cota base de Larra-Belagua, el reparto de los remontes de la Tosa entre La Molina y Masella, y si los
-  remontes de acceso (la telecabina de Benasque) entran en la escena de Cerler, que por ella mide 9,4 km de lado.
+- **Larra-Belagua**: cota de 1600 a 1700 m (`research/ajustes.json`). Los 1000 m que da la web son los del sector
+  Mata de Haya; la taquilla y el alquiler están en El Ferial, a 1600 m.
+- **La Tosa**: el polígono de La Molina en OSM acaba antes de la cresta. La tabla `ASIGNACION` de
+  `tools/build-pistas.mjs` da a La Molina la telecabina Cadí-Moixeró, el telesquí de Set Fonts y las pistas que
+  completan su numeración (21 Dues Estacions, 43, 44, 46, 48 y 63); Masella conserva Jumbo Tosa, Tosa y Rasos. La
+  Molina queda con 16 remontes, como en su ficha técnica, y cotas de 1652 a 2520 m. Escenas: La Molina 8 × 5,3 km
+  (371 KB), Masella 4,5 × 4,9 km (510 → 457 KB).
+- **Telecabina Benasque–Cerler**: fuera del trazado y de la escena. Es municipal, con billete aparte, y no tiene
+  servicio; la ficha la menciona. La escena de Cerler pasa de 9,4 km a 8,6 × 7,4 km (504 → 423 KB) y su cota base
+  medida, de 1128 a 1502 m.

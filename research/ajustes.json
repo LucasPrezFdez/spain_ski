@@ -35,7 +35,11 @@
   },
   "larra-belagua": {
     "campos": {
-      "estado_hoy": "abierta"
+      "estado_hoy": "abierta",
+      "altitud": {
+        "min": 1600,
+        "max": 1700
+      }
     }
   },
   "lles-de-cerdanya": {

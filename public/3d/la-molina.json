@@ -8,36 +8,36 @@
    "nombre": null,
    "origen": [
     42.323035,
-    1.9316
+    1.92803
    ],
-   "x0": -3570,
-   "y0": -2534,
-   "celda": 14,
-   "nx": 511,
-   "ny": 363,
+   "x0": -3984,
+   "y0": -2648,
+   "celda": 16,
+   "nx": 499,
+   "ny": 332,
    "cotas": {
-    "min": 1407,
+    "min": 1342,
     "max": 2535
    },
    "lamina": {
-    "ancho": 2040,
-    "alto": 1448
+    "ancho": 1992,
+    "alto": 1324
    },
-   "vista": 198,
-   "arboles": 13345,
+   "vista": 212,
+   "arboles": 13495,
    "archivos": {
-    "relieve": "/3d/la-molina/la-molina-relieve.86bd802a23.bin",
-    "laminaPequena": "/3d/la-molina/la-molina-lamina-pequena.aeaf5d6bba.webp",
-    "laminaGrande": "/3d/la-molina/la-molina-lamina-grande.8bdac467ab.webp",
-    "vectores": "/3d/la-molina/la-molina-vectores.e203e4d0e6.json",
-    "arboles": "/3d/la-molina/la-molina-arboles.4c2b4e2aa8.bin"
+    "relieve": "/3d/la-molina/la-molina-relieve.ac742b12d5.bin",
+    "laminaPequena": "/3d/la-molina/la-molina-lamina-pequena.4c88f0d3ab.webp",
+    "laminaGrande": "/3d/la-molina/la-molina-lamina-grande.89608cadb6.webp",
+    "vectores": "/3d/la-molina/la-molina-vectores.bc84ac3ed8.json",
+    "arboles": "/3d/la-molina/la-molina-arboles.7db189334a.bin"
    },
    "bytes": {
-    "relieve": 146451,
-    "laminaPequena": 148130,
-    "laminaGrande": 378132,
-    "vectores": 64692,
-    "arboles": 72764
+    "relieve": 139602,
+    "laminaPequena": 142278,
+    "laminaGrande": 361724,
+    "vectores": 71503,
+    "arboles": 73686
    }
   }
  ]

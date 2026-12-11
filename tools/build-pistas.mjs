@@ -49,6 +49,35 @@ const ZONAS = {
   'Estación Invernal de Astún': 'astun',
 };
 
+// Vías de OSM que la geometría reparte mal: estación a la que pertenecen, o null para dejarlas fuera.
+// - Sector de la Tosa: el polígono de La Molina en OSM acaba antes de la cresta y sus remontes y pistas caían en
+//   Masella. Son de La Molina la telecabina Cadí-Moixeró (dos tramos, opera FGC), el telesquí de Set Fonts y las
+//   pistas que completan su numeración (21 Dues Estacions, 43, 44, 46, 48 y 63). Masella conserva Jumbo Tosa,
+//   Tosa y Rasos.
+// - Telecabina Benasque–Cerler: municipal, con billete aparte y sin servicio; une dos pueblos, no llega a pistas, y
+//   por ella la escena 3D de Cerler medía 9,4 km de lado. Se menciona en el texto de la ficha.
+// Si una de estas vías desaparece del volcado (OSM la ha partido o borrado), el guion falla para revisarlo.
+const ASIGNACION = {
+  47853184: 'la-molina', // TCB Cadí-Moixeró, tramo 1
+  589088066: 'la-molina', // Telecabina Cadí-Moixeró, tramo 2
+  98002551: 'la-molina', // TQ Set Fonts
+  312370632: 'la-molina', // 21 Dues Estacions
+  1482300561: 'la-molina', // 21 Dues Estacions
+  1482300562: 'la-molina', // Dues Estacions
+  1482300564: 'la-molina', // 21 Dues Estacions
+  312372627: 'la-molina', // 21 Dues Estacions
+  312370651: 'la-molina', // 43 Alpina
+  312370654: 'la-molina', // 44 La Coma
+  1482300559: 'la-molina', // 46 Barcelona
+  206147778: 'la-molina', // 48 Comabella
+  312372621: 'la-molina', // 63 Boulevard
+  1585573135: 'la-molina', // 63 Boulevard
+  1503685096: null, // Telecabina Benasque - Cerler
+};
+const enVolcado = new Set(osm.elements.map((el) => el.id));
+const perdidas = Object.keys(ASIGNACION).filter((id) => !enVolcado.has(Number(id)));
+if (perdidas.length) throw new Error(`Vías de ASIGNACION que ya no están en el volcado de OSM: ${perdidas.join(', ')}`);
+
 const ids = new Set(estaciones.map((e) => e.id));
 // Zonas: polígonos OSM conocidos + círculo alrededor de las coordenadas de la estación
 const zonas = [];
@@ -141,7 +170,7 @@ for (const el of osm.elements) {
     continue;
   }
   const mid = pts[Math.floor(pts.length / 2)];
-  const id = zonaDe(mid);
+  const id = el.id in ASIGNACION ? ASIGNACION[el.id] : zonaDe(mid);
   if (!id) continue;
   const c = round(simplificar(pts));
   if (t.aerialway) {

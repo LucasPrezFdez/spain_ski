@@ -31,7 +31,7 @@
  },
  "cerler": {
   "pistas": 178,
-  "remontes": 21,
+  "remontes": 20,
   "km": 65
  },
  "el-morredero": {
@@ -80,9 +80,9 @@
   "km": 9.1
  },
  "la-molina": {
-  "pistas": 70,
-  "remontes": 13,
-  "km": 38.6
+  "pistas": 81,
+  "remontes": 16,
+  "km": 48
  },
  "la-pinilla": {
   "pistas": 30,
@@ -125,9 +125,9 @@
   "km": 13.2
  },
  "masella": {
-  "pistas": 109,
-  "remontes": 21,
-  "km": 58.8
+  "pistas": 98,
+  "remontes": 18,
+  "km": 49.4
  },
  "port-aine": {
   "pistas": 47,
