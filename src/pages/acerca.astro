@@ -2,7 +2,6 @@
 // Qué es la web, de dónde salen los datos, licencias de mapas y datos, y qué se guarda en el navegador.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { DIAS_PARTE_VIGENTE } from '../lib/estado.ts';
 import { jsonldMigas } from '../lib/ficha.ts';
 import { fmtDLargo, fmtN, parseD } from '../lib/formato.ts';
 
@@ -42,9 +41,9 @@ const migas = [
         </dd>
         <dt>Abierta hoy</dt>
         <dd>
-          De los partes de nieve, que se repasan a mano{parte && `; el último es del ${fmtDLargo(parte)}`}. Si el parte
-          tiene más de {DIAS_PARTE_VIGENTE} días, la web deja de decir si la estación está abierta y muestra solo las
-          fechas de temporada.
+          De los partes de nieve, que se repasan a mano{parte && `; el último es del ${fmtDLargo(parte)}`}. Un parte vale
+          para el día en que se publica y el siguiente; después, la web deja de decir si la estación está abierta y
+          muestra solo las fechas de temporada.
         </dd>
         <dt>Pistas y remontes del mapa</dt>
         <dd>

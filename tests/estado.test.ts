@@ -16,9 +16,9 @@ describe('estadoDe', () => {
     expect(estadoDe(base, dia(8))).toMatchObject({ clave: 'abierta', texto: 'Abierta hoy' });
     expect(abiertaHoy(base, dia(8))).toBe(true);
   });
-  it('sigue mostrando un parte de hace pocos días, con su fecha', () => {
-    expect(estadoDe(base, dia(10))).toMatchObject({ clave: 'abierta', texto: 'Abierta (parte del 8 dic)' });
-    expect(estadoDe(base, dia(11)).clave).toBe('abierta');
+  it('sigue mostrando el parte de ayer, con su fecha, y no uno más antiguo', () => {
+    expect(estadoDe(base, dia(9))).toMatchObject({ clave: 'abierta', texto: 'Abierta (parte del 8 dic)' });
+    expect(estadoDe(base, dia(10))).toMatchObject({ clave: 'info', parte: null });
   });
   it('ignora un parte caducado y vuelve a las fechas de temporada', () => {
     const e = estadoDe(base, dia(20));
@@ -44,7 +44,7 @@ describe('estadoDe', () => {
   it('distingue una estación que ya abrió y hoy está cerrada', () => {
     const cerrada: Datos = { ...base, estado_hoy: 'cerrada' };
     expect(estadoDe(cerrada, dia(8))).toMatchObject({ clave: 'pronto', texto: 'Cerrada hoy' });
-    expect(estadoDe(cerrada, dia(10)).texto).toBe('Cerrada (parte del 8 dic)');
+    expect(estadoDe(cerrada, dia(9)).texto).toBe('Cerrada (parte del 8 dic)');
     expect(abiertaHoy(cerrada, dia(8))).toBe(false);
   });
   it('sin parte, usa las fechas de temporada', () => {

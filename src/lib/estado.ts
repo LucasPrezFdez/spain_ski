@@ -14,8 +14,11 @@ export interface Estado {
   parte: Date | null;
 }
 
-/** Días durante los que se sigue mostrando un parte antes de volver a las fechas de temporada. */
-export const DIAS_PARTE_VIGENTE = 3;
+/**
+ * Días durante los que se sigue mostrando un parte antes de volver a las fechas de temporada: vale el día en que se
+ * publica y el siguiente. Más tiempo es arriesgado: una estación puede cerrar al día siguiente de abrir.
+ */
+export const DIAS_PARTE_VIGENTE = 1;
 
 export type DatosEstado = Pick<Estacion, 'estado' | 'tipo' | 'estado_hoy' | 'estado_fecha'> & {
   temporada: Pick<Estacion['temporada'], 'inicio_previsto' | 'fin_previsto'>;
