@@ -1,8 +1,17 @@
 // Piezas comunes de los mapas Leaflet del sitio (estación y España)
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import '../styles/mapa.css';
 import type { Capa } from '../lib/capas.ts';
+import hojaMapa from '../styles/mapa-leaflet.css?url';
+
+// La hoja del mapa llega con el mapa y no en el <head> de la página, donde frenaba el primer pintado.
+// El módulo no termina de cargar hasta tenerla, así que el mapa nunca se dibuja sin estilos.
+await new Promise<void>((lista) => {
+  const enlace = document.createElement('link');
+  enlace.rel = 'stylesheet';
+  enlace.href = hojaMapa;
+  enlace.onload = enlace.onerror = () => lista();
+  document.head.append(enlace);
+});
 
 export { L };
 

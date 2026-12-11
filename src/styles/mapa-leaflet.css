@@ -1,0 +1,4 @@
+/* Hoja de los mapas Leaflet: la de Leaflet y la nuestra (marcadores y controles). La pide src/scripts/leaflet-comun.ts
+   con el propio mapa, para que no frene el primer pintado de las páginas. */
+@import 'leaflet/dist/leaflet.css';
+@import './mapa.css';

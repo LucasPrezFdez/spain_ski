@@ -180,7 +180,7 @@ test.describe('móvil', () => {
   });
 });
 
-test('sin WebGL2 queda el póster con un enlace al mapa de pistas', async ({ page }) => {
+test('sin WebGL2 queda el póster con un enlace al mapa de pistas', async ({ page, isMobile }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, tipo: string, ...resto: unknown[]) {
@@ -188,6 +188,12 @@ test('sin WebGL2 queda el póster con un enlace al mapa de pistas', async ({ pag
     } as typeof original;
   });
   await page.goto('/estacion/sierra-nevada/');
+  // WebGL2 se comprueba cuando hace falta: con ratón, al acercarse el visor; en táctil, al pedir el 3D
+  if (isMobile) {
+    await expect(visor(page)).toHaveAttribute('data-estado', 'espera');
+    await visor(page).getByRole('button', { name: 'Explorar en 3D' }).click();
+    await expect(visor(page)).not.toHaveAttribute('data-pantalla', '1');
+  } else await visor(page).scrollIntoViewIfNeeded();
   await expect(visor(page)).toHaveAttribute('data-estado', 'sin-webgl');
   await expect(visor(page).locator('.v3-poster')).toBeVisible();
   await expect(visor(page).getByRole('link', { name: /mapa de pistas/ })).toHaveAttribute('href', '#pistas');

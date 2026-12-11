@@ -19,9 +19,20 @@ class Visor3D extends HTMLElement {
   private parametros = new URLSearchParams(location.search);
   private captura = this.parametros.get('captura') === '1';
   private ayudaAbierta = false;
+  private webgl2: boolean | null = null;
+
+  /**
+   * Comprueba WebGL2 la primera vez que hace falta, no al cargar la página: crear el contexto de prueba arranca la
+   * GPU y en un móvil bloquea el hilo principal cientos de milisegundos.
+   */
+  private conWebGL2(): boolean {
+    this.webgl2 ??= hayWebGL2();
+    if (!this.webgl2) this.dataset.estado = 'sin-webgl';
+    return this.webgl2;
+  }
 
   connectedCallback(): void {
-    if (!hayWebGL2()) {
+    if (typeof WebGL2RenderingContext === 'undefined') {
       this.dataset.estado = 'sin-webgl';
       return;
     }
@@ -46,6 +57,7 @@ class Visor3D extends HTMLElement {
 
   private conectarInterfaz(): void {
     this.boton('[data-explorar]')?.addEventListener('click', () => {
+      if (!this.conWebGL2()) return;
       void this.pantallaCompleta(true);
       void this.iniciar();
     });
@@ -167,7 +179,7 @@ class Visor3D extends HTMLElement {
    * escena si está en otra y lo trae a la vista.
    */
   async seleccionar(nombre: string, tipo: 'pista' | 'remonte', dificultad?: string): Promise<boolean> {
-    if (this.dataset.estado === 'sin-webgl') return false;
+    if (!this.conWebGL2()) return false;
     if (this.tactil && this.dataset.pantalla !== '1') void this.pantallaCompleta(true);
     else
       this.scrollIntoView({
@@ -193,6 +205,7 @@ class Visor3D extends HTMLElement {
 
   private async arrancar(): Promise<void> {
     this.iniciado = true;
+    if (!this.conWebGL2()) return;
     this.dataset.estado = 'cargando';
     try {
       const [{ crearVisor }, manifiesto] = await Promise.all([
