@@ -1,17 +1,17 @@
 {
   "_parte": {
-    "fecha": "2026-12-08",
+    "fecha": "2026-12-11",
     "nota": "Fecha de los partes de nieve que reflejan los campos estado_hoy. Actualízala al revisar los partes."
   },
-  "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 8 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
+  "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 11 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
   "astun": {
     "campos": {
-      "estado_hoy": "abierta"
+      "estado_hoy": "cerrada"
     }
   },
   "candanchu": {
     "campos": {
-      "estado_hoy": "abierta"
+      "estado_hoy": "cerrada"
     }
   },
   "cerler": {
@@ -85,7 +85,7 @@
   },
   "masella": {
     "campos": {
-      "estado_hoy": "pendiente"
+      "estado_hoy": "abierta"
     }
   },
   "port-del-comte": {
@@ -165,6 +165,36 @@
     "forfait_ref": {
       "precio": 61.99,
       "concepto": "Adulto día completo, fin de semana y festivos (incluye esquís, botas y casco)"
+    }
+  },
+  "espot": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "port-aine": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "aransa": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "guils-fontanera": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "sant-joan-de-lerm": {
+    "campos": {
+      "estado_hoy": "pendiente"
+    }
+  },
+  "santa-ines": {
+    "campos": {
+      "estado_hoy": "pendiente"
     }
   }
 }

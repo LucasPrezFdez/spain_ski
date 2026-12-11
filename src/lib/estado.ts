@@ -44,6 +44,7 @@ export function estadoDe(e: DatosEstado, hoy: Date = new Date()): Estado {
   if (e.estado_hoy && fechaParte && edad <= DIAS_PARTE_VIGENTE) {
     const delParte = ` (parte del ${fmtD(fechaParte, false)})`;
     if (e.estado_hoy === 'abierta') return r('abierta', edad === 0 ? 'Abierta hoy' : 'Abierta' + delParte, fechaParte);
+    if (e.estado_hoy === 'cerrada') return r('pronto', edad === 0 ? 'Cerrada hoy' : 'Cerrada' + delParte, fechaParte);
     return r('pronto', abre ?? (edad === 0 ? 'Sin abrir aún' : 'Sin abrir' + delParte), fechaParte);
   }
   if (abre) return r('pronto', abre);

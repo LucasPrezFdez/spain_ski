@@ -58,8 +58,11 @@ export const esquemaEstacion = z.object({
   fecha_consulta: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   confianza: z.enum(['alta', 'media', 'baja']),
   notas: texto,
-  /** Último parte publicado (lo fija research/ajustes.json) */
-  estado_hoy: z.enum(['abierta', 'pendiente']).optional(),
+  /**
+   * Último parte publicado (lo fija research/ajustes.json): abierta, pendiente (aún no ha abierto) o cerrada (abrió,
+   * pero ese día está cerrada, p. ej. tras una lluvia)
+   */
+  estado_hoy: z.enum(['abierta', 'pendiente', 'cerrada']).optional(),
   /** Fecha de ese parte */
   estado_fecha: z
     .string()

@@ -41,6 +41,12 @@ describe('estadoDe', () => {
     expect(estadoDe(sinFecha, dia(8))).toMatchObject({ clave: 'pronto', texto: 'Sin abrir aún' });
     expect(estadoDe(sinFecha, dia(9)).texto).toBe('Sin abrir (parte del 8 dic)');
   });
+  it('distingue una estación que ya abrió y hoy está cerrada', () => {
+    const cerrada: Datos = { ...base, estado_hoy: 'cerrada' };
+    expect(estadoDe(cerrada, dia(8))).toMatchObject({ clave: 'pronto', texto: 'Cerrada hoy' });
+    expect(estadoDe(cerrada, dia(10)).texto).toBe('Cerrada (parte del 8 dic)');
+    expect(abiertaHoy(cerrada, dia(8))).toBe(false);
+  });
   it('sin parte, usa las fechas de temporada', () => {
     const sinParte: Datos = { ...base, estado_hoy: undefined, estado_fecha: undefined };
     expect(estadoDe(sinParte, dia(1))).toMatchObject({ clave: 'pronto', texto: 'Abre el 4 dic' });

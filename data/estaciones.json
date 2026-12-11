@@ -297,9 +297,9 @@
    "precio": 42,
    "concepto": "Adulto 1 día (tarifa oficial en taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "La gestiona Cantur, del Gobierno de Cantabria. El 7 de diciembre seguía cerrada por falta de nieve.",
+   "estado": "La gestiona Cantur, del Gobierno de Cantabria. A 11 de diciembre sigue cerrada por falta de nieve y sin fecha de apertura.",
    "temporada": "La estación no ha publicado fechas de apertura ni de cierre para la temporada 2026-27.",
    "horario": "Las pistas cierran a las 17:00. La última subida es 10 minutos antes del cierre de cada remonte.",
    "otras": "Un itinerario de 6,7 km, un circuito de esquí de fondo de 2,7 km y un snowpark."
@@ -454,12 +454,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Coordenadas: Estació d'esquí nòrdic d'Aransa (edificio Fornell), según OpenStreetMap. Km (32) y cotas (1.890–2.100 m) de Infonieve; el dosier Ara Lleida 2025-26 da 31 km y cota máxima 2.335 m (posiblemente incluye los itinerarios de raquetas hacia los Estanys de la Pera). Teléfono del dosier Ara Lleida 2025-26; la escuela atiende en el +34 621 120 716. Precios de forfait y alquiler: tarifa común Tot Nòrdic (la web propia no publica tarifas). No se encontraron precios de la escuela de esquí.",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 17.5,
    "concepto": "Esquí adulto 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de esquí nórdico de la red Tot Nòrdic. A 8 de diciembre no había publicado fecha de apertura.",
+   "estado": "Estación de esquí nórdico de la red Tot Nòrdic. A 9 de diciembre los circuitos seguían cerrados por falta de nieve y no había fecha de apertura.",
    "temporada": "Sin fechas publicadas para la temporada 2026-27.",
    "horario": "Es el horario de la estación, que no tiene remontes. Los servicios están en el edificio Fornell, a pie de pistas. El forfait y el alquiler se pueden contratar por internet.",
    "otras": "Tres itinerarios de raquetas (19 km) y zona de trineos. Enlaza con Lles de Cerdanya por la parte alta: entre las dos suman unos 60 km."
@@ -705,14 +707,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Astún y Candanchú forman el dominio '100K' con forfait conjunto; la telecabina de unión aparece 'en construcción' en el plano 2026 y de momento se conectan con bus gratuito. Astún solo publica datos técnicos del conjunto (101 km, 110 pistas, 40 remontes, 20 km innivados). Datos propios de Astún: 50 km (Wikipedia, skiresort.com, iloveski); remontes 18 = 40 del conjunto − 22 de Candanchú (otras fuentes: 16–17 antes del nuevo telesilla de La Raca); pistas 53 estimadas por diferencia (Wikipedia: 56; skiinfo: 51; snowy.es: 66); cota mínima 1.658 m (cota de recepción en la web oficial); cota máxima 2.265 m según Wikipedia (skiresort.com: 2.272 m; otras fuentes 2.300–2.324 m); 150 cañones según Wikipedia (dato no fechado). Coordenadas: base del telesilla Truchas (OSM). Precios de alquiler sin temporada indicada en la web. Existe además un plano conjunto Astún-Candanchú 2026-27 en PDF: https://astun.com/wp-content/uploads/2026/10/PLANO-CONJUNTO-2026-2027-VF.pdf",
-  "estado_hoy": "abierta",
+  "estado_hoy": "cerrada",
   "forfait_ref": {
    "precio": 59.5,
    "concepto": "Adulto 1 día (taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta desde el 4 de diciembre. El día de la apertura había 43 km esquiables entre Astún y Candanchú.",
+   "estado": "Abrió el 4 de diciembre y está cerrada desde el día 9. Iba a reabrir el 12, pero la lluvia de la noche del 10 al 11 dañó la nieve y no hay nueva fecha.",
    "temporada": "Abrió el 4 de diciembre de 2026 y no tiene fecha oficial de cierre. Candanchú, con la que comparte forfait, prevé cerrar el 13 de abril de 2027.",
    "horario": "El horario de taquillas es el del Centro de Información, en la cota 1658. Las taquillas de Pastores cierran a las 16:45. Atención al cliente, de 8:30 a 17:15.",
    "otras": "Snowpark, estadio de competición, zona de trineos y circuito de fondo. Astún solo publica las cifras del dominio conjunto con Candanchú, con la que comparte forfait: entre las dos suman 110 pistas."
@@ -1119,9 +1121,9 @@
    "precio": 74,
    "concepto": "Adulto 1 día (Baqueira TICKET, tarifa general)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Aplazó la apertura, prevista para el 28 de noviembre y luego para el 5 de diciembre. A 8 de diciembre sigue cerrada y no ha anunciado nueva fecha.",
+   "estado": "Aplazó la apertura, prevista el 28 de noviembre y después el 5 de diciembre. El 10 de diciembre volvió a aplazarla sin dar fecha, a la espera de un cambio de tiempo; los cañones siguen produciendo nieve.",
    "temporada": "Calendario oficial: del 28 de noviembre de 2026 al 4 de abril de 2027, si las condiciones lo permiten. La apertura está aplazada.",
    "horario": "Taquillas y puntos de información en Ruda, Baqueira 1500, Tanau, Orri, Pla de Beret, Bonaigua y Peülla. La Oficina de Información de Baqueira 1500 abre de 8:30 a 17:00. El horario de remontes puede variar según el tiempo.",
    "otras": "Itinerarios, snowpark, funpark, boardercross y el estadio Audi Ski Kronos. Para 2026-27 la estación anuncia 175 km en 132 trazados, entre pistas e itinerarios."
@@ -1430,9 +1432,9 @@
    "precio": 49,
    "concepto": "Adulto (25–64 años) 1 día"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta desde el 4 de diciembre con el dominio reducido: unos 6 de sus 45 km y 4 remontes. La gestiona FGC Turisme i Muntanya (Pirineu365).",
+   "estado": "Abierta desde el 4 de diciembre con el dominio reducido: según el parte del 11 de diciembre, funcionan 4 remontes y hay 6 pistas y 6 km abiertos. La gestiona FGC Turisme i Muntanya (Pirineu365).",
    "temporada": "Calendario oficial: del 4 de diciembre de 2026 al 4 de abril de 2027.",
    "horario": "La última subida es a las 16:45. El 25 de diciembre, de 9:00 a 13:00. Las taquillas son las de las oficinas centrales.",
    "otras": "Snowpark, cuatro itinerarios de esquí de montaña y zona freeride en la Vall de Moró y la Vall de Ginebrell, con un autobús de regreso (Freeride Bus)."
@@ -1626,14 +1628,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "alta",
   "notas": "Coordenadas: base del telesilla Reina Sofía en Pista Grande (OSM); la web oficial da 42.7876 N / 0.5292 W. Datos técnicos de la web oficial (57 pistas, 50,5 km, 22 remontes, 135 cañones que cubren 8 km). Comparte forfait con Astún (dominio 100K, más de 100 km). Alquiler propio en la cafetería de Pista Grande (tel. 663 543 930), pero la web no publica precios; las tarifas se ven solo en la tienda online (contenido dinámico no accesible). El espacio nórdico de Le Somport, junto a Candanchú, se excluye por ser una estación francesa (gestionada desde Urdos).",
-  "estado_hoy": "abierta",
+  "estado_hoy": "cerrada",
   "forfait_ref": {
    "precio": 59.5,
    "concepto": "Adulto 1 día (taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta desde el 4 de diciembre.",
+   "estado": "Abrió el 4 de diciembre y el día 9 aún tenía 23 km abiertos. A 11 de diciembre está cerrada: la lluvia de la noche anterior dañó la nieve y no hay fecha de reapertura.",
    "temporada": "Del 4 de diciembre de 2026 al 13 de abril de 2027, si la nieve lo permite.",
    "horario": "Horarios orientativos de temporada; pueden variar.",
    "otras": "Cuatro sectores: Pista Grande y Tobazo Bajo, Tobazo, Rinconada y Tuca Blanca. Circuito de fondo, raquetas y zona de trineos."
@@ -1859,9 +1861,9 @@
    "precio": 59,
    "concepto": "Adulto 1 día (taquilla, desde)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta. Según el parte del 8 de diciembre, funcionan 7 remontes y hay 6 pistas y 9 km abiertos.",
+   "estado": "Abierta. Según el parte del 11 de diciembre, funcionan 8 remontes y hay 9 pistas y 14 km abiertos en Cerler y Ampriu; Castanesa sigue cerrado.",
    "temporada": "Apertura prevista el 5 de diciembre de 2026. Sin fecha oficial de cierre; se prevé el 4 de abril de 2027.",
    "horario": "Pistas de 9:00 a 17:00. Telesillas Gallinero, de 9:30 a 16:00, y Rincón del Cielo, de 9:30 a 16:15. Las taquillas son las de atención al cliente de cada acceso. El 25 de diciembre, de 9:00 a 13:45.",
    "otras": "Un itinerario, aparte de las 74 pistas."
@@ -2213,9 +2215,9 @@
    "precio": 8.5,
    "concepto": "Pase de pistas adulto 1 día (tarifa general)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Reabrió en enero de 2023 con una nueva concesión, tras más de dos años cerrado, y lo gestiona Doble Huella. Según el parte del 27 de noviembre, seguía cerrado por falta de nieve.",
+   "estado": "Reabrió en enero de 2023 con una nueva concesión, tras más de dos años cerrado, y lo gestiona Doble Huella. Según el parte del 9 de diciembre, sigue cerrado y sin nieve.",
    "temporada": "Sin fechas fijas: abre cuando hay nieve suficiente. La primera nevada, de 5 cm el 25 de noviembre, no bastó para abrir.",
    "horario": "Es el horario de las pistas, todos los días si hay nieve; no hay remontes. Después de las 17:00 se preparan las pistas.",
    "otras": "Seis circuitos para clásico y skating: Mirador (7 km), Gallinero (8 km), Colladillos (1,7 km), Navalcollado (2 km), Regajo Hondo (4 km) y Picardeñas (1,7 km). Rutas guiadas con raquetas."
@@ -2482,12 +2484,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Coordenadas: estación inferior del telesilla La Roca (base a 1.500 m, junto al parking P1), según OpenStreetMap. Forfaits 2026-27 oficiales (pirineu365.cat). Alquiler y escuela son de terceros (Skiset Roya, Escola d'Esquí Base) y sus webs no indican la temporada de los precios. Las dos tarifas de alquiler difieren bastante (24 € frente a 31 € adulto), probablemente porque una incluye casco. El botón «Ver mapa» de la web oficial enlaza por error a un plano de La Molina-Masella; el PDF indicado es el plano de Espot 2024-25 enlazado desde la portada. No hay imagen directa del plano.",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 39,
    "concepto": "Adulto (25–64 años) 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "El 7 de diciembre aún no había pistas abiertas por falta de nieve; funcionaban el telesilla La Roca, una cinta y actividades de naturaleza y aventura. La gestiona FGC Turisme i Muntanya (Pirineu365).",
+   "estado": "Cerrada del 9 al 11 de diciembre para preparar las pistas. Prevé empezar a esquiar el sábado 12 con 2 km y 3 remontes. La gestiona FGC Turisme i Muntanya (Pirineu365).",
    "temporada": "Calendario oficial: del 5 de diciembre de 2026 al 4 de abril de 2027.",
    "horario": "Última subida a las 16:30. El 25 de diciembre, de 9:00 a 13:00. Las taquillas son las del punto de atención al cliente. Parque lúdico, de 9:00 a 16:30.",
    "otras": "Funpark y boardercross, tres estadios de competición homologados por la FIS y salidas con raquetas y de esquí de montaña."
@@ -2784,9 +2788,9 @@
    "precio": 63,
    "concepto": "Adulto 1 día (taquilla, desde)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Aplazó la apertura, prevista el 4 de diciembre, por el mal tiempo y aún no tiene nueva fecha. Según el parte del 8 de diciembre, no hay remontes abiertos.",
+   "estado": "Aplazó la apertura, prevista el 4 de diciembre, por el mal tiempo y aún no tiene nueva fecha. A 11 de diciembre no hay remontes abiertos.",
    "temporada": "La apertura, anunciada para el 4 de diciembre de 2026, está aplazada. Sin fecha oficial de cierre; se prevé el 4 de abril de 2027.",
    "horario": "Fines de semana y festivos: taquillas de Sarrios y Portalet de 8:30 a 15:00, Anayet de 8:30 a 16:00 y Panticosa de 8:30 a 17:00. De lunes a jueves, desde las 14:30, venta en atención al cliente. El 25 de diciembre, remontes de 9:00 a 13:15.",
    "otras": "Cinco itinerarios, incluidos en las 147 pistas."
@@ -3106,9 +3110,9 @@
    "precio": 27,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación pública del Principado de Asturias. El 7 de diciembre seguía cerrada por falta de nieve.",
+   "estado": "Estación pública del Principado de Asturias. Según el parte del 10 de diciembre, sigue cerrada y sin nieve.",
    "temporada": "Del 26 de noviembre de 2026 al 28 de marzo de 2027, si la nieve lo permite.",
    "horario": "El 25 de diciembre, remontes de 9:00 a 12:30 y taquillas de 8:45 a 12:30. El 1 de enero, remontes de 13:00 a 16:30 y taquillas de 12:45 a 16:30. Oficinas, de 9:00 a 13:30 y de 14:30 a 16:30.",
    "otras": "Parque de nieve infantil."
@@ -3274,12 +3278,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Coordenadas: Estació d'esquí de fons de Guils-Fontanera, según OpenStreetMap. Km: 33 km según el panel oficial e Infonieve (el texto de la web dice 34 km). Desglose de colores de Infonieve; la web oficial solo menciona 7 rojas y 1 negra en la vertiente del Puigpedrós. Cota máxima 2.000 m según la web oficial (Infonieve: 2.080 m). La página de forfaits de guils.com mezcla tarifas 2025-26 (día 17 €, temporada 170 €, packs 82/102 €) con las de temporada 2026-27 (175/90 €); se da prioridad a la tarifa común de Tot Nòrdic 2026-27. Personas con discapacidad: 50 % de descuento. No se encontraron precios de la escuela.",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 17.5,
    "concepto": "Esquí adulto 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, abierta todo el año. El estado de pistas de su web no se actualiza desde el 5 de abril de 2026.",
+   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, abierta todo el año. A 9 de diciembre los circuitos de esquí seguían cerrados por falta de nieve.",
    "temporada": "Sin fecha publicada para la temporada 2026-27.",
    "horario": "Es el horario de la estación, que no tiene remontes; la barrera de la carretera de acceso funciona en el mismo horario. Bar-restaurante, de 9:00 a 16:00. El forfait se puede comprar por internet.",
    "otras": "Las 20 pistas son 19 circuitos y una zona de iniciación de 1 km. Cuatro circuitos de raquetas (10,3 km) y zona de trineos."
@@ -3550,9 +3556,9 @@
    "precio": 42.5,
    "concepto": "Adulto 1 día (taquilla, desde)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Aún no ha abierto. Según el parte del 8 de diciembre, no hay remontes en marcha.",
+   "estado": "Aún no ha abierto. A 11 de diciembre no hay remontes en marcha ni fecha de apertura confirmada.",
    "temporada": "No hay fechas oficiales. La apertura se prevé para el 19 de diciembre de 2026.",
    "horario": "Es el horario general; cada remonte indica el suyo en un cartel. El 25 de diciembre, de 9:00 a 13:45.",
    "otras": "Tres itinerarios y NieveAventura Park, una zona de ocio familiar en el sector Lapiaz."
@@ -3916,9 +3922,9 @@
    "precio": 52,
    "concepto": "Adulto 1 día (taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "El 4 de diciembre abrió la telecabina panorámica, los parques y la restauración, pero las pistas no pudieron abrir en el puente por el mal tiempo. A 8 de diciembre no consta que hayan abierto.",
+   "estado": "A 11 de diciembre aún no ha abierto pistas. Prevé empezar a esquiar el sábado 12 con 5,5 km y 3 remontes.",
    "temporada": "Calendario oficial: del 4 de diciembre de 2026 al 4 de abril de 2027, todos los días. La apertura de pistas depende de la nieve.",
    "horario": "El 25 de diciembre y el 29 de marzo (Lunes de Pascua), pistas de 9:00 a 14:00. Las taquillas son las de las oficinas centrales.",
    "otras": "Snowpark, superpipe, funpark, cinco estadios de competición FIS, eslalon tecnológico, pista adaptada PMR, pista de trineos en Coll Sisè, tubbing e itinerarios de raquetas. Con Masella forma el dominio Alp 2500."
@@ -4213,9 +4219,9 @@
    "precio": 12,
    "concepto": "Entrada de día adulto"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta. Según el parte del 8 de diciembre, hay 4,1 km esquiables en La Contienda; El Ferial solo se usa para trineos y raquetas.",
+   "estado": "Abierta. Según el parte del 11 de diciembre, hay 4,1 km esquiables en La Contienda, con nieve dura; El Ferial solo se usa para trineos y raquetas.",
    "temporada": "Sin fechas fijas: los servicios funcionan de diciembre a abril. En 2025-26 tuvo pistas abiertas 141 días seguidos.",
    "horario": "No hay remontes. La taquilla y el alquiler están en El Ferial y abren todos los días de diciembre a abril.",
    "otras": "Cuatro sectores: Mata de Haya (1000 m, 4 pistas, 10,9 km), El Ferial (1600 m, 5 pistas, 10,9 km), Bortuzko-Eskilzarra (de 1400 a 1500 m, 4 pistas, 10,7 km) y La Contienda (1700 m, 2 pistas, 5 km). Recorridos de raquetas."
@@ -4294,7 +4300,7 @@
   "notas": "Datos de pistas de la web del Refugio de Linza (3 pistas: 1,2 + 1,4 + 4,9 km = 7,5 km). No se encontraron precios de pase, alquiler ni clases: la web de Espacios Nórdicos de Aragón (espaciosnordicosdearagon.es), que según otras fichas publica las tarifas, devolvía error 503 el 8-dic-2026. Altitud no publicada en fuentes oficiales. Coordenadas: Refugio de Linza (OSM).",
   "forfait_ref": null,
   "textos": {
-   "estado": "Espacio nórdico junto al Refugio de Linza, miembro de Espacios Nórdicos de Aragón. No ha publicado parte ni fechas para la temporada 2026-27.",
+   "estado": "Espacio nórdico junto al Refugio de Linza, miembro de Espacios Nórdicos de Aragón. A 11 de diciembre no ha publicado parte ni fechas para la temporada 2026-27.",
    "temporada": "Sin fechas publicadas: abre según la nieve.",
    "horario": "Es el horario de atención del alquiler de material. No hay remontes.",
    "otras": "Pistas verde (1,2 km), azul (1,4 km) y negra (4,9 km). Itinerarios de raquetas."
@@ -4438,9 +4444,9 @@
    "precio": 9.5,
    "concepto": "Pase de pistas adulto 1 día"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Según el parte del 3 de diciembre, no había ninguna pista abierta. Abre cuando hay nieve suficiente.",
+   "estado": "Según el último parte, del 3 de diciembre, no hay ninguna pista abierta. Abre cuando hay nieve suficiente.",
    "temporada": "Sin fechas anunciadas: las pistas funcionan en invierno y parte de la primavera, según la nieve.",
    "horario": "Es el horario de las pistas; no hay remontes. El pase de pistas es obligatorio. A partir de las 17:00 trabajan las máquinas pisapistas.",
    "otras": "Circuitos Plan del Hospital (1750 m, iniciación), Plan de Están (de 1750 a 1950 m, intermedio) y Plan de Besurta (de 1950 a 2100 m, intermedio). Zona de trineos y paseos en trineo de perros."
@@ -4642,9 +4648,9 @@
    "precio": 17.5,
    "concepto": "Esquí adulto 1 día"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Apertura parcial: en el puente de la Purísima solo abrió la zona de iniciación del Cap del Rec, y el resto de circuitos seguía cerrado. Es una estación de la red Tot Nòrdic.",
+   "estado": "Apertura parcial: solo está abierta la zona de iniciación del Cap del Rec, un circuito de unos 600 m con nieve producida. El resto de circuitos sigue cerrado. Es una estación de la red Tot Nòrdic.",
    "temporada": "Abrió parcialmente el 5 de diciembre de 2026. Sin fecha de cierre publicada.",
    "horario": "Es el horario de la estación; no hay remontes. Cafetería, restaurante, refugio y alquiler de bicicletas eléctricas abren de viernes a domingo y en puentes. El forfait se puede comprar por internet.",
    "otras": "Circuitos para clásico y skating, cuatro itinerarios de raquetas, zona de trineos y esquí de montaña. Enlaza con Aransa por la parte alta: entre las dos suman unos 60 km."
@@ -5235,9 +5241,9 @@
    "precio": 28,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Única estación de esquí de Galicia. El 7 de diciembre las pistas seguían cerradas y solo funcionaba para uso turístico.",
+   "estado": "Única estación de esquí de Galicia. A 11 de diciembre las pistas siguen cerradas y solo funciona para uso turístico.",
    "temporada": "Sin fecha de apertura anunciada. El cierre se prevé el 11 de abril de 2027.",
    "horario": "Cierre por remonte: telesilla Manzaneda, 17:00; telesquí Xeixo, 16:45; telesilla y telesquí de Fontefría, 16:30; telesquís Pluviómetro y Corzos, 16:15. Alquiler, de 8:30 a 17:15.",
    "otras": "El desglose de pistas es el del plano oficial; la estación habla en su web de 23 pistas."
@@ -5545,14 +5551,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Precios oficiales 2026-27 (las condiciones citan fechas de diciembre de 2026 a marzo de 2027). Compra online: 3 € más barata por forfait. Sin fechas de temporada anunciadas ni horario de remontes publicado: campos a null. El PDF del plano enlazado es de 2023-24 (la imagen JPG sí es la versión 2027). El Miniclub (animadores para niños de 3 a 6 años en el AlpHotel) es novedad 2026-27 para abonados de temporada; no se publica precio. La web no indica si el aparcamiento es de pago: no se incluye. Coordenadas: estación inferior del TSD TGV en el Pla de Masella (OpenStreetMap).",
-  "estado_hoy": "pendiente",
+  "estado_hoy": "abierta",
   "forfait_ref": {
    "precio": 56,
    "concepto": "Adulto 1 día (taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "A 8 de diciembre sigue cerrada: en el puente de la Purísima la temperatura no permitió producir nieve suficiente. Abrirá el primer día que las condiciones lo permitan.",
+   "estado": "Abrió el 11 de diciembre solo por Coma Oriola: según el parte de ese día, funciona 1 remonte y hay 1 pista y 1 km abiertos. Para el fin de semana prevé 6 pistas, 11 km y 3 remontes.",
    "temporada": "Sin fechas anunciadas para 2026-27: abrirá en cuanto la nieve lo permita. La temporada anterior se alargó hasta principios de mayo de 2026.",
    "horario": "Aún no ha publicado el horario de remontes de esta temporada. Esquí nocturno los jueves de 18:00 a 20:00, y los sábados y festivos de 18:00 a 20:30.",
    "otras": "Esquí nocturno en 13 pistas, con 10 km iluminados entre 1600 y 2020 m. Itinerarios, jardín de nieve y zona freestyle. Con La Molina forma el dominio Alp 2500."
@@ -5804,12 +5810,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "alta",
   "notas": "Coordenadas: zona base de la cota 2.000 (Hotel Port Ainé 2000, salida de los telesillas Pic de l'Orri y Jet-Cim), según OpenStreetMap. Remontes: la ficha oficial dice «total 9», pero su desglose suma 8 (2 telesillas de pinza fija, 1 desembragable, 3 telesquís y 2 cintas), igual que el dosier Ara Lleida y OpenStreetMap; se usa 8. Colores: la ficha oficial da 4 verdes y 6 azules; el dosier 2025-26 da 6 verdes y 4 azules. La web menciona un calendario de temporada alta/baja, pero solo publica un precio por forfait de día; catalunyainfo.com cita 42/46 € (baja/alta), sin confirmar en la web oficial. No hay imagen directa del plano, solo el PDF.",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 44,
    "concepto": "Adulto (25–64 años) 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "El 5 de diciembre abrió solo la zona de debutantes de La Font, a 2000 m, y el parque lúdico. La gestiona FGC Turisme i Muntanya (Pirineu365).",
+   "estado": "En el puente solo abrió la zona de debutantes de La Font, a 2000 m, y del 9 al 11 de diciembre estuvo cerrada. Prevé reabrir el sábado 12 con entre 3 y 6 km. La gestiona FGC Turisme i Muntanya (Pirineu365).",
    "temporada": "Calendario oficial: del 4 de diciembre de 2026 al 4 de abril de 2027. Temporada alta del 26 al 30 de diciembre, el 2 y el 3 de enero y los fines de semana de febrero.",
    "horario": "Última subida a las 16:30. El 25 de diciembre, de 9:00 a 13:00. Las taquillas son las del punto de atención al cliente. Parque lúdico, de 9:00 a 16:30.",
    "otras": "Snowpark, zona de tubbing, estadio de competición homologado por la FIS, esquí de montaña y raquetas."
@@ -6044,9 +6052,9 @@
    "precio": 45.5,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de gestión privada. A 8 de diciembre sigue cerrada a la espera de nieve; no abrió en el puente de la Purísima.",
+   "estado": "Gestión privada. No abrió en el puente de la Purísima y a 10 de diciembre sigue cerrada a la espera de nieve, sin fecha de apertura.",
    "temporada": "Empezará la temporada en cuanto la nieve lo permita. No hay fecha de cierre publicada.",
    "horario": "Pistas abiertas hasta las 17:00. El horario de taquillas es el de la zona Hostal; la de la zona Sucre abre de 8:45 a 14:00, solo fines de semana y festivos. Alquiler, de 8:45 a 17:00. Forfait de tarde desde las 13:00.",
    "otras": "Zona de trineos (Tubbys), zona fuera de pista El Bosquet e itinerarios de raquetas y de esquí de montaña."
@@ -6334,9 +6342,9 @@
    "precio": 32,
    "concepto": "Adulto 1 día, temporada alta"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Sin fecha de apertura para 2026-27, aunque ya vende forfaits de temporada. En marzo de 2026 el Tribunal Supremo dejó firme la sentencia que obliga a desmantelar las pistas Escaparate, Telégrafo y Bosque, las únicas con nieve producida.",
+   "estado": "A 11 de diciembre sigue cerrada y sin fecha de apertura. Esta temporada depende de la nieve natural: en noviembre perdió el agua con la que producía nieve, y en marzo el Tribunal Supremo dejó firme el desmantelamiento de las pistas Escaparate, Telégrafo y Bosque.",
    "temporada": "Sin fecha oficial de apertura: depende de la nieve y de la situación judicial. En 2025-26 abrió del 2 de enero al 25 de marzo de 2026.",
    "horario": "El forfait de medio día se vende a partir de las 13:00.",
    "otras": "El Pluviómetro, en la zona alta, está en recuperación."
@@ -6428,12 +6436,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "baja",
   "notas": "Coordenadas: base del telesquí «Alpino» (OpenStreetMap); coinciden con Turismo de Castilla y León (42,03862 / -2,78429). Remontes: el telesquí y la nueva cinta cubierta de debutantes de 90 m, que sustituyó al telecuerda. Turismo de Castilla y León habla de «telesilla y telebaby», pero no hay telesilla en OSM ni en la prensa. Altitud: Turismo de Castilla y León da 1760–1900 m e iloveski 1753–1832 m. Nevasport la describe como «la estación de esquí más pequeña de España», con algo más de 1 km de pista. La propiedad es del Ayuntamiento de Soria y la Mancomunidad de los 150 Pueblos (50 % cada uno), con gestión en concesión desde 2003; la Diputación de Soria financia las mejoras. La web oficial no resolvía el 08/12/2026. No se encontraron precios oficiales de alquiler ni de escuela.",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 30,
    "concepto": "Adulto 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Pequeña zona de iniciación que solo abre con nieve natural: los 11 cañones y el embalse previstos están pendientes de trámites. En 2025-26 estrenó una cinta cubierta para debutantes.",
+   "estado": "Pequeña zona de iniciación que solo abre con nieve natural: los 11 cañones y el embalse previstos están pendientes de trámites. A 11 de diciembre sigue cerrada.",
    "temporada": "Sin fechas: abre cuando hay nieve natural suficiente, normalmente entre diciembre y marzo.",
    "horario": "Horario sin confirmar por la estación.",
    "otras": "Zona de debutantes, trazados entre árboles, snowpark y un circuito de esquí de fondo de unos 16 km."
@@ -6861,9 +6871,9 @@
    "precio": 30,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "La gestiona la Diputación de León, propietaria de la estación. El 5 de diciembre seguía cerrada por falta de nieve.",
+   "estado": "La gestiona la Diputación de León, propietaria de la estación. Según el parte del 11 de diciembre, sigue cerrada por falta de nieve; la temporada debía empezar el 1 de diciembre.",
    "temporada": "Calendario oficial: del 1 de diciembre de 2026 al 4 de abril de 2027, 125 días. No pudo abrir el 1 de diciembre por falta de nieve.",
    "horario": "La estación no publica el horario de remontes ni de taquillas. La oficina de abonos abre los laborables de 9:00 a 14:00.",
    "otras": "Dos circuitos de fondo (3 km), un snowpark (0,1 km) y un itinerario de 3,5 km. Con todo incluido suma 34 km."
@@ -7018,12 +7028,14 @@
   "fecha_consulta": "2026-12-08",
   "confianza": "media",
   "notas": "Coordenadas: refugio de la Basseta (1.690 m), núcleo de la estación, según OpenStreetMap. Cota máxima 2.150 m según Ara Lleida (Infonieve: 2.080 m). Desglose de circuitos por color de Infonieve. Precios: no hay tarifa propia 2026-27 (la web enlaza tarifas de 2021-22); se aplican los precios comunes de Tot Nòrdic. No se encontraron precios de la escuela de esquí. Plano antiguo (2022): https://santjoandelerm.org/wp-content/uploads/2022/11/St-Joan-22-ok_compressed.pdf",
+  "estado_hoy": "pendiente",
   "forfait_ref": {
    "precio": 17.5,
    "concepto": "Esquí adulto 1 día"
   },
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, en el Parque Natural del Alt Pirineu (refugio de la Basseta). A 25 de noviembre no había anunciado la apertura, y el último parte de su web es del 23 de marzo de 2026.",
+   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, en el Parc Natural de l'Alt Pirineu. A 9 de diciembre los circuitos seguían cerrados por falta de nieve.",
    "temporada": "Sin fecha de apertura anunciada.",
    "horario": "Es el horario de la estación; no hay remontes. El forfait se puede comprar por internet.",
    "otras": "18,5 km para raquetas y zona de trineos."
@@ -7198,9 +7210,9 @@
    "precio": 29,
    "concepto": "Adulto 1 día, temporada alta"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "El telesilla principal, parado en 2024-25 y 2025-26, ya puede funcionar, pero según el parte del 8 de diciembre la estación sigue cerrada. La gestiona el Ayuntamiento de Béjar.",
+   "estado": "El telesilla principal, parado en 2024-25 y 2025-26, ya puede funcionar, pero a 11 de diciembre la estación sigue cerrada por falta de nieve y sin fecha de apertura. La gestiona el Ayuntamiento de Béjar.",
    "temporada": "Sin fechas oficiales de apertura ni de cierre para la temporada 2026-27.",
    "horario": "Horario publicado en marzo de 2026; puede cambiar esta temporada. Alquiler y taller, de 9:00 a 17:00.",
    "otras": "Parque de nieve y snowpark."
@@ -7489,9 +7501,9 @@
    "precio": 55.1,
    "concepto": "Adulto 1 día en taquilla, desde (precio dinámico de 55,10 a 68,40 €)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Abierta. Según el parte del 8 de diciembre, hay 6 pistas, unos 4 km y 7 remontes en marcha.",
+   "estado": "Abierta solo en Borreguiles. Según el parte del 11 de diciembre, funcionan 8 remontes y hay 8 pistas y 4,9 km abiertos; prepara el telesilla Veleta y la pista de El Río, aún sin fecha.",
    "temporada": "La temporada empezó el 28 de noviembre con la telecabina y actividades para no esquiadores; el primer telesilla para esquiar, el Emile Allais, arrancó días después. El cierre se prevé entre el 18 y el 25 de abril de 2027.",
    "horario": "Taquillas generales en la plaza de Andalucía (Pradollano), con venta anticipada de viernes a domingo, de 17:00 a 21:45. Taquilla Virgen de las Nieves: fines de semana, de 8:30 a 15:00. El esquí nocturno aún no ha empezado esta temporada.",
    "otras": "Cuatro snowparks, itinerarios y un circuito de esquí de fondo. Esquí nocturno en la pista de El Río (unos 3,3 km), que en 2025-26 funcionó los sábados de 19:30 a 22:00."
@@ -7893,9 +7905,9 @@
    "precio": 17.5,
    "concepto": "Adulto 1 día"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de esquí nórdico de la red Tot Nòrdic. Del 6 al 8 de diciembre abrió para raquetas y trineos, con alquiler y cafetería, pero los circuitos de esquí seguían cerrados.",
+   "estado": "Estación de esquí nórdico de la red Tot Nòrdic. Desde el 6 de diciembre abre para raquetas y trineos, con alquiler y cafetería, pero los circuitos de esquí siguen cerrados.",
    "temporada": "Sin fechas publicadas para los circuitos de esquí.",
    "horario": "Es el horario de la estación; no hay remontes. Alquiler, de 9:00 a 16:30; cafetería, de 8:00 a 17:00. El forfait se puede comprar por internet.",
    "otras": "Siete itinerarios de raquetas (20 km), zona de trineos, esquí de montaña y mushing."
@@ -8169,9 +8181,9 @@
    "precio": 41,
    "concepto": "Adulto 1 día (taquilla, desde)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "La apertura estaba prevista el 5 de diciembre, pero según el parte del 8 de diciembre no hay remontes ni kilómetros abiertos.",
+   "estado": "La apertura estaba prevista el 5 de diciembre, pero a 11 de diciembre sigue cerrada por falta de nieve y sin nueva fecha.",
    "temporada": "No hay fechas oficiales de apertura ni de cierre.",
    "horario": "Es el horario general; cada remonte indica el suyo en un cartel. Aparcamiento abierto de 8:30 a 19:00.",
    "otras": "Zona de trineos (Snowy Trineos)."
@@ -8380,9 +8392,9 @@
    "precio": 47,
    "concepto": "Adulto (13-64) 1 día, temporada alta"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "A 8 de diciembre seguía cerrada a la espera de nieve. Depende de la nieve natural porque no tiene producción de nieve.",
+   "estado": "A 11 de diciembre sigue cerrada a la espera de nieve y sin fecha de apertura.",
    "temporada": "Sin fecha oficial de apertura: depende de la nieve. Las tarifas cubren de noviembre de 2026 a mayo de 2027. La temporada pasada abrió el 27 de diciembre de 2025.",
    "horario": "Pistas abiertas hasta las 16:30, con última subida a las 16:15; algunos remontes cierran a las 16:00. Snowpark, de 10:00 a 15:00. Carretera y aparcamientos, de 6:00 a 19:00. Desde finales de marzo rige el horario de primavera.",
    "otras": "Snowpark «Park Center», pista de competición homologada por la FIS y circuito de esquí de montaña."
@@ -8632,9 +8644,9 @@
    "precio": 29,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación del Gobierno de La Rioja. El 7 de diciembre seguía cerrada.",
+   "estado": "Estación del Gobierno de La Rioja. A 11 de diciembre sigue cerrada a la espera de nevadas; en el puente solo abrió los servicios de la cota 1500, sin esquí.",
    "temporada": "Fechas oficiales previstas: del 28 de noviembre de 2026 al 4 de abril de 2027, si el tiempo y la nieve lo permiten.",
    "horario": "En primavera, de 9:00 a 15:00.",
    "otras": "Dos itinerarios muy difíciles."
@@ -8946,9 +8958,9 @@
    "precio": 29,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación pública del Principado de Asturias. El 7 de diciembre seguía cerrada.",
+   "estado": "Estación pública del Principado de Asturias. A 11 de diciembre no hay pistas abiertas; el 6 de diciembre solo funcionaba la telecabina Cuitu Negru, para uso turístico.",
    "temporada": "Del 26 de noviembre de 2026 al 28 de marzo de 2027, si la nieve lo permite.",
    "horario": "Los telesquís y la cinta de la zona baja funcionan hasta las 16:30. El 25 de diciembre, de 9:00 a 12:30; el 1 de enero, de 13:00 a 16:00. Oficina: de 9:00 a 16:00 en temporada alta y de 9:00 a 13:00 en baja.",
    "otras": "Circuito de esquí de fondo de 7 km y snowpark."
@@ -9209,9 +9221,9 @@
    "precio": 23.5,
    "concepto": "Adulto 1 día (14–64 años)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Sin acceso por carretera: solo se llega en el Cremallera de Núria, desde Ribes de Freser o Queralbs. En el puente de diciembre solo anunció el parque lúdico y actividades, sin confirmar pistas abiertas.",
+   "estado": "Sin acceso por carretera: solo se llega en el Cremallera de Núria, desde Ribes de Freser o Queralbs. A 10 de diciembre no tenía pistas abiertas ni fecha de apertura; funcionan el parque lúdico y actividades como raquetas.",
    "temporada": "Calendario oficial: del 4 al 8 de diciembre, el 12 y el 13 de diciembre, y a diario desde el 19 de diciembre hasta el 4 de abril de 2027.",
    "horario": "Desde el 15 de marzo, de 9:00 a 15:00. El 25 de diciembre, de 9:00 a 13:00. Las taquillas son las de las oficinas centrales. Conviene consultar también el horario del Cremallera.",
    "otras": "Boardercross, pista infantil, dos pistas de trineos, trineucross, dos pistas de tubbing, seis itinerarios de raquetas y dos de esquí de montaña."
@@ -9620,9 +9632,9 @@
    "precio": 22,
    "concepto": "Adulto 1 día (temporada alta)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "La gestiona la Diputación de León, propietaria de la estación. A comienzos de diciembre seguía cerrada por falta de nieve.",
+   "estado": "La gestiona la Diputación de León, propietaria de la estación. A 11 de diciembre sigue cerrada por falta de nieve; la temporada debía empezar el 1 de diciembre.",
    "temporada": "Calendario oficial: del 1 de diciembre de 2026 al 4 de abril de 2027, 125 días. No pudo abrir el 1 de diciembre por falta de nieve.",
    "horario": "Horarios de la temporada pasada, aún sin actualizar. Alquiler de material, de 9:00 a 16:45.",
    "otras": "Snowpark de 0,26 km."
@@ -9893,9 +9905,9 @@
    "precio": 38,
    "concepto": "Adulto 1 día (taquilla)"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "En el puente de diciembre solo anunció actividades como motos eléctricas, mountaincarts y orientación, sin confirmar pistas abiertas. Esta temporada el telesilla Enric Planella está cerrado al público.",
+   "estado": "Cerrada al público del 9 al 11 de diciembre, y no prevé abrir pistas el fin de semana del 12 y 13. Esta temporada el telesilla Enric Planella está cerrado al público.",
    "temporada": "Calendario oficial: del 4 de diciembre de 2026 al 4 de abril de 2027; cerrada el 25 de diciembre. En temporada alta (puentes, fines de semana, Navidad y Semana Santa) solo se entra con forfait comprado previamente.",
    "horario": "Última subida a las 16:45. Zona de trineos: de lunes a viernes, de 10:00 a 15:00; fines de semana, de 10:00 a 16:30. Cerrada el 25 de diciembre.",
    "otras": "Cinco itinerarios freeride (2570 m), entre ellos el nuevo Freeride Júnior El Bosquet, y cinco de esquí de montaña (12 050 m). Zona de debutantes, jardín de nieve y zona de trineos."
@@ -10068,9 +10080,9 @@
    "precio": 17.5,
    "concepto": "Esquí adulto 1 día"
   },
-  "estado_fecha": "2026-12-08",
+  "estado_fecha": "2026-12-11",
   "textos": {
-   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, junto al Refugi del Gall Fer. A 8 de diciembre seguía cerrada a la espera de que el tiempo lo permita.",
+   "estado": "Estación de esquí nórdico de la red Tot Nòrdic, junto al Refugi del Gall Fer. A 9 de diciembre los circuitos seguían cerrados a la espera de nieve.",
    "temporada": "Sin fechas publicadas.",
    "horario": "Es el horario de la estación; no hay remontes. El refugio abre los fines de semana y festivos. El forfait se puede comprar por internet. La carretera de acceso tiene unos 6 km de pista de tierra.",
    "otras": "Circuitos de 4,8 km (fácil), 7,1 km (medio) y 7,7 km (difícil). Tres circuitos de raquetas (17,1 km), un itinerario de esquí de montaña de 10,2 km y zona de trineos."
