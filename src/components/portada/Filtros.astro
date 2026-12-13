@@ -1,9 +1,9 @@
 ---
-// Filtros y orden del listado de la portada. Solo funcionan con JavaScript (src/scripts/portada.ts los muestra).
+// Filtros y orden del listado de la portada (src/scripts/portada.ts). Sin JavaScript no funcionan y no se muestran.
 import ControlSegmentado from '../ui/ControlSegmentado.astro';
 ---
 
-<form class="filtros" data-filtros aria-label="Filtrar y ordenar" hidden>
+<form class="filtros solo-con-js" data-filtros aria-label="Filtrar y ordenar">
   <div class="buscar">
     <label for="filtro-q" class="vh">
       Buscar por nombre, pueblo o provincia
@@ -63,9 +63,6 @@ import ControlSegmentado from '../ui/ControlSegmentado.astro';
     gap: var(--e-3) var(--e-6);
     padding-block: var(--e-4);
     border-block: 1px solid var(--linea);
-  }
-  .filtros[hidden] {
-    display: none;
   }
   .buscar {
     flex: 1 1 14rem;

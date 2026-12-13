@@ -3,7 +3,7 @@
 import ciudades from '../data/ciudades.json';
 import { distKm } from '../lib/distancia.ts';
 import { estadoDe, type ClaveEstado, type DatosEstado } from '../lib/estado.ts';
-import { fmtD, fmtE, fmtKm, fmtKmPistas } from '../lib/formato.ts';
+import { fmtD, fmtE, fmtKm, fmtKmPistas, parseD } from '../lib/formato.ts';
 import {
   FILTROS_INICIALES,
   claveOrdenEstado,
@@ -14,7 +14,8 @@ import {
   ordenar,
   pasaFiltros,
   resumenCerca,
-  titularAbiertas,
+  resumenPortada,
+  titularPortada,
   urlDeFiltros,
   type FichaIndice,
   type Filtros,
@@ -216,8 +217,13 @@ function aplicar(): void {
 const abiertasHoy = [...claves.values()].filter((c) => c === 'abierta').length;
 const nAbiertas = form.querySelector('[data-n-abiertas]');
 if (nAbiertas) nAbiertas.textContent = String(abiertasHoy);
+// Con la fecha de quien visita: el parte con el que se compiló la página puede haber caducado
+const conParte = [...estados.values()].some((e) => e.parte);
+const fechaParte = parseD(Object.values(datosEstado).find((d) => d.estado_fecha)?.estado_fecha);
 const titular = document.querySelector('[data-titular]');
-if (titular) titular.textContent = titularAbiertas(abiertasHoy);
+if (titular) titular.textContent = titularPortada(abiertasHoy, fichas.length, conParte);
+const resumen = document.querySelector('[data-resumen]');
+if (resumen) resumen.textContent = resumenPortada(fichas.length, fechaParte, conParte);
 
 if (ubicacion && entradaBuscador) {
   entradaBuscador.value = ubicacion.nombre;
@@ -226,8 +232,6 @@ if (ubicacion && entradaBuscador) {
     ?.querySelector<HTMLElement>('[data-limpiar]')
     ?.removeAttribute('hidden');
 }
-form.hidden = false;
-if (mapa) mapa.hidden = false;
 aControles();
 aplicar();
 

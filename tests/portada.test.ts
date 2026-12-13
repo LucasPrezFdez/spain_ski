@@ -10,7 +10,8 @@ import {
   ordenar,
   pasaFiltros,
   resumenCerca,
-  titularAbiertas,
+  resumenPortada,
+  titularPortada,
   urlDeFiltros,
   type FichaIndice,
 } from '../src/lib/portada.ts';
@@ -123,9 +124,20 @@ describe('ordenar', () => {
 
 describe('titular de la portada', () => {
   it('concuerda con el número', () => {
-    expect(titularAbiertas(0)).toBe('Hoy no hay estaciones abiertas');
-    expect(titularAbiertas(1)).toBe('1 estación de esquí abierta hoy');
-    expect(titularAbiertas(7)).toBe('7 estaciones de esquí abiertas hoy');
+    expect(titularPortada(0, 48, true)).toBe('Hoy no hay estaciones abiertas');
+    expect(titularPortada(1, 48, true)).toBe('1 estación de esquí abierta hoy');
+    expect(titularPortada(7, 48, true)).toBe('7 estaciones de esquí abiertas hoy');
+  });
+  it('con el parte caducado no dice que no hay ninguna abierta', () => {
+    expect(titularPortada(0, 48, false)).toBe('48 estaciones de esquí en España');
+  });
+  it('la línea de debajo dice de cuándo es el parte', () => {
+    const parte = new Date(2026, 11, 13);
+    expect(resumenPortada(48, parte, true)).toBe('De las 48 de España, según el parte del 13 de diciembre.');
+    expect(resumenPortada(48, parte, false)).toBe(
+      'El último parte es del 13 de diciembre; hasta el siguiente, cada estación muestra sus fechas de temporada.',
+    );
+    expect(resumenPortada(48, null, false)).toBe('Sin parte de nieve: cada estación muestra sus fechas de temporada.');
   });
 });
 

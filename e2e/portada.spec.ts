@@ -128,9 +128,10 @@ test('desde la página de error, elegir ciudad lleva a la portada ordenada', asy
 test('el titular y el parte de hoy cuentan las abiertas con la fecha de quien visita', async ({ page }) => {
   await page.goto('/');
   const n = await page.locator('[data-lista] .insignia[data-clave="abierta"]').count();
+  // Con el parte caducado no se sabe cuántas abren: el titular dice cuántas estaciones hay
   await expect(page.locator('[data-titular]')).toHaveText(
     n === 0
-      ? 'Hoy no hay estaciones abiertas'
+      ? /^(Hoy no hay estaciones abiertas|48 estaciones de esquí en España)$/
       : n === 1
         ? '1 estación de esquí abierta hoy'
         : `${n} estaciones de esquí abiertas hoy`,

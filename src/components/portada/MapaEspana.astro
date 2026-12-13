@@ -1,9 +1,9 @@
 ---
-// Mapa de las estaciones de la portada (lo dibuja src/scripts/mapa-espana.ts). Sin JavaScript no se muestra:
-// la lista tiene la misma información.
+// Mapa de las estaciones de la portada (lo dibuja src/scripts/mapa-espana.ts). Sin JavaScript no se muestra
+// (.solo-con-js): la lista tiene la misma información.
 ---
 
-<mapa-espana hidden>
+<mapa-espana class="solo-con-js">
   <div class="caja" data-mapa role="region" aria-label="Mapa de las estaciones">
     <p class="sin-mapa">
       <span class="cargando">Cargando el mapa…</span>
@@ -47,9 +47,6 @@
   mapa-espana {
     display: grid;
     gap: var(--e-2);
-  }
-  mapa-espana[hidden] {
-    display: none;
   }
   .caja {
     position: relative;

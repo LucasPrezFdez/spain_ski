@@ -1,6 +1,7 @@
 // Filtros, orden y resumen de la portada (los aplica src/scripts/portada.ts en el navegador)
 import { distKm, type Punto } from './distancia.ts';
 import type { ClaveEstado, Estado } from './estado.ts';
+import { fmtDLargo } from './formato.ts';
 import { norm } from './texto.ts';
 
 /** Lo que el navegador necesita de cada estación para filtrar, ordenar y pintar el mapa */
@@ -166,10 +167,23 @@ export function filtrosGuardados(json: string | null): Filtros {
 export const filtrosAGuardar = (f: Filtros): string =>
   JSON.stringify({ v: 3, tipo: f.tipo, abiertas: f.abiertas, cerradas: f.cerradas, orden: f.orden });
 
-/** Titular de la portada según cuántas estaciones abren hoy */
-export const titularAbiertas = (n: number): string =>
-  n === 0
-    ? 'Hoy no hay estaciones abiertas'
-    : n === 1
-      ? '1 estación de esquí abierta hoy'
-      : `${n} estaciones de esquí abiertas hoy`;
+/**
+ * Titular de la portada: cuántas estaciones abren hoy. Si el último parte ya no vale (`conParte` falso), no se sabe
+ * cuántas abren y el titular dice solo cuántas hay: «hoy no hay ninguna abierta» sería falso.
+ */
+export const titularPortada = (abiertas: number, total: number, conParte: boolean): string =>
+  !conParte
+    ? `${total} estaciones de esquí en España`
+    : abiertas === 0
+      ? 'Hoy no hay estaciones abiertas'
+      : abiertas === 1
+        ? '1 estación de esquí abierta hoy'
+        : `${abiertas} estaciones de esquí abiertas hoy`;
+
+/** Línea bajo el titular: de qué parte salen las cifras */
+export const resumenPortada = (total: number, parte: Date | null, conParte: boolean): string =>
+  conParte && parte
+    ? `De las ${total} de España, según el parte del ${fmtDLargo(parte, false)}.`
+    : parte
+      ? `El último parte es del ${fmtDLargo(parte, false)}; hasta el siguiente, cada estación muestra sus fechas de temporada.`
+      : 'Sin parte de nieve: cada estación muestra sus fechas de temporada.';

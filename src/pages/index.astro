@@ -10,8 +10,8 @@ import EstadoVivo from '../components/ui/EstadoVivo.astro';
 import ListaEstaciones from '../components/ui/ListaEstaciones.astro';
 import Base from '../layouts/Base.astro';
 import { estadoDe } from '../lib/estado.ts';
-import { fmtD, fmtDLargo, fmtE, fmtKmPistas, parseD } from '../lib/formato.ts';
-import { claveOrdenEstado, titularAbiertas, type FichaIndice } from '../lib/portada.ts';
+import { fmtD, fmtE, fmtKmPistas, parseD } from '../lib/formato.ts';
+import { claveOrdenEstado, resumenPortada, titularPortada, type FichaIndice } from '../lib/portada.ts';
 import { comparable } from '../lib/precios.ts';
 import { norm } from '../lib/texto.ts';
 import { provinciasDe, zonas } from '../lib/zonas.ts';
@@ -26,6 +26,8 @@ const conEstado = estaciones
   .sort((a, b) => claveOrdenEstado(a.estado) - claveOrdenEstado(b.estado));
 const abiertas = conEstado.filter((x) => x.estado.clave === 'abierta');
 const fechaParte = parseD(estaciones.find((e) => e.estado_fecha)?.estado_fecha);
+// ¿Vale aún el último parte? (src/lib/estado.ts: el día en que se publica y el siguiente)
+const conParte = conEstado.some((x) => x.estado.parte);
 // Parte de hoy en la banda: las abiertas o, si no hay ninguna, las próximas en abrir (src/scripts/portada.ts lo rehace)
 const proximas = conEstado.filter((x) => x.estado.clave === 'pronto' && x.estado.inicio).slice(0, 6);
 const parte = abiertas.length ? abiertas : proximas;
@@ -58,10 +60,10 @@ const porZona = zonas(estaciones).map((z) => ({
     <div class="contenedor banda-rejilla">
       <div class="banda-texto">
         <h1 id="titulo-portada" data-titular>
-          {titularAbiertas(abiertas.length)}
+          {titularPortada(abiertas.length, estaciones.length, conParte)}
         </h1>
-        <p class="resumen">
-          De las {estaciones.length} de España{fechaParte && `, según el parte del ${fmtDLargo(fechaParte, false)}`}.
+        <p class="resumen" data-resumen>
+          {resumenPortada(estaciones.length, fechaParte, conParte)}
         </p>
         <BuscadorUbicacion sobreBanda />
       </div>
