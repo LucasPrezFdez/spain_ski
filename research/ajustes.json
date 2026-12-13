@@ -1,9 +1,9 @@
 {
   "_parte": {
-    "fecha": "2026-12-11",
+    "fecha": "2026-12-13",
     "nota": "Fecha de los partes de nieve que reflejan los campos estado_hoy. Actualízala al revisar los partes."
   },
-  "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 11 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
+  "_nota": "Correcciones manuales aplicadas por tools/build-estaciones.mjs. estado_hoy refleja los partes publicados a 13 de diciembre de 2026 (ver estado_nota de cada estación). forfait_ref fija el precio de referencia del comparador.",
   "astun": {
     "campos": {
       "estado_hoy": "cerrada"
@@ -35,7 +35,7 @@
   },
   "larra-belagua": {
     "campos": {
-      "estado_hoy": "abierta",
+      "estado_hoy": "cerrada",
       "altitud": {
         "min": 1600,
         "max": 1700
@@ -74,7 +74,7 @@
   },
   "la-molina": {
     "campos": {
-      "estado_hoy": "pendiente"
+      "estado_hoy": "abierta"
     }
   },
   "llanos-del-hospital": {
@@ -89,7 +89,12 @@
   },
   "masella": {
     "campos": {
-      "estado_hoy": "abierta"
+      "estado_hoy": "abierta",
+      "temporada": {
+        "inicio_previsto": "2026-12-11",
+        "fin_previsto": null,
+        "nota": "Abrió el 11 de diciembre de 2026 (parte oficial y blog de Masella). Sin fecha de cierre publicada."
+      }
     }
   },
   "port-del-comte": {
@@ -173,12 +178,12 @@
   },
   "espot": {
     "campos": {
-      "estado_hoy": "pendiente"
+      "estado_hoy": "abierta"
     }
   },
   "port-aine": {
     "campos": {
-      "estado_hoy": "pendiente"
+      "estado_hoy": "abierta"
     }
   },
   "aransa": {
