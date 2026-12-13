@@ -67,8 +67,9 @@ const ld = (o: unknown) => JSON.stringify(o).replaceAll('<', String.fromCharCode
         /* almacenamiento bloqueado: tema del sistema */
       }
     </script>
-    <Font cssVariable="--fuente-texto" preload={[{ weight: 400 }, { weight: 600 }]} />
-    <Font cssVariable="--fuente-rotulo" preload={[{ weight: 800 }]} />
+    <!-- Los cuatro pesos salen en lo alto de cada página: precargados, ninguno cambia el texto a medio cargar -->
+    <Font cssVariable="--fuente-texto" preload />
+    <Font cssVariable="--fuente-rotulo" preload />
     <style set:html={cssDificultades()}></style>
     <slot name="cabeza" />
   </head>

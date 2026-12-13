@@ -88,7 +88,7 @@
   border-radius: var(--r-s);
   background: var(--marca);
   color: var(--marca-tinta);
-  font: 700 var(--t-xs) / 1.5 var(--fuente-texto-pila);
+  font: 600 var(--t-xs) / 1.5 var(--fuente-texto-pila);
   transform: translateY(-50%);
 }
 
@@ -133,7 +133,7 @@
   border-bottom-color: var(--linea-control);
   width: 2.25rem !important;
   height: 2.25rem !important;
-  font: 500 1.375rem / 2.25rem var(--fuente-texto-pila) !important;
+  font: 400 1.375rem / 2.25rem var(--fuente-texto-pila) !important;
 }
 .leaflet-bar a:first-child,
 .leaflet-bar a:last-child {

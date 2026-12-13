@@ -131,7 +131,7 @@ button.chip[aria-pressed='true']::before {
 .insignia[data-clave='abierta'] {
   --i-tinta: var(--abierta-tinta);
   --i-marca: var(--abierta-marca);
-  font-weight: 700;
+  font-weight: 600;
 }
 .insignia[data-clave='pronto'] {
   --i-marca: var(--pronto-marca);
@@ -251,7 +251,7 @@ button.chip[aria-pressed='true']::before {
 .cifras dd small {
   margin-left: 0.15em;
   font-size: 0.55em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--tinta-2);
 }
 /* En móvil, rejilla de tres con filetes, sin huérfanas a la izquierda */
